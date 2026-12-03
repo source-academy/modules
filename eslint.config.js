@@ -506,11 +506,15 @@ export default defineConfig(
         },
         {
           // Object literals, e.g. createElement('div', { dangerouslySetInnerHTML }) or Object.assign(el, { innerHTML }).
-          selector: 'Property[key.name=/^(?:dangerouslySetInnerHTML|innerHTML|outerHTML)$/]',
+          selector: ':not(ObjectPattern) > Property[key.name=/^(?:dangerouslySetInnerHTML|innerHTML|outerHTML)$/]',
           message: 'Do not insert HTML in tabs; render React elements (text is escaped automatically).'
         },
         {
-          selector: 'CallExpression[callee.property.name=/^(?:insertAdjacentHTML|createContextualFragment|write|writeln|setHTMLUnsafe)$/]',
+          selector: 'CallExpression[callee.property.name=/^(?:insertAdjacentHTML|createContextualFragment|setHTMLUnsafe)$/]',
+          message: 'Do not insert HTML in tabs; render React elements or set textContent.'
+        },
+        {
+          selector: "CallExpression[callee.object.name='document'][callee.property.name=/^(?:write|writeln)$/]",
           message: 'Do not insert HTML in tabs; render React elements or set textContent.'
         }
       ]

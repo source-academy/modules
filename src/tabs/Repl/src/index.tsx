@@ -166,7 +166,10 @@ export default class ReplTabPlugin implements IPlugin {
   private readonly __handleMessage = (message: ReplChannelMessage): void => {
     switch (message.type) {
       case 'output':
-        this.__setState({ outputs: [...this.__state.outputs, message.entry] });
+        // Entries come from the worker; one that is not an object would crash rendering.
+        if (typeof message.entry === 'object' && message.entry !== null) {
+          this.__setState({ outputs: [...this.__state.outputs, message.entry] });
+        }
         break;
       case 'editor_props':
         this.__setState({
