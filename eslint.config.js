@@ -484,6 +484,28 @@ export default defineConfig(
     }
   },
   {
+    // Tabs run on the main Source Academy page, while the data they display comes from bundles
+    // running alongside student code. Build elements with React instead of inserting HTML strings.
+    name: 'No raw HTML insertion in tabs',
+    files: ['src/tabs/**/*.ts*'],
+    rules: {
+      'no-restricted-syntax': ['error',
+        {
+          selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
+          message: 'Do not insert HTML in tabs; render React elements (text is escaped automatically).'
+        },
+        {
+          selector: 'AssignmentExpression > MemberExpression.left[property.name=/^(?:inner|outer)HTML$/]',
+          message: 'Do not assign to innerHTML/outerHTML in tabs; render React elements or set textContent.'
+        },
+        {
+          selector: 'AssignmentExpression > MemberExpression.left[property.value=/^(?:inner|outer)HTML$/]',
+          message: 'Do not assign to innerHTML/outerHTML in tabs; render React elements or set textContent.'
+        }
+      ]
+    }
+  },
+  {
     name: 'Rules specifically for tab entrypoints',
     files: [
       'src/tabs/*/index.tsx',
