@@ -59,10 +59,26 @@ describe(checkColorStringValidity, () => {
 });
 
 describe(processRichDisplayContent, () => {
-  test('a safe string is wrapped as the base span content', async () => {
+  test('a safe string becomes an unstyled text span', async () => {
     const evaluator = new TestDataHandler();
     const result = await processRichDisplayContent(evaluator, stringValue('Hello World'), 'rich_repl_display');
-    expect(result).toBe('">Hello World</span>');
+    expect(result).toEqual({ kind: 'text', text: 'Hello World' });
+  });
+
+  test('empty text, newlines, quotes and ampersands are kept as-is', async () => {
+    const evaluator = new TestDataHandler();
+    const text = 'line 1\nline 2 "quoted" \'single\' & more';
+    const value = await pairOf(evaluator, stringValue(text), stringValue('bold'));
+    expect(await processRichDisplayContent(evaluator, value, 'rich_repl_display'))
+      .toEqual({ kind: 'text', text, bold: true });
+    expect(await processRichDisplayContent(evaluator, stringValue(''), 'rich_repl_display'))
+      .toEqual({ kind: 'text', text: '' });
+  });
+
+  test('markup characters in the text are still rejected', async () => {
+    const evaluator = new TestDataHandler();
+    await expect(processRichDisplayContent(evaluator, stringValue('<img src=x onerror=alert(1)>'), 'rich_repl_display'))
+      .rejects.toThrow(/</);
   });
 
   test('an unsafe string throws, naming the forbidden word', async () => {
@@ -77,11 +93,25 @@ describe(processRichDisplayContent, () => {
       .rejects.toThrow(/pair or string/);
   });
 
-  test('a named style pair prepends its CSS and recurses into the head', async () => {
+  test.each([
+    ['bold', { bold: true }],
+    ['italic', { italic: true }],
+    ['underline', { underline: true }],
+    ['small', { fontSizePx: 14 }],
+    ['medium', { fontSizePx: 20 }],
+    ['large', { fontSizePx: 25 }],
+    ['gigantic', { fontSizePx: 50 }]
+  ])('the named style %s sets its field on the span', async (style, expected) => {
     const evaluator = new TestDataHandler();
-    const value = await pairOf(evaluator, stringValue('Hello'), stringValue('bold'));
+    const value = await pairOf(evaluator, stringValue('Hello'), stringValue(style));
     const result = await processRichDisplayContent(evaluator, value, 'rich_repl_display');
-    expect(result).toBe('font-weight:bold;">Hello</span>');
+    expect(result).toEqual({ kind: 'text', text: 'Hello', ...expected });
+  });
+
+  test('a style name inherited from Object.prototype is not a style', async () => {
+    const evaluator = new TestDataHandler();
+    const value = await pairOf(evaluator, stringValue('Hello'), stringValue('toString'));
+    await expect(processRichDisplayContent(evaluator, value, 'rich_repl_display')).rejects.toThrow(/toString/);
   });
 
   test('an unknown named style throws', async () => {
@@ -100,14 +130,14 @@ describe(processRichDisplayContent, () => {
     const evaluator = new TestDataHandler();
     const value = await pairOf(evaluator, stringValue('Hello'), stringValue('clrt#ff0000'));
     const result = await processRichDisplayContent(evaluator, value, 'rich_repl_display');
-    expect(result).toBe('color:#ff0000;">Hello</span>');
+    expect(result).toEqual({ kind: 'text', text: 'Hello', color: '#ff0000' });
   });
 
   test('a clrb pair sets the background colour', async () => {
     const evaluator = new TestDataHandler();
     const value = await pairOf(evaluator, stringValue('Hello'), stringValue('clrb#00ff00'));
     const result = await processRichDisplayContent(evaluator, value, 'rich_repl_display');
-    expect(result).toBe('background-color:#00ff00;">Hello</span>');
+    expect(result).toEqual({ kind: 'text', text: 'Hello', backgroundColor: '#00ff00' });
   });
 
   test('an unknown colour type (neither t nor b) throws', async () => {
@@ -143,13 +173,34 @@ describe(processRichDisplayContent, () => {
     await expect(processRichDisplayContent(evaluator, a, 'rich_repl_display')).rejects.toThrow(/too deep|cyclic/);
   });
 
-  test('nested style pairs accumulate CSS outermost-first, base text last', async () => {
+  test('nested style pairs combine on one span', async () => {
     const evaluator = new TestDataHandler();
-    const inner = await pairOf(evaluator, stringValue('Hello World'), stringValue('underline'));
-    const middle = await pairOf(evaluator, inner, stringValue('italic'));
-    const outer = await pairOf(evaluator, middle, stringValue('clrt#0000ff'));
+    let value: TypedValue<DataType> = stringValue('Hello World');
+    for (const style of ['underline', 'italic', 'bold', 'gigantic', 'clrb#A000A0', 'clrt#ff9700']) {
+      value = await pairOf(evaluator, value, stringValue(style));
+    }
 
-    const result = await processRichDisplayContent(evaluator, outer, 'rich_repl_display');
-    expect(result).toBe('color:#0000ff;font-style:italic;text-decoration: underline;">Hello World</span>');
+    const result = await processRichDisplayContent(evaluator, value, 'rich_repl_display');
+    expect(result).toEqual({
+      kind: 'text',
+      text: 'Hello World',
+      underline: true,
+      italic: true,
+      bold: true,
+      fontSizePx: 50,
+      backgroundColor: '#A000A0',
+      color: '#ff9700'
+    });
+  });
+
+  test('when styles conflict, the innermost one wins (as the later CSS declaration did)', async () => {
+    const evaluator = new TestDataHandler();
+    let value: TypedValue<DataType> = stringValue('x');
+    for (const style of ['small', 'clrt#111111', 'clrb#222222', 'gigantic', 'clrt#333333', 'clrb#444444']) {
+      value = await pairOf(evaluator, value, stringValue(style));
+    }
+
+    const result = await processRichDisplayContent(evaluator, value, 'rich_repl_display');
+    expect(result).toEqual({ kind: 'text', text: 'x', fontSizePx: 14, color: '#111111', backgroundColor: '#222222' });
   });
 });

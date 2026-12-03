@@ -231,8 +231,8 @@ export default class ReplModulePlugin extends BaseModulePlugin {
    */
   @moduleMethod([DataType.ANY], DataType.ANY)
   async* rich_repl_display(content: TypedValue<DataType>): AsyncGenerator<void, TypedValue<DataType>, undefined> {
-    const result = await processRichDisplayContent(this.evaluator, content, this.rich_repl_display.name);
-    this.__displayOutput({ content: `<span style="${result}`, color: '', outputMethod: 'richtext' });
+    const span = await processRichDisplayContent(this.evaluator, content, this.rich_repl_display.name);
+    this.__displayOutput({ segments: [span], color: '', outputMethod: 'richtext' });
     return content;
   }
 
@@ -347,9 +347,9 @@ export default class ReplModulePlugin extends BaseModulePlugin {
    */
   private async __runCode(code: string): Promise<void> {
     if (!this.__evaluator) {
-      this.__displayOutput({ content: NO_EVALUATOR_SPACER, color: 'white', outputMethod: 'richtext' });
+      this.__displayOutput({ segments: NO_EVALUATOR_SPACER.map(segment => ({ ...segment })), color: 'white', outputMethod: 'richtext' });
       this.__displayOutput({
-        content: NO_EVALUATOR_WARNING,
+        segments: NO_EVALUATOR_WARNING.map(segment => ({ ...segment })),
         color: 'yellow',
         outputMethod: 'richtext'
       });

@@ -26,7 +26,7 @@ import 'ace-builds/src-noconflict/ext-language_tools';
 import 'ace-builds/src-noconflict/mode-javascript';
 import 'ace-builds/src-noconflict/theme-twilight';
 import type { IAceEditor } from 'react-ace/lib/types';
-import { isAllowedRichText } from './richText';
+import { renderRichText } from './richText';
 
 export const REPL_TAB_ID = 'repl';
 
@@ -243,13 +243,12 @@ function ReplView({ plugin, state }: ReplViewProps) {
   }, [state.fontSize]);
 
   const outputDivs = state.outputs.map((entry, index): React.ReactElement => {
-    if (entry.outputMethod === 'richtext' && isAllowedRichText(entry.content)) {
-      const style = entry.color === '' ? FONT_MESSAGE : { ...FONT_MESSAGE, color: entry.color };
-      // entries are only ever appended, never reordered/removed, so the index is a stable key.
-      return <div key={index} style={style} dangerouslySetInnerHTML={{ __html: entry.content }} />;
-    }
-
     const style = entry.color === '' ? FONT_MESSAGE : { ...FONT_MESSAGE, color: entry.color };
+    // entries are only ever appended, never reordered/removed, so the index is a stable key.
+    if (entry.outputMethod === 'richtext') {
+      // Built from validated structured segments; never inserted as HTML.
+      return <div key={index} style={style}>{renderRichText(entry.segments)}</div>;
+    }
     return <div key={index} style={style}>{entry.content}</div>;
   });
 

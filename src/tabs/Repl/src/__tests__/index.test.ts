@@ -162,6 +162,16 @@ describe(ReplTabPlugin, () => {
     ]);
   });
 
+  test('richtext entries are stored as structured segments', () => {
+    const entry = {
+      segments: [{ kind: 'text', text: '<img src=x onerror=alert(1)>', bold: true }],
+      color: '',
+      outputMethod: 'richtext'
+    };
+    channel.emit({ type: 'output', entry });
+    expect(plugin.getOutputs()).toStrictEqual([entry]);
+  });
+
   test('a set_program_text message from the bundle overwrites the program text and the cache', () => {
     vi.useFakeTimers();
     try {
