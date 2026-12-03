@@ -45,6 +45,8 @@ import { DataType, type TypedValue } from '@sourceacademy/conductor/types';
 import { mString, mVoid } from '@sourceacademy/conductor/util';
 import { COLOR_ERROR_MESSAGE, COLOR_REPL_DISPLAY_DEFAULT, COLOR_RUN_CODE_RESULT } from './config';
 import {
+  NO_EVALUATOR_SPACER,
+  NO_EVALUATOR_WARNING,
   REPL_CHANNEL_ID,
   REPL_TAB_NAME,
   type ReplChannelMessage,
@@ -345,9 +347,9 @@ export default class ReplModulePlugin extends BaseModulePlugin {
    */
   private async __runCode(code: string): Promise<void> {
     if (!this.__evaluator) {
-      this.__displayOutput({ content: '<br>', color: 'white', outputMethod: 'richtext' });
+      this.__displayOutput({ content: NO_EVALUATOR_SPACER, color: 'white', outputMethod: 'richtext' });
       this.__displayOutput({
-        content: 'If you see this, please check whether you have called <span style=\'font-weight:bold;font-style:italic;\'>set_evaluator</span> function with the correct parameter before using the Programmable Repl Tab.',
+        content: NO_EVALUATOR_WARNING,
         color: 'yellow',
         outputMethod: 'richtext'
       });

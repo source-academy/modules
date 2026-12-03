@@ -1,3 +1,4 @@
+import { NO_EVALUATOR_SPACER, NO_EVALUATOR_WARNING } from '@sourceacademy/bundle-repl/protocol';
 import { describe, expect, test } from 'vitest';
 import { isAllowedRichText } from '../richText';
 
@@ -25,6 +26,17 @@ describe('isAllowedRichText', () => {
     expect(isAllowedRichText(span('', 'no style'))).toBe(true);
     expect(isAllowedRichText(span('font-weight:bold;', ''))).toBe(true);
     expect(isAllowedRichText(span('color:#123abc;', 'quotes " and & are fine as text'))).toBe(true);
+  });
+
+  test('accepts the fixed messages the bundle sends when no evaluator is set', () => {
+    expect(isAllowedRichText(NO_EVALUATOR_SPACER)).toBe(true);
+    expect(isAllowedRichText(NO_EVALUATOR_WARNING)).toBe(true);
+  });
+
+  test('accepts only those fixed messages exactly, not variations of them', () => {
+    expect(isAllowedRichText(`${NO_EVALUATOR_SPACER}<img src=x onerror=alert(1)>`)).toBe(false);
+    expect(isAllowedRichText(`${NO_EVALUATOR_WARNING} `)).toBe(false);
+    expect(isAllowedRichText('<br/>')).toBe(false);
   });
 
   test('rejects markup in the text', () => {

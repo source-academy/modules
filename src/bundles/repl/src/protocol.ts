@@ -10,6 +10,13 @@ export const REPL_TAB_NAME = 'Repl';
 
 export type ReplOutputMethod = 'plaintext' | 'richtext';
 
+/**
+ * Fixed rich-text entries the bundle sends when Run is pressed before `set_evaluator` was called.
+ * Shared with the tab so it can recognise them exactly and render them as HTML.
+ */
+export const NO_EVALUATOR_SPACER = '<br>';
+export const NO_EVALUATOR_WARNING = 'If you see this, please check whether you have called <span style=\'font-weight:bold;font-style:italic;\'>set_evaluator</span> function with the correct parameter before using the Programmable Repl Tab.';
+
 export type ReplOutputEntry = {
   content: string;
   color: string;
