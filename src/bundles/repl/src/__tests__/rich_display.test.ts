@@ -1,7 +1,7 @@
 import { DataType, type TypedValue } from '@sourceacademy/conductor/types';
 import { TestDataHandler, numberValue, stringValue } from '@sourceacademy/modules-testplugin';
 import { describe, expect, test } from 'vitest';
-import { checkColorStringValidity, processRichDisplayContent, xssStringCheck } from '../rich_display';
+import { checkColorStringValidity, decodeHtmlEntities, processRichDisplayContent, xssStringCheck } from '../rich_display';
 
 async function pairOf(
   evaluator: TestDataHandler,
@@ -202,5 +202,24 @@ describe(processRichDisplayContent, () => {
 
     const result = await processRichDisplayContent(evaluator, value, 'rich_repl_display');
     expect(result).toEqual({ kind: 'text', text: 'x', fontSizePx: 14, color: '#111111', backgroundColor: '#222222' });
+  });
+});
+
+describe(decodeHtmlEntities, () => {
+  test('decodes the references rich text could use when it was rendered as HTML', () => {
+    expect(decodeHtmlEntities('a &lt; b &gt; c &amp; &quot;d&quot; &apos;e&apos;')).toBe('a < b > c & "d" \'e\'');
+    expect(decodeHtmlEntities('x&nbsp;y')).toBe('x y');
+    expect(decodeHtmlEntities('&#60;&#x3E;&#X41;')).toBe('<>A');
+  });
+
+  test('leaves unknown names, invalid code points and bare ampersands as typed', () => {
+    expect(decodeHtmlEntities('&bogus; &#0; &#xD800; &#1114112; & ;')).toBe('&bogus; &#0; &#xD800; &#1114112; & ;');
+  });
+
+  test('a decoded "<" stays text: the span carries it, nothing is parsed', async () => {
+    const evaluator = new TestDataHandler();
+    const value = await pairOf(evaluator, stringValue('1 &lt; 2'), stringValue('bold'));
+    expect(await processRichDisplayContent(evaluator, value, 'rich_repl_display'))
+      .toEqual({ kind: 'text', text: '1 < 2', bold: true });
   });
 });

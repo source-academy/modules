@@ -1,7 +1,7 @@
 import { NO_EVALUATOR_SPACER, NO_EVALUATOR_WARNING } from '@sourceacademy/bundle-repl/protocol';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, test } from 'vitest';
-import { renderRichText, sanitizeSegment, sanitizeSegments } from '../richText';
+import { renderOutputEntry, renderRichText, sanitizeSegment, sanitizeSegments } from '../richText';
 
 const markup = (segments: unknown) => renderToStaticMarkup(<div>{renderRichText(segments)}</div>);
 
@@ -97,5 +97,34 @@ describe(renderRichText, () => {
       + '<span style="font-weight:bold;font-style:italic">set_evaluator</span>'
       + '<span> function with the correct parameter before using the Programmable Repl Tab.</span></div>'
     );
+  });
+});
+
+describe(renderOutputEntry, () => {
+  const base = { fontFamily: 'monospace' };
+  const entryMarkup = (entry: unknown) => renderToStaticMarkup(renderOutputEntry(entry as any, 0, base));
+
+  test('rich text is rendered as styled spans inside a div carrying the entry colour', () => {
+    expect(entryMarkup({
+      segments: [{ kind: 'text', text: '<b>hi</b>', bold: true }, { kind: 'break' }],
+      color: 'yellow',
+      outputMethod: 'richtext'
+    })).toBe('<div style="font-family:monospace;color:yellow"><span style="font-weight:bold">&lt;b&gt;hi&lt;/b&gt;</span><br/></div>');
+  });
+
+  test('the no-evaluator warning keeps its bold italic set_evaluator', () => {
+    expect(entryMarkup({ segments: NO_EVALUATOR_WARNING, color: 'yellow', outputMethod: 'richtext' }))
+      .toContain('<span style="font-weight:bold;font-style:italic">set_evaluator</span>');
+  });
+
+  test('an older bundle sending rich text as an HTML string is shown as plain text, not dropped', () => {
+    expect(entryMarkup({ content: '<span style="font-weight:bold;">hi</span>', color: '', outputMethod: 'richtext' }))
+      .toBe('<div style="font-family:monospace">&lt;span style=&quot;font-weight:bold;&quot;&gt;hi&lt;/span&gt;</div>');
+  });
+
+  test('plain text is escaped, and non-string content does not crash rendering', () => {
+    expect(entryMarkup({ content: '<i>x</i>', color: 'cyan', outputMethod: 'plaintext' }))
+      .toBe('<div style="font-family:monospace;color:cyan">&lt;i&gt;x&lt;/i&gt;</div>');
+    expect(() => entryMarkup({ content: { not: 'a string' }, color: '', outputMethod: 'plaintext' })).not.toThrow();
   });
 });

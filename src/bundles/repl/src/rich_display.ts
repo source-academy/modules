@@ -47,6 +47,34 @@ export function checkColorStringValidity(htmlColor: string): boolean {
   return /^#[0-9a-f]{6}$/u.test(htmlColor.toLowerCase());
 }
 
+const NAMED_ENTITIES: ReadonlyMap<string, string> = new Map([
+  ['lt', '<'],
+  ['gt', '>'],
+  ['amp', '&'],
+  ['quot', '"'],
+  ['apos', "'"],
+  ['nbsp', ' ']
+]);
+
+/**
+ * Rich text used to be inserted as HTML, so character references in it were decoded: `&lt;` was
+ * the only way to show `<` (which is not allowed in rich text) and `&nbsp;` gave fixed spacing.
+ * The tab now shows text literally, so the common references are decoded here to keep that
+ * output the same. Numeric references and the names above are decoded; anything else is left as
+ * typed. The result is only ever shown as text, never parsed as HTML.
+ */
+export function decodeHtmlEntities(text: string): string {
+  return text.replace(/&(#[0-9]{1,7}|#[xX][0-9a-fA-F]{1,6}|[a-zA-Z]+);/gu, (reference, body: string) => {
+    if (body[0] !== '#') return NAMED_ENTITIES.get(body) ?? reference;
+    const codePoint = body[1] === 'x' || body[1] === 'X'
+      ? parseInt(body.slice(2), 16)
+      : parseInt(body.slice(1), 10);
+    return codePoint > 0 && codePoint <= 0x10ffff && !(codePoint >= 0xd800 && codePoint <= 0xdfff)
+      ? String.fromCodePoint(codePoint)
+      : reference;
+  });
+}
+
 /** Bounds recursion on a self-referential/cyclic pair built via set_head/set_tail. */
 const MAX_STYLE_DEPTH = 64;
 
@@ -72,7 +100,7 @@ export async function processRichDisplayContent(
     if (safeCheckResult !== 'safe') {
       throw new EvaluatorRuntimeError(`${func_name}: For safety, the character/word ${safeCheckResult} is not allowed in rich text output. Please remove it or use plain text output mode and try again.`);
     }
-    return { kind: 'text', text: value.value };
+    return { kind: 'text', text: decodeHtmlEntities(value.value) };
   }
 
   if (value.type !== DataType.PAIR) {

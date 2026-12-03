@@ -8,8 +8,8 @@
  * rendered as a text node. No HTML from the worker is parsed.
  * @module repl
  */
-import type { RichTextFontSizePx, RichTextSegment, RichTextSpan } from '@sourceacademy/bundle-repl/protocol';
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReplOutputEntry, RichTextFontSizePx, RichTextSegment, RichTextSpan } from '@sourceacademy/bundle-repl/protocol';
+import type { CSSProperties, ReactElement, ReactNode } from 'react';
 
 const FONT_SIZES: ReadonlySet<unknown> = new Set<RichTextFontSizePx>([14, 20, 25, 50]);
 const HEX_COLOR = /^#[0-9a-fA-F]{6}$/u;
@@ -64,4 +64,21 @@ export function renderRichText(rawSegments: unknown): ReactNode[] {
   return sanitizeSegments(rawSegments).map((segment, index) => segment.kind === 'break'
     ? <br key={index} />
     : <span key={index} style={spanStyle(segment)}>{segment.text}</span>);
+}
+
+/**
+ * Renders one output entry received from the bundle. Rich text is built from validated segments
+ * and never inserted as HTML. An older cached bundle may still send rich text as an HTML string
+ * in `content`; that is shown as plain text rather than dropped.
+ */
+export function renderOutputEntry(entry: ReplOutputEntry, key: number, baseStyle: CSSProperties): ReactElement {
+  const style = typeof entry.color === 'string' && entry.color !== '' ? { ...baseStyle, color: entry.color } : baseStyle;
+  if (entry.outputMethod === 'richtext') {
+    const legacy = (entry as { content?: unknown }).content;
+    const body = !Array.isArray(entry.segments) && typeof legacy === 'string'
+      ? legacy
+      : renderRichText(entry.segments);
+    return <div key={key} style={style}>{body}</div>;
+  }
+  return <div key={key} style={style}>{String(entry.content)}</div>;
 }
