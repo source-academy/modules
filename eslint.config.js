@@ -484,6 +484,43 @@ export default defineConfig(
     }
   },
   {
+    // Tabs run on the main Source Academy page, while the data they display comes from bundles
+    // running alongside student code. Build elements with React instead of inserting HTML strings.
+    // Note: this is the only no-restricted-syntax setting for tabs; a later block that sets the
+    // same rule for these files replaces these entries, so add to this list instead.
+    name: 'No raw HTML insertion in tabs',
+    files: ['src/tabs/**/*.ts*'],
+    rules: {
+      'no-restricted-syntax': ['error',
+        {
+          selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
+          message: 'Do not insert HTML in tabs; render React elements (text is escaped automatically).'
+        },
+        {
+          selector: 'AssignmentExpression > MemberExpression.left[property.name=/^(?:inner|outer)HTML$/]',
+          message: 'Do not assign to innerHTML/outerHTML in tabs; render React elements or set textContent.'
+        },
+        {
+          selector: 'AssignmentExpression > MemberExpression.left[property.value=/^(?:inner|outer)HTML$/]',
+          message: 'Do not assign to innerHTML/outerHTML in tabs; render React elements or set textContent.'
+        },
+        {
+          // Object literals, e.g. createElement('div', { dangerouslySetInnerHTML }) or Object.assign(el, { innerHTML }).
+          selector: ':not(ObjectPattern) > Property[key.name=/^(?:dangerouslySetInnerHTML|innerHTML|outerHTML)$/]',
+          message: 'Do not insert HTML in tabs; render React elements (text is escaped automatically).'
+        },
+        {
+          selector: 'CallExpression[callee.property.name=/^(?:insertAdjacentHTML|createContextualFragment|setHTMLUnsafe)$/]',
+          message: 'Do not insert HTML in tabs; render React elements or set textContent.'
+        },
+        {
+          selector: "CallExpression[callee.object.name='document'][callee.property.name=/^(?:write|writeln)$/]",
+          message: 'Do not insert HTML in tabs; render React elements or set textContent.'
+        }
+      ]
+    }
+  },
+  {
     name: 'Rules specifically for tab entrypoints',
     files: [
       'src/tabs/*/index.tsx',
