@@ -3,15 +3,6 @@ import type { ModuleDocsEntry, ParamSpecifier } from 'js-slang/dist/modules/modu
 import * as td from 'typedoc';
 import drawdown from './drawdown';
 
-export interface ParserSuccess {
-  obj: ModuleDocsEntry;
-  warnings: string[];
-}
-
-export interface ParserError {
-  error: string;
-}
-
 const typeToName = (type: td.SomeType) => type.stringify(td.TypeContext.none);
 
 export const parsers = {
