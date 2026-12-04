@@ -44,7 +44,6 @@ export async function buildTab(outDir: string, tab: ResolvedTab, watch: boolean)
     ...commonEsbuildOptions,
     entryPoints: [tab.entryPoint],
     external: [
-      ...commonEsbuildOptions.external,
       'react',
       'react-ace',
       'react-dom',

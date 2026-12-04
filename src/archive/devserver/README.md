@@ -1,5 +1,8 @@
 # Source Academy Tab Development Server
 
+This is the legacy development server for the old module system. It is retained for reference and is no longer a Yarn workspace
+or part of active testing and CI. Paths and instructions below describe its former location at the repository root.
+
 This server relies on [`Vite`](https://vitejs.dev) to create a server that automatically reloads when it detects file system changes. This allows Source Academy developers to make changes to their tabs without having to use the frontend, and have it render code changes live.
 
 ## Compiled Tabs vs Hot Reload

@@ -20,7 +20,6 @@ export const commonEsbuildOptions = {
     }),
     global: 'globalThis'
   },
-  external: ['js-slang*'],
   globalName: 'module',
   platform: 'browser',
   target: 'es6',
@@ -88,7 +87,7 @@ export async function outputBundleOrTab({ text }: OutputFile, input: InputAsset,
   // control — that's esbuild's own separate `target: 'es6'` option. ES6/acorn's parser can't parse
   // BigInt literals (`0n`, added ES2020), which now show up here because py-slang (linked in for
   // Python-flavoured bundles like robot_simulation) represents Python's arbitrary-precision ints as
-  // native BigInt at runtime and isn't in the esbuild `external` list the way 'js-slang*' is.
+  // native BigInt at runtime and isn't in the esbuild `external` list.
   const parsed = parse(text, { ecmaVersion: 2020 }) as es.Program;
 
   const astResult = convertAst(parsed);

@@ -71,7 +71,7 @@ Yes this is possible.
 
 > Why is my tab not spawning on Source Academy? It is importing the functions but not spawning the tab.
 
-* Check that the `toSpawn()` function in the Tab's `index.ts` returns `true` in your context.
+* Check that your Conductor tab plugin registers its tab with the tab service and calls `showTab` when content is ready.
 * Check that the environment variable `REACT_APP_MODULE_BACKEND_URL` of the running `cadet-frontend` web server is set to the correct url.
 * Check that `modules.json` in the root folder of the modules repository contains your module and your tab and that it is spelled correctly (eg. `{ module: { tabs: [ "Tab" ] } }`).
 * Refresh your browser with empty cache and hard reload.
