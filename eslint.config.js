@@ -487,19 +487,6 @@ export default defineConfig(
     },
   },
   {
-    name: 'Rules for Dev Server',
-    files: ['devserver/**/*.ts*'],
-    ignores: ['dist'],
-    languageOptions: {
-      parserOptions: {
-        globals: {
-          ...globals.browser,
-          ...globals.node
-        },
-      },
-    }
-  },
-  {
     name: 'Rules for tests',
     extends: [vitestPlugin.configs.recommended],
     plugins: {

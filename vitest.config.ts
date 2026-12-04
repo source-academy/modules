@@ -23,7 +23,6 @@ export default defineConfig({
     setupFiles: [pathlib.join(import.meta.dirname, 'vitest.setup.ts')],
     projects: [
       './.github/actions',
-      './devserver',
       './lib/*',
       './src/bundles/*',
       './src/tabs/*'
@@ -39,7 +38,6 @@ export default defineConfig({
       include: [
         './src/{bundles,tabs}/**/*.{ts,tsx}',
         './lib/*/src/**/*.{ts,tsx}',
-        './devserver/src/**/*.{ts,tsx}',
         './.github/actions/src/**/*.ts'
       ],
       exclude: [
