@@ -17,6 +17,8 @@
     "@sourceacademy/bundle-curve": "workspace:^",
     "@sourceacademy/bundle-rune": "workspace:^",
     "@sourceacademy/bundle-sound": "workspace:^",
+    "@sourceacademy/common-tabs": "^0.0.1",
+    "@sourceacademy/conductor": "catalog:",
     "@sourceacademy/lint-plugin": "workspace:^",
     "@sourceacademy/markdown-plugin-directory-tree": "workspace:^",
     "@sourceacademy/modules-lib": "workspace:^",

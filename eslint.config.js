@@ -32,6 +32,7 @@ export default defineConfig(
       '.yarn',
       'build/**',
       'docs/.vitepress/cache',
+      'docs/.vitepress/.temp',
       '**/node_modules',
       'lib/buildtools/bin',
       'lib/buildtools/src/build/__test_mocks__',

@@ -1,7 +1,7 @@
 import type { IconName } from '@blueprintjs/core';
 import type React from 'react';
 
-type TabDefinition = {
+export type TabDefinition = {
   iconName: IconName;
   label: string;
   toSpawn?: () => boolean;
