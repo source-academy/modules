@@ -3783,7 +3783,6 @@ __metadata:
     "@sourceacademy/modules-buildtools": "workspace:^"
     "@sourceacademy/modules-lib": "workspace:^"
     "@sourceacademy/modules-testplugin": "workspace:^"
-    js-slang: "catalog:"
     typescript: "catalog:"
   languageName: unknown
   linkType: soft
@@ -3855,9 +3854,7 @@ __metadata:
   dependencies:
     "@sourceacademy/conductor": "catalog:"
     "@sourceacademy/modules-buildtools": "workspace:^"
-    "@sourceacademy/modules-lib": "workspace:^"
     "@sourceacademy/modules-testplugin": "workspace:^"
-    js-slang: "catalog:"
     typescript: "catalog:"
   languageName: unknown
   linkType: soft
@@ -3885,7 +3882,6 @@ __metadata:
     "@sourceacademy/py-slang": "npm:^1.1.0"
     "@types/three": "npm:^0.186.0"
     es-toolkit: "npm:^1.44.0"
-    js-slang: "catalog:"
     three: "npm:^0.186.0"
     typescript: "catalog:"
   languageName: unknown
@@ -3982,7 +3978,9 @@ __metadata:
     "@sourceacademy/modules-lib": "workspace:^"
     "@sourceacademy/modules-repotools": "workspace:^"
     "@stylistic/eslint-plugin": "npm:^5.10.0"
+    "@types/estree": "npm:^1.0.0"
     "@typescript-eslint/rule-tester": "npm:^8.65.0"
+    "@typescript-eslint/type-utils": "npm:^8.65.0"
     "@typescript-eslint/utils": "npm:^8.65.0"
     "@vitest/eslint-plugin": "catalog:"
     eslint: "npm:^9.35.0"
@@ -4427,7 +4425,6 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sourceacademy/tab-Plotly@workspace:src/tabs/Plotly"
   dependencies:
-    "@blueprintjs/core": "npm:^6.0.0"
     "@blueprintjs/icons": "npm:^6.0.0"
     "@sourceacademy/bundle-plotly": "workspace:^"
     "@sourceacademy/common-tabs": "npm:^0.0.1"
@@ -4451,7 +4448,6 @@ __metadata:
     "@sourceacademy/modules-lib": "workspace:^"
     "@types/react": "catalog:"
     react: "catalog:"
-    react-dom: "catalog:"
     typescript: "catalog:"
   languageName: unknown
   linkType: soft
@@ -4483,7 +4479,6 @@ __metadata:
     "@sourceacademy/common-tabs": "npm:^0.0.1"
     "@sourceacademy/conductor": "catalog:"
     "@sourceacademy/modules-buildtools": "workspace:^"
-    "@sourceacademy/modules-lib": "workspace:^"
     "@types/react": "catalog:"
     "@types/three": "npm:^0.186.0"
     ace-builds: "npm:^1.25.1"
@@ -4507,8 +4502,6 @@ __metadata:
     "@sourceacademy/modules-lib": "workspace:^"
     "@types/react": "catalog:"
     "@vitest/browser-playwright": "catalog:"
-    es-toolkit: "npm:^1.44.0"
-    gl-matrix: "npm:^3.4.4"
     playwright: "npm:^1.55.1"
     react: "catalog:"
     react-dom: "catalog:"
@@ -4542,6 +4535,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sourceacademy/vitest-reporter@workspace:lib/vitest-reporter"
   dependencies:
+    "@types/istanbul-lib-coverage": "npm:^2.0.6"
     "@types/istanbul-lib-report": "npm:^3.0.3"
     "@types/node": "npm:^24.0.0"
     "@vitest/coverage-v8": "catalog:"
@@ -5071,7 +5065,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/istanbul-lib-coverage@npm:*":
+"@types/istanbul-lib-coverage@npm:*, @types/istanbul-lib-coverage@npm:^2.0.6":
   version: 2.0.6
   resolution: "@types/istanbul-lib-coverage@npm:2.0.6"
   checksum: 10c0/3948088654f3eeb45363f1db158354fb013b362dba2a5c2c18c559484d5eb9f6fd85b23d66c0a7c2fcfab7308d0a585b14dadaca6cc8bf89ebfdc7f8f5102fb7
@@ -5393,7 +5387,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/type-utils@npm:8.70.0":
+"@typescript-eslint/type-utils@npm:8.70.0, @typescript-eslint/type-utils@npm:^8.65.0":
   version: 8.70.0
   resolution: "@typescript-eslint/type-utils@npm:8.70.0"
   dependencies:

@@ -8,6 +8,7 @@
     "vitest": "catalog:"
   },
   "devDependencies": {
+    "@types/istanbul-lib-coverage": "^2.0.6",
     "@types/istanbul-lib-report": "^3.0.3",
     "@types/node": "^24.0.0",
     "@vitest/coverage-v8": "catalog:",
