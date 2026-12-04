@@ -1,7 +1,8 @@
 import { DataType, type TypedValue } from '@sourceacademy/conductor/types';
 import { TestDataHandler, numberValue, stringValue } from '@sourceacademy/modules-testplugin';
 import { describe, expect, test } from 'vitest';
-import { checkColorStringValidity, decodeHtmlEntities, processRichDisplayContent, xssStringCheck } from '../rich_display';
+import { NO_EVALUATOR_SPACER, NO_EVALUATOR_WARNING } from '../protocol';
+import { checkColorStringValidity, decodeHtmlEntities, processRichDisplayContent, segmentsToLegacyHtml, xssStringCheck } from '../rich_display';
 
 async function pairOf(
   evaluator: TestDataHandler,
@@ -221,5 +222,21 @@ describe(decodeHtmlEntities, () => {
     const value = await pairOf(evaluator, stringValue('1 &lt; 2'), stringValue('bold'));
     expect(await processRichDisplayContent(evaluator, value, 'rich_repl_display'))
       .toEqual({ kind: 'text', text: '1 < 2', bold: true });
+  });
+});
+
+describe(segmentsToLegacyHtml, () => {
+  test('produces the markup older Repl tabs render', () => {
+    expect(segmentsToLegacyHtml([{ kind: 'text', text: 'hi', bold: true, fontSizePx: 25, color: '#ff0000' }]))
+      .toBe('<span style="font-weight:bold;font-size: 25px;color:#ff0000;">hi</span>');
+    expect(segmentsToLegacyHtml(NO_EVALUATOR_SPACER)).toBe('<br>');
+    expect(segmentsToLegacyHtml(NO_EVALUATOR_WARNING)).toBe(
+      'If you see this, please check whether you have called <span style="font-weight:bold;font-style:italic;">set_evaluator</span> function with the correct parameter before using the Programmable Repl Tab.'
+    );
+  });
+
+  test('escapes every text, including characters decoded from references', () => {
+    expect(segmentsToLegacyHtml([{ kind: 'text', text: '1 < 2 & "x" \'y\' <img src=x onerror=alert(1)>', italic: true }]))
+      .toBe('<span style="font-style:italic;">1 &lt; 2 &amp; &quot;x&quot; &#39;y&#39; &lt;img src=x onerror=alert(1)&gt;</span>');
   });
 });

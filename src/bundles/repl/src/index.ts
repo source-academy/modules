@@ -55,7 +55,7 @@ import {
   type ReplOutputMessage,
   type ReplSetProgramTextMessage
 } from './protocol';
-import { processRichDisplayContent } from './rich_display';
+import { processRichDisplayContent, segmentsToLegacyHtml } from './rich_display';
 import { hasNothingToDisplay, stringifyReplValue } from './stringify_value';
 
 type ReplTabLoader = {
@@ -314,6 +314,10 @@ export default class ReplModulePlugin extends BaseModulePlugin {
   }
 
   private __displayOutput(entry: ReplOutputEntry): void {
+    if (entry.outputMethod === 'richtext') {
+      // For a Repl tab from before structured segments, which renders `content` as HTML.
+      entry = { ...entry, content: segmentsToLegacyHtml(entry.segments) };
+    }
     const message: ReplOutputMessage = { type: 'output', entry };
     // Always accumulated (unlike editor_props/set_program_text below) so a tab that reconnects
     // later - e.g. closed and reopened - can replay the full output history, not just the latest.

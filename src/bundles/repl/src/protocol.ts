@@ -54,6 +54,12 @@ export type ReplRichTextEntry = {
   outputMethod: 'richtext';
   segments: RichTextSegment[];
   color: string;
+  /**
+   * The same output as HTML with every text escaped, for a Repl tab from before `segments`
+   * existed (e.g. a cached tab asset loaded next to a newer bundle), which renders `content`.
+   * Current tabs render `segments` and ignore this field. Filled in by the bundle when sent.
+   */
+  content?: string;
 };
 
 export type ReplOutputEntry = ReplPlainTextEntry | ReplRichTextEntry;

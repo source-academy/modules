@@ -9,7 +9,7 @@
  */
 import { EvaluatorParameterTypeError, EvaluatorRuntimeError } from '@sourceacademy/conductor/common';
 import { DataType, type IDataHandler, type TypedValue } from '@sourceacademy/conductor/types';
-import type { RichTextFontSizePx, RichTextSpan } from './protocol';
+import type { RichTextFontSizePx, RichTextSegment, RichTextSpan } from './protocol';
 
 type NamedStyle = { flag: 'bold' | 'italic' | 'underline' } | { fontSizePx: RichTextFontSizePx };
 
@@ -73,6 +73,35 @@ export function decodeHtmlEntities(text: string): string {
       ? String.fromCodePoint(codePoint)
       : reference;
   });
+}
+
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/gu, '&amp;')
+    .replace(/</gu, '&lt;')
+    .replace(/>/gu, '&gt;')
+    .replace(/"/gu, '&quot;')
+    .replace(/'/gu, '&#39;');
+}
+
+/**
+ * HTML for a Repl tab from before structured segments (see `ReplRichTextEntry.content`). Uses the
+ * same markup the bundle used to send, but every text is escaped, so a tab that inserts it as HTML
+ * shows the text literally.
+ */
+export function segmentsToLegacyHtml(segments: readonly RichTextSegment[]): string {
+  return segments.map(segment => {
+    if (segment.kind === 'break') return '<br>';
+    let style = '';
+    if (segment.bold) style += 'font-weight:bold;';
+    if (segment.italic) style += 'font-style:italic;';
+    if (segment.fontSizePx !== undefined) style += `font-size: ${segment.fontSizePx}px;`;
+    if (segment.underline) style += 'text-decoration: underline;';
+    if (segment.color !== undefined) style += `color:${segment.color};`;
+    if (segment.backgroundColor !== undefined) style += `background-color:${segment.backgroundColor};`;
+    const text = escapeHtml(segment.text);
+    return style === '' ? text : `<span style="${style}">${text}</span>`;
+  }).join('');
 }
 
 /** Bounds recursion on a self-referential/cyclic pair built via set_head/set_tail. */
