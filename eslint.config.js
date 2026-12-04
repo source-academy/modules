@@ -1,5 +1,5 @@
 // @ts-check
-// TODO Split configuration when it becomes possible in ESLint V10
+// TODO(#1028): Split configuration when it becomes possible in ESLint V10
 
 import js from '@eslint/js';
 import markdown from '@eslint/markdown';
@@ -19,6 +19,43 @@ import tseslint from 'typescript-eslint';
 
 const todoTreeKeywordsWarning = ['TODO', 'TODOS', 'TODO WIP', 'FIXME', 'WIP'];
 const todoTreeKeywordsAll = [...todoTreeKeywordsWarning, 'NOTE', 'NOTES', 'LIST'];
+
+// Every TODO or FIXME comment names an issue: `TODO(#123): ...`. ESLint's own
+// no-warning-comments cannot tell `TODO(#123)` apart from a bare `TODO`.
+const bareAtLineStart = /^\s*\*?\s*(TODO|FIXME)\b(?!\(#\d+\))/;
+const bareWithColon = /\b(TODO|FIXME):/;
+
+/** @type {import('eslint').Rule.RuleModule} */
+const todoNeedsIssue = {
+  meta: {
+    type: 'suggestion',
+    docs: { description: 'require an issue number in TODO and FIXME comments' },
+    messages: {
+      missingIssue: '{{tag}} without an issue number; write it as {{tag}}(#123): ...',
+    },
+    schema: [],
+  },
+  create(context) {
+    const sourceCode = context.sourceCode;
+    return {
+      Program() {
+        for (const comment of sourceCode.getAllComments()) {
+          for (const line of comment.value.split('\n')) {
+            const match = line.match(bareAtLineStart) ?? line.match(bareWithColon);
+            if (match) {
+              context.report({
+                loc: comment.loc,
+                messageId: 'missingIssue',
+                data: { tag: match[1] },
+              });
+              break;
+            }
+          }
+        }
+      },
+    };
+  },
+};
 
 export default defineConfig(
   {
@@ -188,6 +225,17 @@ export default defineConfig(
         named: 'never'
       }],
       '@stylistic/template-curly-spacing': 'warn'
+    }
+  },
+  {
+    name: 'TODOs link an issue',
+    files: ['**/*.{js,cjs,mjs,ts,tsx}'],
+    ignores: ['**/*.md/**'],
+    plugins: {
+      local: { rules: { 'todo-needs-issue': todoNeedsIssue } }
+    },
+    rules: {
+      'local/todo-needs-issue': 'error'
     }
   },
   {
