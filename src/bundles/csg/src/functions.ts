@@ -27,20 +27,7 @@ import {
   Groups. Marshalling to and from Source values (opaque handles, lists,
   closures) lives in index.ts, and rendering lives in the Csg tab.
 
-  Errors are thrown as `@sourceacademy/conductor/common`'s
-  EvaluatorParameterTypeError/EvaluatorRuntimeError, not the legacy
-  InvalidParameterTypeError/GeneralRuntimeError from
-  `@sourceacademy/modules-lib/errors`, and hexToColor is a local copy rather
-  than `@sourceacademy/modules-lib/utilities`'s. The legacy versions are a
-  straight re-export of (or, for hexToColor, throw) js-slang classes, and
-  js-slang's own bundled build gets marked `external` by buildtools (js-slang
-  runs the legacy interpreter, not a Conductor module) - so under Conductor,
-  that import resolves to undefined at runtime and throwing it crashes with
-  "Cannot read properties of undefined" instead of the intended error.
-  assertNumberWithinRange has the same problem for the same reason, and
-  merely importing anything else from `modules-lib/utilities` pulls all of
-  this in regardless, since hexToColor there throws these same classes
-  internally. Conductor's own equivalents have no such dependency.
+  Argument validation uses Conductor's evaluator error types.
 */
 function degreesToRadians(degrees: number): number {
   return (degrees / 360) * (2 * Math.PI);

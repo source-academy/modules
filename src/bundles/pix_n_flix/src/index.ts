@@ -176,7 +176,6 @@ export default class PixNFlixModulePlugin extends BaseModulePlugin {
     if (!controlChannel || !frameChannel) {
       // An internal wiring precondition (Conductor's host failed to provide the channels this
       // plugin declared via channelAttach) - never reachable from student code.
-      // eslint-disable-next-line @sourceacademy/throw-runtime-error
       throw new Error('Pix n Flix control/frame channels are required but were not provided.');
     }
     this.__tabLoader = tabLoader;

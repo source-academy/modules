@@ -23,11 +23,13 @@ vi.mock(import('esbuild'), async importOriginal => {
   return {
     ...original,
     build: options => {
-      options.external!.push('@sourceacademy/modules-lib');
+      options.external ??= [];
+      options.external.push('@sourceacademy/modules-lib');
       return original.build(options);
     },
     context: options => {
-      options.external!.push('@sourceacademy/modules-lib');
+      options.external ??= [];
+      options.external.push('@sourceacademy/modules-lib');
       return original.context(options);
     }
   };

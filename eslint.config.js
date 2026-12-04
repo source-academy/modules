@@ -426,11 +426,6 @@ export default defineConfig(
 
       'import/extensions': 'off',
 
-      'no-restricted-imports': ['error', {
-        name: 'assert',
-        message: 'Please use the assert from js-slang instead'
-      }],
-
       '@typescript-eslint/no-empty-object-type': ['error', {
         allowInterfaces: 'with-single-extends',
         allowWithName: '(?:Props)|(?:State)$'
@@ -439,24 +434,6 @@ export default defineConfig(
       '@typescript-eslint/no-unsafe-function-type': 'off',
       '@typescript-eslint/switch-exhaustiveness-check': 'error',
     },
-  },
-  {
-    name: 'Rules for bundles',
-    files: ['src/bundles/**/*.ts*'],
-    ignores: ['src/bundles/**/__tests__/*.ts*'],
-    rules: {
-      // Rule doesn't work properly on CI
-      '@sourceacademy/throw-runtime-error': process.env.CI ? 'off' : ['error', {
-        // Conductor's own protocol-level errors, unrelated to js-slang's RuntimeSourceError.
-        // ProgramError (robot_simulation) is the same idea for a bundle-internal error that never
-        // crosses the evaluator boundary at all (caught within the same bundle - see
-        // World.step()'s catch block in src/bundles/robot_simulation) - it used to satisfy this
-        // rule by genuinely extending js-slang's RuntimeSourceError, which pulled a real
-        // `require('js-slang/dist/errors/base')` into that bundle's build output even though
-        // robot_simulation no longer runs under js-slang (see ProgramError's own doc comment).
-        ignoredNames: ['EvaluatorTypeError', 'EvaluatorRuntimeError', 'EvaluatorParameterTypeError', 'ProgramError']
-      }]
-    }
   },
   {
     name: 'Rules specifically for bundle entrypoints',

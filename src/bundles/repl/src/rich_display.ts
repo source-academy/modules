@@ -1,9 +1,7 @@
 /**
  * Rich-text formatting for `rich_repl_display`. Ported from the pre-Conductor
  * `processRichDisplayContent` (previously in programmable_repl.ts) - the pure string/CSS logic is
- * unchanged, but pair traversal now goes through IDataHandler's `pair_head`/`pair_tail` instead of
- * js-slang's `is_pair`/`head`/`tail`, since js-slang imports resolve to `undefined` at runtime for
- * a Conductor bundle (see index.ts's module doc comment).
+ * unchanged, but pair traversal now goes through IDataHandler's `pair_head`/`pair_tail`.
  * @module repl
  */
 import { EvaluatorParameterTypeError, EvaluatorRuntimeError } from '@sourceacademy/conductor/common';
