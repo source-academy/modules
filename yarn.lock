@@ -3879,6 +3879,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sourceacademy/modules-docserver@workspace:docs"
   dependencies:
+    "@blueprintjs/icons": "npm:^6.0.0"
     "@shikijs/vitepress-twoslash": "npm:^2.1.0"
     "@sourceacademy/bundle-curve": "workspace:^"
     "@sourceacademy/bundle-rune": "workspace:^"
@@ -3892,6 +3893,7 @@ __metadata:
     cspell: "npm:^10.0.0"
     js-slang: "catalog:"
     mermaid: "npm:^11.16.1"
+    react: "catalog:"
     typescript: "catalog:"
     vitepress: "npm:^1.6.4"
     vitepress-plugin-group-icons: "npm:^1.7.5"
