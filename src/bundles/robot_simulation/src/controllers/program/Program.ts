@@ -23,17 +23,7 @@ export const program_controller_identifier = 'program_controller';
  * {@link createPythonCSE} (index.ts) and controllers/program/pythonRuntime.ts, which builds the
  * py-slang `Context` this class steps.
  *
- * A Source-flavoured control program (what a `createCSE` would produce, re-using js-slang's own
- * CSE machine the same way) is a known, deliberately deferred follow-up, not attempted in this
- * migration: buildtools applies `external: ['js-slang*']` to every bundle build unconditionally
- * (lib/buildtools/src/build/modules/commons.ts), so *any* `js-slang/...` import anywhere in this
- * bundle - even one merely imported but never called - compiles down to a top-level
- * `require('js-slang/...')` that Conductor's runner Worker has no reason to be able to resolve
- * (that require only ever worked pre-migration because js-slang's own module loader
- * (`requireProvider.js`) was the thing running this bundle in the first place - see this class's
- * git history for the fuller version of that story). Building a full js-slang `Context` by hand
- * well enough to import it safely (chapter/prelude/global-environment setup, not just a flat
- * builtins map the way py-slang's `Context` allows) is real, un-derisked work of its own.
+ * Supporting another language requires its own runtime context and evaluator.
  */
 export class Program implements Controller {
   code: string;

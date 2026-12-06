@@ -53,7 +53,7 @@ describe(testUtils.isTestDirectory, () => {
   });
 
   it('Returns true if there is a vitest config', async () => {
-    mockedLoader.mockResolvedValueOnce({} as any);
+    mockedLoader.mockResolvedValueOnce({});
 
     await expect(testUtils.isTestDirectory('')).resolves.toEqual(true);
     expect(fs.glob).not.toHaveBeenCalled();

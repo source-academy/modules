@@ -1,7 +1,8 @@
 /**
  * This file contains the bundle's private functions for runes.
  */
-import { EvaluatorParameterTypeError, EvaluatorRuntimeError } from '@sourceacademy/conductor/common';
+import { EvaluatorParameterTypeError } from '@sourceacademy/conductor/common';
+import { hexToColor } from '@sourceacademy/modules-lib/colors';
 import { Rune } from './rune';
 
 // =============================================================================
@@ -327,25 +328,6 @@ export function getRibbon() {
 // black and white not included because they are boring colors
 // colorPalette is used in generateFlattenedRuneList to generate a random color
 
-export function hexToColor(hex: string): number[] {
-  if (typeof hex !== 'string') {
-    throw new EvaluatorParameterTypeError(hexToColor.name, undefined, 'string', hex);
-  }
-
-  const groups = /^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/iu.exec(hex);
-
-  if (!groups) {
-    throw new EvaluatorRuntimeError(`${hexToColor.name}: Invalid color hex string: ${hex}`);
-  }
-
-  return [
-    parseInt(groups[1], 16) / 0xff,
-    parseInt(groups[2], 16) / 0xff,
-    parseInt(groups[3], 16) / 0xff,
-    1
-  ];
-}
-
 export function hueToRgb(hue: number): [r: number, g: number, b: number] {
   const h = (hue % 1 + 1) % 1;
   const i = Math.floor(h * 6);
@@ -366,6 +348,6 @@ export function addColorFromHex(rune: Rune, hex: string) {
   throwIfNotRune(addColorFromHex.name, rune);
   return Rune.of({
     subRunes: [rune],
-    colors: new Float32Array(hexToColor(hex))
+    colors: new Float32Array([...hexToColor(hex), 1])
   });
 }
