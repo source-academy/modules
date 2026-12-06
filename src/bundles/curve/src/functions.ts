@@ -7,7 +7,7 @@ import type { CurveTransformer } from './types';
 
 function throwIfNotPoint(obj: unknown, func_name: string, param_name?: string): asserts obj is Point {
   if (!(obj instanceof Point)) {
-    // TODO: Use a more specific expected type
+    // TODO(#1028): Use a more specific expected type
     // eslint-disable-next-line @sourceacademy/throw-runtime-error
     throw new EvaluatorParameterTypeError(func_name, param_name, 'Point', obj);
   }
