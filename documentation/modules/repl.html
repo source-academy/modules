@@ -24,14 +24,8 @@ evaluator (or any other running code) print into the Repl tab's output area.</p>
 
 <p>ReplModulePlugin#default_js_slang, which pre-Conductor let a program skip writing its
 own evaluator by running Repl input directly through the real Source interpreter, is not
-supported here. It worked by importing <code>createContext</code>/<code>runInContext</code> from <code>js-slang</code> and
-reusing the enclosing program's chapter/variant/externalSymbols. Under Conductor, <code>js-slang*</code>
-imports are only ever resolved for the legacy (pre-Conductor) module pipeline: buildtools marks
-them <code>external</code> (<code>external: ['js-slang*']</code> in <code>modules-buildtools/src/build/modules/commons.ts</code>)
-on the assumption that the legacy loader supplies them as runtime globals - true for legacy
-bundles, but nothing registers that global for a Conductor bundle's Worker (the <code>csg</code> bundle hit
-the same &quot;resolves to <code>undefined</code> at runtime&quot; problem with
-<code>GeneralRuntimeError</code>/<code>assertNumberWithinRange</code>; see the NOTE in <code>csg/src/functions.ts</code>).
+supported here. Conductor does not expose the enclosing interpreter's runtime context to
+this bundle.
 <code>default_js_slang</code> is kept as an exported symbol, so <code>set_evaluator(default_js_slang)</code> still
 type-checks and runs, but it now throws a clear error explaining that a program-supplied
 evaluator is required.</p>

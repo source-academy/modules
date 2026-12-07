@@ -2523,10 +2523,6 @@ void main() {
       }
     }));
   }
-  var import_rttcErrors = __require("js-slang/dist/errors/rttcErrors");
-  var import_base = __require("js-slang/dist/errors/base");
-  var import_rttc = __require("js-slang/dist/utils/rttc");
-  var import_operators = __require("js-slang/dist/utils/operators");
   function degreesToRadians(degrees) {
     return degrees / 360 * (2 * Math.PI);
   }

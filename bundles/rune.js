@@ -266,6 +266,17 @@ export default require => {
       returnType
     };
   }
+  function hexToColor(hex, func_name) {
+    func_name = func_name !== null && func_name !== void 0 ? func_name : hexToColor.name;
+    if (typeof hex !== "string") {
+      throw new n(func_name, void 0, "string", hex);
+    }
+    const groups = (/^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/iu).exec(hex);
+    if (!groups) {
+      throw new e2(`${func_name}: Invalid color hex string: ${hex}`);
+    }
+    return [parseInt(groups[1], 16) / 255, parseInt(groups[2], 16) / 255, parseInt(groups[3], 16) / 255];
+  }
   function sample(arr) {
     return arr[Math.floor(Math.random() * arr.length)];
   }
@@ -2542,16 +2553,6 @@ void main(void) {
       colors: new Float32Array(colorList)
     });
   }
-  function hexToColor(hex) {
-    if (typeof hex !== "string") {
-      throw new n(hexToColor.name, void 0, "string", hex);
-    }
-    const groups = (/^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/iu).exec(hex);
-    if (!groups) {
-      throw new e2(`${hexToColor.name}: Invalid color hex string: ${hex}`);
-    }
-    return [parseInt(groups[1], 16) / 255, parseInt(groups[2], 16) / 255, parseInt(groups[3], 16) / 255, 1];
-  }
   function hueToRgb(hue) {
     const h = (hue % 1 + 1) % 1;
     const i = Math.floor(h * 6);
@@ -2576,7 +2577,7 @@ void main(void) {
     throwIfNotRune(addColorFromHex.name, rune);
     return Rune.of({
       subRunes: [rune],
-      colors: new Float32Array(hexToColor(hex))
+      colors: new Float32Array([...hexToColor(hex), 1])
     });
   }
   function throwIfNotFraction(val, param_name, func_name) {
@@ -2794,7 +2795,7 @@ void main(void) {
       const colorVal = sample(Object.values(_RuneColours.colours));
       const randomColor = hexToColor(colorVal);
       return Rune.of({
-        colors: new Float32Array(randomColor),
+        colors: new Float32Array([...randomColor, 1]),
         subRunes: [rune]
       });
     }

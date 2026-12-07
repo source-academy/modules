@@ -130,6 +130,17 @@ export default require => {
       integer: i
     }, t4, u3);
   }
+  function hexToColor(hex, func_name) {
+    func_name = func_name !== null && func_name !== void 0 ? func_name : hexToColor.name;
+    if (typeof hex !== "string") {
+      throw new n(func_name, void 0, "string", hex);
+    }
+    const groups = (/^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/iu).exec(hex);
+    if (!groups) {
+      throw new e2(`${func_name}: Invalid color hex string: ${hex}`);
+    }
+    return [parseInt(groups[1], 16) / 255, parseInt(groups[2], 16) / 255, parseInt(groups[3], 16) / 255];
+  }
   function sample(arr) {
     return arr[Math.floor(Math.random() * arr.length)];
   }
@@ -2411,16 +2422,6 @@ void main(void) {
       colors: new Float32Array(colorList)
     });
   }
-  function hexToColor(hex) {
-    if (typeof hex !== "string") {
-      throw new n(hexToColor.name, void 0, "string", hex);
-    }
-    const groups = (/^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/iu).exec(hex);
-    if (!groups) {
-      throw new e2(`${hexToColor.name}: Invalid color hex string: ${hex}`);
-    }
-    return [parseInt(groups[1], 16) / 255, parseInt(groups[2], 16) / 255, parseInt(groups[3], 16) / 255, 1];
-  }
   function hueToRgb(hue) {
     const h2 = (hue % 1 + 1) % 1;
     const i = Math.floor(h2 * 6);
@@ -2445,7 +2446,7 @@ void main(void) {
     throwIfNotRune(addColorFromHex.name, rune);
     return Rune.of({
       subRunes: [rune],
-      colors: new Float32Array(hexToColor(hex))
+      colors: new Float32Array([...hexToColor(hex), 1])
     });
   }
   var __awaiter2 = function (thisArg, _arguments, P, generator) {
@@ -2689,7 +2690,7 @@ void main(void) {
       const colorVal = sample(Object.values(_RuneColours.colours));
       const randomColor = hexToColor(colorVal);
       return Rune.of({
-        colors: new Float32Array(randomColor),
+        colors: new Float32Array([...randomColor, 1]),
         subRunes: [rune]
       });
     }
@@ -3275,10 +3276,6 @@ void main(void) {
   }
   var import_jsx_runtime7 = __require("react/jsx-runtime");
   var import_core7 = __require("@blueprintjs/core");
-  function clamp2(value, bound1, bound2) {
-    if (bound2 == null) return Math.min(value, bound1);
-    return Math.min(Math.max(value, bound1), bound2);
-  }
   var import_react4 = __require("react");
   function MultiItemDisplay(props) {
     const [currentStep, setCurrentStep] = (0, import_react4.useState)(0);
@@ -3350,7 +3347,7 @@ void main(void) {
                 onConfirm: value => {
                   if (value) {
                     const newStep = parseInt(value);
-                    const clampedStep = clamp2(newStep, 1, props.elements.length);
+                    const clampedStep = clamp(newStep, 1, props.elements.length);
                     if (clampedStep - 1 !== currentStep) {
                       changeStep(clampedStep - 1);
                     }

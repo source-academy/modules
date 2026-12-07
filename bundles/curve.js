@@ -13,12 +13,6 @@ export default require => {
     writable: true,
     value
   }) : obj[key] = value;
-  var __require = (x => typeof require !== "undefined" ? require : typeof Proxy !== "undefined" ? new Proxy(x, {
-    get: (a3, b) => (typeof require !== "undefined" ? require : a3)[b]
-  }) : x)(function (x) {
-    if (typeof require !== "undefined") return require.apply(this, arguments);
-    throw Error('Dynamic require of "' + x + '" is not supported');
-  });
   var __export = (target, all) => {
     for (var name in all) __defProp(target, name, {
       get: all[name],
@@ -2407,10 +2401,6 @@ void main() {
   };
   var animate_curve = CurveAnimators.animate_curve;
   var animate_3D_curve = CurveAnimators.animate_3D_curve;
-  var import_rttcErrors = __require("js-slang/dist/errors/rttcErrors");
-  var import_base = __require("js-slang/dist/errors/base");
-  var import_rttc = __require("js-slang/dist/utils/rttc");
-  var import_operators = __require("js-slang/dist/utils/operators");
   function hueToRgb(hue) {
     const h = (hue % 1 + 1) % 1;
     const i = Math.floor(h * 6);
