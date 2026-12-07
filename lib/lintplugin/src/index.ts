@@ -3,6 +3,7 @@ import defaultImportName from './rules/defaultImportName';
 import noBarrelImports from './rules/noBarrelImports';
 import regionComment from './rules/regionComment';
 import tabType from './rules/tabType';
+import todoNeedsIssue from './rules/todoNeedsIssue';
 import instanceofCheck from './rules/typed/instanceofCheck';
 import throwRuntimeError from './rules/typed/throwRuntimeError';
 
@@ -14,6 +15,7 @@ const plugin = {
     'no-barrel-imports': noBarrelImports,
     'region-comment': regionComment,
     'tab-type': tabType,
+    'todo-needs-issue': todoNeedsIssue,
     'throw-runtime-error': throwRuntimeError
   },
   configs: {
