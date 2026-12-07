@@ -3879,7 +3879,70 @@ export default require => {
   var import_ext_language_tools = __toESM(require_ext_language_tools(), 1);
   var import_mode_javascript = __toESM(require_mode_javascript(), 1);
   var import_theme_twilight = __toESM(require_theme_twilight(), 1);
+  init_define_process();
   var import_jsx_runtime = __require("react/jsx-runtime");
+  var FONT_SIZES = new Set([14, 20, 25, 50]);
+  var HEX_COLOR = /^#[0-9a-fA-F]{6}$/u;
+  function isHexColor(value) {
+    return typeof value === "string" && HEX_COLOR.test(value);
+  }
+  function sanitizeSegment(raw) {
+    if (typeof raw !== "object" || raw === null) return null;
+    const segment = raw;
+    if (segment.kind === "break") return {
+      kind: "break"
+    };
+    if (segment.kind !== "text" || typeof segment.text !== "string") return null;
+    const span = {
+      kind: "text",
+      text: segment.text
+    };
+    if (segment.bold === true) span.bold = true;
+    if (segment.italic === true) span.italic = true;
+    if (segment.underline === true) span.underline = true;
+    if (FONT_SIZES.has(segment.fontSizePx)) span.fontSizePx = segment.fontSizePx;
+    if (isHexColor(segment.color)) span.color = segment.color;
+    if (isHexColor(segment.backgroundColor)) span.backgroundColor = segment.backgroundColor;
+    return span;
+  }
+  function sanitizeSegments(raw) {
+    if (!Array.isArray(raw)) return [];
+    return raw.map(sanitizeSegment).filter(segment => segment !== null);
+  }
+  function spanStyle(span) {
+    const style = {};
+    if (span.bold) style.fontWeight = "bold";
+    if (span.italic) style.fontStyle = "italic";
+    if (span.fontSizePx !== void 0) style.fontSize = `${span.fontSizePx}px`;
+    if (span.underline) style.textDecoration = "underline";
+    if (span.color !== void 0) style.color = span.color;
+    if (span.backgroundColor !== void 0) style.backgroundColor = span.backgroundColor;
+    return style;
+  }
+  function renderRichText(rawSegments) {
+    return sanitizeSegments(rawSegments).map((segment, index) => segment.kind === "break" ? (0, import_jsx_runtime.jsx)("br", {}, index) : (0, import_jsx_runtime.jsx)("span", {
+      style: spanStyle(segment),
+      children: segment.text
+    }, index));
+  }
+  function renderOutputEntry(entry, key, baseStyle) {
+    const style = typeof entry.color === "string" && entry.color !== "" ? __spreadProps(__spreadValues({}, baseStyle), {
+      color: entry.color
+    }) : baseStyle;
+    if (entry.outputMethod === "richtext") {
+      const legacy = entry.content;
+      const body = !Array.isArray(entry.segments) && typeof legacy === "string" ? legacy : renderRichText(entry.segments);
+      return (0, import_jsx_runtime.jsx)("div", {
+        style,
+        children: body
+      }, key);
+    }
+    return (0, import_jsx_runtime.jsx)("div", {
+      style,
+      children: String(entry.content)
+    }, key);
+  }
+  var import_jsx_runtime2 = __require("react/jsx-runtime");
   var REPL_TAB_ID = "repl";
   var BOX_PADDING_VALUE = 4;
   var DEFAULT_EDITOR_HEIGHT = 375;
@@ -3911,9 +3974,11 @@ export default require => {
       this.__handleMessage = message => {
         switch (message.type) {
           case "output":
-            this.__setState({
-              outputs: [...this.__state.outputs, message.entry]
-            });
+            if (typeof message.entry === "object" && message.entry !== null) {
+              this.__setState({
+                outputs: [...this.__state.outputs, message.entry]
+              });
+            }
             break;
           case "editor_props":
             this.__setState({
@@ -4031,40 +4096,21 @@ export default require => {
         fontSize: `${state.fontSize}px`
       });
     }, [state.fontSize]);
-    const outputDivs = state.outputs.map((entry, index) => {
-      if (entry.outputMethod === "richtext") {
-        const style2 = entry.color === "" ? FONT_MESSAGE : __spreadProps(__spreadValues({}, FONT_MESSAGE), {
-          color: entry.color
-        });
-        return (0, import_jsx_runtime.jsx)("div", {
-          style: style2,
-          dangerouslySetInnerHTML: {
-            __html: entry.content
-          }
-        }, index);
-      }
-      const style = entry.color === "" ? FONT_MESSAGE : __spreadProps(__spreadValues({}, FONT_MESSAGE), {
-        color: entry.color
-      });
-      return (0, import_jsx_runtime.jsx)("div", {
-        style,
-        children: entry.content
-      }, index);
-    });
-    return (0, import_jsx_runtime.jsxs)("div", {
-      children: [(0, import_jsx_runtime.jsx)(import_core.Button, {
+    const outputDivs = state.outputs.map((entry, index) => renderOutputEntry(entry, index, FONT_MESSAGE));
+    return (0, import_jsx_runtime2.jsxs)("div", {
+      children: [(0, import_jsx_runtime2.jsx)(import_core.Button, {
         className: "programmable-repl-button",
         icon: "play",
         active: true,
         onClick: () => plugin.__runCode(),
         text: "Run"
-      }), (0, import_jsx_runtime.jsx)("div", {
+      }), (0, import_jsx_runtime2.jsx)("div", {
         ref: editorAreaRef,
         style: {
           padding: `${BOX_PADDING_VALUE}px`,
           border: "2px solid #6f8194"
         },
-        children: (0, import_jsx_runtime.jsx)(import_react_ace.default, {
+        children: (0, import_jsx_runtime2.jsx)(import_react_ace.default, {
           ref: e2 => {
             var _a;
             editorInstanceRef.current = (_a = e2 == null ? void 0 : e2.editor) != null ? _a : null;
@@ -4083,7 +4129,7 @@ export default require => {
           onChange: text => plugin.__setProgramText(text),
           value: state.programText
         })
-      }), (0, import_jsx_runtime.jsx)("div", {
+      }), (0, import_jsx_runtime2.jsx)("div", {
         onMouseDown: e2 => {
           e2.preventDefault();
           isDraggingRef.current = true;
@@ -4092,12 +4138,12 @@ export default require => {
           cursor: "row-resize",
           height: "8px"
         }
-      }), (0, import_jsx_runtime.jsx)("div", {
+      }), (0, import_jsx_runtime2.jsx)("div", {
         style: {
           padding: `${BOX_PADDING_VALUE}px`,
           border: "2px solid #6f8194"
         },
-        children: (0, import_jsx_runtime.jsx)("div", {
+        children: (0, import_jsx_runtime2.jsx)("div", {
           id: "output_strings",
           children: outputDivs
         })

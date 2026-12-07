@@ -1,7 +1,9 @@
 export default require => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
+  var __defProps = Object.defineProperties;
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropDescs = Object.getOwnPropertyDescriptors;
   var __getOwnPropNames = Object.getOwnPropertyNames;
   var __getOwnPropSymbols = Object.getOwnPropertySymbols;
   var __hasOwnProp = Object.prototype.hasOwnProperty;
@@ -23,6 +25,7 @@ export default require => {
     }
     return a4;
   };
+  var __spreadProps = (a4, b) => __defProps(a4, __getOwnPropDescs(b));
   var __name = (target, value) => __defProp(target, "name", {
     value,
     configurable: true
@@ -319,15 +322,36 @@ export default require => {
   var COLOR_ERROR_MESSAGE = "red";
   var REPL_CHANNEL_ID = "sourceacademy-repl-channel";
   var REPL_TAB_NAME = "Repl";
-  var pairStyleToCssStyle = {
-    bold: "font-weight:bold;",
-    italic: "font-style:italic;",
-    small: "font-size: 14px;",
-    medium: "font-size: 20px;",
-    large: "font-size: 25px;",
-    gigantic: "font-size: 50px;",
-    underline: "text-decoration: underline;"
-  };
+  var NO_EVALUATOR_SPACER = [{
+    kind: "break"
+  }];
+  var NO_EVALUATOR_WARNING = [{
+    kind: "text",
+    text: "If you see this, please check whether you have called "
+  }, {
+    kind: "text",
+    text: "set_evaluator",
+    bold: true,
+    italic: true
+  }, {
+    kind: "text",
+    text: " function with the correct parameter before using the Programmable Repl Tab."
+  }];
+  var namedStyles = new Map([["bold", {
+    flag: "bold"
+  }], ["italic", {
+    flag: "italic"
+  }], ["small", {
+    fontSizePx: 14
+  }], ["medium", {
+    fontSizePx: 20
+  }], ["large", {
+    fontSizePx: 25
+  }], ["gigantic", {
+    fontSizePx: 50
+  }], ["underline", {
+    flag: "underline"
+  }]]);
   function xssStringCheck(str) {
     const tmp = str.toLowerCase();
     const forbiddenWords = ["\\", "<", ">", "script", "javascript", "eval", "document", "window", "console", "location"];
@@ -341,6 +365,32 @@ export default require => {
   function checkColorStringValidity(htmlColor) {
     return (/^#[0-9a-f]{6}$/u).test(htmlColor.toLowerCase());
   }
+  var NAMED_ENTITIES = new Map([["lt", "<"], ["gt", ">"], ["amp", "&"], ["quot", '"'], ["apos", "'"], ["nbsp", "\xA0"]]);
+  function decodeHtmlEntities(text) {
+    return text.replace(/&(#[0-9]{1,7}|#[xX][0-9a-fA-F]{1,6}|[a-zA-Z]+);/gu, (reference, body) => {
+      var _a2;
+      if (body[0] !== "#") return (_a2 = NAMED_ENTITIES.get(body)) != null ? _a2 : reference;
+      const codePoint = body[1] === "x" || body[1] === "X" ? parseInt(body.slice(2), 16) : parseInt(body.slice(1), 10);
+      return codePoint > 0 && codePoint <= 1114111 && !(codePoint >= 55296 && codePoint <= 57343) ? String.fromCodePoint(codePoint) : reference;
+    });
+  }
+  function escapeHtml(text) {
+    return text.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;").replace(/"/gu, "&quot;").replace(/'/gu, "&#39;");
+  }
+  function segmentsToLegacyHtml(segments) {
+    return segments.map(segment => {
+      if (segment.kind === "break") return "<br>";
+      let style = "";
+      if (segment.bold) style += "font-weight:bold;";
+      if (segment.italic) style += "font-style:italic;";
+      if (segment.fontSizePx !== void 0) style += `font-size: ${segment.fontSizePx}px;`;
+      if (segment.underline) style += "text-decoration: underline;";
+      if (segment.color !== void 0) style += `color:${segment.color};`;
+      if (segment.backgroundColor !== void 0) style += `background-color:${segment.backgroundColor};`;
+      const text = escapeHtml(segment.text);
+      return style === "" ? text : `<span style="${style}">${text}</span>`;
+    }).join("");
+  }
   var MAX_STYLE_DEPTH = 64;
   function processRichDisplayContent(evaluator, value, func_name, depth = 0) {
     return __async(this, null, function* () {
@@ -352,7 +402,10 @@ export default require => {
         if (safeCheckResult !== "safe") {
           throw new e2(`${func_name}: For safety, the character/word ${safeCheckResult} is not allowed in rich text output. Please remove it or use plain text output mode and try again.`);
         }
-        return `">${value.value}</span>`;
+        return {
+          kind: "text",
+          text: decodeHtmlEntities(value.value)
+        };
       }
       if (value.type !== E.PAIR) {
         throw new n(func_name, void 0, "pair or string", E[value.type]);
@@ -364,18 +417,18 @@ export default require => {
         throw new e2(`${func_name}: The tail in style pair should always be a string, but got ${E[tail.type]}.`);
       }
       const config_str = tail.value;
-      let style;
+      let apply;
       if (config_str.substring(0, 3) === "clr") {
-        let prefix;
+        let property;
         switch (config_str[3]) {
           case "t":
             {
-              prefix = "color";
+              property = "color";
               break;
             }
           case "b":
             {
-              prefix = "background-color";
+              property = "backgroundColor";
               break;
             }
           default:
@@ -385,15 +438,25 @@ export default require => {
         if (!checkColorStringValidity(colorHex)) {
           throw new e2(`${func_name}: Invalid html colour string "${colorHex}". It should start with # and followed by 6 characters representing a hex number.`);
         }
-        style = `${prefix}:${colorHex};`;
+        apply = span2 => {
+          var _a2;
+          (_a2 = span2[property]) != null ? _a2 : span2[property] = colorHex;
+        };
       } else {
-        const namedStyle = pairStyleToCssStyle[config_str];
+        const namedStyle = namedStyles.get(config_str);
         if (namedStyle === void 0) {
           throw new e2(`${func_name}: Found undefined style "${config_str}" while processing rich text.`);
         }
-        style = namedStyle;
+        apply = ("flag" in namedStyle) ? span2 => {
+          span2[namedStyle.flag] = true;
+        } : span2 => {
+          var _a2;
+          (_a2 = span2.fontSizePx) != null ? _a2 : span2.fontSizePx = namedStyle.fontSizePx;
+        };
       }
-      return style + (yield processRichDisplayContent(evaluator, head, func_name, depth + 1));
+      const span = yield processRichDisplayContent(evaluator, head, func_name, depth + 1);
+      apply(span);
+      return span;
     });
   }
   var MAX_DEPTH = 64;
@@ -524,9 +587,9 @@ export default require => {
     }
     rich_repl_display(content) {
       return __asyncGenerator(this, null, function* () {
-        const result = yield new __await(processRichDisplayContent(this.evaluator, content, this.rich_repl_display.name));
+        const span = yield new __await(processRichDisplayContent(this.evaluator, content, this.rich_repl_display.name));
         this.__displayOutput({
-          content: `<span style="${result}`,
+          segments: [span],
           color: "",
           outputMethod: "richtext"
         });
@@ -577,6 +640,11 @@ export default require => {
       this.__tabLoaded = true;
     }
     __displayOutput(entry) {
+      if (entry.outputMethod === "richtext") {
+        entry = __spreadProps(__spreadValues({}, entry), {
+          content: segmentsToLegacyHtml(entry.segments)
+        });
+      }
       const message = {
         type: "output",
         entry
@@ -601,12 +669,12 @@ export default require => {
       return __async(this, null, function* () {
         if (!this.__evaluator) {
           this.__displayOutput({
-            content: "<br>",
+            segments: NO_EVALUATOR_SPACER.map(segment => __spreadValues({}, segment)),
             color: "white",
             outputMethod: "richtext"
           });
           this.__displayOutput({
-            content: "If you see this, please check whether you have called <span style='font-weight:bold;font-style:italic;'>set_evaluator</span> function with the correct parameter before using the Programmable Repl Tab.",
+            segments: NO_EVALUATOR_WARNING.map(segment => __spreadValues({}, segment)),
             color: "yellow",
             outputMethod: "richtext"
           });
