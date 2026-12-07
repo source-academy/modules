@@ -45,6 +45,8 @@ import { DataType, type TypedValue } from '@sourceacademy/conductor/types';
 import { mString, mVoid } from '@sourceacademy/conductor/util';
 import { COLOR_ERROR_MESSAGE, COLOR_REPL_DISPLAY_DEFAULT, COLOR_RUN_CODE_RESULT } from './config';
 import {
+  NO_EVALUATOR_SPACER,
+  NO_EVALUATOR_WARNING,
   REPL_CHANNEL_ID,
   REPL_TAB_NAME,
   type ReplChannelMessage,
@@ -53,7 +55,7 @@ import {
   type ReplOutputMessage,
   type ReplSetProgramTextMessage
 } from './protocol';
-import { processRichDisplayContent } from './rich_display';
+import { processRichDisplayContent, segmentsToLegacyHtml } from './rich_display';
 import { hasNothingToDisplay, stringifyReplValue } from './stringify_value';
 
 type ReplTabLoader = {
@@ -229,8 +231,8 @@ export default class ReplModulePlugin extends BaseModulePlugin {
    */
   @moduleMethod([DataType.ANY], DataType.ANY)
   async* rich_repl_display(content: TypedValue<DataType>): AsyncGenerator<void, TypedValue<DataType>, undefined> {
-    const result = await processRichDisplayContent(this.evaluator, content, this.rich_repl_display.name);
-    this.__displayOutput({ content: `<span style="${result}`, color: '', outputMethod: 'richtext' });
+    const span = await processRichDisplayContent(this.evaluator, content, this.rich_repl_display.name);
+    this.__displayOutput({ segments: [span], color: '', outputMethod: 'richtext' });
     return content;
   }
 
@@ -312,6 +314,10 @@ export default class ReplModulePlugin extends BaseModulePlugin {
   }
 
   private __displayOutput(entry: ReplOutputEntry): void {
+    if (entry.outputMethod === 'richtext') {
+      // For a Repl tab from before structured segments, which renders `content` as HTML.
+      entry = { ...entry, content: segmentsToLegacyHtml(entry.segments) };
+    }
     const message: ReplOutputMessage = { type: 'output', entry };
     // Always accumulated (unlike editor_props/set_program_text below) so a tab that reconnects
     // later - e.g. closed and reopened - can replay the full output history, not just the latest.
@@ -345,9 +351,9 @@ export default class ReplModulePlugin extends BaseModulePlugin {
    */
   private async __runCode(code: string): Promise<void> {
     if (!this.__evaluator) {
-      this.__displayOutput({ content: '<br>', color: 'white', outputMethod: 'richtext' });
+      this.__displayOutput({ segments: NO_EVALUATOR_SPACER.map(segment => ({ ...segment })), color: 'white', outputMethod: 'richtext' });
       this.__displayOutput({
-        content: 'If you see this, please check whether you have called <span style=\'font-weight:bold;font-style:italic;\'>set_evaluator</span> function with the correct parameter before using the Programmable Repl Tab.',
+        segments: NO_EVALUATOR_WARNING.map(segment => ({ ...segment })),
         color: 'yellow',
         outputMethod: 'richtext'
       });
