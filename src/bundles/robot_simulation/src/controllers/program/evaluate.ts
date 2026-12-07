@@ -25,11 +25,7 @@ export const DEFAULT_PYTHON_OPTIONS = {
  * `await`. Callers must drive this with `for await`/manual `await iterator.next()`, never a bare
  * `.next()`.
  *
- * `@sourceacademy/py-slang` is an ordinary bundled dependency (unlike `js-slang`, which
- * buildtools always excludes from the bundle via esbuild's `external: ['js-slang*']` - see
- * Program.ts's doc comment for why that rules out a js-slang-based sibling of this function for
- * now), so everything here loads the same way inside Conductor's runner Worker as any other
- * library code this bundle uses.
+ * `@sourceacademy/py-slang` is bundled with this module for use in Conductor's runner Worker.
  */
 export async function* runPythonECEvaluator(
   code: string,

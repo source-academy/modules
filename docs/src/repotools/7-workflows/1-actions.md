@@ -48,14 +48,8 @@ The initializer action combines the initialization steps that are necessary for 
 
 ## Load Artifacts Action (`load-artifacts/action.yml`)
 
-When the CI executes, it will build any asset that has changes relative to the master branch. Some of the later workflow steps
-rely on the built versions of assets. For examples, the devserver requires the built version of all tabs. If the devserver has
-changes, then its tests will need to run. So, we must build all tabs before running the devserver's tests.
-
-Since some tabs might already have been built, there is no reason for us to go through the lengthy process of
-installing those tabs' dependencies and rebuilding them. Instead, if we save the built tabs as workflow artifacts,
-we can restore those tabs before running the devserver's tasks. All that remains then is to build the tabs that
-haven't already been built.
+When CI executes, it builds assets that have changes relative to the master branch. Later workflow steps can reuse those built
+assets instead of installing their dependencies and rebuilding them.
 
 This action does this exact job: figuring out which assets have already been built successfully and thus can be downloaded
 and which need to be built from scratch.

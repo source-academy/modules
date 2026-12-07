@@ -40,11 +40,7 @@ export default class MatrixModulePlugin extends BaseModulePlugin {
     tabLoader?: MatrixTabLoader
   ) {
     if (!channel) {
-      // An internal invariant check (Conductor's own registration guarantees this channel is
-      // always provided), not a student-facing runtime error - the throw-runtime-error rule
-      // doesn't yet recognise Conductor's own error types (RuntimeSourceError is a js-slang type),
-      // so there's no error class available here that would actually satisfy it.
-      // eslint-disable-next-line @sourceacademy/throw-runtime-error
+      // Conductor registration guarantees that this channel is provided.
       throw new Error('Matrix channel is required but was not provided.');
     }
     super(conduit, [channel], evaluator);

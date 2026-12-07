@@ -20,9 +20,6 @@ children:
 - name: build
   comment: Output directory for bundles and tabs
 
-- name: devserver
-  comment: Source files for devserver
-
 - name: docs
   comment: Source files for modules documentation
 
@@ -32,7 +29,7 @@ children:
 - name: src
   children:
   - name: archive
-    comment: Archived bundles and tabs
+    comment: Archived bundles, tabs, and legacy development server
   - name: bundles
     comment: Directories containing bundles
   - name: tabs

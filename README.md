@@ -31,11 +31,10 @@ If you are a developer looking to do things like create a new bundle or work wit
 │   ├── actions        // Custom Github Actions
 │   └── workflow       // CI/CD Workflow files
 ├── build              // Output for compiled assets
-├── devserver          // Development Server
 ├── docs               // Documentation Server
 ├── lib                // Common libraries used throughout the repo
 ├── src
-│   ├── archive        // Archived bundles and tabs
+│   ├── archive        // Archived bundles, tabs, and legacy development server
 │   ├── bundles        // Source Bundles
 │   ├── tabs           // Source Tabs
 │   └── java           // java-slang

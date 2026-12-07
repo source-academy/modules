@@ -1,4 +1,5 @@
 import { assertNumberWithinRange } from '@sourceacademy/conductor/common';
+import { hexToColor } from '@sourceacademy/modules-lib/colors';
 import { clamp, sample } from 'es-toolkit';
 import { mat4, vec3 } from 'gl-matrix';
 import {
@@ -20,7 +21,6 @@ import {
   getSail,
   getSquare,
   getTriangle,
-  hexToColor,
   hueToRgb,
   throwIfNotRune
 } from './runes_ops';
@@ -354,7 +354,7 @@ export class RuneColours {
     const randomColor = hexToColor(colorVal);
 
     return Rune.of({
-      colors: new Float32Array(randomColor),
+      colors: new Float32Array([...randomColor, 1]),
       subRunes: [rune]
     });
   }

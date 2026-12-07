@@ -4,7 +4,6 @@ import noBarrelImports from './rules/noBarrelImports';
 import regionComment from './rules/regionComment';
 import tabType from './rules/tabType';
 import instanceofCheck from './rules/typed/instanceofCheck';
-import throwRuntimeError from './rules/typed/throwRuntimeError';
 
 const plugin = {
   name: 'Source Academy Lint Plugin',
@@ -13,8 +12,7 @@ const plugin = {
     'instanceof-check': instanceofCheck,
     'no-barrel-imports': noBarrelImports,
     'region-comment': regionComment,
-    'tab-type': tabType,
-    'throw-runtime-error': throwRuntimeError
+    'tab-type': tabType
   },
   configs: {
     'js/recommended': configs.jsConfig,

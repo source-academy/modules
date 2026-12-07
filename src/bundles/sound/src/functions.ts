@@ -118,9 +118,6 @@ function linear_decay(decay_period: number): (t: number) => number {
 
 function validateDuration(func_name: string, duration: unknown): asserts duration is number {
   if (typeof duration !== 'number') {
-    // EvaluatorParameterTypeError is the correct, student-facing error here - the
-    // throw-runtime-error rule doesn't yet recognise Conductor's own error types.
-    // eslint-disable-next-line @sourceacademy/throw-runtime-error
     throw new EvaluatorParameterTypeError(func_name, 'duration', 'number', duration);
   }
   if (!Number.isFinite(duration) || duration < 0) {
@@ -130,9 +127,6 @@ function validateDuration(func_name: string, duration: unknown): asserts duratio
 
 function validateWave(func_name: string, wave: unknown, lr?: 'left' | 'right'): asserts wave is Wave {
   if (typeof wave !== 'function') {
-    // EvaluatorParameterTypeError is the correct, student-facing error here - the
-    // throw-runtime-error rule doesn't yet recognise Conductor's own error types.
-    // eslint-disable-next-line @sourceacademy/throw-runtime-error
     throw new EvaluatorParameterTypeError(func_name, lr === undefined ? 'wave' : `${lr} wave`, 'a wave', wave);
   }
 }
@@ -157,9 +151,6 @@ function validateAdsrParams(
   ];
   for (const [name, ratio] of ratios) {
     if (typeof ratio !== 'number' || !Number.isFinite(ratio)) {
-      // EvaluatorParameterTypeError is the correct, student-facing error here - the
-      // throw-runtime-error rule doesn't yet recognise Conductor's own error types.
-      // eslint-disable-next-line @sourceacademy/throw-runtime-error
       throw new EvaluatorParameterTypeError(func_name, name, 'number', ratio);
     }
     if (ratio < 0 || ratio > 1) {
@@ -167,9 +158,6 @@ function validateAdsrParams(
     }
   }
   if (typeof sustain_level !== 'number' || !Number.isFinite(sustain_level)) {
-    // EvaluatorParameterTypeError is the correct, student-facing error here - the
-    // throw-runtime-error rule doesn't yet recognise Conductor's own error types.
-    // eslint-disable-next-line @sourceacademy/throw-runtime-error
     throw new EvaluatorParameterTypeError(func_name, 'sustain_level', 'number', sustain_level);
   }
   if (sustain_level < 0 || sustain_level > 1) {
@@ -561,9 +549,6 @@ export async function* play_wave(wave: Wave, duration: number): AsyncGenerator<v
 /** Shared argument validation for play()/play_in_tab(): both accept a Sound and reject the same way. */
 function assertPlayableSound(func_name: string, sound: unknown): asserts sound is Sound {
   if (!is_sound(sound)) {
-    // EvaluatorParameterTypeError is the correct, student-facing error here - the
-    // throw-runtime-error rule doesn't yet recognise Conductor's own error types.
-    // eslint-disable-next-line @sourceacademy/throw-runtime-error
     throw new EvaluatorParameterTypeError(func_name, 'sound', 'a Sound', sound);
   }
   if (sound.duration < 0) {

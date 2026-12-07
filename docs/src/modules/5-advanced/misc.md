@@ -8,6 +8,12 @@ outline: [2, 3]
 
 ## Object/Exports Identity
 
+> [!NOTE] Legacy examples
+> The interpreter-context examples on this page describe the former module loader. The class identity issue also matters when
+> separate builds contain copies of a class, but current tabs use [Conductor plugins and channels](../3-tabs/1-overview#tab-entry-point)
+> instead of the removed context helpers. Symbol-based checks require objects in the same JavaScript realm; serialized channel messages
+> should use an explicit data protocol instead.
+
 Consider the following bundle:
 
 > [!INFO] TL;DR
