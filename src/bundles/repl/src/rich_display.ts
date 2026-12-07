@@ -1,25 +1,29 @@
 /**
- * Rich-text formatting for `rich_repl_display`. Ported from the pre-Conductor
- * `processRichDisplayContent` (previously in programmable_repl.ts) - the pure string/CSS logic is
- * unchanged, but pair traversal now goes through IDataHandler's `pair_head`/`pair_tail`.
+ * Formats rich REPL output as structured spans using evaluator-owned pair traversal.
+ * The tab renders span text literally rather than parsing worker-produced HTML.
  * @module repl
  */
 import { EvaluatorParameterTypeError, EvaluatorRuntimeError } from '@sourceacademy/conductor/common';
 import { DataType, type IDataHandler, type TypedValue } from '@sourceacademy/conductor/types';
+import type { RichTextFontSizePx, RichTextSegment, RichTextSpan } from './protocol';
 
-const pairStyleToCssStyle: { [pairStyle: string]: string } = {
-  bold: 'font-weight:bold;',
-  italic: 'font-style:italic;',
-  small: 'font-size: 14px;',
-  medium: 'font-size: 20px;',
-  large: 'font-size: 25px;',
-  gigantic: 'font-size: 50px;',
-  underline: 'text-decoration: underline;'
-};
+type NamedStyle = { flag: 'bold' | 'italic' | 'underline' } | { fontSizePx: RichTextFontSizePx };
+
+// A Map rather than an object literal, so names like "toString" aren't found on the prototype.
+const namedStyles: ReadonlyMap<string, NamedStyle> = new Map<string, NamedStyle>([
+  ['bold', { flag: 'bold' }],
+  ['italic', { flag: 'italic' }],
+  ['small', { fontSizePx: 14 }],
+  ['medium', { fontSizePx: 20 }],
+  ['large', { fontSizePx: 25 }],
+  ['gigantic', { fontSizePx: 50 }],
+  ['underline', { flag: 'underline' }]
+]);
 
 /**
  * Returns the forbidden word present in the string "str" if it contains at least one unsafe word.
- * Returns "safe" if the string is considered to be safe to output directly into innerHTML.
+ * Returns "safe" otherwise. The tab no longer renders rich text as HTML, so this is not what keeps
+ * it safe; it is kept so `rich_repl_display` accepts exactly the same strings as before.
  */
 export function xssStringCheck(str: string): string {
   const tmp = str.toLowerCase();
@@ -39,31 +43,89 @@ export function checkColorStringValidity(htmlColor: string): boolean {
   return /^#[0-9a-f]{6}$/u.test(htmlColor.toLowerCase());
 }
 
+const NAMED_ENTITIES: ReadonlyMap<string, string> = new Map([
+  ['lt', '<'],
+  ['gt', '>'],
+  ['amp', '&'],
+  ['quot', '"'],
+  ['apos', "'"],
+  ['nbsp', ' ']
+]);
+
+/**
+ * Rich text used to be inserted as HTML, so character references in it were decoded: `&lt;` was
+ * the only way to show `<` (which is not allowed in rich text) and `&nbsp;` gave fixed spacing.
+ * The tab now shows text literally, so the common references are decoded here to keep that
+ * output the same. Numeric references and the names above are decoded; anything else is left as
+ * typed. The result is only ever shown as text, never parsed as HTML.
+ */
+export function decodeHtmlEntities(text: string): string {
+  return text.replace(/&(#[0-9]{1,7}|#[xX][0-9a-fA-F]{1,6}|[a-zA-Z]+);/gu, (reference, body: string) => {
+    if (body[0] !== '#') return NAMED_ENTITIES.get(body) ?? reference;
+    const codePoint = body[1] === 'x' || body[1] === 'X'
+      ? parseInt(body.slice(2), 16)
+      : parseInt(body.slice(1), 10);
+    return codePoint > 0 && codePoint <= 0x10ffff && !(codePoint >= 0xd800 && codePoint <= 0xdfff)
+      ? String.fromCodePoint(codePoint)
+      : reference;
+  });
+}
+
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/gu, '&amp;')
+    .replace(/</gu, '&lt;')
+    .replace(/>/gu, '&gt;')
+    .replace(/"/gu, '&quot;')
+    .replace(/'/gu, '&#39;');
+}
+
+/**
+ * HTML for a Repl tab from before structured segments (see `ReplRichTextEntry.content`). Uses the
+ * same markup the bundle used to send, but every text is escaped, so a tab that inserts it as HTML
+ * shows the text literally.
+ */
+export function segmentsToLegacyHtml(segments: readonly RichTextSegment[]): string {
+  return segments.map(segment => {
+    if (segment.kind === 'break') return '<br>';
+    let style = '';
+    if (segment.bold) style += 'font-weight:bold;';
+    if (segment.italic) style += 'font-style:italic;';
+    if (segment.fontSizePx !== undefined) style += `font-size: ${segment.fontSizePx}px;`;
+    if (segment.underline) style += 'text-decoration: underline;';
+    if (segment.color !== undefined) style += `color:${segment.color};`;
+    if (segment.backgroundColor !== undefined) style += `background-color:${segment.backgroundColor};`;
+    const text = escapeHtml(segment.text);
+    return style === '' ? text : `<span style="${style}">${text}</span>`;
+  }).join('');
+}
+
 /** Bounds recursion on a self-referential/cyclic pair built via set_head/set_tail. */
 const MAX_STYLE_DEPTH = 64;
 
 /**
  * Recursively turns a `pair(pair(pair("text", style1), style2), style3)`-shaped Source value into
- * an HTML `<span style="...">` fragment. `value` is either a CONST_STRING (the base text) or a
- * PAIR whose tail names a style/colour and whose head is itself processed the same way.
+ * a {@link RichTextSpan}. `value` is either a CONST_STRING (the base text) or a PAIR whose tail
+ * names a style/colour and whose head is itself processed the same way. When two styles conflict
+ * (e.g. two sizes or two text colours), the innermost one wins, as it did when these were emitted
+ * as consecutive CSS declarations.
  */
 export async function processRichDisplayContent(
   evaluator: IDataHandler,
   value: TypedValue<DataType>,
   func_name: string,
   depth = 0
-): Promise<string> {
+): Promise<RichTextSpan> {
   if (depth > MAX_STYLE_DEPTH) {
     throw new EvaluatorRuntimeError(`${func_name}: rich text nesting is too deep, or the value is cyclic.`);
   }
 
   if (value.type === DataType.CONST_STRING) {
-    // There MUST be a safe check on users' strings, because users may insert something that can be interpreted as executable JavaScript code when outputing rich text.
     const safeCheckResult = xssStringCheck(value.value);
     if (safeCheckResult !== 'safe') {
       throw new EvaluatorRuntimeError(`${func_name}: For safety, the character/word ${safeCheckResult} is not allowed in rich text output. Please remove it or use plain text output mode and try again.`);
     }
-    return `">${value.value}</span>`;
+    return { kind: 'text', text: decodeHtmlEntities(value.value) };
   }
 
   if (value.type !== DataType.PAIR) {
@@ -79,16 +141,17 @@ export async function processRichDisplayContent(
   }
   const config_str = tail.value;
 
-  let style: string;
+  // Validate this level's style before descending, so errors are reported outermost-first as before.
+  let apply: (span: RichTextSpan) => void;
   if (config_str.substring(0, 3) === 'clr') {
-    let prefix: string;
+    let property: 'color' | 'backgroundColor';
     switch (config_str[3]) {
       case 't': {
-        prefix = 'color';
+        property = 'color';
         break;
       }
       case 'b': {
-        prefix = 'background-color';
+        property = 'backgroundColor';
         break;
       }
       default:
@@ -101,13 +164,24 @@ export async function processRichDisplayContent(
       throw new EvaluatorRuntimeError(`${func_name}: Invalid html colour string "${colorHex}". It should start with # and followed by 6 characters representing a hex number.`);
     }
 
-    style = `${prefix}:${colorHex};`;
+    apply = span => {
+      span[property] ??= colorHex;
+    };
   } else {
-    const namedStyle = pairStyleToCssStyle[config_str];
+    const namedStyle = namedStyles.get(config_str);
     if (namedStyle === undefined) {
       throw new EvaluatorRuntimeError(`${func_name}: Found undefined style "${config_str}" while processing rich text.`);
     }
-    style = namedStyle;
+    apply = 'flag' in namedStyle
+      ? span => {
+        span[namedStyle.flag] = true;
+      }
+      : span => {
+        span.fontSizePx ??= namedStyle.fontSizePx;
+      };
   }
-  return style + await processRichDisplayContent(evaluator, head, func_name, depth + 1);
+
+  const span = await processRichDisplayContent(evaluator, head, func_name, depth + 1);
+  apply(span);
+  return span;
 }

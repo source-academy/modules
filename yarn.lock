@@ -4244,6 +4244,7 @@ __metadata:
     "@sourceacademy/conductor": "catalog:"
     "@sourceacademy/modules-buildtools": "workspace:^"
     "@types/react": "catalog:"
+    "@types/react-dom": "catalog:"
     ace-builds: "npm:^1.25.1"
     es-toolkit: "npm:^1.44.0"
     react: "catalog:"

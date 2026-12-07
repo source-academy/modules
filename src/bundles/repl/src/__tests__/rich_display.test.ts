@@ -1,7 +1,8 @@
 import { DataType, type TypedValue } from '@sourceacademy/conductor/types';
 import { TestDataHandler, numberValue, stringValue } from '@sourceacademy/modules-testplugin';
 import { describe, expect, test } from 'vitest';
-import { checkColorStringValidity, processRichDisplayContent, xssStringCheck } from '../rich_display';
+import { NO_EVALUATOR_SPACER, NO_EVALUATOR_WARNING } from '../protocol';
+import { checkColorStringValidity, decodeHtmlEntities, processRichDisplayContent, segmentsToLegacyHtml, xssStringCheck } from '../rich_display';
 
 async function pairOf(
   evaluator: TestDataHandler,
@@ -59,10 +60,26 @@ describe(checkColorStringValidity, () => {
 });
 
 describe(processRichDisplayContent, () => {
-  test('a safe string is wrapped as the base span content', async () => {
+  test('a safe string becomes an unstyled text span', async () => {
     const evaluator = new TestDataHandler();
     const result = await processRichDisplayContent(evaluator, stringValue('Hello World'), 'rich_repl_display');
-    expect(result).toBe('">Hello World</span>');
+    expect(result).toEqual({ kind: 'text', text: 'Hello World' });
+  });
+
+  test('empty text, newlines, quotes and ampersands are kept as-is', async () => {
+    const evaluator = new TestDataHandler();
+    const text = 'line 1\nline 2 "quoted" \'single\' & more';
+    const value = await pairOf(evaluator, stringValue(text), stringValue('bold'));
+    expect(await processRichDisplayContent(evaluator, value, 'rich_repl_display'))
+      .toEqual({ kind: 'text', text, bold: true });
+    expect(await processRichDisplayContent(evaluator, stringValue(''), 'rich_repl_display'))
+      .toEqual({ kind: 'text', text: '' });
+  });
+
+  test('markup characters in the text are still rejected', async () => {
+    const evaluator = new TestDataHandler();
+    await expect(processRichDisplayContent(evaluator, stringValue('<img src=x onerror=alert(1)>'), 'rich_repl_display'))
+      .rejects.toThrow(/</);
   });
 
   test('an unsafe string throws, naming the forbidden word', async () => {
@@ -77,11 +94,25 @@ describe(processRichDisplayContent, () => {
       .rejects.toThrow(/pair or string/);
   });
 
-  test('a named style pair prepends its CSS and recurses into the head', async () => {
+  test.each([
+    ['bold', { bold: true }],
+    ['italic', { italic: true }],
+    ['underline', { underline: true }],
+    ['small', { fontSizePx: 14 }],
+    ['medium', { fontSizePx: 20 }],
+    ['large', { fontSizePx: 25 }],
+    ['gigantic', { fontSizePx: 50 }]
+  ])('the named style %s sets its field on the span', async (style, expected) => {
     const evaluator = new TestDataHandler();
-    const value = await pairOf(evaluator, stringValue('Hello'), stringValue('bold'));
+    const value = await pairOf(evaluator, stringValue('Hello'), stringValue(style));
     const result = await processRichDisplayContent(evaluator, value, 'rich_repl_display');
-    expect(result).toBe('font-weight:bold;">Hello</span>');
+    expect(result).toEqual({ kind: 'text', text: 'Hello', ...expected });
+  });
+
+  test('a style name inherited from Object.prototype is not a style', async () => {
+    const evaluator = new TestDataHandler();
+    const value = await pairOf(evaluator, stringValue('Hello'), stringValue('toString'));
+    await expect(processRichDisplayContent(evaluator, value, 'rich_repl_display')).rejects.toThrow(/toString/);
   });
 
   test('an unknown named style throws', async () => {
@@ -100,14 +131,14 @@ describe(processRichDisplayContent, () => {
     const evaluator = new TestDataHandler();
     const value = await pairOf(evaluator, stringValue('Hello'), stringValue('clrt#ff0000'));
     const result = await processRichDisplayContent(evaluator, value, 'rich_repl_display');
-    expect(result).toBe('color:#ff0000;">Hello</span>');
+    expect(result).toEqual({ kind: 'text', text: 'Hello', color: '#ff0000' });
   });
 
   test('a clrb pair sets the background colour', async () => {
     const evaluator = new TestDataHandler();
     const value = await pairOf(evaluator, stringValue('Hello'), stringValue('clrb#00ff00'));
     const result = await processRichDisplayContent(evaluator, value, 'rich_repl_display');
-    expect(result).toBe('background-color:#00ff00;">Hello</span>');
+    expect(result).toEqual({ kind: 'text', text: 'Hello', backgroundColor: '#00ff00' });
   });
 
   test('an unknown colour type (neither t nor b) throws', async () => {
@@ -143,13 +174,69 @@ describe(processRichDisplayContent, () => {
     await expect(processRichDisplayContent(evaluator, a, 'rich_repl_display')).rejects.toThrow(/too deep|cyclic/);
   });
 
-  test('nested style pairs accumulate CSS outermost-first, base text last', async () => {
+  test('nested style pairs combine on one span', async () => {
     const evaluator = new TestDataHandler();
-    const inner = await pairOf(evaluator, stringValue('Hello World'), stringValue('underline'));
-    const middle = await pairOf(evaluator, inner, stringValue('italic'));
-    const outer = await pairOf(evaluator, middle, stringValue('clrt#0000ff'));
+    let value: TypedValue<DataType> = stringValue('Hello World');
+    for (const style of ['underline', 'italic', 'bold', 'gigantic', 'clrb#A000A0', 'clrt#ff9700']) {
+      value = await pairOf(evaluator, value, stringValue(style));
+    }
 
-    const result = await processRichDisplayContent(evaluator, outer, 'rich_repl_display');
-    expect(result).toBe('color:#0000ff;font-style:italic;text-decoration: underline;">Hello World</span>');
+    const result = await processRichDisplayContent(evaluator, value, 'rich_repl_display');
+    expect(result).toEqual({
+      kind: 'text',
+      text: 'Hello World',
+      underline: true,
+      italic: true,
+      bold: true,
+      fontSizePx: 50,
+      backgroundColor: '#A000A0',
+      color: '#ff9700'
+    });
+  });
+
+  test('when styles conflict, the innermost one wins (as the later CSS declaration did)', async () => {
+    const evaluator = new TestDataHandler();
+    let value: TypedValue<DataType> = stringValue('x');
+    for (const style of ['small', 'clrt#111111', 'clrb#222222', 'gigantic', 'clrt#333333', 'clrb#444444']) {
+      value = await pairOf(evaluator, value, stringValue(style));
+    }
+
+    const result = await processRichDisplayContent(evaluator, value, 'rich_repl_display');
+    expect(result).toEqual({ kind: 'text', text: 'x', fontSizePx: 14, color: '#111111', backgroundColor: '#222222' });
+  });
+});
+
+describe(decodeHtmlEntities, () => {
+  test('decodes the references rich text could use when it was rendered as HTML', () => {
+    expect(decodeHtmlEntities('a &lt; b &gt; c &amp; &quot;d&quot; &apos;e&apos;')).toBe('a < b > c & "d" \'e\'');
+    expect(decodeHtmlEntities('x&nbsp;y')).toBe('x y');
+    expect(decodeHtmlEntities('&#60;&#x3E;&#X41;')).toBe('<>A');
+  });
+
+  test('leaves unknown names, invalid code points and bare ampersands as typed', () => {
+    expect(decodeHtmlEntities('&bogus; &#0; &#xD800; &#1114112; & ;')).toBe('&bogus; &#0; &#xD800; &#1114112; & ;');
+  });
+
+  test('a decoded "<" stays text: the span carries it, nothing is parsed', async () => {
+    const evaluator = new TestDataHandler();
+    const value = await pairOf(evaluator, stringValue('1 &lt; 2'), stringValue('bold'));
+    expect(await processRichDisplayContent(evaluator, value, 'rich_repl_display'))
+      .toEqual({ kind: 'text', text: '1 < 2', bold: true });
+  });
+});
+
+describe(segmentsToLegacyHtml, () => {
+  test('produces the markup older Repl tabs render', () => {
+    expect(segmentsToLegacyHtml([{ kind: 'text', text: 'hi', bold: true, fontSizePx: 25, color: '#ff0000' }]))
+      .toBe('<span style="font-weight:bold;font-size: 25px;color:#ff0000;">hi</span>');
+    expect(segmentsToLegacyHtml(NO_EVALUATOR_SPACER)).toBe('<br>');
+    expect(segmentsToLegacyHtml(NO_EVALUATOR_WARNING)).toBe(
+      'If you see this, please check whether you have called <span style="font-weight:bold;font-style:italic;">set_evaluator</span> function with the correct parameter before using the Programmable Repl Tab.'
+    );
+  });
+
+  test('escapes every text, including characters decoded from references', () => {
+    expect(segmentsToLegacyHtml([{ kind: 'text', text: '1 < 2 & "x" \'y\' <img src=x onerror=alert(1)>', italic: true }]))
+      .toBe('<span style="font-style:italic;">1 &lt; 2 &amp; &quot;x&quot; &#39;y&#39; &lt;img src=x onerror=alert(1)&gt;</span>');
   });
 });
