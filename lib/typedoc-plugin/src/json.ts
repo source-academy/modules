@@ -1,7 +1,29 @@
 // Code for building JSON documentation specifically
-import type { ModuleDocsEntry, ParamSpecifier } from 'js-slang/dist/modules/moduleTypes';
 import * as td from 'typedoc';
 import drawdown from './drawdown';
+
+/** Parameter metadata written to bundle JSON documentation. */
+export type ParamSpecifier = {
+  name: string;
+  type: string;
+} & (
+  | { paramType: 'regular', defaultValue?: string }
+  | { paramType: 'optional' | 'rest' }
+);
+
+/** Documentation format consumed by the frontend. */
+export type ModuleDocsEntry = {
+  kind: 'function';
+  description: string;
+  params: ParamSpecifier[];
+  retType: string;
+} | {
+  kind: 'variable';
+  description: string;
+  type: string;
+} | {
+  kind: 'unknown';
+};
 
 const typeToName = (type: td.SomeType) => type.stringify(td.TypeContext.none);
 

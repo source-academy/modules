@@ -1,5 +1,9 @@
 # Using the Development Server
 
+> [!WARNING] Archived
+> The legacy development server has moved to `src/archive/devserver`. It is no longer installed as a Yarn workspace or run in CI.
+> Use [the frontend](../3-frontend) for current module development. The remaining sections describe the archived implementation.
+
 The Development Server (or devserver, for short) is a lightweight version of the frontend that provides developers with a copy of the Source Academy playground so
 that they can run their bundle code and see the actual graphic interface of their tabs.
 
@@ -8,29 +12,6 @@ need to test with the frontend instead.
 
 The REPL provided by the devserver will display output as seen by cadets. Detailed error information can be found
 in the browser console (as well as any `console.log` calls made by your code).
-
-## Running the Dev Server
-
-If you used a focused install, you may have to run this command first:
-
-```sh
-yarn workspaces focus @sourceacademy/modules-devserver
-```
-
-Then to start the devserver, simply run the following command from the **root** of the repository:
-
-```sh
-yarn devserver
-```
-
-> [!NOTE] Pre-Compilation
->
-> Because the dev server relies on Vite which needs to pre-bundle its dependencies, you will need to have compiled any tabs you're
-> intending to test using the steps listed [here](../../3-tabs/4-compiling) before starting the dev server.
->
-> You should also ensure that modules manifest has been built.
-
-The dev server can then be viewed from the web browser.
 
 ## Hot-Reload Mode
 

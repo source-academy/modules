@@ -415,7 +415,6 @@ export default class SoundModulePlugin extends BaseModulePlugin {
       // An internal wiring precondition (Conductor's host failed to provide the channel this
       // plugin declared via channelAttach) - never reachable from student code, so a plain Error
       // rather than a student-facing RuntimeSourceError is correct here.
-      // eslint-disable-next-line @sourceacademy/throw-runtime-error
       throw new Error('Sound channel is required but was not provided.');
     }
     super(conduit, [soundChannel], evaluator);
@@ -442,7 +441,6 @@ export default class SoundModulePlugin extends BaseModulePlugin {
       // leaving __tabLoaded false, is the whole point of looking the tab up by name instead of
       // by position: a caller like play()/init_record() should never proceed as if the tab were
       // loaded when it wasn't.
-      // eslint-disable-next-line @sourceacademy/throw-runtime-error
       throw new Error('Sound tab is required but was not provided.');
     }
 
@@ -833,9 +831,6 @@ export default class SoundModulePlugin extends BaseModulePlugin {
     const envelopeClosures: TypedValue<DataType.CLOSURE>[] = [];
     for (const envelope of envelopeElements) {
       if (envelope.type !== DataType.CLOSURE) {
-        // EvaluatorParameterTypeError is the correct, student-facing error here - the
-        // throw-runtime-error rule doesn't yet recognise Conductor's own error types.
-        // eslint-disable-next-line @sourceacademy/throw-runtime-error
         throw new EvaluatorParameterTypeError('stacking_adsr', 'envelopes', 'a list of functions', envelope.value);
       }
       envelopeClosures.push(envelope);
