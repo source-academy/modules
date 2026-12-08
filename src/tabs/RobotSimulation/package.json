@@ -6,7 +6,6 @@
     "@sourceacademy/bundle-robot_simulation": "workspace:^",
     "@sourceacademy/common-tabs": "^0.0.1",
     "@sourceacademy/conductor": "catalog:",
-    "@sourceacademy/modules-lib": "workspace:^",
     "ace-builds": "^1.25.1",
     "react": "catalog:",
     "react-ace": "^14.0.0",
