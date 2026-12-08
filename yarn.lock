@@ -3802,7 +3802,6 @@ __metadata:
     "@stylistic/eslint-plugin": "npm:^5.10.0"
     "@types/estree": "npm:^1.0.0"
     "@typescript-eslint/rule-tester": "npm:^8.65.0"
-    "@typescript-eslint/type-utils": "npm:^8.65.0"
     "@typescript-eslint/utils": "npm:^8.65.0"
     "@vitest/eslint-plugin": "catalog:"
     eslint: "npm:^9.35.0"
@@ -5169,7 +5168,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/type-utils@npm:8.70.0, @typescript-eslint/type-utils@npm:^8.65.0":
+"@typescript-eslint/type-utils@npm:8.70.0":
   version: 8.70.0
   resolution: "@typescript-eslint/type-utils@npm:8.70.0"
   dependencies:
