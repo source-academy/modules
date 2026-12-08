@@ -1,5 +1,5 @@
 // @ts-check
-// TODO Split configuration when it becomes possible in ESLint V10
+// TODO(#1028): Split configuration when it becomes possible in ESLint V10
 
 import js from '@eslint/js';
 import markdown from '@eslint/markdown';
@@ -189,6 +189,15 @@ export default defineConfig(
         named: 'never'
       }],
       '@stylistic/template-curly-spacing': 'warn'
+    }
+  },
+  {
+    name: 'TODOs link an issue',
+    files: ['**/*.{js,cjs,mjs,ts,tsx,mts,cts}'],
+    ignores: ['**/*.md/**'],
+    plugins: { sa: saLintPlugin },
+    rules: {
+      'sa/todo-needs-issue': 'error'
     }
   },
   {

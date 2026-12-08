@@ -3,6 +3,7 @@ import defaultImportName from './rules/defaultImportName';
 import noBarrelImports from './rules/noBarrelImports';
 import regionComment from './rules/regionComment';
 import tabType from './rules/tabType';
+import todoNeedsIssue from './rules/todoNeedsIssue';
 import instanceofCheck from './rules/typed/instanceofCheck';
 
 const plugin = {
@@ -12,7 +13,8 @@ const plugin = {
     'instanceof-check': instanceofCheck,
     'no-barrel-imports': noBarrelImports,
     'region-comment': regionComment,
-    'tab-type': tabType
+    'tab-type': tabType,
+    'todo-needs-issue': todoNeedsIssue
   },
   configs: {
     'js/recommended': configs.jsConfig,
