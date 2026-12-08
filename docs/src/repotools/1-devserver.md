@@ -1,5 +1,9 @@
 # Modules Development Server
 
+> [!WARNING] Archived
+> The legacy development server is retained in `src/archive/devserver` for reference. It is no longer a Yarn workspace or part of
+> active tests and CI. Use the Source Academy frontend for current module development. The details below describe the archived implementation.
+
 This server relies on [`Vite`](https://vitejs.dev) to create a server that automatically reloads when it detects file system changes. This allows Source Academy developers to make changes to their tabs without having to use the frontend, and have it render code changes live.
 
 The components here were copied from the frontend's playground and then simplified.

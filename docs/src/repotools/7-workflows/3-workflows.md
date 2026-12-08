@@ -10,7 +10,7 @@ The first thing it does is validate that the repository's constraints have been 
 
 Then it runs the `tsc`, linting and testing for the bundles and tabs that have been modified (with reference to `master`). This feature is provided by Yarn using the `--since` filter.
 
-Finally, it runs `tsc`, lints and tests the libraries and devserver, but also only if they have been modified with reference to `master`.
+Finally, it runs `tsc`, lints and tests the libraries, but also only if they have been modified with reference to `master`.
 
 These Git Hooks are powered by [`husky`](https://github.com/typicode/husky).
 

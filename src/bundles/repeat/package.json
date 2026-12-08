@@ -9,7 +9,6 @@
     "@sourceacademy/conductor": "catalog:",
     "@sourceacademy/modules-buildtools": "workspace:^",
     "@sourceacademy/modules-testplugin": "workspace:^",
-    "js-slang": "catalog:",
     "typescript": "catalog:"
   },
   "type": "module",

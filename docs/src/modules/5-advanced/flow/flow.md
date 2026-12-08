@@ -1,5 +1,9 @@
 # Flow of the Module System
 
+> [!NOTE] Legacy module pipeline
+> This page describes the former interpreter-based loader. Current modules and tabs communicate through Conductor channels and
+> the tab service; see [Conductor interoperability](../conductor-interop/conductor-interop) and [tab entry points](../../3-tabs/1-overview#tab-entry-point).
+
 ![image](./fig1.png)
 > Figure 1: The flow of Source Modules in `js-slang`
 

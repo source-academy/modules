@@ -5,7 +5,6 @@ import regionComment from './rules/regionComment';
 import tabType from './rules/tabType';
 import todoNeedsIssue from './rules/todoNeedsIssue';
 import instanceofCheck from './rules/typed/instanceofCheck';
-import throwRuntimeError from './rules/typed/throwRuntimeError';
 
 const plugin = {
   name: 'Source Academy Lint Plugin',
@@ -15,8 +14,7 @@ const plugin = {
     'no-barrel-imports': noBarrelImports,
     'region-comment': regionComment,
     'tab-type': tabType,
-    'todo-needs-issue': todoNeedsIssue,
-    'throw-runtime-error': throwRuntimeError
+    'todo-needs-issue': todoNeedsIssue
   },
   configs: {
     'js/recommended': configs.jsConfig,

@@ -150,7 +150,6 @@ including child workspaces. In other words, these commands are available through
 In general, global scripts for this repository follow the same format.
 
 - `:all` will be run for all code in the repository
-- `:devserver` will only be run for the devserver.
 - `:libs` will be run for all code under the `lib` folder (common modules libraries)
 - `:modules` will be run for all bundle and tab code
 

@@ -8,8 +8,6 @@ outputs:
     description: The list of bundles packages that have changes
   tabs:
     description: The list of tabs packages that have changes
-  devserver:
-    description: Information for the devserver
   docserver:
     description: Information for the docserver
   workflows:

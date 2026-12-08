@@ -39,7 +39,6 @@
     "eslint-plugin-react": "^7.37.4",
     "eslint-plugin-react-hooks": "^7.0.1",
     "globals": "^17.0.0",
-    "js-slang": "catalog:",
     "typescript": "catalog:",
     "typescript-eslint": "^8.65.0"
   },

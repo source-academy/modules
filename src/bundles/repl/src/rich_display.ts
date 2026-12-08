@@ -1,10 +1,6 @@
 /**
- * Rich-text formatting for `rich_repl_display`. Ported from the pre-Conductor
- * `processRichDisplayContent` (previously in programmable_repl.ts). Pair traversal goes through
- * IDataHandler's `pair_head`/`pair_tail` instead of js-slang's `is_pair`/`head`/`tail`, since
- * js-slang imports resolve to `undefined` at runtime for a Conductor bundle (see index.ts's module
- * doc comment). The result is a structured {@link RichTextSpan}, not HTML: the Repl tab builds the
- * styled element itself and shows the text as literal text.
+ * Formats rich REPL output as structured spans using evaluator-owned pair traversal.
+ * The tab renders span text literally rather than parsing worker-produced HTML.
  * @module repl
  */
 import { EvaluatorParameterTypeError, EvaluatorRuntimeError } from '@sourceacademy/conductor/common';
