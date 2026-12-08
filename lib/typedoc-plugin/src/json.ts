@@ -25,15 +25,6 @@ export type ModuleDocsEntry = {
   kind: 'unknown';
 };
 
-export interface ParserSuccess {
-  obj: ModuleDocsEntry;
-  warnings: string[];
-}
-
-export interface ParserError {
-  error: string;
-}
-
 const typeToName = (type: td.SomeType) => type.stringify(td.TypeContext.none);
 
 export const parsers = {
