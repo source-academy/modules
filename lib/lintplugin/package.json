@@ -31,6 +31,7 @@
     "@sourceacademy/modules-lib": "workspace:^",
     "@sourceacademy/modules-repotools": "workspace:^",
     "@stylistic/eslint-plugin": "^5.10.0",
+    "@types/estree": "^1.0.0",
     "@typescript-eslint/rule-tester": "^8.65.0",
     "@typescript-eslint/utils": "^8.65.0",
     "@vitest/eslint-plugin": "catalog:",
