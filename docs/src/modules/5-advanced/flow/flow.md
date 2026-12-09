@@ -21,7 +21,7 @@
 
 The imported tabs will make use of the `debuggerContext` provided by the Source Academy frontend (which includes the result of the evaluation and the modules’ tabs) to display content.  
 
-The most up-to-date definition of `debuggerContext` is defined [here](https://github.com/source-academy/cadet-frontend/blob/master/src/commons/workspace/WorkspaceTypes.ts).
+The most up-to-date definition of `debuggerContext` is defined [here](https://github.com/source-academy/frontend/blob/main/src/commons/workspace/WorkspaceTypes.ts).
 
 ```ts
 export type DebuggerContext = {
