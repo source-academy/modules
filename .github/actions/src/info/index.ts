@@ -3,6 +3,7 @@ import pathlib from 'path';
 import * as core from '@actions/core';
 import { mapAsync, mapValues } from 'es-toolkit';
 import packageJson from '../../../../package.json' with { type: 'json' };
+import { getBaseBranch } from '../baseBranch.js';
 import {
   checkDirForChanges,
   runYarnWorkspacesList,
@@ -220,7 +221,7 @@ export async function main() {
 
   const summaryItems = Object.values(packages).map((packageInfo): SummaryTableRow => {
     const relpath = pathlib.relative(gitRoot, packageInfo.directory);
-    const url = new URL(relpath, `${repoUrl}/tree/master/`);
+    const url = new URL(relpath, `${repoUrl}/tree/${getBaseBranch()}/`);
 
     return [
       `<code>${packageInfo.name}</code>`,
