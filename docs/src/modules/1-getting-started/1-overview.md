@@ -100,7 +100,7 @@ The project was suggested by Professor Martin Henz who first proposed to include
 > view(stack(lung, sail));
 > ```
 >
-> For Source 2021, the path will be resolved to: <https://github.com/source-academy/modules/tree/master/> This means that `from 'lib/runes'` refers to <https://github.com/source-academy/modules/tree/master/lib/runes.js> (the default file extension will be `.js`)
+> For Source 2021, the path will be resolved to: <https://github.com/source-academy/modules/tree/main/> This means that `from 'lib/runes'` refers to <https://github.com/source-academy/modules/tree/main/lib/runes.js> (the default file extension will be `.js`)
 >
 > The Source Academy frontend will fetch the module from the backend, which of course will cache it. Our modules can still be written in JavaScript and loaded in the frontend in whatever way works (e.g. `eval`).
 >

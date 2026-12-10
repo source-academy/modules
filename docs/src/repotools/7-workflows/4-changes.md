@@ -33,7 +33,7 @@ There are many workspace packages contained within this repository. It would be 
 testing for every single workspace package if changes were only made to one. It thus makes sense to implement some kind of
 dependency tracking system to rebuild workspace packages only if they were affected by a change.
 
-Importantly, for the CI/CD pipeline, we are concerned only with changes relative to the **master** branch.
+Importantly, for the CI/CD pipeline, we are concerned only with changes relative to the **main** branch.
 
 For each workspace package, there are two main kinds of changes we must detect:
 
@@ -43,10 +43,10 @@ For each workspace package, there are two main kinds of changes we must detect:
 ## Non-Transitive Changes
 
 A non-transitive change is the simplest to determine: we can do this by checking if the directory containing the
-workspace package contains any diffs relative to the master branch. This can be done using the following git command:
+workspace package contains any diffs relative to the main branch. This can be done using the following git command:
 
 ```sh
-git --no-pager diff --quiet  origin/master -- directory
+git --no-pager diff --quiet  origin/main -- directory
 ```
 
 This git command exits with a non-zero exit code if it detected changes and zero if it did not. Programatically,
@@ -55,7 +55,7 @@ this is done by using the `@actions/exec` library's `getExecOutput` function:
 ```js
 const { exitCode } = await getExecOutput(
   'git',
-  ['--no-pager', 'diff', '--quiet', 'origin/master', '--', directory],
+  ['--no-pager', 'diff', '--quiet', 'origin/main', '--', directory],
   {
     failOnStdErr: false,
     ignoreReturnCode: true
@@ -167,7 +167,7 @@ The `curve` bundle's dependency tree has changed, so we need to rebuild and test
 Yet, because there were no changes made to its `package.json` or to the code of the `curve` bundle, the `git diff` method won't be able
 to detect that we need to rebuild the `curve` bundle.
 
-There is, however, one file that definitely changed: the lockfile. Thus, by parsing the difference between the lockfile on the master branch
+There is, however, one file that definitely changed: the lockfile. Thus, by parsing the difference between the lockfile on the main branch
 and the local lockfile, we can determine which package resolutions changed.
 
 Then, using the `yarn why` command, we can determine which package is reliant on those specific resolutions. We can do this recursively
@@ -175,8 +175,8 @@ until we reach one of our workspace packages, at which point we know that that p
 
 Let us work through the above example:
 
-1. Using `git diff`, we determine that the lockfile has changed relative to the master branch.
-2. We compare the local lockfile with the master lockfile and determine that that `lodash@4.17.0` is present in the master lockfile,
+1. Using `git diff`, we determine that the lockfile has changed relative to the main branch.
+2. We compare the local lockfile with the main lockfile and determine that that `lodash@4.17.0` is present in the main lockfile,
 while `lodash@4.17.1` is not. So now we know that we need to determine why `lodash@4.17.1` has been included.
 3. We run `yarn why lodash` (without the version since the `why` command doesn't accept it) to obtain the list of packages that are
 dependent on `lodash`.

@@ -4,6 +4,7 @@ import * as core from '@actions/core';
 import { getExecOutput } from '@actions/exec';
 import { memoize } from 'es-toolkit';
 import { extractPkgsFromYarnLockV2 } from 'snyk-nodejs-lockfile-parser';
+import { getBaseBranch } from './baseBranch.js';
 import { gitRoot } from './gitRoot.js';
 
 const packageNameRE = /(^@?.+?)@.*$/;
@@ -50,15 +51,15 @@ async function getCurrentLockFile() {
 }
 
 /**
- * Retrieves the contents of the lockfile on the master branch
+ * Retrieves the contents of the lockfile on the base branch of the pull request
  */
-async function getMasterLockFile() {
+async function getBaseLockFile() {
   const { stdout, stderr, exitCode } = await getExecOutput(
     'git',
     [
       '--no-pager',
       'show',
-      'origin/master:yarn.lock'
+      `origin/${getBaseBranch()}:yarn.lock`
     ],
     { silent: true }
   );
@@ -116,12 +117,12 @@ const runYarnWhy = memoize(async (pkgName: string) => {
  * Determines the names of the packages that have changed versions
  */
 export async function getPackagesWithResolutionChanges() {
-  const [currentLockFileMappings, masterLockFileMappings] = await Promise.all([
+  const [currentLockFileMappings, baseLockFileMappings] = await Promise.all([
     getCurrentLockFile(),
-    getMasterLockFile()
+    getBaseLockFile()
   ]);
 
-  const changes = new Set(masterLockFileMappings);
+  const changes = new Set(baseLockFileMappings);
   for (const edge of currentLockFileMappings) {
     changes.delete(edge);
   }
@@ -166,12 +167,12 @@ export async function getPackagesWithResolutionChanges() {
 
 /**
  * Returns `true` if there are changes present in the given directory relative to
- * the master branch\
+ * the base branch of the pull request
  * Used to determine if the lockfile has changed
  */
 export const hasLockFileChanged = memoize(async () => {
   const { exitCode } = await getExecOutput(
-    'git --no-pager diff --quiet origin/master -- yarn.lock',
+    `git --no-pager diff --quiet origin/${getBaseBranch()} -- yarn.lock`,
     [],
     {
       failOnStdErr: false,
