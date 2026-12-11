@@ -3625,6 +3625,18 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@sourceacademy/bundle-game@workspace:src/bundles/game":
+  version: 0.0.0-use.local
+  resolution: "@sourceacademy/bundle-game@workspace:src/bundles/game"
+  dependencies:
+    "@sourceacademy/conductor": "catalog:"
+    "@sourceacademy/modules-buildtools": "workspace:^"
+    "@sourceacademy/modules-lib": "workspace:^"
+    "@sourceacademy/modules-testplugin": "workspace:^"
+    typescript: "catalog:"
+  languageName: unknown
+  linkType: soft
+
 "@sourceacademy/bundle-matrix@workspace:^, @sourceacademy/bundle-matrix@workspace:src/bundles/matrix":
   version: 0.0.0-use.local
   resolution: "@sourceacademy/bundle-matrix@workspace:src/bundles/matrix"
