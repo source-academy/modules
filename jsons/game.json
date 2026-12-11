@@ -1,0 +1,924 @@
+{
+  "register_room_script": {
+    "kind": "function",
+    "name": "register_room_script",
+    "description": "<p>Registers one of the functions that the game calls: <code>preload</code>, <code>create</code> or <code>update</code>.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "string",
+        "name": "name"
+      },
+      {
+        "paramType": "regular",
+        "type": "Function",
+        "name": "callback"
+      }
+    ],
+    "retType": "void"
+  },
+  "get_screen_width": {
+    "kind": "function",
+    "name": "get_screen_width",
+    "description": "<p>Gets the width of the game screen, in game coordinates.</p>",
+    "params": [],
+    "retType": "number"
+  },
+  "get_screen_height": {
+    "kind": "function",
+    "name": "get_screen_height",
+    "description": "<p>Gets the height of the game screen, in game coordinates.</p>",
+    "params": [],
+    "retType": "number"
+  },
+  "get_screen_display_width": {
+    "kind": "function",
+    "name": "get_screen_display_width",
+    "description": "<p>Gets the width of the game screen as it is displayed, in pixels.</p>",
+    "params": [],
+    "retType": "number"
+  },
+  "get_screen_display_height": {
+    "kind": "function",
+    "name": "get_screen_display_height",
+    "description": "<p>Gets the height of the game screen as it is displayed, in pixels.</p>",
+    "params": [],
+    "retType": "number"
+  },
+  "prepend_remote_url": {
+    "kind": "function",
+    "name": "prepend_remote_url",
+    "description": "<p>Prepends the given asset key with the remote path (S3 path).</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "string",
+        "name": "asset_key"
+      }
+    ],
+    "retType": "string"
+  },
+  "load_image": {
+    "kind": "function",
+    "name": "load_image",
+    "description": "<p>Loads the image at the given url, so that it can be used as an asset under the given key.\nCall it in <code>preload()</code>.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "string",
+        "name": "key"
+      },
+      {
+        "paramType": "regular",
+        "type": "string",
+        "name": "url"
+      }
+    ],
+    "retType": "void"
+  },
+  "load_sound": {
+    "kind": "function",
+    "name": "load_sound",
+    "description": "<p>Loads the sound at the given url, so that it can be used as an asset under the given key.\nCall it in <code>preload()</code>.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "string",
+        "name": "key"
+      },
+      {
+        "paramType": "regular",
+        "type": "string",
+        "name": "url"
+      }
+    ],
+    "retType": "void"
+  },
+  "play_sound": {
+    "kind": "function",
+    "name": "play_sound",
+    "description": "<p>Plays the sound with the given asset key.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "string",
+        "name": "key"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "config"
+      }
+    ],
+    "retType": "void"
+  },
+  "create_image": {
+    "kind": "function",
+    "name": "create_image",
+    "description": "<p>Creates an image object. The object appears only once it has been added with <code>add</code>.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "number",
+        "name": "x"
+      },
+      {
+        "paramType": "regular",
+        "type": "number",
+        "name": "y"
+      },
+      {
+        "paramType": "regular",
+        "type": "string",
+        "name": "asset_key"
+      }
+    ],
+    "retType": "unknown"
+  },
+  "create_text": {
+    "kind": "function",
+    "name": "create_text",
+    "description": "<p>Creates a text object. The object appears only once it has been added with <code>add</code>.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "number",
+        "name": "x"
+      },
+      {
+        "paramType": "regular",
+        "type": "number",
+        "name": "y"
+      },
+      {
+        "paramType": "regular",
+        "type": "string",
+        "name": "text"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "config"
+      }
+    ],
+    "retType": "unknown"
+  },
+  "add": {
+    "kind": "function",
+    "name": "add",
+    "description": "<p>Adds the object to the scene. Only objects that have been added are displayed.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "obj"
+      }
+    ],
+    "retType": "unknown"
+  },
+  "destroy_obj": {
+    "kind": "function",
+    "name": "destroy_obj",
+    "description": "<p>Destroys the object.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "obj"
+      }
+    ],
+    "retType": "void"
+  },
+  "set_position": {
+    "kind": "function",
+    "name": "set_position",
+    "description": "<p>Sets the position of the object.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "obj"
+      },
+      {
+        "paramType": "regular",
+        "type": "number",
+        "name": "x"
+      },
+      {
+        "paramType": "regular",
+        "type": "number",
+        "name": "y"
+      }
+    ],
+    "retType": "unknown"
+  },
+  "set_alpha": {
+    "kind": "function",
+    "name": "set_alpha",
+    "description": "<p>Sets the opacity of the object.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "obj"
+      },
+      {
+        "paramType": "regular",
+        "type": "number",
+        "name": "alpha"
+      }
+    ],
+    "retType": "unknown"
+  },
+  "load_spritesheet": {
+    "kind": "function",
+    "name": "load_spritesheet",
+    "description": "<p>Loads the spritesheet at the given url, so that it can be used as an image and in animations.\nCall it in <code>preload()</code>.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "key"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "url"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "spritesheet_config"
+      }
+    ],
+    "retType": "Gen<VOID>"
+  },
+  "create_config": {
+    "kind": "function",
+    "name": "create_config",
+    "description": "<p>Creates a config from a list of pairs, each of a name and a value.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "Pair | null",
+        "name": "lst"
+      }
+    ],
+    "retType": "Gen<OPAQUE>"
+  },
+  "create_text_config": {
+    "kind": "function",
+    "name": "create_text_config",
+    "description": "<p>Creates a text config.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "font_family"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "font_size"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "color"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "stroke"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "stroke_thickness"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "align"
+      }
+    ],
+    "retType": "Gen<OPAQUE>"
+  },
+  "create_interactive_config": {
+    "kind": "function",
+    "name": "create_interactive_config",
+    "description": "<p>Creates an interactive config.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "draggable"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "use_hand_cursor"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "pixel_perfect"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "alpha_tolerance"
+      }
+    ],
+    "retType": "Gen<OPAQUE>"
+  },
+  "create_sound_config": {
+    "kind": "function",
+    "name": "create_sound_config",
+    "description": "<p>Creates a sound config.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "mute"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "volume"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "rate"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "detune"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "seek"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "loop"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "delay"
+      }
+    ],
+    "retType": "Gen<OPAQUE>"
+  },
+  "create_tween_config": {
+    "kind": "function",
+    "name": "create_tween_config",
+    "description": "<p>Creates a tween config, which changes one property of an object over time.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "target_prop"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "target_value"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "delay"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "duration"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "ease"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "on_complete"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "yoyo"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "loop"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "loop_delay"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "on_loop"
+      }
+    ],
+    "retType": "Gen<OPAQUE>"
+  },
+  "create_anim_config": {
+    "kind": "function",
+    "name": "create_anim_config",
+    "description": "<p>Creates an animation config.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "anims_key"
+      },
+      {
+        "paramType": "regular",
+        "type": "Pair | null",
+        "name": "anim_frames"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "frame_rate"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "duration"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "repeat"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "yoyo"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "show_on_start"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "hide_on_complete"
+      }
+    ],
+    "retType": "Gen<OPAQUE>"
+  },
+  "create_anim_frame_config": {
+    "kind": "function",
+    "name": "create_anim_frame_config",
+    "description": "<p>Creates the config of one animation frame.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "key"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "duration"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "visible"
+      }
+    ],
+    "retType": "Gen<OPAQUE>"
+  },
+  "create_anim_spritesheet_frame_configs": {
+    "kind": "function",
+    "name": "create_anim_spritesheet_frame_configs",
+    "description": "<p>Creates the frame configs of all frames of a loaded spritesheet, for <code>create_anim_config</code>.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "key"
+      }
+    ],
+    "retType": "Gen<LIST>"
+  },
+  "create_spritesheet_config": {
+    "kind": "function",
+    "name": "create_spritesheet_config",
+    "description": "<p>Creates a spritesheet config.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "frame_width"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "frame_height"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "start_frame"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "margin"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "spacing"
+      }
+    ],
+    "retType": "Gen<OPAQUE>"
+  },
+  "create_anim": {
+    "kind": "function",
+    "name": "create_anim",
+    "description": "<p>Creates an animation from an animation config. It can then be played with <code>play_anim_on_image</code>.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "anim_config"
+      }
+    ],
+    "retType": "Gen<BOOLEAN>"
+  },
+  "play_anim_on_image": {
+    "kind": "function",
+    "name": "play_anim_on_image",
+    "description": "<p>Plays an animation on an image.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "image"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "anims_key"
+      }
+    ],
+    "retType": "Gen<OPAQUE>"
+  },
+  "create_award": {
+    "kind": "function",
+    "name": "create_award",
+    "description": "<p>Creates an award object, which shows the verified award with the given key. The object\nappears only once it has been added with <code>add</code>.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "x"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "y"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "award_key"
+      }
+    ],
+    "retType": "Gen<OPAQUE>"
+  },
+  "create_rect": {
+    "kind": "function",
+    "name": "create_rect",
+    "description": "<p>Creates a rectangle object. The object appears only once it has been added with <code>add</code>.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "x"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "y"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "width"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "height"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "fill"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "alpha"
+      }
+    ],
+    "retType": "Gen<OPAQUE>"
+  },
+  "create_ellipse": {
+    "kind": "function",
+    "name": "create_ellipse",
+    "description": "<p>Creates an ellipse object. The object appears only once it has been added with <code>add</code>.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "x"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "y"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "width"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "height"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "fill"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "alpha"
+      }
+    ],
+    "retType": "Gen<OPAQUE>"
+  },
+  "create_container": {
+    "kind": "function",
+    "name": "create_container",
+    "description": "<p>Creates a container, which holds other objects and moves them together. The container\nappears only once it has been added with <code>add</code>.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "x"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "y"
+      }
+    ],
+    "retType": "Gen<OPAQUE>"
+  },
+  "add_to_container": {
+    "kind": "function",
+    "name": "add_to_container",
+    "description": "<p>Adds an object to a container.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "container"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "obj"
+      }
+    ],
+    "retType": "Gen<OPAQUE>"
+  },
+  "set_display_size": {
+    "kind": "function",
+    "name": "set_display_size",
+    "description": "<p>Sets the displayed size of the object.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "obj"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "x"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "y"
+      }
+    ],
+    "retType": "Gen<OPAQUE>"
+  },
+  "set_origin": {
+    "kind": "function",
+    "name": "set_origin",
+    "description": "<p>Sets the origin of the object, as fractions of its size: <code>0.5, 0.5</code> is its center.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "obj"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "x"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "y"
+      }
+    ],
+    "retType": "Gen<OPAQUE>"
+  },
+  "set_scale": {
+    "kind": "function",
+    "name": "set_scale",
+    "description": "<p>Sets the scale of the object.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "obj"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "x"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "y"
+      }
+    ],
+    "retType": "Gen<OPAQUE>"
+  },
+  "set_rotation": {
+    "kind": "function",
+    "name": "set_rotation",
+    "description": "<p>Sets the rotation of the object.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "obj"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "rad"
+      }
+    ],
+    "retType": "Gen<OPAQUE>"
+  },
+  "set_flip": {
+    "kind": "function",
+    "name": "set_flip",
+    "description": "<p>Flips an image or a text object.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "obj"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "x"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "y"
+      }
+    ],
+    "retType": "Gen<OPAQUE>"
+  },
+  "set_interactive": {
+    "kind": "function",
+    "name": "set_interactive",
+    "description": "<p>Makes the object react to the pointer, so that listeners such as <code>\"pointerdown\"</code> work.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "obj"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "config"
+      }
+    ],
+    "retType": "Gen<OPAQUE>"
+  },
+  "add_tween": {
+    "kind": "function",
+    "name": "add_tween",
+    "description": "<p>Starts a tween on the object.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "obj"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "config"
+      }
+    ],
+    "retType": "Gen<OPAQUE>"
+  },
+  "add_listener": {
+    "kind": "function",
+    "name": "add_listener",
+    "description": "<p>Calls the function whenever the event happens on the object, for example <code>\"pointerdown\"</code>.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "obj"
+      },
+      {
+        "paramType": "regular",
+        "type": "string",
+        "name": "event"
+      },
+      {
+        "paramType": "regular",
+        "type": "Function",
+        "name": "callback"
+      }
+    ],
+    "retType": "unknown"
+  },
+  "add_keyboard_listener": {
+    "kind": "function",
+    "name": "add_keyboard_listener",
+    "description": "<p>Calls the function whenever the event happens on the keyboard key, for example <code>\"down\"</code>.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "string",
+        "name": "key"
+      },
+      {
+        "paramType": "regular",
+        "type": "string",
+        "name": "event"
+      },
+      {
+        "paramType": "regular",
+        "type": "Function",
+        "name": "callback"
+      }
+    ],
+    "retType": "unknown"
+  },
+  "remove_listener": {
+    "kind": "function",
+    "name": "remove_listener",
+    "description": "<p>Removes a listener.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "listener"
+      }
+    ],
+    "retType": "boolean"
+  }
+}
