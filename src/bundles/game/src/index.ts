@@ -24,7 +24,8 @@ import {
   type GameCommand,
   type GameInitMessage,
   type GameObjectId,
-  type GameObjectKind
+  type GameObjectKind,
+  type RoomScriptName
 } from './protocol';
 
 type GameObjectHandle = { kind: 'game_object', id: GameObjectId, objectKind: GameObjectKind };
@@ -52,6 +53,7 @@ export default class GameModulePlugin extends BaseModulePlugin {
     'load_sound',
     'play_sound',
     'prepend_remote_url',
+    'register_room_script',
     'remove_listener',
     'set_alpha',
     'set_position'
@@ -60,6 +62,7 @@ export default class GameModulePlugin extends BaseModulePlugin {
   private readonly __channel: IChannel<GameChannelMessage>;
   private readonly __init: Promise<GameInitMessage>;
   private readonly __queue: GameCommand[] = [];
+  private readonly __scripts = new Map<RoomScriptName, TypedValue<DataType.CLOSURE>>();
   private readonly __listeners = new Map<number, TypedValue<DataType.CLOSURE>>();
   private __nextObjectId = 0;
   private __nextListenerId = 0;
@@ -86,12 +89,18 @@ export default class GameModulePlugin extends BaseModulePlugin {
           this.__flush();
           break;
         case 'event':
-          void this.__runListener(message.listenerId);
+          void this.__runClosure(this.__listeners.get(message.listenerId));
+          break;
+        case 'call':
+          void this.__runClosure(this.__scripts.get(message.name));
           break;
         case 'commands':
+        case 'error':
+        case 'ready':
           break;
       }
     });
+    this.__channel.send({ type: 'ready' });
   }
 
   private __emit(command: GameCommand) {
@@ -103,9 +112,11 @@ export default class GameModulePlugin extends BaseModulePlugin {
     this.__channel.send({ type: 'commands', commands });
   }
 
-  private async __runListener(listenerId: number) {
-    const callback = this.__listeners.get(listenerId);
-    if (callback === undefined) return;
+  private async __runClosure(callback: TypedValue<DataType.CLOSURE> | undefined) {
+    if (callback === undefined) {
+      this.__flush();
+      return;
+    }
 
     const call = this.evaluator.closure_call_unchecked(
       callback as TypedValue<DataType.CLOSURE, DataType.VOID>,
@@ -114,6 +125,8 @@ export default class GameModulePlugin extends BaseModulePlugin {
     try {
       // Driven to completion by hand: nothing here steps through the student's code.
       while (!(await call.next()).done) { /* empty */ }
+    } catch (error) {
+      this.__channel.send({ type: 'error', message: error instanceof Error ? error.message : String(error) });
     } finally {
       this.__flush();
     }
@@ -136,6 +149,23 @@ export default class GameModulePlugin extends BaseModulePlugin {
     const handle: ListenerHandle = { kind: 'listener', listenerId: this.__nextListenerId++ };
     this.__listeners.set(handle.listenerId, callback);
     return [handle, await this.evaluator.opaque_make(handle, true)] as const;
+  }
+
+  /**
+   * Registers one of the functions that the game calls: `preload`, `create` or `update`.
+   * @param name the name of the function
+   * @param callback the function
+   */
+  async* register_room_script(
+    name: TypedValue<DataType.CONST_STRING>,
+    callback: TypedValue<DataType.CLOSURE>
+  ): AsyncGenerator<void, TypedValue<DataType.VOID>, undefined> {
+    const scriptName = name.value as RoomScriptName;
+    if (scriptName !== 'preload' && scriptName !== 'create' && scriptName !== 'update') {
+      throw new EvaluatorRuntimeError(`register_room_script: unknown function ${name.value}.`);
+    }
+    this.__scripts.set(scriptName, callback);
+    return voidValue();
   }
 
   /**
@@ -343,4 +373,5 @@ attachModuleMethod(GameModulePlugin, 'set_position', [DataType.OPAQUE, DataType.
 attachModuleMethod(GameModulePlugin, 'set_alpha', [DataType.OPAQUE, DataType.NUMBER], DataType.OPAQUE);
 attachModuleMethod(GameModulePlugin, 'add_listener', [DataType.OPAQUE, DataType.CONST_STRING, DataType.CLOSURE], DataType.OPAQUE);
 attachModuleMethod(GameModulePlugin, 'add_keyboard_listener', [DataType.CONST_STRING, DataType.CONST_STRING, DataType.CLOSURE], DataType.OPAQUE);
+attachModuleMethod(GameModulePlugin, 'register_room_script', [DataType.CONST_STRING, DataType.CLOSURE], DataType.VOID);
 attachModuleMethod(GameModulePlugin, 'remove_listener', [DataType.OPAQUE], DataType.BOOLEAN);

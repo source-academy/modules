@@ -32,16 +32,21 @@ function setup() {
     name: 'game-test-channel'
   };
   const plugin = new GameModulePlugin({} as any, [channel] as any, handler);
+  const readyMessage = sent.splice(0);
 
   const flush = () => {
     receive({ type: 'flush' });
     return sent.at(-1) as GameCommandBatch;
   };
 
-  return { handler, plugin, sent, send: (message: GameChannelMessage) => receive(message), flush };
+  return { handler, plugin, sent, readyMessage, send: (message: GameChannelMessage) => receive(message), flush };
 }
 
 describe(GameModulePlugin, () => {
+  it('tells the host that it has loaded, so that the host can send init', () => {
+    expect(setup().readyMessage).toEqual([{ type: 'ready' }]);
+  });
+
   it('answers screen and path queries from the init message', async () => {
     const { plugin, send } = setup();
     send(init);
@@ -155,6 +160,50 @@ describe(GameModulePlugin, () => {
     });
   });
 
+  it('calls a registered room script when the host asks, and flushes what it did', async () => {
+    const { handler, plugin, sent, send } = setup();
+    const calls = vi.fn();
+    const create = await closureFromFunction(
+      handler,
+      { args: [] as const, returnType: DataType.VOID },
+      async () => {
+        calls();
+        await runAsyncGenerator(plugin.play_sound(stringValue('boom')));
+      }
+    );
+    await runAsyncGenerator(plugin.register_room_script(stringValue('create'), create));
+
+    send({ type: 'call', name: 'create' });
+    await vi.waitFor(() => expect(sent).toHaveLength(1));
+
+    expect(calls).toHaveBeenCalledTimes(1);
+    expect(sent[0]).toEqual({ type: 'commands', commands: [{ type: 'play_sound', key: 'boom' }] });
+  });
+
+  it('flushes an empty batch when the called room script was not registered', async () => {
+    const { sent, send } = setup();
+    send({ type: 'call', name: 'update' });
+    await vi.waitFor(() => expect(sent).toEqual([{ type: 'commands', commands: [] }]));
+  });
+
+  it('reports the error of a room script before the batch', async () => {
+    const { handler, plugin, sent, send } = setup();
+    const update = await closureFromFunction(
+      handler,
+      { args: [] as const, returnType: DataType.VOID },
+      async () => {
+        throw new Error('boom');
+      }
+    );
+    await runAsyncGenerator(plugin.register_room_script(stringValue('update'), update));
+
+    send({ type: 'call', name: 'update' });
+    await vi.waitFor(() => expect(sent).toHaveLength(2));
+
+    expect(sent[0]).toEqual({ type: 'error', message: 'boom' });
+    expect(sent[1]).toEqual({ type: 'commands', commands: [] });
+  });
+
   it('stops running a listener once it is removed', async () => {
     const { handler, plugin, sent, send, flush } = setup();
     const calls = vi.fn();
@@ -175,9 +224,8 @@ describe(GameModulePlugin, () => {
 
     sent.length = 0;
     send({ type: 'event', listenerId: 0 });
-    await Promise.resolve();
+    await vi.waitFor(() => expect(sent).toEqual([{ type: 'commands', commands: [] }]));
     expect(calls).not.toHaveBeenCalled();
-    expect(sent).toHaveLength(0);
   });
 
   it('exports every method as a closure that stays bound to the plugin', async () => {
