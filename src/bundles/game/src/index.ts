@@ -235,9 +235,13 @@ export default class GameModulePlugin extends BaseModulePlugin {
         elements.push(await this.evaluator.pair_head(pair));
         current = await this.evaluator.pair_tail(pair);
       } else if (current.type === DataType.ARRAY) {
+        // A proper list from Source or py-slang is one flat array, not a chain of pairs.
         const array = current;
-        elements.push(await this.evaluator.array_get(array, 0));
-        current = await this.evaluator.array_get(array, 1);
+        const length = await this.evaluator.array_length(array);
+        for (let i = 0; i < length; i++) {
+          elements.push(await this.evaluator.array_get(array, i));
+        }
+        break;
       } else {
         throw new EvaluatorRuntimeError(`${funcName}: expected a list.`);
       }
@@ -554,7 +558,7 @@ export default class GameModulePlugin extends BaseModulePlugin {
   /**
    * Creates an animation config.
    * @param anims_key the key of the animation
-   * @param anim_frames the frames, from `create_anim_spritesheet_frame_configs`
+   * @param anim_frames a list of frames: the result of `create_anim_spritesheet_frame_configs` and frame configs from `create_anim_frame_config`
    * @param frame_rate the frames per second
    * @param duration the duration in milliseconds, or 0 to use the frame rate
    * @param repeat how many times the animation repeats; -1 repeats it forever
@@ -563,16 +567,15 @@ export default class GameModulePlugin extends BaseModulePlugin {
    * @param hide_on_complete whether the object is hidden when the animation is complete
    * @returns the config
    */
-  async* create_anim_config(anims_key: Str, anim_frames: Opaque, frame_rate: Num, duration: Num, repeat: Num, yoyo: Bool, show_on_start: Bool, hide_on_complete: Bool): Gen<DataType.OPAQUE> {
-    let frames: ConfigValue;
-    if (anim_frames.type === DataType.OPAQUE) {
-      frames = await this.__getConfig(anim_frames, 'create_anim_config');
-    } else {
-      frames = await Promise.all(
-        (await this.__listToArray(anim_frames, 'create_anim_config'))
-          .map(frame => this.__toConfigValue(frame, 'create_anim_config'))
-      );
-    }
+  async* create_anim_config(anims_key: Str, anim_frames: TypedValue<DataType.LIST>, frame_rate: Num, duration: Num, repeat: Num, yoyo: Bool, show_on_start: Bool, hide_on_complete: Bool): Gen<DataType.OPAQUE> {
+    const frames = await Promise.all(
+      (await this.__listToArray(anim_frames, 'create_anim_config')).map(async frame => {
+        if (frame.type !== DataType.OPAQUE) {
+          throw new EvaluatorRuntimeError('create_anim_config: the frames must be frame configs.');
+        }
+        return this.__getConfig(frame, 'create_anim_config');
+      })
+    );
     return this.__makeConfig({
       key: anims_key.value,
       frames,
@@ -599,13 +602,15 @@ export default class GameModulePlugin extends BaseModulePlugin {
   /**
    * Creates the frame configs of all frames of a loaded spritesheet, for `create_anim_config`.
    * @param key the asset key of the spritesheet
-   * @returns the frame configs
+   * @returns a list of frame configs
    */
-  async* create_anim_spritesheet_frame_configs(key: Str): Gen<DataType.OPAQUE> {
+  async* create_anim_spritesheet_frame_configs(key: Str): Gen<DataType.LIST> {
     if (!this.__spritesheets.has(key.value)) {
       throw new EvaluatorRuntimeError(`create_anim_spritesheet_frame_configs: ${key.value} is not associated with any spritesheet`);
     }
-    return this.__makeConfig({ $spritesheetFrames: key.value });
+    // The host turns this one element into the frames of the spritesheet.
+    const marker = await this.__makeConfig({ $spritesheetFrames: key.value });
+    return this.evaluator.pair_make(marker, { type: DataType.EMPTY_LIST, value: null });
   }
 
   /**
@@ -874,9 +879,9 @@ attachModuleMethod(GameModulePlugin, 'create_text_config', [DataType.CONST_STRIN
 attachModuleMethod(GameModulePlugin, 'create_interactive_config', [DataType.BOOLEAN, DataType.BOOLEAN, DataType.BOOLEAN, DataType.NUMBER], DataType.OPAQUE);
 attachModuleMethod(GameModulePlugin, 'create_sound_config', [DataType.BOOLEAN, DataType.NUMBER, DataType.NUMBER, DataType.NUMBER, DataType.NUMBER, DataType.BOOLEAN, DataType.NUMBER], DataType.OPAQUE);
 attachModuleMethod(GameModulePlugin, 'create_tween_config', [DataType.CONST_STRING, DataType.NUMBER, DataType.NUMBER, DataType.NUMBER, DataType.CONST_STRING, DataType.CLOSURE, DataType.BOOLEAN, DataType.NUMBER, DataType.NUMBER, DataType.CLOSURE], DataType.OPAQUE);
-attachModuleMethod(GameModulePlugin, 'create_anim_config', [DataType.CONST_STRING, DataType.OPAQUE, DataType.NUMBER, DataType.NUMBER, DataType.NUMBER, DataType.BOOLEAN, DataType.BOOLEAN, DataType.BOOLEAN], DataType.OPAQUE);
+attachModuleMethod(GameModulePlugin, 'create_anim_config', [DataType.CONST_STRING, DataType.LIST, DataType.NUMBER, DataType.NUMBER, DataType.NUMBER, DataType.BOOLEAN, DataType.BOOLEAN, DataType.BOOLEAN], DataType.OPAQUE);
 attachModuleMethod(GameModulePlugin, 'create_anim_frame_config', [DataType.CONST_STRING, DataType.NUMBER, DataType.BOOLEAN], DataType.OPAQUE);
-attachModuleMethod(GameModulePlugin, 'create_anim_spritesheet_frame_configs', [DataType.CONST_STRING], DataType.OPAQUE);
+attachModuleMethod(GameModulePlugin, 'create_anim_spritesheet_frame_configs', [DataType.CONST_STRING], DataType.LIST);
 attachModuleMethod(GameModulePlugin, 'create_spritesheet_config', [DataType.NUMBER, DataType.NUMBER, DataType.NUMBER, DataType.NUMBER, DataType.NUMBER], DataType.OPAQUE);
 attachModuleMethod(GameModulePlugin, 'create_anim', [DataType.OPAQUE], DataType.BOOLEAN);
 attachModuleMethod(GameModulePlugin, 'play_anim_on_image', [DataType.OPAQUE, DataType.CONST_STRING], DataType.OPAQUE);

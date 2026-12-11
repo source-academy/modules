@@ -276,6 +276,58 @@ describe(GameModulePlugin, () => {
       });
     });
 
+    it('creates a config from a flat array, which is how a list arrives from Source and Python', async () => {
+      const { handler, plugin, flush } = setup();
+      const flatPair = async (name: string, value: TypedValue<DataType>) => {
+        const array = await handler.array_make(DataType.ANY, 2, { type: DataType.VOID, value: undefined });
+        await handler.array_set(array, 0, stringValue(name));
+        await handler.array_set(array, 1, value);
+        return array;
+      };
+      const list = await handler.array_make(DataType.ANY, 2, { type: DataType.VOID, value: undefined });
+      await handler.array_set(list, 0, await flatPair('volume', numberValue(0.5)));
+      await handler.array_set(list, 1, await flatPair('rate', numberValue(2)));
+      const single = await handler.array_make(DataType.ANY, 1, { type: DataType.VOID, value: undefined });
+      await handler.array_set(single, 0, await flatPair('loop', bool(true)));
+
+      const config = await runAsyncGenerator(plugin.create_config(list as unknown as TypedValue<DataType.LIST>));
+      const oneEntry = await runAsyncGenerator(plugin.create_config(single as unknown as TypedValue<DataType.LIST>));
+      await runAsyncGenerator(plugin.load_sound(stringValue('s'), stringValue('s.mp3')));
+      await runAsyncGenerator(plugin.play_sound(stringValue('s'), config));
+      await runAsyncGenerator(plugin.play_sound(stringValue('s'), oneEntry));
+
+      expect(flush().commands.slice(-2)).toEqual([
+        { type: 'play_sound', key: 's', config: { volume: 0.5, rate: 2 } },
+        { type: 'play_sound', key: 's', config: { loop: true } }
+      ]);
+    });
+
+    it('builds an animation from a list of frames through the exported function', async () => {
+      const { handler, plugin, flush } = setup();
+      await plugin.initialise();
+      const sheetConfig = await runAsyncGenerator(
+        plugin.create_spritesheet_config(numberValue(8), numberValue(8), numberValue(0), numberValue(0), numberValue(0))
+      );
+      await runAsyncGenerator(plugin.load_spritesheet(stringValue('walk'), stringValue('w.png'), sheetConfig));
+      const sheetFrames = await runAsyncGenerator(plugin.create_anim_spritesheet_frame_configs(stringValue('walk')));
+      const extra = await runAsyncGenerator(plugin.create_anim_frame_config(stringValue('idle'), numberValue(100), bool(true)));
+      const frames = await handler.pair_make(
+        await handler.pair_head(sheetFrames as TypedValue<DataType.PAIR>),
+        await handler.pair_make(extra, { type: DataType.EMPTY_LIST, value: null })
+      );
+
+      const createAnimConfig = plugin.exports.find(each => each.symbol === 'create_anim_config')!;
+      const anim = await callClosure(handler, createAnimConfig.value as TypedValue<DataType.CLOSURE>, [
+        stringValue('walking'), frames, numberValue(12), numberValue(0), numberValue(-1), bool(false), bool(true), bool(false)
+      ]);
+      await runAsyncGenerator(plugin.create_anim(anim as TypedValue<DataType.OPAQUE>));
+
+      expect((flush().commands.at(-1) as any).config.frames).toEqual([
+        { $spritesheetFrames: 'walk' },
+        { key: 'idle', duration: 100, visible: true }
+      ]);
+    });
+
     it('creates shapes, containers and awards, and adds objects to a container', async () => {
       const { plugin, flush } = setup();
       const rect = await runAsyncGenerator(plugin.create_rect(numberValue(1), numberValue(2), numberValue(3), numberValue(4), numberValue(0xff), numberValue(0.5)));
@@ -360,7 +412,7 @@ describe(GameModulePlugin, () => {
           type: 'create_anim',
           config: {
             key: 'walking',
-            frames: { $spritesheetFrames: 'walk' },
+            frames: [{ $spritesheetFrames: 'walk' }],
             frameRate: 12,
             duration: null,
             repeat: -1,
