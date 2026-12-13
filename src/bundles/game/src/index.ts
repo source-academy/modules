@@ -7,6 +7,26 @@
  * not touch the game itself: every function records a command, and the commands go to the game in
  * batches (see `protocol.ts`). A game object that the student holds is only a handle.
  *
+ * The module is the same in every language, and so are the names of its functions. A room script
+ * in Python is a program that defines `preload`, `create` and, if it needs it, `update`:
+ *
+ * ```python
+ * from game import prepend_remote_url, get_screen_width, get_screen_height, load_image, create_image, add
+ *
+ * def preload():
+ *     load_image("galaxy", prepend_remote_url("/locations/galaxy/normal.png"))
+ *
+ * def create():
+ *     image = create_image(get_screen_width() / 2, get_screen_height() / 2, "galaxy")
+ *     add(image)
+ *
+ * def update():
+ *     pass
+ * ```
+ *
+ * The same room script in JavaScript differs only in the syntax of the language. The empty list,
+ * as in `create_config(null)`, is `None` in Python: `create_config(None)`.
+ *
  * @module game
  * @author Source Academy
  */
