@@ -4,35 +4,14 @@ title: Game Bundle
 
 # Introduction
 
-The `game` module is wrapper of the Phaser 3 API, that allows users to program their own game rooms in the Source Academy game. Students are able to use the `game` module functions inside the Phaser lifecycle functions (`preload()`, `create()` and `update()`), to define the room behaviour they want. Student room code is later fetched and run in-game.
+The `game` module lets students program the room of the Source Academy game. A room script defines the functions `preload`, `create` and, if it needs it, `update`, and uses the functions of the module to load assets and to create, place and listen to game objects. It can be written in any language that the language directory gives a `roomScript` (JavaScript and Python today); the module is the same in all of them, and the empty list, `null` in JavaScript, is `None` in Python.
 
 ## Documentation
 
-You can check out the module's [documentation](https://source-academy.github.io/modules/documentation/modules/game.html) for more information on each exposed function's specifications.
+The [documentation](https://source-academy.github.io/modules/documentation/modules/game.html) of the module has each function, and a room script in Python.
 
-## Module Files
+## How it works
 
-### 1. `index.ts`
+The student's program runs in a Conductor worker, not next to the game. Every function of the module records a command, and the commands go to the game in batches over a channel (`protocol.ts`); a game object that the student holds is only a handle.
 
-This is the entry point to the module and contains a single default export that returns the module's exposed functions. It does this by passing GameParams into `gameFuncs` in functions.ts.  
-
-### 2. `functions.ts`
-
-`gameFuncs` in functions.ts contains implementation details for the module's private and public functions, and returns the public ones.
-
-### 3. `types.ts`
-
-Game module types are defined here and generally wrap Phaser GameObject types that are typically used in similar ways in the module.
-
-1) `RawGameElement`: Phaser Sprite or Phaser Text
-2) `RawGameShape`: Phaser Rectangle or Phaser Ellipse
-3) `RawGameObject`: RawGameElement or RawGameShape
-4) `RawContainer`: Phaser Container
-5) `RawInputObject`: Phaser InputPlugin or Phaser Keyboard.Key
-6) `GameObject`: the GameObject's type string, together with a RawGameObject or RawInputObject or RawContainer
-7) `GameParams`: Contains fields that will be passed in from frontend that are required for the module's functions
-8) `__Params`: The module params passed into the module (from frontend) with a GameParams field
-
-## Game Tabs
-
-The Game Tab currently only displays a reminder for the student to save their work and see the effect of the roomcode in-game, and links to the API documentation and User Guide.
+The program registers `preload`, `create` and `update` with `register_room_script`, and the game calls them back, `update` once per frame. The frontend adds the registration code to the student's program, as the `roomScript` of the language says (see the [language directory](https://github.com/source-academy/language-directory)), so students do not write it.
