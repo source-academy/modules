@@ -1,10 +1,9 @@
 /**
  * The `repl` module lets a program build its own read-eval-print loop inside a Source Academy
  * tab. The primary use is a metacircular evaluator, as in SICP Chapter 4: a program writes its own
- * `parse_and_evaluate`-style function and registers it with {@link ReplModulePlugin#set_evaluator}.
- * From then on, whatever the cadet types into the Repl tab's editor and runs is captured by the
- * tab as a string and sent here, and this bundle calls the registered evaluator with that string.
- * {@link ReplModulePlugin#repl_display}/{@link ReplModulePlugin#rich_repl_display} let the
+ * `parse_and_evaluate`-style function and registers it with {@link !set_evaluator}.
+ * When the user runs code in the Repl tab's editor, the registered evaluator receives that code
+ * as a string. {@link !repl_display} and {@link !rich_repl_display} let the
  * evaluator (or any other running code) print into the Repl tab's output area.
  *
  * ### Example
@@ -18,13 +17,8 @@
  * set_evaluator(parse_and_evaluate);
  * ```
  *
- * {@link ReplModulePlugin#default_js_slang}, which pre-Conductor let a program skip writing its
- * own evaluator by running Repl input directly through the real Source interpreter, is not
- * supported here. Conductor does not expose the enclosing interpreter's runtime context to
- * this bundle.
- * `default_js_slang` is kept as an exported symbol, so `set_evaluator(default_js_slang)` still
- * type-checks and runs, but it now throws a clear error explaining that a program-supplied
- * evaluator is required.
+ * Provide your own evaluator function. {@link !default_js_slang} is unsupported and throws an error
+ * when called.
  * @module repl
  * @author Wang Zihan
  */
@@ -280,7 +274,7 @@ export default class ReplModulePlugin extends BaseModulePlugin {
 
   /**
    * Running Repl input directly through the Source interpreter (skipping a program-supplied
-   * evaluator) is not supported by this module - see the module doc comment in index.ts for why.
+   * evaluator) is not supported by this module.
    * Write your own evaluator function and register it with {@link set_evaluator} instead.
    * @category Main
    */

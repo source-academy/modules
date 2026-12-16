@@ -2,16 +2,12 @@
  * The sounds library provides functions for constructing and playing sounds.
  *
  * A wave is a function that takes in a number `t` and returns a number representing the
- * amplitude at time `t`. (Internally, `Wave` is `(t: number) => AsyncGenerator<void, number,
- * undefined>` - see the `Wave` type in types.ts for why - but that's invisible from Source: a
- * plain `t => ...` function is all a wave ever needs to be.)
+ * amplitude at time `t`.
  *
- * A Sound is always stereo internally - pair(pair(left_wave, right_wave), duration), where
- * duration is the length of the sound in seconds. "Mono" isn't a separate concept: it's just the
- * common case, produced by the constructor make_sound, where left_wave and right_wave have the
- * same behavior - left_wave(t) == right_wave(t) for all t. make_stereo_sound builds a genuinely
- * stereo Sound from two waves that don't have this property. Accessors get_wave (an alias of
- * get_left_wave), get_left_wave, get_right_wave, and get_duration are provided.
+ * A Sound has left and right wave functions and a duration in seconds. `make_sound` creates a
+ * sound with the same wave in both channels; `make_stereo_sound` lets you specify each channel's
+ * wave separately. Use `get_left_wave`, `get_right_wave` and `get_duration` to access these parts.
+ * `get_wave` is an alias of `get_left_wave`.
  *
  * Sound Discipline: for all sounds, each channel's wave function applied to a time `t` beyond its
  * duration returns 0, that is: `(get_left_wave(sound))(get_duration(sound) + x) === 0` (and the

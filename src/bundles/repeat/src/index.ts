@@ -1,5 +1,5 @@
 /**
- * Test bundle for Source Academy modules repository
+ * The `repeat` module provides functions for repeated function application.
  * @author Loh Xian Ze, Bryan
  * @author Tang Xin Kye, Marcus
  * @module repeat

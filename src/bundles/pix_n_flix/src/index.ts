@@ -602,13 +602,9 @@ export default class PixNFlixModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Actually stops the video feed, matching sound's stop(): tells the tab to stop its capture
-   * loop and release the camera (`$stopStreaming`), and lets the Run reach its terminal status
-   * naturally instead of running forever (`__endStreaming` - see its doc comment). Not required
-   * before the program otherwise ends (a hard Stop click or starting another Run terminates the
-   * Worker outright, tearing the tab down with it regardless of pending work), but without ever
-   * calling this, a program that calls install_filter and nothing else keeps the feed running
-   * until the student explicitly stops it.
+   * Stops the video feed and releases the camera. After `install_filter`, the feed continues
+   * until you call `stop`, click Stop or start another run. Calling this function lets the run
+   * finish when it has no other pending work.
    */
   @moduleMethod([], DataType.VOID)
   async* stop(): AsyncGenerator<void, TypedValue<DataType.VOID>, undefined> {

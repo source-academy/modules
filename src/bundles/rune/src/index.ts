@@ -1,9 +1,8 @@
 /**
  * The module `rune` provides functions for drawing runes.
  *
- * A *Rune* is defined by its vertices (x,y,z,t), the colors on its vertices
- * (r,g,b,a), a transformation matrix for rendering the Rune and a list of
- * sub-Runes.
+ * Use the provided runes as building blocks, combine and transform them to create pictures,
+ * and display the results with `show`, `anaglyph` or `hollusion`.
  * @module rune
  * @author Hou Ruomu
  */

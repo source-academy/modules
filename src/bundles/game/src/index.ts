@@ -3,10 +3,6 @@
  * `preload()`, `create()` and `update()` that they define use the functions of this module to
  * load assets and to create, place and listen to game objects.
  *
- * The student's program does not run next to the game. It runs in a worker, so this module does
- * not touch the game itself: every function records a command, and the commands go to the game in
- * batches (see `protocol.ts`). A game object that the student holds is only a handle.
- *
  * @module game
  * @author Source Academy
  */
@@ -310,7 +306,7 @@ export default class GameModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Prepends the given asset key with the remote path (S3 path).
+   * Prepends the given asset key with the remote asset path.
    * @param asset_key the key of the asset
    * @returns the prepended path
    */

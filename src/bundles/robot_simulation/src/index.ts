@@ -1,25 +1,9 @@
 /**
  * Robot simulator for EV3.
  *
- * The entire program - setup (creating the world, floor, EV3, adding controllers) *and* the
- * robot's control program - can be written in any Conductor language (Source, Python, Scheme):
- * this module is a normal `BaseModulePlugin`, the same shape as csg/rune/curve. It used to only
- * be reachable from Source, via a `js-slang/context` import that a Python or Scheme setup program
- * has no equivalent of - see PR #947 for that history.
- *
- * The module itself never touches the DOM/WebGL - it runs inside Conductor's runner Worker, which
- * has neither. All rendering (`THREE.WebGLRenderer`, `OrbitControls`, the canvas, the draw loop)
- * lives entirely in the RobotSimulation tab; this plugin streams entity transforms to it once per
- * physics tick over a dedicated channel, mirroring pix_n_flix's frame channel - see protocol.ts
- * and SceneRegistry's doc comment for the full design.
- *
- * `from robot_simulation import ...` still only works for the *setup* program, not the robot's own
- * control program: whether that code arrives as a string literal (`createPythonCSE`) or from the
- * RobotSimulation tab's embedded editor, it's evaluated by a private, hand-built py-slang `Context` (see
- * controllers/program/pythonRuntime.ts) stepped in lockstep with the physics tick, entirely
- * separate from Conductor's own evaluator/module-loading machinery - there is no
- * `ModuleLoaderRunnerPlugin` inside that shadow context for an `import` to resolve through. The
- * `ev3_*` API is available to it directly by name instead (no import).
+ * Write the setup program in Source, Python or Scheme to create the world, floor and EV3 robot.
+ * Write the robot's control program in Python, using the `ev3_*` functions directly by name.
+ * Module imports are supported in the setup program, but not in the robot's control program.
  *
  * The robot's own code can be supplied two ways: `addControllerToWorld(createPythonCSE(code), world)`
  * in a setup built with `init_simulation` (the code runs as soon as the simulation starts, and is
@@ -421,9 +405,9 @@ export default class RobotSimulationModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Creates a CSE machine as a Program Object, running Python. The Python program can call the
-   * whole `ev3_*` API directly by name; no `import` is needed (and none is possible - see
-   * pythonRuntime.ts). `print(...)` goes to the simulation's Robot Console panel.
+   * Creates a Program Object running Python. The program can call the `ev3_*` functions directly
+   * by name. Module imports are not supported. `print(...)` goes to the simulation's Robot Console
+   * panel.
    *
    * A robot runs one program at a time, so this may only be called once per simulation - a second
    * call throws rather than leaving two programs driving the same motors.
@@ -472,11 +456,8 @@ export default class RobotSimulationModulePlugin extends BaseModulePlugin {
 
   /**
    * Initialize the simulation world. The callback takes no parameters and returns a world created
-   * by `createWorld` (with controllers already added via `addControllerToWorld`). Physics starts
-   * running as soon as `init()` resolves - unlike the pre-migration version, this no longer waits
-   * for the tab to be opened first (the tab has no way to signal the module at all besides the
-   * exported functions student code calls - see protocol.ts), so the simulation is "live" from
-   * the moment `init_simulation` returns, whether or not anyone has the tab open to watch it yet.
+   * by `createWorld` (with controllers already added via `addControllerToWorld`). The simulation
+   * is running when `init_simulation` returns, even if the RobotSimulation tab is closed.
    *
    * For the common case (no customisation needed), use `init_default_simulation` instead.
    * @category Scene Setup
@@ -512,10 +493,10 @@ export default class RobotSimulationModulePlugin extends BaseModulePlugin {
    * the EV3 by typing code into the RobotSimulation tab's embedded editor and pressing Run, instead
    * of a control-code string baked into setup.
    *
-   * For a customised World (non-default physics/gravity, a control program written in
-   * Source/Scheme instead of Python), use `createPhysics`/`createWorld`/`createWall`/
+   * For a customised World (such as non-default physics or gravity), use
+   * `createPhysics`/`createWorld`/`createWall`/
    * `createPaper`/`createPythonCSE`/`addControllerToWorld`/`saveToContext`/`init_simulation`
-   * directly instead, exactly as before.
+   * directly instead.
    * @category Scene Setup
    */
   async* init_default_simulation(): AsyncGenerator<void, TypedValue<DataType.VOID>, undefined> {
@@ -550,10 +531,7 @@ export default class RobotSimulationModulePlugin extends BaseModulePlugin {
 
   /**
    * Adds a fixed yellow wall to the already-initialised default world (`init_default_simulation`
-   * must have been called first) - a friendly wrapper over `createWall`/`addControllerToWorld`
-   * that doesn't need `physics`/`world` opaque handles, since `init_default_simulation` already
-   * owns both. Uses `World.addLiveController` rather than `addController` because the world is
-   * already running by the time a student calls this from the setup pane.
+   * must have been called first). The wall participates in collisions with the robot.
    * @param x X position, in metres.
    * @param y Y position, in metres (a floor-plane coordinate, not vertical).
    * @param width Wall width, in metres.
@@ -582,11 +560,9 @@ export default class RobotSimulationModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Adds a visual (non-collidable - see Paper.ts's doc comment) floor overlay to the
-   * already-initialised default world - a friendly wrapper over `createPaper`/
-   * `addControllerToWorld` for the same reason as `add_wall`. Purely decorative: because it has no
-   * physics collider, the color sensor's raycast (see ColorSensor.ts) cannot detect it - use
-   * `add_color_patch` instead for a floor marking the robot needs to actually sense.
+   * Adds a decorative floor image to the default world. Call `init_default_simulation` first.
+   * The robot cannot collide with the image or detect it with its color sensor. Use
+   * `add_color_patch` for detectable floor markings.
    * @param url An image URL to texture the overlay with.
    * @param width Overlay width, in metres.
    * @param height Overlay height, in metres.
@@ -615,12 +591,9 @@ export default class RobotSimulationModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Adds a thin, solid, fixed color patch flush with the floor to the already-initialised default
-   * world - unlike `add_paper` (a purely visual overlay with no physics collider), this one *has* a
-   * collider, so `ev3_colorSensor`'s downward raycast actually detects it (see ColorSensor.ts's doc
-   * comment on why `add_paper` alone can't be sensed). Use this for any floor marking the robot's
-   * control program needs to react to; use `add_paper` instead for purely decorative markings, or
-   * when many overlapping/finely-detailed images matter more than sensing them.
+   * Adds a fixed color patch flush with the floor to the default world. Call
+   * `init_default_simulation` first. The robot's `ev3_colorSensor` can detect the patch.
+   * Use `add_paper` for decorative floor images that do not need to be detected.
    * @param color Any CSS color string.
    * @param x X position, in metres.
    * @param y Y position, in metres (a floor-plane coordinate, not vertical).
