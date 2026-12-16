@@ -10,7 +10,6 @@
   "devDependencies": {
     "@sourceacademy/conductor": "catalog:",
     "@sourceacademy/modules-buildtools": "workspace:^",
-    "js-slang": "catalog:",
     "typescript": "catalog:"
   },
   "type": "module",

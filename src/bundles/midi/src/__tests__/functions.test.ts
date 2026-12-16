@@ -1,4 +1,3 @@
-import { list_to_vector } from 'js-slang/dist/stdlib/list';
 import { describe, expect, test } from 'vitest';
 import * as funcs from '../functions';
 import { Accidental, type Note, type NoteWithOctave } from '../types';
@@ -8,13 +7,13 @@ describe('scales', () => {
   test('major_scale', () => {
     const c0 = funcs.letter_name_to_midi_note('C0');
     const scale = funcs.major_scale(c0);
-    expect(list_to_vector(scale)).toMatchObject([12, 14, 16, 17, 19, 21, 23, 24]);
+    expect(scale).toEqual([12, [14, [16, [17, [19, [21, [23, [24, null]]]]]]]]);
   });
 
   test('minor_scale', () => {
     const a0 = funcs.letter_name_to_midi_note('A0');
     const scale = funcs.minor_scale(a0);
-    expect(list_to_vector(scale)).toMatchObject([21, 23, 24, 26, 28, 29, 31, 33]);
+    expect(scale).toEqual([21, [23, [24, [26, [28, [29, [31, [33, null]]]]]]]]);
   });
 });
 

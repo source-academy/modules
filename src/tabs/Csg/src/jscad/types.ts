@@ -21,10 +21,8 @@ import type {
 export type {
   AlphaColor,
   BoundingBox,
-  Color,
   Coordinates,
   Numbers2,
-  Numbers3,
   Solid,
   Vector
 } from '@sourceacademy/bundle-csg/jscad/types';

@@ -50,8 +50,8 @@ export async function addNew(bundlesDir: string, tabsDir: string, rl: Interface)
 
   await fs.mkdir(tabsDir, { recursive: true });
 
-  const reactVersion = _package.peerDependencies.react;
   const {
+    react: reactVersion,
     '@types/react': reactTypesVersion,
     typescript: typescriptVersion
   } = _package.devDependencies;

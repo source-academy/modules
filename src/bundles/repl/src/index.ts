@@ -20,14 +20,8 @@
  *
  * {@link ReplModulePlugin#default_js_slang}, which pre-Conductor let a program skip writing its
  * own evaluator by running Repl input directly through the real Source interpreter, is not
- * supported here. It worked by importing `createContext`/`runInContext` from `js-slang` and
- * reusing the enclosing program's chapter/variant/externalSymbols. Under Conductor, `js-slang*`
- * imports are only ever resolved for the legacy (pre-Conductor) module pipeline: buildtools marks
- * them `external` (`external: ['js-slang*']` in `modules-buildtools/src/build/modules/commons.ts`)
- * on the assumption that the legacy loader supplies them as runtime globals - true for legacy
- * bundles, but nothing registers that global for a Conductor bundle's Worker (the `csg` bundle hit
- * the same "resolves to `undefined` at runtime" problem with
- * `GeneralRuntimeError`/`assertNumberWithinRange`; see the NOTE in `csg/src/functions.ts`).
+ * supported here. Conductor does not expose the enclosing interpreter's runtime context to
+ * this bundle.
  * `default_js_slang` is kept as an exported symbol, so `set_evaluator(default_js_slang)` still
  * type-checks and runs, but it now throws a clear error explaining that a program-supplied
  * evaluator is required.
@@ -45,6 +39,8 @@ import { DataType, type TypedValue } from '@sourceacademy/conductor/types';
 import { mString, mVoid } from '@sourceacademy/conductor/util';
 import { COLOR_ERROR_MESSAGE, COLOR_REPL_DISPLAY_DEFAULT, COLOR_RUN_CODE_RESULT } from './config';
 import {
+  NO_EVALUATOR_SPACER,
+  NO_EVALUATOR_WARNING,
   REPL_CHANNEL_ID,
   REPL_TAB_NAME,
   type ReplChannelMessage,
@@ -53,8 +49,8 @@ import {
   type ReplOutputMessage,
   type ReplSetProgramTextMessage
 } from './protocol';
-import { processRichDisplayContent } from './rich_display';
-import { stringifyReplValue } from './stringify_value';
+import { processRichDisplayContent, segmentsToLegacyHtml } from './rich_display';
+import { hasNothingToDisplay, stringifyReplValue } from './stringify_value';
 
 type ReplTabLoader = {
   tabs: string[];
@@ -82,6 +78,11 @@ export default class ReplModulePlugin extends BaseModulePlugin {
   private __evaluator: TypedValue<DataType.CLOSURE> | undefined;
   private __tabLoaded = false;
   private __tabRequested = false;
+  // Set by set_evaluator() when the Repl tab hasn't connected yet (loadTab() just kicked off an
+  // async, cross-thread tab bootstrap - see the 'request' handler below) - the focus send that
+  // would otherwise race that bootstrap is deferred until the tab's own 'request' arrives,
+  // guaranteeing it's actually subscribed by then instead of silently dropping the message.
+  private __focusOnConnect = false;
   // Guards against two overlapping __runCode calls (e.g. a fast double-click on Run) driving the
   // same evaluator closure concurrently - most evaluators (a tree-walking/CSE-machine interpreter)
   // assume single-threaded, sequential calls and aren't safe to re-enter.
@@ -115,6 +116,14 @@ export default class ReplModulePlugin extends BaseModulePlugin {
         this.__outputHistory.forEach(entry => this.__replChannel.send(entry));
         if (this.__latestEditorProps) this.__replChannel.send(this.__latestEditorProps);
         if (this.__latestProgramText) this.__replChannel.send(this.__latestProgramText);
+        // A 'request' only ever arrives once the tab's own channel subscription is already live
+        // (it's sent right after subscribing - see the Repl tab's constructor), so replying with
+        // 'focus' here can never race the bootstrap the way sending it directly from
+        // set_evaluator() could.
+        if (this.__focusOnConnect) {
+          this.__focusOnConnect = false;
+          this.__replChannel.send({ type: 'focus' });
+        }
         return;
       }
 
@@ -144,6 +153,18 @@ export default class ReplModulePlugin extends BaseModulePlugin {
     // this, a program whose only interaction with the module is set_evaluator() never opens the
     // tab at all, since nothing else would ever call __loadReplTab() first.
     this.__loadReplTab();
+    // Explicit, not just a side effect of the tab's own constructor already calling showTab once:
+    // a program that calls set_evaluator() again later (or whose module import order put another
+    // tab-opening call after this one) still ends up back on the Repl tab, since that's what
+    // set_evaluator succeeding means for the student - "go use the Repl now". If the tab has
+    // already connected (__tabRequested), send it directly; otherwise loadTab() just kicked off an
+    // async bootstrap the tab hasn't caught up with yet, so defer to the 'request' handler above,
+    // which can send it without racing that bootstrap.
+    if (this.__tabRequested) {
+      this.__replChannel.send({ type: 'focus' });
+    } else {
+      this.__focusOnConnect = true;
+    }
     return mVoid();
   }
 
@@ -204,8 +225,8 @@ export default class ReplModulePlugin extends BaseModulePlugin {
    */
   @moduleMethod([DataType.ANY], DataType.ANY)
   async* rich_repl_display(content: TypedValue<DataType>): AsyncGenerator<void, TypedValue<DataType>, undefined> {
-    const result = await processRichDisplayContent(this.evaluator, content, this.rich_repl_display.name);
-    this.__displayOutput({ content: `<span style="${result}`, color: '', outputMethod: 'richtext' });
+    const span = await processRichDisplayContent(this.evaluator, content, this.rich_repl_display.name);
+    this.__displayOutput({ segments: [span], color: '', outputMethod: 'richtext' });
     return content;
   }
 
@@ -287,6 +308,10 @@ export default class ReplModulePlugin extends BaseModulePlugin {
   }
 
   private __displayOutput(entry: ReplOutputEntry): void {
+    if (entry.outputMethod === 'richtext') {
+      // For a Repl tab from before structured segments, which renders `content` as HTML.
+      entry = { ...entry, content: segmentsToLegacyHtml(entry.segments) };
+    }
     const message: ReplOutputMessage = { type: 'output', entry };
     // Always accumulated (unlike editor_props/set_program_text below) so a tab that reconnects
     // later - e.g. closed and reopened - can replay the full output history, not just the latest.
@@ -320,9 +345,9 @@ export default class ReplModulePlugin extends BaseModulePlugin {
    */
   private async __runCode(code: string): Promise<void> {
     if (!this.__evaluator) {
-      this.__displayOutput({ content: '<br>', color: 'white', outputMethod: 'richtext' });
+      this.__displayOutput({ segments: NO_EVALUATOR_SPACER.map(segment => ({ ...segment })), color: 'white', outputMethod: 'richtext' });
       this.__displayOutput({
-        content: 'If you see this, please check whether you have called <span style=\'font-weight:bold;font-style:italic;\'>set_evaluator</span> function with the correct parameter before using the Programmable Repl Tab.',
+        segments: NO_EVALUATOR_WARNING.map(segment => ({ ...segment })),
         color: 'yellow',
         outputMethod: 'richtext'
       });
@@ -343,10 +368,15 @@ export default class ReplModulePlugin extends BaseModulePlugin {
       }
       const result = step.value;
 
-      const content = result.type === DataType.CONST_STRING
-        ? result.value
-        : await stringifyReplValue(this.evaluator, result);
-      this.__displayOutput({ content, color: COLOR_RUN_CODE_RESULT, outputMethod: 'plaintext' });
+      // An evaluator without a result (a Python function that returns None crosses the boundary
+      // as EMPTY_LIST, see #877) has nothing to echo; showing it as text would print a stray
+      // "null" after everything the evaluator displayed itself.
+      if (!hasNothingToDisplay(result)) {
+        const content = result.type === DataType.CONST_STRING
+          ? result.value
+          : await stringifyReplValue(this.evaluator, result);
+        this.__displayOutput({ content, color: COLOR_RUN_CODE_RESULT, outputMethod: 'plaintext' });
+      }
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : String(error);
       this.__displayOutput({ content: message, color: COLOR_ERROR_MESSAGE, outputMethod: 'plaintext' });

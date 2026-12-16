@@ -20,9 +20,6 @@ children:
 - name: build
   comment: Output directory for bundles and tabs
 
-- name: devserver
-  comment: Source files for devserver
-
 - name: docs
   comment: Source files for modules documentation
 
@@ -32,7 +29,7 @@ children:
 - name: src
   children:
   - name: archive
-    comment: Archived bundles and tabs
+    comment: Archived bundles, tabs, and legacy development server
   - name: bundles
     comment: Directories containing bundles
   - name: tabs
@@ -103,7 +100,7 @@ The project was suggested by Professor Martin Henz who first proposed to include
 > view(stack(lung, sail));
 > ```
 >
-> For Source 2021, the path will be resolved to: <https://github.com/source-academy/modules/tree/master/> This means that `from 'lib/runes'` refers to <https://github.com/source-academy/modules/tree/master/lib/runes.js> (the default file extension will be `.js`)
+> For Source 2021, the path will be resolved to: <https://github.com/source-academy/modules/tree/main/> This means that `from 'lib/runes'` refers to <https://github.com/source-academy/modules/tree/main/lib/runes.js> (the default file extension will be `.js`)
 >
 > The Source Academy frontend will fetch the module from the backend, which of course will cache it. Our modules can still be written in JavaScript and loaded in the frontend in whatever way works (e.g. `eval`).
 >

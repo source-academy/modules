@@ -1,7 +1,6 @@
 import { Channel } from '@sourceacademy/conductor/conduit';
 import { DataType } from '@sourceacademy/conductor/types';
 import { RENDER_THUMBNAIL_SYMBOL } from '@sourceacademy/modules-lib/conductor/thumbnail';
-import { stringify } from 'js-slang/dist/utils/stringify';
 import { afterEach, describe, expect, it, test, vi } from 'vitest';
 import RuneModulePlugin from '..';
 import * as funcs from '../functions';
@@ -228,8 +227,8 @@ describe('Hollusion Rune tests', () => {
   });
 });
 
-test('rune toString representation is nice', () => {
-  expect(stringify(funcs.rcross)).toEqual('<Rune>');
+test('rune exposes its REPL representation', () => {
+  expect(funcs.rcross.toReplString()).toEqual('<Rune>');
 });
 
 describe(funcs.color, () => {
@@ -339,6 +338,8 @@ describe('Colouring functions', () => {
       expect(newRune).not.toBe(funcs.blank);
       expect(funcs.blank.colors).toBeNull();
       expect(newRune.colors).not.toBeNull();
+      expect(newRune.colors).toHaveLength(4);
+      expect(newRune.colors![3]).toBe(1);
     });
   });
 });

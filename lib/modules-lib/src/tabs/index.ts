@@ -17,6 +17,6 @@ export { default as ModalDiv, type ModalProps } from './ModalDiv';
 export { default as MultiItemDisplay, type MultiItemDisplayProps } from './MultiItemDisplay';
 export { default as NumberSelector, type NumberSelectorProps } from './NumberSelector';
 export { default as PlayButton, type PlayButtonProps } from './PlayButton';
-export { useAnimation, type AnimationOptions, type AnimationHookResult } from './useAnimation';
+export { useAnimation, type AnimationOptions, type AnimationHookContext, type AnimationHookResult } from './useAnimation';
 export * from './utils';
 export { default as WebGLCanvas, type WebGLCanvasProps } from './WebGLCanvas';

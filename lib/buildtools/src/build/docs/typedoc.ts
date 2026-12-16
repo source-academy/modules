@@ -4,7 +4,7 @@ import typedocPlugin from '@sourceacademy/modules-typedoc-plugin';
 import chalk from 'chalk';
 import * as td from 'typedoc';
 
-// TODO: Remove the notExported option once we decide how to handle types being exported from bundles
+// TODO(#1028): Remove the notExported option once we decide how to handle types being exported from bundles
 // #region commonOpts
 const typedocPackageOptions: td.Configuration.TypeDocOptions = {
   categorizeByGroup: false,

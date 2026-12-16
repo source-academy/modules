@@ -8,7 +8,7 @@ import { CurvePlot } from './plotly';
 import type { PlotlyRenderMessage } from './protocol';
 
 export function new_plot_json(data: any): void {
-  // TODO: draw with data
+  // TODO(#1029): draw with data
   return data;
 }
 

@@ -3,8 +3,7 @@ title: Development with Frontend
 ---
 # Development with Source Academy `frontend`
 
-The following set of instructions explains how to use a local copy of the Source Academy [frontend](https://github.com/source-academy/frontend) with a local copy of the modules code repository. If you only need to check how your tabs are being displayed
-during development, you can use the lighterweight development server instead.
+The following set of instructions explains how to use a local copy of the Source Academy [frontend](https://github.com/source-academy/frontend) with a local copy of the modules code repository.
 
 Following the steps below will configure the environment of the Source Academy frontend to use your locally served modules instead of the publicly available ones. Doing this will allow you to develop and modify modules without affecting the currently publicly available ones.
 

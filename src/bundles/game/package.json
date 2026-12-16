@@ -1,13 +1,14 @@
 {
   "name": "@sourceacademy/bundle-game",
-  "version": "1.0.1",
+  "version": "1.0.0",
   "private": true,
   "dependencies": {
-    "js-slang": "catalog:",
-    "phaser": "^3.54.0"
+    "@sourceacademy/modules-lib": "workspace:^"
   },
   "devDependencies": {
+    "@sourceacademy/conductor": "catalog:",
     "@sourceacademy/modules-buildtools": "workspace:^",
+    "@sourceacademy/modules-testplugin": "workspace:^",
     "typescript": "catalog:"
   },
   "type": "module",
@@ -16,10 +17,10 @@
     "./*": "./dist/*.js"
   },
   "scripts": {
-    "tsc": "buildtools tsc .",
     "build": "buildtools build bundle .",
-    "lint": "buildtools lint .",
     "test": "buildtools test --project .",
+    "tsc": "buildtools tsc .",
+    "lint": "buildtools lint .",
     "postinstall": "yarn compile",
     "serve": "yarn buildtools serve",
     "compile": "buildtools compile"

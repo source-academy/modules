@@ -19,17 +19,10 @@ export default defineConfig({
   legacy: {
     inconsistentCjsInterop: true
   },
-  resolve: {
-    alias: [{
-      find: /^js-slang\/context/,
-      replacement: pathlib.join(import.meta.dirname, 'src/__mocks__/context.ts')
-    }]
-  },
   test: {
     setupFiles: [pathlib.join(import.meta.dirname, 'vitest.setup.ts')],
     projects: [
       './.github/actions',
-      './devserver',
       './lib/*',
       './src/bundles/*',
       './src/tabs/*'
@@ -45,7 +38,6 @@ export default defineConfig({
       include: [
         './src/{bundles,tabs}/**/*.{ts,tsx}',
         './lib/*/src/**/*.{ts,tsx}',
-        './devserver/src/**/*.{ts,tsx}',
         './.github/actions/src/**/*.ts'
       ],
       exclude: [

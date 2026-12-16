@@ -3,6 +3,7 @@ import pathlib from 'path';
 import * as core from '@actions/core';
 import { mapAsync, mapValues } from 'es-toolkit';
 import packageJson from '../../../../package.json' with { type: 'json' };
+import { getBaseBranch } from '../baseBranch.js';
 import {
   checkDirForChanges,
   runYarnWorkspacesList,
@@ -204,13 +205,11 @@ function setOutputs(
   bundles: PackageRecord[],
   tabs: PackageRecord[],
   libs: PackageRecord[],
-  devserver: PackageRecord,
   docserver: PackageRecord
 ) {
   core.setOutput('bundles', bundles.filter(x => x.changes));
   core.setOutput('tabs', tabs.filter(x => x.changes));
   core.setOutput('libs', libs.filter(x => x.changes));
-  core.setOutput('devserver', devserver);
   core.setOutput('docserver', docserver);
 }
 
@@ -222,7 +221,7 @@ export async function main() {
 
   const summaryItems = Object.values(packages).map((packageInfo): SummaryTableRow => {
     const relpath = pathlib.relative(gitRoot, packageInfo.directory);
-    const url = new URL(relpath, `${repoUrl}/tree/master/`);
+    const url = new URL(relpath, `${repoUrl}/tree/${getBaseBranch()}/`);
 
     return [
       `<code>${packageInfo.name}</code>`,
@@ -264,7 +263,6 @@ export async function main() {
     Object.values(bundles),
     Object.values(tabs),
     Object.values(libs),
-    packages['@sourceacademy/modules-devserver'],
     packages['@sourceacademy/modules-docserver']
   );
 

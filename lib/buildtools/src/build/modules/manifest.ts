@@ -14,7 +14,7 @@ export function collateManifest(bundles: Record<string, ResolvedBundle>) {
 export async function buildManifest(bundles: Record<string, ResolvedBundle>, outDir: string): Promise<SuccessResult> {
   const finalManifest = collateManifest(bundles);
 
-  // TODO: Just use fs-extra which has .ensureDir (graceful-fs under the hood)
+  // TODO(#1028): Just use fs-extra which has .ensureDir (graceful-fs under the hood)
   try {
     await fs.mkdir(outDir, { recursive: true });
   } catch (err) {

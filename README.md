@@ -1,5 +1,7 @@
 # Source Academy Modules Repository
 
+Needs Node 24 (the version in `.node-version`; see the [Node.js version](https://docs.sourceacademy.org/developer/node-version) page).
+
 ![License](https://img.shields.io/badge/License-Apache%202.0-brightgreen) [![pages-build-deployment](https://github.com/source-academy/modules/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/source-academy/modules/actions/workflows/pages/pages-build-deployment)
 
 This repository contains the default modules of the Source Academy and their documentation, alongside all the libraries and tooling required for development.
@@ -15,7 +17,7 @@ If you are a developer looking to do things like create a new bundle or work wit
 | Site                          | Link                                                     |
 |-------------------------------|----------------------------------------------------------|
 | Source Academy                | <https://sourceacademy.org>                              |
-| Default Modules Deployment    | <https://source-academy.github.io/modules>               |
+| Default Modules Deployment    | <https://source-academy.github.io/modules/modules.json>  |
 | Default Modules Documentation | <https://source-academy.github.io/modules/documentation> |
 | Developer Documentation       | <https://source-academy.github.io/modules/devdocs>       |
 | `js-slang`                    | <https://github.com/source-academy/js-slang>             |
@@ -29,11 +31,10 @@ If you are a developer looking to do things like create a new bundle or work wit
 │   ├── actions        // Custom Github Actions
 │   └── workflow       // CI/CD Workflow files
 ├── build              // Output for compiled assets
-├── devserver          // Development Server
 ├── docs               // Documentation Server
 ├── lib                // Common libraries used throughout the repo
 ├── src
-│   ├── archive        // Archived bundles and tabs
+│   ├── archive        // Archived bundles, tabs, and legacy development server
 │   ├── bundles        // Source Bundles
 │   ├── tabs           // Source Tabs
 │   └── java           // java-slang

@@ -1,7 +1,3 @@
-import type { IconName } from '@blueprintjs/core';
-import type { Context } from 'js-slang';
-import type React from 'react';
-
 const glAnimationSymbol = Symbol.for('glAnimation');
 
 /**
@@ -27,7 +23,7 @@ export abstract class glAnimation {
    * Instead, we hide a special symbol which should be the same no matter which instance of `glAnimation` to
    * perform the `isAnimation` check.
    */
-  public get _anim_symbol(): typeof glAnimationSymbol {
+  public get _anim_symbol(): symbol {
     return glAnimationSymbol;
   }
 
@@ -56,43 +52,12 @@ export type DeepPartial<T> = T extends object ? {
 } : T;
 
 /**
- * DebuggerContext type used by frontend to assist typing information
+ * Interface that custom opaque objects can implement to override the default
+ * `toString` behaviour
  */
-export interface DebuggerContext {
-  result: any;
-  lastDebuggerResult: any;
-  code: string;
-  context: Context;
-  workspaceLocation?: any;
-}
-
-export type ModuleContexts = Context['moduleContexts'];
-
-export type { ReplResult } from 'js-slang/dist/types';
-
-// We don't use the context property to avoid confusion with the context
-// property on React class components
-export type ModuleTab = (props: { debuggerCtx: DebuggerContext }) => React.ReactNode;
-
-export interface ModuleSideContent {
+export interface ReplResult {
   /**
-   * BlueprintJS IconName element's name, used to render the icon which will be
-   * displayed in the side contents panel.
-   * @see https://blueprintjs.com/docs/#icons
+   * @internal
    */
-  iconName: IconName;
-  /**
-   * The Tab's icon tooltip in the side contents on Source Academy frontend.
-   */
-  label: string;
-  /**
-   * This function will be called to determine if the component will be
-   * rendered
-   */
-  toSpawn?: (context: DebuggerContext) => boolean;
-  /**
-   * This function will be called to render the module tab in the side contents
-   * on Source Academy frontend.
-   */
-  body: (context: DebuggerContext) => React.ReactNode;
+  toReplString: () => string;
 };

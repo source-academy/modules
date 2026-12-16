@@ -1,5 +1,6 @@
 import { getExecOutput } from '@actions/exec';
 import { memoize } from 'es-toolkit';
+import { getBaseBranch } from './baseBranch.js';
 
 type PackageType = 'bundle' | 'tab' | 'lib' | null;
 
@@ -67,13 +68,13 @@ export function isPackageRecord(obj: unknown): obj is PackageRecord {
 
 /**
  * Returns `true` if there are changes present in the given directory relative to
- * the master branch\
+ * the base branch of the pull request
  * Used to determine, particularly for libraries, if running tests and tsc are necessary
  */
 export const checkDirForChanges = memoize(async (directory: string) => {
   const { exitCode } = await getExecOutput(
     'git',
-    ['--no-pager', 'diff', '--quiet', 'origin/master', '--', directory],
+    ['--no-pager', 'diff', '--quiet', `origin/${getBaseBranch()}`, '--', directory],
     {
       failOnStdErr: false,
       ignoreReturnCode: true

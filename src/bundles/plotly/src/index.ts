@@ -123,7 +123,7 @@ export default class PlotlyModulePlugin extends BaseModulePlugin {
     return { type: DataType.VOID, value: undefined };
   }
 
-  // TODO: Restore this as active JSDoc when new_plot_json has map support.
+  // TODO(#1029): Restore this as active JSDoc when new_plot_json has map support.
   // /**
   //  * Adds a new plotly plot to the context which will be rendered in the Plotly Tabs
   //  * @example

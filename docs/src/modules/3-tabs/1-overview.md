@@ -60,98 +60,94 @@ The name of the tab is what you should refer to the tab as in its parent bundle'
 
 ## Tab Entry Point
 
-The entry point for a tab is either `index.tsx` or `src/index.tsx`. No other entrypoints will be considered valid.
+The entry point is either `index.tsx` or `src/index.tsx`. A Conductor tab exports a plugin class that registers its React content with the frontend's tab service:
 
-The Frontend expects each tab's entry point to provide a default export of an object conforming to the following interface:
-
-```ts twoslash
-import type { ModuleSideContent as _Content, DebuggerContext } from '@sourceacademy/modules-lib/types';
-type IconName = _Content['iconName'];
-// ---cut---
-interface ModuleSideContent {
-  toSpawn: ((context: DebuggerContext) => boolean) | undefined;
-  body: (context: DebuggerContext) => React.ReactElement;
-  label: string;
-  // @blueprintjs/core icon names
-  iconName: IconName;
-}
-```
-
-To ensure that your tab conforms to this interface, use the `defineTab` helper:
-
-```ts twoslash
-// @noErrors: 2345
-import { defineTab } from '@sourceacademy/modules-lib/tabs/utils';
-
-export default defineTab({
-  // ...details
-});
-```
-
-Here is an example of a tab object:
-
-```tsx twoslash [Curve/src/index.tsx]
+```tsx twoslash [Example/src/index.tsx]
 // @jsx: react-jsx
-import type { CurveModuleState as _CurveModuleState } from '@sourceacademy/bundle-curve/types';
-declare function CurveRenderer(props: { elements: _CurveModuleState['drawnCurves'] }): React.ReactElement;
-// ---cut---
-import type { CurveModuleState } from '@sourceacademy/bundle-curve/types';
-import { defineTab, getModuleState } from '@sourceacademy/modules-lib/tabs/utils';
+import type { ITabService } from '@sourceacademy/common-tabs';
+import { checkIsPluginClass, type IChannel, type IConduit, type IPlugin } from '@sourceacademy/conductor/conduit';
 
-export default defineTab({
-  toSpawn(context) {
-    const state = getModuleState<CurveModuleState>(context, 'curve');
-    return !!state && state.drawnCurves.length > 0;
-  },
-  body(context) {
-    const { drawnCurves } = getModuleState<CurveModuleState>(context, 'curve')!;
-    return <CurveRenderer elements={drawnCurves} />;
-  },
-  label: 'Curve Tab',
-  iconName: 'graph'
-});
+function ExampleTab() {
+  return <p>Hello from the module!</p>;
+}
+
+export default class ExampleTabPlugin implements IPlugin {
+  readonly id = 'example-web';
+  static readonly channelAttach = [];
+
+  constructor(_conduit: IConduit, _channels: IChannel<any>[], tabService: ITabService) {
+    tabService.registerTab({
+      id: 'example-tab',
+      label: 'Example',
+      iconName: 'build',
+      body: <ExampleTab />
+    });
+  }
+}
+checkIsPluginClass(ExampleTabPlugin);
 ```
 
-Here are explanations for each member of the tab interface:
+The host supplies the tab service when it constructs the plugin. Keep the plugin's identifier consistent with the web-plugin configuration used by the parent bundle.
 
-### `toSpawn`
+The legacy `@sourceacademy/tab-type` lint rule checks simple object definitions. For a Conductor plugin entry point, disable that rule locally as the existing Curve and Rune plugins do.
 
-If not provided or `undefined`, when its corresponding bundle is loaded, the tab will always be spawned.
+## Tab Definition
 
-Otherwise, the tab will be spawned depending on the return value of the function, true to spawn the tab, false otherwise. This is where you can use module contexts to determine if the tab should be spawned.
+The `Tab` type from `@sourceacademy/common-tabs` describes content registered with the service:
 
-```ts
-// Will spawn the Curve tab if there are any drawn curves
-const toSpawn = (context: DebuggerContext) => {
-  const state = getModuleState<CurveModuleState>(context, 'curve');
-  return !!state && state.drawCurves.length > 0;
-};
+```tsx twoslash
+// @jsx: react-jsx
+import type { Tab } from '@sourceacademy/common-tabs';
+
+export const tab = {
+  id: 'example-tab',
+  label: 'Example',
+  iconName: 'build',
+  body: <p>Module output</p>,
+  disabled: false
+} satisfies Tab;
 ```
 
 ### `body`
 
-If `toSpawn` returns true, this function will be called to generate the content to be displayed. You can use JSX syntax for this.
-
-```tsx
-const body = (context: DebuggerContext) => <div>This is the repeat tab</div>;
-```
-
-Similarly, the debugger context is available here, which allows you to access module contexts or the result of the program that was just evaluated.
+The body is a React element, or `null`. Render a component that receives its data as props or subscribes to plugin-owned state. It does not receive an interpreter debugger context.
 
 ### `label`
 
-A string containing the text for the tooltip to display when the user hovers over the tab's icon.
+A string containing the tab's display label.
 
 ### `iconName`
 
-The name of the BlueprintJS icon to use for the tab icon. You can refer to the list of icon names [here](https://blueprintjs.com/docs/#icons).
+The name of the Blueprint icon to display. Refer to the [Blueprint icons](https://blueprintjs.com/docs/#icons) for available names.
 
-Note that `IconName`s are defined in `@blueprintjs/core`, but it is not necessary to import that type.
+### Visibility
+
+Register a tab once with `registerTab`, show it with `showTab(tabId)`, and hide it with `hideTab(tabId)`. For a tab that depends on module output, show it when the plugin receives the relevant channel message.
+
+## Receiving Data from the Bundle
+
+Bundles and tabs communicate through Conductor channels. A tab plugin declares its channels in `channelAttach` and subscribes to the channels supplied to its constructor. Store incoming messages in the plugin and notify the React component when that state changes.
+
+This replaces the old pattern of reading a bundle's interpreter module context through `getModuleState`. See [editing tabs](./3-editing#receiving-data-from-the-bundle) for a React subscription example and [Conductor interoperability](../5-advanced/conductor-interop/conductor-interop) for the shared value contracts.
+
+## Simple Tab Definitions
+
+The `defineTab` compatibility helper remains available for simple definitions such as the Repeat example. Its callbacks take no arguments:
+
+```tsx twoslash
+// @jsx: react-jsx
+import { defineTab } from '@sourceacademy/modules-lib/tabs/utils';
+
+export default defineTab({
+  toSpawn: () => true,
+  body: () => <p>A simple tab</p>,
+  label: 'Example',
+  iconName: 'build'
+});
+```
+
+This helper checks an object's shape; it does not register a Conductor plugin or supply evaluator state. Use the plugin entry point above for channel-driven tabs.
 
 ## Tab Evaluation
 
-A tab is only evaluated once per Source evaluation. Only one instance of a given tab can be spawned at the same time. Your tab and bundle should be designed with this in mind.
-
-For example, the `curve` bundle stores in its state an array of drawn curves, which allows the single tab to handle multiple draw calls across a program's evaluation, accumulating them all into one tab instance instead of spawning a new one per call.
-
-Other bundles like `repl` have a single instance. The bundle never spawns a second instance of its programmable REPL, so the single REPL tab that spawns handles everything.
+A single tab can display multiple outputs. For example, the Curve tab accumulates messages and renders all received curves in one tab. Keep that state in the plugin or a React store, and release channel subscriptions in the plugin's `destroy` method.

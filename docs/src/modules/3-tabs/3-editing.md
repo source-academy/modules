@@ -7,7 +7,7 @@ This page contains instructions for modifying an existing tab. If you are creati
 To install **only** the dependencies required by the tab you are modifying, use the command below:
 
 ```sh
-yarn workspaces focus @sourceacademy/Tab-[desired tab]
+yarn workspaces focus @sourceacademy/tab-[desired tab]
 ```
 
 > [!TIP]
@@ -15,7 +15,7 @@ yarn workspaces focus @sourceacademy/Tab-[desired tab]
 > It is possible to focus multiple workspaces at once:
 >
 > ```sh
-> yarn workspaces focus @sourceacademy/Tab-[desired tab] @sourceacademy/modules
+> yarn workspaces focus @sourceacademy/tab-[desired tab] @sourceacademy/modules
 > ```
 
 ## Adding Dependencies
@@ -121,184 +121,46 @@ is in use.
 
 ## Export Interface
 
-As mentioned in the [overview](./1-overview), all tabs should export a single default export from their entry point using the `defineTab` helper from `@sourceacademy/modules-lib/tabs/utils`:
+Use the Conductor plugin entry point shown in the [overview](./1-overview#tab-entry-point). The plugin registers a `Tab` with the injected `ITabService`; its `body` is a React element.
+
+Keep React components separate from the plugin class so they can be rendered in tests:
+
+```tsx twoslash [Component.tsx]
+// @jsx: react-jsx
+export function Component({ message }: { message: string }) {
+  return <p>{message}</p>;
+}
+```
+
+The plugin can pass `<Component message='Hello' />` as the registered tab body. Do not read an interpreter's debugger context from the component.
+
+## Receiving Data from the Bundle
+
+Subscribe to Conductor channel messages in the tab plugin. When a message arrives, update plugin-owned state and notify subscribers. A React component can use `useSyncExternalStore` to render the latest snapshot:
 
 ```tsx twoslash
 // @jsx: react-jsx
-// ---cut---
-// tabName/src/index.tsx OR tabName/index.tsx
-import { defineTab } from '@sourceacademy/modules-lib/tabs/utils';
+import { useSyncExternalStore } from 'react';
 
-function Component() {
-  return <p>This is a react component!</p>;
-}
-
-export default defineTab({
-  toSpawn: () => true,
-  body: () => <Component />,
-  label: 'some-tab',
-  iconName: 'saved'
-});
-```
-
-This provides type checking to ensure that the tab correctly conforms to the interface required by the frontend. There is a linting rule that has been configured to show an error
-if you do not use the `defineTab` helper or if your tab is missing the default export.
-
-> [!TIP]
-> For the Devserver to be able to accurately detect the changes you make to your tab while in hot-reload mode, you should define your component
-> outside of the `body` property as in the example **above** and **not** within the property as in the example below:
->
-> ```tsx
-> // incorrect example
-> export default defineTab({
->   toSpawn: () => true,
->   body: () => {
->     return <p>This is a react component!</p>;
->   },
->   label: 'some-tab',
->   iconName: 'some icon'
-> });
-> ```
-
-Only the default export is used by the Frontend for displaying your tab. It is not necessary to also export your components, but it can be done for testing:
-::: code-group
-
-```tsx [index.tsx]
-import { defineTab } from '@sourceacademy/modules-lib/tabs/utils';
-
-export function Component() {
-  return <p>This is a react component!</p>;
-}
-
-export default defineTab({
-  toSpawn: () => true,
-  body: () => <Component />,
-  label: 'some-tab',
-  iconName: 'some icon'
-});
-```
-
-```tsx [__tests__/index.tsx]
-import { expect, test } from 'vitest';
-import { Component } from '..';
-
-test('Matches snapshot', () => {
-  expect(<Component />).toMatchSnapshot();
-});
-```
-
-:::
-
-> [!TIP] Using getModuleState
->
-> Often, to access your module state using plain Javascript, you would probably have to use a long chain of
-> property accesses or object destructuring:
->
-> ```ts
-> const { context: { moduleContexts: { curve: { state: { drawnCurves } } } } } = context;
-> // or
-> const drawnCurves = context.context.moduleContexts.curve.state.drawnCurves;
-> ```
->
-> The risk here is that each one of these property accesses could return `null` or `undefined`, resulting
-> in a `TypeError` at runtime (This might be because the bundle hasn't been loaded/initialized yet or a tab has been
-> incorrectly loaded). What you would need to do is "null-coalesce" - propagate the `null` or `undefined`
-> all the way to the end:
->
-> ```ts
-> const toSpawn = (context: DebuggerContext): boolean => {
->   // Can't use destructuring with null coalescing
->   const drawnCurves = context.context.moduleContexts?.curve?.state?.drawnCurves;
->   return drawnCurves && drawnCurves.length > 0;
-> };
-> ```
->
-> To remedy all of this, you can simply call `getModuleState` instead, which
-> abstracts the all of the accessing and destructuring for you:
->
-> ```ts twoslash
-> import type { DebuggerContext } from '@sourceacademy/modules-lib/types';
-> import type { CurveModuleState } from '@sourceacademy/bundle-curve/types';
-> // ---cut---
-> import { getModuleState } from '@sourceacademy/modules-lib/tabs/utils';
->
-> const toSpawn = (context: DebuggerContext): boolean => {
->   // Can't use destructuring with null coalescing
->   const state = getModuleState<CurveModuleState>(context, 'curve');
->   return !!state && state.drawnCurves.length > 0;
-> };
-> ```
->
-> Then in your `body` function, you can use a non-null assertion.
->
-> ```tsx twoslash
-> // @jsx: react-jsx
-> import type { DebuggerContext } from '@sourceacademy/modules-lib/types';
-> import type { CurveModuleState as _CurveModuleState } from '@sourceacademy/bundle-curve/types';
-> declare function CurveRenderer(props: { elements: _CurveModuleState['drawnCurves'] }): React.ReactElement;
-> // ---cut---
-> import type { CurveModuleState } from '@sourceacademy/bundle-curve/types';
-> import { getModuleState } from '@sourceacademy/modules-lib/tabs/utils';
->
-> const body = (context: DebuggerContext): React.ReactElement => {
->   const { drawnCurves } = getModuleState<CurveModuleState>(context, 'curve')!;
->   return <CurveRenderer elements={drawnCurves} />;
-> };
-> ```
->
-> As long as your `toSpawn` code is correct, accessing your module context should not throw a `TypeError`
-> because of attempting to access a property on `undefined` or other similar errors.
->
-> You will need to explicitly pass in the type of your state object, since `getModuleState` won't be able
-> to infer it by itself.
-
-## The `ModuleTab` Type
-
-The `ModuleTab` type exported from the common library can be used to type your components:
-
-```tsx twoslash {4}
-// @jsx: react-jsx
-import type { ModuleTab } from '@sourceacademy/modules-lib/types';
-import { defineTab } from '@sourceacademy/modules-lib/tabs/utils';
-
-const Repeat: ModuleTab = ({ debuggerCtx: context }) => {
-  return <div>This is spawned from the repeat package</div>;
+type MessageStore = {
+  subscribe: (listener: () => void) => () => void;
+  getSnapshot: () => readonly string[];
 };
 
-export default defineTab({
-  toSpawn: () => true,
-  body: context => <Repeat debuggerCtx={context} />,
-  label: 'Repeat Test Tab',
-  iconName: 'build'
-});
+export function MessagesTab({ store }: { store: MessageStore }) {
+  const messages = useSyncExternalStore(store.subscribe, store.getSnapshot);
+  return <ul>{messages.map((message, index) => <li key={index}>{message}</li>)}</ul>;
+}
 ```
 
-This isn't necessary, but it will provide you type information without you having to import each type separately from the library.
+Return the same snapshot object until the underlying messages change. When updating the store, replace the snapshot and notify its listeners. Keep the `subscribe` and `getSnapshot` functions stable across renders.
 
-## Working with Module Contexts from within Tabs
+The Curve and Rune tab plugins use this pattern. Their bundle and tab exchange messages through their shared protocol files. The removed `getModuleState`, `DebuggerContext`, and `ModuleTab` APIs are not part of this contract.
 
-Refer to [this](../5-advanced/context) about using module contexts.
+## Showing and Hiding the Tab
 
-## Quick FAQs
+Call `tabService.showTab(tabId)` when a channel message provides content for the tab. Call `hideTab` when the UI should no longer display it, and `unregisterTab` if the plugin removes the tab entirely. A tab's visibility should follow its plugin's state and channel messages rather than the return value of a context-dependent `toSpawn` callback.
 
-### When to spawn the tab?
+## Cleanup
 
-As mentioned, when a `js-slang` program that imports Source modules gets evaluated, the frontend will go through the list of tabs for
-the bundles currently loaded and determine if it should spawn those bundles' tabs. This is done
-by calling the tab's `toSpawn` function (if it exists). If the function is missing, then the tab is always spawned.
-
-In most cases, you should use the `toSpawn` function. This way, if the parent bundle is imported but no tab functions are called, the frontend won't have
-to waste time loading the tab's UI. More importantly, it gives the developer more fine grained control of when the tab should be spawned.
-
-However, there are some cases where it makes sense to have the tab always spawn. For example, the `pix_n_flix` tab doesn't rely on any functionality from the bundle.
-So long as the `pix_n_flix` bundle is imported, the tab will be spawned.
-
-Each tab is only ever loaded and evaluated once per program evaluation (i.e both `body` and `toSpawn` are only ever called once each).
-
-### Can I update other UI elements in the frontend?
-
-Right now, the UI is only updated once per evaluation (a limitation on the side of the frontend). This means that if code from your tab calls functions
-like `display`, the output of those functions won't be displayed in the main REPL. The only elements that can be changed are elements within the tab.
-
-As a workaround, bundles like the `repl` bundle provide their own REPL output. That way, when the `repl` bundle evaluates code, the output of that code
-is still visible to the user.
+Unsubscribe channel handlers and release any timers or other resources when the plugin is destroyed. React effects that subscribe to a store should return their unsubscribe function. See [Conductor interoperability](../5-advanced/conductor-interop/conductor-interop) for more about bundle and tab communication.

@@ -88,7 +88,6 @@ export const sharedTabsConfig = mergeConfig(
         '@sourceacademy/conductor/types',
         '@sourceacademy/conductor/util',
         'gl-matrix',
-        'js-slang',
         'es-toolkit',
         'vitest-browser-react'
       ]

@@ -1,5 +1,5 @@
 // @ts-check
-// TODO Split configuration when it becomes possible in ESLint V10
+// TODO(#1028): Split configuration when it becomes possible in ESLint V10
 
 import js from '@eslint/js';
 import markdown from '@eslint/markdown';
@@ -32,6 +32,7 @@ export default defineConfig(
       '.yarn',
       'build/**',
       'docs/.vitepress/cache',
+      'docs/.vitepress/.temp',
       '**/node_modules',
       'lib/buildtools/bin',
       'lib/buildtools/src/build/__test_mocks__',
@@ -191,6 +192,15 @@ export default defineConfig(
     }
   },
   {
+    name: 'TODOs link an issue',
+    files: ['**/*.{js,cjs,mjs,ts,tsx,mts,cts}'],
+    ignores: ['**/*.md/**'],
+    plugins: { sa: saLintPlugin },
+    rules: {
+      'sa/todo-needs-issue': 'error'
+    }
+  },
+  {
     name: 'Code blocks within Markdown files',
     files: ['**/*.md/**/*.{js,ts,tsx}'],
     languageOptions: {
@@ -344,7 +354,7 @@ export default defineConfig(
         // disable in the CI since we don't install packages so all node packages
         // become unresolvable
         process.env.CI ? 'off' : 'error',
-        { ignore: ['js-slang/context', '^virtual:.+$'] }
+        { ignore: ['^virtual:.+$'] }
       ],
 
       'jsdoc/no-types': 'warn',
@@ -426,11 +436,6 @@ export default defineConfig(
 
       'import/extensions': 'off',
 
-      'no-restricted-imports': ['error', {
-        name: 'assert',
-        message: 'Please use the assert from js-slang instead'
-      }],
-
       '@typescript-eslint/no-empty-object-type': ['error', {
         allowInterfaces: 'with-single-extends',
         allowWithName: '(?:Props)|(?:State)$'
@@ -439,18 +444,6 @@ export default defineConfig(
       '@typescript-eslint/no-unsafe-function-type': 'off',
       '@typescript-eslint/switch-exhaustiveness-check': 'error',
     },
-  },
-  {
-    name: 'Rules for bundles',
-    files: ['src/bundles/**/*.ts*'],
-    ignores: ['src/bundles/**/__tests__/*.ts*'],
-    rules: {
-      // Rule doesn't work properly on CI
-      '@sourceacademy/throw-runtime-error': process.env.CI ? 'off' : ['error', {
-        // Conductor's own protocol-level errors, unrelated to js-slang's RuntimeSourceError
-        ignoredNames: ['EvaluatorTypeError', 'EvaluatorRuntimeError', 'EvaluatorParameterTypeError']
-      }]
-    }
   },
   {
     name: 'Rules specifically for bundle entrypoints',
@@ -478,6 +471,43 @@ export default defineConfig(
     }
   },
   {
+    // Tabs run on the main Source Academy page, while the data they display comes from bundles
+    // running alongside student code. Build elements with React instead of inserting HTML strings.
+    // Note: this is the only no-restricted-syntax setting for tabs; a later block that sets the
+    // same rule for these files replaces these entries, so add to this list instead.
+    name: 'No raw HTML insertion in tabs',
+    files: ['src/tabs/**/*.ts*'],
+    rules: {
+      'no-restricted-syntax': ['error',
+        {
+          selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
+          message: 'Do not insert HTML in tabs; render React elements (text is escaped automatically).'
+        },
+        {
+          selector: 'AssignmentExpression > MemberExpression.left[property.name=/^(?:inner|outer)HTML$/]',
+          message: 'Do not assign to innerHTML/outerHTML in tabs; render React elements or set textContent.'
+        },
+        {
+          selector: 'AssignmentExpression > MemberExpression.left[property.value=/^(?:inner|outer)HTML$/]',
+          message: 'Do not assign to innerHTML/outerHTML in tabs; render React elements or set textContent.'
+        },
+        {
+          // Object literals, e.g. createElement('div', { dangerouslySetInnerHTML }) or Object.assign(el, { innerHTML }).
+          selector: ':not(ObjectPattern) > Property[key.name=/^(?:dangerouslySetInnerHTML|innerHTML|outerHTML)$/]',
+          message: 'Do not insert HTML in tabs; render React elements (text is escaped automatically).'
+        },
+        {
+          selector: 'CallExpression[callee.property.name=/^(?:insertAdjacentHTML|createContextualFragment|setHTMLUnsafe)$/]',
+          message: 'Do not insert HTML in tabs; render React elements or set textContent.'
+        },
+        {
+          selector: "CallExpression[callee.object.name='document'][callee.property.name=/^(?:write|writeln)$/]",
+          message: 'Do not insert HTML in tabs; render React elements or set textContent.'
+        }
+      ]
+    }
+  },
+  {
     name: 'Rules specifically for tab entrypoints',
     files: [
       'src/tabs/*/index.tsx',
@@ -502,19 +532,6 @@ export default defineConfig(
       '@typescript-eslint/require-await': 'error',
       '@typescript-eslint/return-await': ['error', 'in-try-catch']
     },
-  },
-  {
-    name: 'Rules for Dev Server',
-    files: ['devserver/**/*.ts*'],
-    ignores: ['dist'],
-    languageOptions: {
-      parserOptions: {
-        globals: {
-          ...globals.browser,
-          ...globals.node
-        },
-      },
-    }
   },
   {
     name: 'Rules for tests',

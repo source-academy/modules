@@ -4,8 +4,7 @@
   "private": true,
   "dependencies": {
     "@sourceacademy/modules-lib": "workspace:^",
-    "react": "catalog:",
-    "react-dom": "catalog:"
+    "react": "catalog:"
   },
   "devDependencies": {
     "@sourceacademy/modules-buildtools": "workspace:^",

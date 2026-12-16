@@ -1,6 +1,5 @@
 import fs from 'fs/promises';
 import pathlib from 'path';
-import { gitRoot } from '@sourceacademy/modules-repotools/getGitRoot';
 import type { BuildResult, InputAsset } from '@sourceacademy/modules-repotools/types';
 import { parse } from 'acorn';
 import { generate } from 'astring';
@@ -21,57 +20,12 @@ export const commonEsbuildOptions = {
     }),
     global: 'globalThis'
   },
-  external: ['js-slang*'],
   globalName: 'module',
   platform: 'browser',
   target: 'es6',
   write: false
 } satisfies ESBuildOptions;
 // #endregion esbuildOptions
-
-/**
- * Returns an ESBuild plugin that enforces that only
- * the current bundle can import 'js-slang/context'
- */
-export function getContextPlugin(asset: InputAsset) {
-  return {
-    name: 'context-plugin',
-    setup({ onResolve }) {
-      onResolve({ filter: /js-slang\/context/ }, args => {
-        const relpath = pathlib.relative(gitRoot, args.importer);
-        const pathArgs = relpath.split(pathlib.sep);
-
-        if (pathArgs.length < 2) {
-          return {
-            errors: [{
-              text: 'js-slang/context can only be imported by bundles.'
-            }]
-          };
-        }
-
-        const [arg0, assetFolder, assetName] = relpath.split(pathlib.sep);
-        if (arg0 !== 'src' || assetFolder !== 'bundles') {
-          return {
-            errors: [{
-              text: 'js-slang/context can only be imported by bundles.'
-            }]
-          };
-        }
-
-        const pathType = assetFolder === 'bundles' ? 'bundle' : 'tab';
-
-        if (asset.name !== assetName || asset.type !== pathType) {
-          return {
-            errors: [{
-              text: `${asset.name} ${asset.type} is attempting to import js-slang/context via ${assetName} ${pathType}, which is not allowed.`
-            }]
-          };
-        }
-        return undefined;
-      });
-    }
-  } satisfies ESBuildPlugin;
-}
 
 type ConvertAstResult = {
   severity: 'error';
@@ -128,7 +82,13 @@ function convertAst(parsed: es.Program): ConvertAstResult {
  * Write the compiled output from ESBuild to the file system after performing AST transformation
  */
 export async function outputBundleOrTab({ text }: OutputFile, input: InputAsset, outDir: string): Promise<BuildResult> {
-  const parsed = parse(text, { ecmaVersion: 6 }) as es.Program;
+  // ecmaVersion bumped from 6 -> 2020: this is a purely mechanical AST-surgery pass (lifting the
+  // esbuild IIFE into an ExportDefaultDeclaration in convertAst below), not a target/syntax-lowering
+  // control — that's esbuild's own separate `target: 'es6'` option. ES6/acorn's parser can't parse
+  // BigInt literals (`0n`, added ES2020), which now show up here because py-slang (linked in for
+  // Python-flavoured bundles like robot_simulation) represents Python's arbitrary-precision ints as
+  // native BigInt at runtime and isn't in the esbuild `external` list.
+  const parsed = parse(text, { ecmaVersion: 2020 }) as es.Program;
 
   const astResult = convertAst(parsed);
   if (astResult.severity === 'error') {
@@ -181,7 +141,7 @@ export function builderPlugin(input: InputAsset, outDir: string): ESBuildPlugin 
 
       onEnd(result => {
         const [{ text }] = result.outputFiles!;
-        const parsed = parse(text, { ecmaVersion: 6 }) as es.Program;
+        const parsed = parse(text, { ecmaVersion: 2020 }) as es.Program;
         const astResult = convertAst(parsed);
         if (astResult.severity === 'success') {
           generate(astResult.output, { output: writeStream });

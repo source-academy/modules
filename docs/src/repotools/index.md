@@ -4,7 +4,7 @@ The `@sourceacademy/modules-repotools` package itself has a bunch of utilities f
 
 Below is a list of other tools:
 
-- [Development Server](./1-devserver)
+- [Archived Development Server](./1-devserver)
 - [ESLint](./2-linting)
 - [Vitest Reporters](./3-reporters)
 - [VSCode](./4-vscode)
