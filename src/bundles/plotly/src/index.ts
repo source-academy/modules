@@ -90,31 +90,13 @@ export default class PlotlyModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Adds a new plotly plot to the context which will be rendered in the Plotly Tabs
+   * Adds a plot to the Plotly tab.
    * @example
+   * ```js
+   * const heights = [[1, 2, 3], [2, 3, 4], [3, 4, 5]];
+   * new_plot(list(pair('z', heights), pair('type', 'surface')));
    * ```
-   * const z1 = [
-   *   [8.83,8.89,8.81,8.87,8.9,8.87],
-   *   [8.89,8.94,8.85,8.94,8.96,8.92],
-   *   [8.84,8.9,8.82,8.92,8.93,8.91],
-   *   [8.79,8.85,8.79,8.9,8.94,8.92],
-   *   [8.79,8.88,8.81,8.9,8.95,8.92],
-   *   [8.8,8.82,8.78,8.91,8.94,8.92],
-   *   [8.75,8.78,8.77,8.91,8.95,8.92],
-   *   [8.8,8.8,8.77,8.91,8.95,8.94],
-   *   [8.74,8.81,8.76,8.93,8.98,8.99],
-   *   [8.89,8.99,8.92,9.1,9.13,9.11],
-   *   [8.97,8.97,8.91,9.09,9.11,9.11],
-   *   [9.04,9.08,9.05,9.25,9.28,9.27],
-   *   [9,9.01,9,9.2,9.23,9.2],
-   *   [8.99,8.99,8.98,9.18,9.2,9.19],
-   *   [8.93,8.97,8.97,9.18,9.2,9.18]
-   * ];
-   * new_plot(list(pair('z', z1), pair('type', 'surface'))); // creates a surface plot in Plotly Tab
-   * ```
-   * @param data The data in the form of list of pair, with the first term in the pair is
-   *             the name of the field as a string and the second term is the value of the field
-   *             among the fields mentioned above
+   * @param data the plot fields as a list of name-value pairs
    * @publicType data: ListOfPairs
    */
   async* new_plot(data: TypedValue<DataType.LIST>): AsyncGenerator<void, TypedValue<DataType.VOID>, unknown> {
@@ -123,44 +105,7 @@ export default class PlotlyModulePlugin extends BaseModulePlugin {
     return { type: DataType.VOID, value: undefined };
   }
 
-  // TODO(#1029): Restore this as active JSDoc when new_plot_json has map support.
-  // /**
-  //  * Adds a new plotly plot to the context which will be rendered in the Plotly Tabs
-  //  * @example
-  //  * ```
-  //  * const z1 = [
-  //  *   [8.83,8.89,8.81,8.87,8.9,8.87],
-  //  *   [8.89,8.94,8.85,8.94,8.96,8.92],
-  //  *   [8.84,8.9,8.82,8.92,8.93,8.91],
-  //  *   [8.79,8.85,8.79,8.9,8.94,8.92],
-  //  *   [8.79,8.88,8.81,8.9,8.95,8.92],
-  //  *   [8.8,8.82,8.78,8.91,8.94,8.92],
-  //  *   [8.75,8.78,8.77,8.91,8.95,8.92],
-  //  *   [8.8,8.8,8.77,8.91,8.95,8.94],
-  //  *   [8.74,8.81,8.76,8.93,8.98,8.99],
-  //  *   [8.89,8.99,8.92,9.1,9.13,9.11],
-  //  *   [8.97,8.97,8.91,9.09,9.11,9.11],
-  //  *   [9.04,9.08,9.05,9.25,9.28,9.27],
-  //  *   [9,9.01,9,9.2,9.23,9.2],
-  //  *   [8.99,8.99,8.98,9.18,9.2,9.19],
-  //  *   [8.93,8.97,8.97,9.18,9.2,9.18]
-  //  * ];
-  //  *
-  //  * let z2 = [];
-  //  * for (let i = 0; i < array_length(z1); i = i + 1) {
-  //  *   let z2_row = [];
-  //  *   for (let j = 0; j < array_length(z1[i]); j = j + 1) {
-  //  *     z2_row.push(z1[i][j]+1);
-  //  *   }
-  //  *   z2.push(z2_row);
-  //  * }
-  //  * const data = [{ z: z1, type: 'surface' }, { z: z2 , type: 'surface' }];
-  //  * new_plot_json(data); // creates a surface plot in Plotly Tab
-  //  * ```
-  //  * @param data The data as an array of json objects having some or all of the given fields
-  //  */
-  // BLOCKED BY LACK OF MAP SUPPORT
-  // async* new_plot_json(data: TypedValue<DataType.STRING>): AsyncGenerator<void, void, unknown>
+  // TODO(#1029): Restore new_plot_json when it has map support.
 
   private draw_connected_2d_cache!: (numPoints: number) => AsyncGenerator<void, TypedValue<DataType.CLOSURE>, unknown>;
   private draw_connected_3d_cache!: (numPoints: number) => AsyncGenerator<void, TypedValue<DataType.CLOSURE>, unknown>;
@@ -204,10 +149,7 @@ export default class PlotlyModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Returns a function that turns a given Curve into a Drawing, by sampling the
-   * Curve at num sample points. The Drawing consists of isolated points, and does not connect them.
-   * When a program evaluates to a Drawing, the Source system displays it graphically, in a window,
-   *
+   * Creates a function that displays a 2D curve as isolated sample points in the Plotly tab.
    * @param num determines the number of points, lower than 65535, to be sampled.
    * Including 0 and 1, there are `num + 1` evenly spaced sample points
    * @function
@@ -217,16 +159,14 @@ export default class PlotlyModulePlugin extends BaseModulePlugin {
    * draw_points_2d(100)(t => make_point(t, t));
    * ```
    * @publicReturnType (Curve) => Drawing
+   * @function
    */
   async* draw_points_2d(num: TypedValue<DataType.NUMBER>): AsyncGenerator<void, TypedValue<DataType.CLOSURE>, undefined> {
     return yield* this.draw_points_2d_cache(num.value);
   }
 
   /**
-   * Returns a function that turns a given 3D Curve into a Drawing, by sampling the
-   * 3D Curve at num sample points. The Drawing consists of isolated points, and does not connect them.
-   * When a program evaluates to a Drawing, the Source system displays it graphically, in a window,
-   *
+   * Creates a function that displays a 3D curve as isolated sample points in the Plotly tab.
    * @param num determines the number of points, lower than 65535, to be sampled.
    * Including 0 and 1, there are `num + 1` evenly spaced sample points
    * @function
@@ -236,6 +176,7 @@ export default class PlotlyModulePlugin extends BaseModulePlugin {
    * draw_points_3d(100)(t => make_point(t, t));
    * ```
    * @publicReturnType (Curve) => Drawing
+   * @function
    */
   async* draw_points_3d(num: TypedValue<DataType.NUMBER>): AsyncGenerator<void, TypedValue<DataType.CLOSURE>, undefined> {
     return yield* this.draw_points_3d_cache(num.value);

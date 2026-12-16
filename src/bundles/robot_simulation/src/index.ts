@@ -1,14 +1,65 @@
 /**
- * Robot simulator for EV3.
+ * The `robot_simulation` module sets up and controls an EV3 robot in the RobotSimulation tab.
+ * There are two programs: setup code creates the scene, and robot control code moves the robot
+ * and reads its sensors.
  *
- * Write the setup program in Source, Python or Scheme to create the world, floor and EV3 robot.
- * Write the robot's control program in Python, using the `ev3_*` functions directly by name.
- * Module imports are supported in the setup program, but not in the robot's control program.
+ * ### Start with the default scene
  *
- * The robot's own code can be supplied two ways: `addControllerToWorld(createPythonCSE(code), world)`
- * in a setup built with `init_simulation` (the code runs as soon as the simulation starts, and is
- * shown in the tab's embedded editor), or typed into that embedded editor and run with its Run
- * button - the way to go after `init_default_simulation()`, which takes no control program.
+ * Run setup code in Source, Python or Scheme. This Source example starts the default robot and floor,
+ * then adds a wall and a floor marking:
+ *
+ * ```js
+ * import {
+ *   init_default_simulation, add_wall, add_color_patch
+ * } from 'robot_simulation';
+ *
+ * init_default_simulation();
+ * add_wall(1, 1, 1, 0.1, 0.2);
+ * add_color_patch('red', 0, 0.5, 0.2, 0.2);
+ * ```
+ *
+ * Call {@link !init_default_simulation} before `add_wall`, {@link !add_paper} or `add_color_patch`.
+ * The simulation starts immediately; it does not wait for you to open the tab.
+ *
+ * ### Run robot control code
+ *
+ * Enter Python code in the RobotSimulation tab's editor, then press its Run button.
+ * The `ev3_*` functions are already available there. Do not import the module inside robot control code.
+ *
+ * ```py
+ * ev3_runToRelativePosition(ev3_motorA(), 360, 180)
+ * ev3_runToRelativePosition(ev3_motorB(), 360, 180)
+ * ev3_pause(2500)
+ * ```
+ *
+ * Motor positions are relative turns measured in degrees, and speed is measured in degrees per second.
+ * A movement call returns before the movement finishes. {@link !ev3_pause} waits in milliseconds
+ * while the simulation continues. The default robot uses motor ports A and B.
+ *
+ * The color sensor provides red, green and blue readings from 0 to 255.
+ * The ultrasonic sensor provides distance in centimeters.
+ * Use the matching sensor getter before asking for a reading.
+ *
+ * ### Floor images and detectable markings
+ *
+ * {@link !add_paper} displays a decorative image. The robot cannot collide with it
+ * or detect it with the color sensor.
+ * Use {@link !add_color_patch} for a colored floor marking the sensor must detect.
+ * For the default-scene helpers, x and y describe positions on the floor and lengths use meters.
+ * Check each function's parameter descriptions when using lower-level 3D constructors.
+ *
+ * ### Build a custom scene
+ *
+ * Use {@link !init_simulation} with a function that returns a World.
+ * Create the physics, World, floor and robot with the corresponding creation functions,
+ * then add the floor and robot to the World with {@link !addControllerToWorld}.
+ * Save the World and EV3 under `'world'` and `'ev3'` with {@link !saveToContext}
+ * so the robot functions can find them.
+ *
+ * To supply Python control code from setup, create it with {@link !createPythonCSE}
+ * and add that controller to the World. That code also appears in the tab's editor.
+ * Only one such setup program can be created per simulation.
+ * Running code from the editor replaces the active robot program.
  *
  * @module robot_simulation
  * @author Joel Chan
@@ -97,14 +148,17 @@ export default class RobotSimulationModulePlugin extends BaseModulePlugin {
   private readonly __ev3Fns: Ev3Functions;
   private __tabLoaded = false;
   /** The latest control program text `createPythonCSE` was given, replayed to a tab that connects
-    after setup ran - see EditorCodeMessage. */
+   *     after setup ran - see EditorCodeMessage.
+   */
   private __editorCode: string | undefined;
   /** The one `Program` `createPythonCSE` may make - stopped by `__runReplCode` so that running code
-    from the tab's editor replaces it rather than driving the robot alongside it. */
+   *     from the tab's editor replaces it rather than driving the robot alongside it.
+   */
   private __setupProgram: Program | undefined;
 
   /** What `saveToContext`/the `ev3_*` API read/write - one plugin instance per run, so this
-    replaces the pre-migration `context.moduleContexts.robot_simulation.state`. */
+   *     replaces the pre-migration `context.moduleContexts.robot_simulation.state`.
+   */
   private readonly __state: Record<string, unknown> = {};
 
   constructor(
@@ -196,7 +250,8 @@ export default class RobotSimulationModulePlugin extends BaseModulePlugin {
 
   /** Wires a freshly-created World's console/state/physics events into the tab - see
    * protocol.ts's doc comment for why everything DOM-facing goes over these channels instead of
-    this module touching anything itself. */
+   *     this module touching anything itself.
+   */
   private __hookWorld(world: World): void {
     world.addEventListener('worldStateChange', () => this.__tabRpc.$worldStateChanged(world.state));
 
@@ -244,21 +299,24 @@ export default class RobotSimulationModulePlugin extends BaseModulePlugin {
   }
 
   /** Creates a physics world with Earth-like gravity and a default timestep.
-   * @category Scene Setup */
+   * @category Scene Setup
+   */
   async* createPhysics(): AsyncGenerator<void, TypedValue<DataType.OPAQUE>, undefined> {
     const physics = new Physics({ gravity: { x: 0, y: -9.81, z: 0 }, timestep: 1 / 20 });
     return await this.evaluator.opaque_make(physics, true);
   }
 
   /** Creates a timer, used by `createWorld` to track simulated time.
-   * @category Scene Setup */
+   * @category Scene Setup
+   */
   async* createTimer(): AsyncGenerator<void, TypedValue<DataType.OPAQUE>, undefined> {
     return await this.evaluator.opaque_make(new Timer(), true);
   }
 
   /** Creates a Robot Console (the panel the EV3's `print()` output/errors go to), used by
    * `createWorld`.
-   * @category Scene Setup */
+   * @category Scene Setup
+   */
   async* createRobotConsole(): AsyncGenerator<void, TypedValue<DataType.OPAQUE>, undefined> {
     return await this.evaluator.opaque_make(new RobotConsole(), true);
   }
@@ -321,7 +379,8 @@ export default class RobotSimulationModulePlugin extends BaseModulePlugin {
 
   /** Creates the default 20x20m white floor.
    * @param physics The physics world to add the floor to.
-   * @category Scene Setup */
+   * @category Scene Setup
+   */
   async* createFloor(physics: TypedValue<DataType.OPAQUE>): AsyncGenerator<void, TypedValue<DataType.OPAQUE>, undefined> {
     const floor = this.__createCuboid(
       await this.__getOpaque<Physics>(physics),
@@ -367,16 +426,16 @@ export default class RobotSimulationModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Creates a visual (non-collidable) floor overlay, e.g. a colored patch for a color sensor demo -
-   * for a customised `World` built with `createWorld`/`init_simulation` rather than
-   * `init_default_simulation`. Use `add_paper` instead once the default simulation is already
-   * running.
+   * Creates a decorative floor image for a custom world built with {@link createWorld}.
+   * The robot cannot collide with the image or detect it with its color sensor.
+   * Use {@link add_paper} to add an image to a running default simulation.
    * @param url An image URL to texture the overlay with.
    * @param width Overlay width, in metres.
    * @param height Overlay height, in metres.
    * @param x X position, in metres.
    * @param y Y position, in metres.
    * @param rotation Rotation, in degrees.
+   * @returns the floor image controller
    * @category Scene Setup
    */
   async* createPaper(
@@ -398,7 +457,8 @@ export default class RobotSimulationModulePlugin extends BaseModulePlugin {
 
   /** Creates the EV3 robot with its default chassis/motors/sensors.
    * @param physics The physics world to spawn the EV3 into.
-   * @category Scene Setup */
+   * @category Scene Setup
+   */
   async* createEv3(physics: TypedValue<DataType.OPAQUE>): AsyncGenerator<void, TypedValue<DataType.OPAQUE>, undefined> {
     const ev3 = createDefaultEv3(await this.__getOpaque<Physics>(physics), this.__sceneRegistry, ev3Config);
     return await this.evaluator.opaque_make(ev3, true);
@@ -433,7 +493,8 @@ export default class RobotSimulationModulePlugin extends BaseModulePlugin {
 
   /** Adds a controller (e.g. from `createFloor`/`createWall`/`createEv3`/`createPythonCSE`) to a
    * World built with `createWorld`.
-   * @category Scene Setup */
+   * @category Scene Setup
+   */
   async* addControllerToWorld(
     controller: TypedValue<DataType.OPAQUE>,
     world: TypedValue<DataType.OPAQUE>
@@ -445,7 +506,8 @@ export default class RobotSimulationModulePlugin extends BaseModulePlugin {
 
   /** Saves a value (e.g. the World or EV3) under `key` so the `ev3_*` API can find it later - the
    * `world`/`ev3` keys specifically are what `init_simulation` needs a custom setup to have saved.
-   * @category Scene Setup */
+   * @category Scene Setup
+   */
   async* saveToContext(
     key: TypedValue<DataType.CONST_STRING>,
     value: TypedValue<DataType.OPAQUE>
@@ -487,16 +549,9 @@ export default class RobotSimulationModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * The boilerplate-free alternative to `init_simulation`: builds default physics, a default
-   * world, a default floor and a default EV3 (the same defaults `createPhysics`/`createFloor`/
-   * `createEv3` use), and starts the simulation - all in one call. Takes no control program: drive
-   * the EV3 by typing code into the RobotSimulation tab's embedded editor and pressing Run, instead
-   * of a control-code string baked into setup.
-   *
-   * For a customised World (such as non-default physics or gravity), use
-   * `createPhysics`/`createWorld`/`createWall`/
-   * `createPaper`/`createPythonCSE`/`addControllerToWorld`/`saveToContext`/`init_simulation`
-   * directly instead.
+   * Creates and starts a default world with physics, a floor and an EV3 robot.
+   * Enter Python control code in the RobotSimulation tab and press Run.
+   * Use init_simulation with a custom world for different physics or scene objects.
    * @category Scene Setup
    */
   async* init_default_simulation(): AsyncGenerator<void, TypedValue<DataType.VOID>, undefined> {
@@ -626,19 +681,10 @@ export default class RobotSimulationModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Runs `code` as the robot's control program - the `$runReplCode` handler (the RobotSimulation
-   * tab's own embedded mini-editor - see protocol.ts's doc comment on `RobotSimulationModuleRpc`).
-   *
-   * Each call adds a fresh `Program` controller (via `World.addLiveController`, since the world is
-   * already running by this point) rather than editing one in place, but all calls share one
-   * `pyContext` (lazily created on the first call, cached in `__state`) - `runPythonECEvaluator`
-   * re-analyzes each run against that same context's global environment (see evaluate.ts), so
-   * variables and function defs one run creates are still visible in the next, the way a REPL is
-   * expected to behave. The previous run's `Program`, and the one `createPythonCSE` made, are
-   * `stop()`'d first so they can't keep driving the robot (see `Program.stop`'s doc comment).
-   *
-   * Throws (via `__getWorldFromContext`) if no World exists yet; the `$runReplCode` RPC handler
-   * catches and logs it, since there is no evaluator/caller boundary there to surface a throw to.
+   * Runs Python code from the embedded editor, replacing the active robot program.
+   * Runs share a cached context so variables and function definitions persist. Stop existing programs
+   * first so they cannot keep driving the robot. The RPC handler logs errors, including a missing world,
+   * because there is no evaluator call boundary to report them through.
    */
   private __runReplCode(code: string): void {
     const world = this.__getWorldFromContext();
@@ -658,27 +704,34 @@ export default class RobotSimulationModulePlugin extends BaseModulePlugin {
 
   // [EV3]
 
-  /** The EV3's left-front motor. Same API on both the setup program and any robot control program
-   * (a Python string/REPL run/embedded-editor run) - see the module doc comment.
-   * @category EV3 */
+  /**
+   * Returns the default robot's left motor, connected to port A.
+   * @category EV3
+   */
   async* ev3_motorA(): AsyncGenerator<void, TypedValue<DataType.OPAQUE>, undefined> {
     return await this.evaluator.opaque_make(this.__ev3Fns.ev3_motorA(), true);
   }
 
-  /** The EV3's right-front motor.
-   * @category EV3 */
+  /**
+   * Returns the default robot's right motor, connected to port B.
+   * @category EV3
+   */
   async* ev3_motorB(): AsyncGenerator<void, TypedValue<DataType.OPAQUE>, undefined> {
     return await this.evaluator.opaque_make(this.__ev3Fns.ev3_motorB(), true);
   }
 
-  /** The EV3's left-rear motor.
-   * @category EV3 */
+  /**
+   * Returns a placeholder for unused motor port C; movement calls on it have no effect.
+   * @category EV3
+   */
   async* ev3_motorC(): AsyncGenerator<void, TypedValue<DataType.OPAQUE>, undefined> {
     return await this.evaluator.opaque_make(this.__ev3Fns.ev3_motorC(), true);
   }
 
-  /** The EV3's right-rear motor.
-   * @category EV3 */
+  /**
+   * Returns a placeholder for unused motor port D; movement calls on it have no effect.
+   * @category EV3
+   */
   async* ev3_motorD(): AsyncGenerator<void, TypedValue<DataType.OPAQUE>, undefined> {
     return await this.evaluator.opaque_make(this.__ev3Fns.ev3_motorD(), true);
   }
@@ -702,44 +755,65 @@ export default class RobotSimulationModulePlugin extends BaseModulePlugin {
 
   /** Pauses the robot's control program for `duration` milliseconds, without blocking the rest of
    * the simulation.
-   * @category EV3 */
+   * @category EV3
+   */
   async* ev3_pause(duration: TypedValue<DataType.NUMBER>): AsyncGenerator<void, TypedValue<DataType.VOID>, undefined> {
     this.__ev3Fns.ev3_pause(duration.value);
     return { type: DataType.VOID, value: undefined };
   }
 
-  /** The EV3's color sensor.
-   * @category EV3 */
+  /**
+   * Returns the EV3's color sensor.
+   * @category EV3
+   */
   async* ev3_colorSensor(): AsyncGenerator<void, TypedValue<DataType.OPAQUE>, undefined> {
     return await this.evaluator.opaque_make(this.__ev3Fns.ev3_colorSensor(), true);
   }
 
-  /** The color sensor's current red reading (0-255).
-   * @category EV3 */
+  /**
+   * Returns the color sensor's red reading, from 0 to 255.
+   * @param colorSensor the sensor returned by ev3_colorSensor
+   * @returns the red reading, from 0 to 255
+   * @category EV3
+   */
   async* ev3_colorSensorRed(colorSensor: TypedValue<DataType.OPAQUE>): AsyncGenerator<void, TypedValue<DataType.NUMBER>, undefined> {
     return { type: DataType.NUMBER, value: this.__ev3Fns.ev3_colorSensorRed(await this.__getOpaque<ColorSensor>(colorSensor)) };
   }
 
-  /** The color sensor's current green reading (0-255).
-   * @category EV3 */
+  /**
+   * Returns the color sensor's green reading, from 0 to 255.
+   * @param colorSensor the sensor returned by ev3_colorSensor
+   * @returns the green reading, from 0 to 255
+   * @category EV3
+   */
   async* ev3_colorSensorGreen(colorSensor: TypedValue<DataType.OPAQUE>): AsyncGenerator<void, TypedValue<DataType.NUMBER>, undefined> {
     return { type: DataType.NUMBER, value: this.__ev3Fns.ev3_colorSensorGreen(await this.__getOpaque<ColorSensor>(colorSensor)) };
   }
 
-  /** The color sensor's current blue reading (0-255).
-   * @category EV3 */
+  /**
+   * Returns the color sensor's blue reading, from 0 to 255.
+   * @param colorSensor the sensor returned by ev3_colorSensor
+   * @returns the blue reading, from 0 to 255
+   * @category EV3
+   */
   async* ev3_colorSensorBlue(colorSensor: TypedValue<DataType.OPAQUE>): AsyncGenerator<void, TypedValue<DataType.NUMBER>, undefined> {
     return { type: DataType.NUMBER, value: this.__ev3Fns.ev3_colorSensorBlue(await this.__getOpaque<ColorSensor>(colorSensor)) };
   }
 
-  /** The EV3's ultrasonic (distance) sensor.
-   * @category EV3 */
+  /**
+   * Returns the EV3's ultrasonic distance sensor.
+   * @category EV3
+   */
   async* ev3_ultrasonicSensor(): AsyncGenerator<void, TypedValue<DataType.OPAQUE>, undefined> {
     return await this.evaluator.opaque_make(this.__ev3Fns.ev3_ultrasonicSensor(), true);
   }
 
-  /** The ultrasonic sensor's current distance reading, in cm.
-   * @category EV3 */
+  /**
+   * Returns the ultrasonic sensor's distance reading, in centimeters.
+   * @param sensor the sensor returned by ev3_ultrasonicSensor
+   * @returns the distance in centimeters
+   * @category EV3
+   */
   async* ev3_ultrasonicSensorDistance(sensor: TypedValue<DataType.OPAQUE>): AsyncGenerator<void, TypedValue<DataType.NUMBER>, undefined> {
     return { type: DataType.NUMBER, value: this.__ev3Fns.ev3_ultrasonicSensorDistance(await this.__getOpaque<UltrasonicSensor>(sensor)) };
   }

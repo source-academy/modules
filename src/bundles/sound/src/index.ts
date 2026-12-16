@@ -1,26 +1,85 @@
 /**
- * The sounds library provides functions for constructing and playing sounds.
+ * The `sound` module creates, combines, transforms, records and plays sounds.
  *
- * A wave is a function that takes in a number `t` and returns a number representing the
- * amplitude at time `t`.
+ * ### Play a note
  *
- * A Sound has left and right wave functions and a duration in seconds. `make_sound` creates a
- * sound with the same wave in both channels; `make_stereo_sound` lets you specify each channel's
- * wave separately. Use `get_left_wave`, `get_right_wave` and `get_duration` to access these parts.
- * `get_wave` is an alias of `get_left_wave`.
+ * A Sound contains audio for a specified duration. Creating one does not play it.
+ * Use {@link !play} to hear it immediately, or {@link !play_in_tab} to add a player
+ * with its own play, pause and position controls.
  *
- * Sound Discipline: for all sounds, each channel's wave function applied to a time `t` beyond its
- * duration returns 0, that is: `(get_left_wave(sound))(get_duration(sound) + x) === 0` (and the
- * same for get_right_wave) for any x >= 0.
+ * ```js
+ * import { sine_sound, play } from 'sound';
  *
- * Two functions which combine Sounds, `consecutively` and `simultaneously` are given.
- * Additionally, we provide sound transformation functions `adsr` and `phase_mod` which take in a
- * Sound and return a Sound, and stereo-specific transformations `pan`, `pan_mod`, and `squash`.
+ * play(sine_sound(440, 0.5));
+ * ```
  *
- * Finally, the provided `play` function takes in a Sound and plays it using your computer's
- * sound system; `record`/`record_for` record a Sound using however many channels your
- * microphone actually has (a mono mic produces a Sound whose left and right wave functions have
- * the same behavior, per the paragraph above).
+ * The frequency is in hertz and the duration is in seconds.
+ * A frequency of 440 is the note A4. Sound durations must be finite and non-negative.
+ * A zero-duration Sound is allowed; it contains no audio.
+ *
+ * ### Combine sounds
+ *
+ * {@link !consecutively} arranges its list of Sounds one after another.
+ * {@link !simultaneously} combines them at the same time.
+ * Both functions return a new Sound; pass it to a playback function to hear it.
+ *
+ * ```js
+ * import { sine_sound, consecutively, simultaneously, play } from 'sound';
+ *
+ * const low = sine_sound(440, 0.25);
+ * const high = sine_sound(660, 0.25);
+ * play(consecutively(list(low, high, simultaneously(list(low, high)))));
+ * ```
+ *
+ * Separate calls to `play` can overlap; a call does not wait for the previous Sound to finish.
+ * Use `consecutively` when order matters. {@link !stop} stops current playback.
+ *
+ * ### Waves and stereo sound
+ *
+ * A Wave is a function that takes time in seconds and returns amplitude, normally between -1 and 1.
+ * {@link !make_sound} takes a Wave and a duration, using the same Wave for both channels.
+ * {@link !make_stereo_sound} takes separate left and right Waves.
+ *
+ * ```js
+ * import { make_sound, play } from 'sound';
+ *
+ * const tone = make_sound(t => 0.3 * math_sin(2 * math_PI * 440 * t), 0.5);
+ * play(tone);
+ * ```
+ *
+ * Use {@link !get_left_wave}, {@link !get_right_wave} and {@link !get_duration} to inspect a Sound.
+ * {@link !get_wave} is another name for `get_left_wave`; it does not combine stereo channels.
+ * A Sound's channel waves return 0 at and after its duration.
+ *
+ * ### Instruments and transformations
+ *
+ * The instrument functions, such as {@link !piano} and {@link !violin}, take a MIDI note number
+ * and a duration. MIDI note 69 is A4; use the `midi` module to convert note names.
+ *
+ * Transformations such as {@link !adsr}, {@link !pan} and {@link !phase_mod} return functions
+ * that you then apply to a Sound. For `adsr`, attack, decay and release are fractions of the
+ * Sound's duration. Each must be between 0 and 1, and their sum must not exceed 1.
+ * The sustain level is an amplitude from 0 to 1.
+ *
+ * ### Record from a microphone
+ *
+ * Call {@link !init_record} first and respond to the permission prompt.
+ * It returns `'permission granted'` or `'permission denied'`.
+ * {@link !record_for} takes the recording duration and the delay before recording, both in seconds.
+ * It returns a function that waits for processing and gives you the recorded Sound:
+ *
+ * ```js
+ * import { init_record, record_for, play } from 'sound';
+ *
+ * if (init_record() === 'permission granted') {
+ *   const get_recording = record_for(2, 0.5);
+ *   play(get_recording());
+ * }
+ * ```
+ *
+ * For recording without a fixed duration, {@link !record} returns a stop function.
+ * Calling stop returns a second function; call that to obtain the processed Sound.
+ * A mono microphone produces the same audio in the left and right channels.
  *
  * @module sound
  * @author Koh Shang Hui
@@ -83,22 +142,10 @@ type SoundTabLoader = {
   loadTab: (tab: string) => void;
 };
 
-// stacking_adsr is reimplemented below (rather than calling functions.ts's stacking_adsr) because
-// its `waveform`/`envelopes` arguments are user-supplied Conductor closures here, not the plain
-// internal SoundProducer/SoundTransformer functions.ts's pure version expects.
-
-// closureToWave/waveToConductorClosure each independently build a brand-new wrapper object per
-// call, by construction (that's what lets them stay stateless, evaluator-scoped functions). Without
-// caching, get_wave/get_left_wave/get_right_wave decoding the *same* underlying Sound would each
-// build their own distinct Wave object and re-encode it into its own distinct Conductor closure -
-// wasteful (a fresh closure_make per accessor call) even though nothing downstream needs it to
-// happen. This does NOT make cadet-observable identity (e.g. `get_wave(s) == get_left_wave(s)`) a
-// reliable guarantee - per Martin, the module-evaluator bridge isn't obligated to be
-// identity-preserving, and each engine's own moduleToPython builds its own fresh Python-side wrapper
-// per conversion regardless of what's cached here. These caches (keyed per evaluator, so they can't
-// leak or collide across different runs/evaluators) just make both directions idempotent *at the
-// Conductor level*: decoding the same closure id twice returns the same Wave object, and encoding
-// the same Wave object twice returns the same Conductor closure, avoiding redundant work.
+// stacking_adsr handles Conductor closures here; the pure implementation expects native functions.
+//
+// Cache conversions per evaluator to avoid rebuilding Wave wrappers and Conductor closures.
+// This preserves identity only within the Conductor cache; language bridges may create new wrappers.
 const waveDecodeCache = new WeakMap<IDataHandler, Map<number, Wave>>();
 const closureEncodeCache = new WeakMap<IDataHandler, WeakMap<Wave, Promise<TypedValue<DataType.CLOSURE>>>>();
 
@@ -131,30 +178,9 @@ function closureToWave(evaluator: IDataHandler, closure: TypedValue<DataType.CLO
     return result.value;
   }) as Wave;
 
-  // The fast path: an evaluator whose closures can prove they never need a real host round-trip
-  // exposes closure_call_sync, letting a student-authored wave function be sampled without a
-  // microtask per sample - the same escape hatch this module's own built-in waves already use
-  // (see types.ts's Wave.sync doc), just one layer further out.
-  //
-  // closure_call_sync is a method on GenericDataHandler, the *shared* IDataHandler implementation
-  // across all of py-slang's engines - it's always present, regardless of which engine is actually
-  // running, so its mere presence does NOT mean this specific closure supports the fast path (only
-  // an engine/closure combination that actually attached a `.sync` twin does; today that's some,
-  // not all, py2js closures - CSE and PVML closures never have one). Whether *this* closure has one
-  // is a static property of how it was compiled, not something that depends on which `t` it's
-  // eventually sampled at - so it's safe to determine once, right now, with a single probe call,
-  // rather than discovering it only when a real sample throws.
-  //
-  // The probe is NOT always free, though: closure_call_sync only returns `undefined` cleanly for an
-  // unsupported *argument* type before the underlying function ever runs (a wave closure's argument
-  // is always DataType.NUMBER, always supported, so that clean case never applies here). But a
-  // closure can also have a real `.sync` twin that itself calls back into a *different* closure that
-  // needs a genuine host round-trip - e.g. a student-authored wave transformer, closed over one of
-  // this module's own returned wave closures, composed and handed to a different module entirely.
-  // That inner call has no way to suspend from inside an already-synchronous body, so it throws
-  // instead of returning `undefined`. Treat a throw here exactly like an `undefined` result: this
-  // closure just doesn't get the fast path, and every future sample of it falls back to the
-  // always-correct async path below instead.
+  // Probe once because closure_call_sync can exist even when this closure cannot run synchronously.
+  // A nested closure requiring a host round trip can throw during the probe; treat that as unsupported
+  // and retain the generator path. Successful synchronous sampling avoids a microtask per sample.
   const syncCall = (
     evaluator as IDataHandler & {
       closure_call_sync?: (
@@ -526,9 +552,7 @@ export default class SoundModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Initialize recording by obtaining permission to use the default device microphone. Waits for
-   * you to actually respond to the permission prompt before returning, so a script can safely call
-   * record()/record_for() right on the next line without racing the permission grant.
+   * Requests permission to use the microphone and waits for the response.
    * @returns string describing the outcome: "permission granted" or "permission denied"
    */
   @moduleMethod([], DataType.CONST_STRING)
@@ -538,22 +562,19 @@ export default class SoundModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Records a sound until the returned stop function is called. Takes a buffer duration (in
-   * seconds) as argument, and returns a nullary stop function. Calling the stop function returns a
-   * Sound promise (a nullary function that waits for the recording to finish processing before
-   * returning the recorded Sound - so evaluation genuinely pauses there rather than needing to be
-   * called again later). The recorded Sound uses however many channels the input device actually
-   * has - a mono microphone (by far the most common case) produces a Sound whose left and right
-   * wave functions have the same behavior.
+   * Records audio after a buffer delay and returns a stop function.
+   * Calling stop returns a Sound promise: call it to wait for processing and retrieve the recording.
+   * A mono microphone produces identical left and right channels.
    * @example
    * ```
    * init_record();
    * const stop = record(0.5); // record after 0.5 seconds.
    * const promise = stop();   // stop recording and get sound promise
    * const sound = promise();  // waits for processing to finish, then retrieves the recorded Sound
-   * play(sound);              // and do whatever with it
+   * play(sound);
    * ```
    * @param buffer pause before recording, in seconds
+   * @returns a stop function that returns a Sound promise
    */
   @moduleMethod([DataType.NUMBER], DataType.CLOSURE)
   async* record(buffer: TypedValue<DataType.NUMBER>): AsyncGenerator<void, TypedValue<DataType.CLOSURE>, undefined> {
@@ -567,21 +588,14 @@ export default class SoundModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Records a sound of a given duration. Uses however many channels the input device actually
-   * has, same as `record`.
-   *
-   * How the function behaves in detail:
-   * 1. `record_for` is called.
-   * 2. The function waits for the given buffer duration.
-   * 3. The recording signal is played.
-   * 4. Recording begins when the recording signal finishes.
-   * 5. The recording signal plays to signal the end after the given duration.
+   * Records audio for the given duration using the microphone's available channels.
+   * Waits for the buffer delay, plays a start signal, records, then plays an end signal.
    * @example
    * ```
    * init_record();
    * const promise = record_for(2, 0.5); // begin recording after 0.5s for 2s
    * const sound = promise();            // waits for it to finish, then retrieves the recorded Sound
-   * play(sound);                        // and do whatever with it
+   * play(sound);
    * ```
    * @param duration duration in seconds
    * @param buffer pause before recording, in seconds
@@ -669,7 +683,9 @@ export default class SoundModulePlugin extends BaseModulePlugin {
     return { type: DataType.VOID, value: undefined };
   }
 
-  /** A wave that is a random value at each sample (44100 samples per second). */
+  /**
+   * Returns a random amplitude for each audio sample (44100 samples per second).
+   */
   @moduleMethod([], DataType.CLOSURE)
   async* noise_wave(): AsyncGenerator<void, TypedValue<DataType.CLOSURE>, undefined> {
     return waveToConductorClosure(this.evaluator, noise_wave_func());
@@ -681,7 +697,9 @@ export default class SoundModulePlugin extends BaseModulePlugin {
     return soundToConductor(this.evaluator, noise_sound_func(duration.value));
   }
 
-  /** A wave that is always 0. */
+  /**
+   * Returns zero amplitude at every time.
+   */
   @moduleMethod([], DataType.CLOSURE)
   async* silence_wave(): AsyncGenerator<void, TypedValue<DataType.CLOSURE>, undefined> {
     return waveToConductorClosure(this.evaluator, silence_wave_func());
@@ -693,7 +711,11 @@ export default class SoundModulePlugin extends BaseModulePlugin {
     return soundToConductor(this.evaluator, silence_sound_func(duration.value));
   }
 
-  /** A sine wave of the given frequency. */
+  /**
+   * Creates a sine wave of the given frequency.
+   * @param freq the frequency in hertz
+   * @returns the generated wave
+   */
   @moduleMethod([DataType.NUMBER], DataType.CLOSURE)
   async* sine_wave(freq: TypedValue<DataType.NUMBER>): AsyncGenerator<void, TypedValue<DataType.CLOSURE>, undefined> {
     return waveToConductorClosure(this.evaluator, sine_wave_func(freq.value));
@@ -708,7 +730,11 @@ export default class SoundModulePlugin extends BaseModulePlugin {
     return soundToConductor(this.evaluator, sine_sound_func(freq.value, duration.value));
   }
 
-  /** A square wave of the given frequency, approximated via a Fourier expansion. */
+  /**
+   * Creates a square wave of the given frequency using a Fourier approximation.
+   * @param freq the frequency in hertz
+   * @returns the generated wave
+   */
   @moduleMethod([DataType.NUMBER], DataType.CLOSURE)
   async* square_wave(freq: TypedValue<DataType.NUMBER>): AsyncGenerator<void, TypedValue<DataType.CLOSURE>, undefined> {
     return waveToConductorClosure(this.evaluator, square_wave_func(freq.value));
@@ -723,7 +749,11 @@ export default class SoundModulePlugin extends BaseModulePlugin {
     return soundToConductor(this.evaluator, square_sound_func(freq.value, duration.value));
   }
 
-  /** A triangle wave of the given frequency, approximated via a Fourier expansion. */
+  /**
+   * Creates a triangle wave of the given frequency using a Fourier approximation.
+   * @param freq the frequency in hertz
+   * @returns the generated wave
+   */
   @moduleMethod([DataType.NUMBER], DataType.CLOSURE)
   async* triangle_wave(freq: TypedValue<DataType.NUMBER>): AsyncGenerator<void, TypedValue<DataType.CLOSURE>, undefined> {
     return waveToConductorClosure(this.evaluator, triangle_wave_func(freq.value));
@@ -738,7 +768,11 @@ export default class SoundModulePlugin extends BaseModulePlugin {
     return soundToConductor(this.evaluator, triangle_sound_func(freq.value, duration.value));
   }
 
-  /** A sawtooth wave of the given frequency, approximated via a Fourier expansion. */
+  /**
+   * Creates a sawtooth wave of the given frequency using a Fourier approximation.
+   * @param freq the frequency in hertz
+   * @returns the generated wave
+   */
   @moduleMethod([DataType.NUMBER], DataType.CLOSURE)
   async* sawtooth_wave(freq: TypedValue<DataType.NUMBER>): AsyncGenerator<void, TypedValue<DataType.CLOSURE>, undefined> {
     return waveToConductorClosure(this.evaluator, sawtooth_wave_func(freq.value));
@@ -802,11 +836,9 @@ export default class SoundModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Applies a list of envelopes to a given wave form. The wave form is a Sound generator that
-   * takes a frequency and a duration as arguments and produces a Sound with the given frequency
-   * and duration. Each envelope is applied to a harmonic: the first harmonic has the given
-   * frequency, the second has twice the frequency, the third three times the frequency etc. The
-   * harmonics are then layered simultaneously to produce the resulting Sound.
+   * Combines harmonics shaped by the given envelopes.
+   * The waveform generates a Sound from a frequency and duration. Envelope n shapes the harmonic
+   * at n times the base frequency; the shaped harmonics are mixed together.
    * @param waveform function from (frequency, duration) to Sound
    * @param base_frequency frequency of the first harmonic
    * @param duration duration of the produced Sound, in seconds
@@ -848,11 +880,8 @@ export default class SoundModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Builds a Sound transformer which uses its argument to modulate the phase of a (carrier) sine
-   * wave of given frequency and duration with a given Sound, applied to each channel independently
-   * (using that channel's own wave as the modulator). Modulating with a low frequency Sound results
-   * in a vibrato effect. Modulating with a Sound with frequencies comparable to the sine wave
-   * frequency results in more complex wave forms.
+   * Creates a transformer that phase-modulates a sine wave independently in each channel.
+   * Low-frequency modulation produces vibrato; frequencies near the carrier produce complex waveforms.
    * @param freq the frequency of the sine wave to be modulated
    * @param duration the duration of the output Sound
    * @param amount the amount of modulation to apply to the carrier sine wave

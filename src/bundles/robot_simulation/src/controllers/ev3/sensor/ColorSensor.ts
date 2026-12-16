@@ -20,26 +20,14 @@ export type ColorSensorConfig = {
 
 /** Returned when the sensor's downward raycast doesn't hit any registered surface (e.g. hovering
  * over the edge of the floor) - matches the white background the pre-migration renderer cleared
-  to. */
+ *   to.
+ */
 const DEFAULT_COLOR: Color = { r: 255, g: 255, b: 255 };
 
 /**
- * Pre-migration, this sensor worked by literally rendering the scene from a tiny camera mounted
- * where the sensor sits, then averaging the rendered pixels - real GPU work, which needs the same
- * WebGL context the main view uses. That's no longer available here: this class now runs inside
- * Conductor's runner Worker, which has no WebGL (see SceneRegistry's doc comment for why the
- * module can't own any rendering at all any more).
- *
- * Replaced with a physics raycast straight down from the sensor to the nearest registered
- * surface (see `Physics.registerColor`/`Cuboid.ts`), returning that surface's flat color. This is
- * worker-safe and keeps the sensor meaningfully reactive to floor/wall colors (e.g. line-following
- * programs against a colored floor still work), but it is a real behavioural narrowing versus the
- * original: `Paper` (create_paper) has no physics collider (see Paper.ts), so a colored/textured
- * paper placed on the floor is invisible to this sensor, where the original GPU-rendered version
- * would have picked it up. Restoring that would mean either giving Paper a (non-solid) collider
- * carrying its texture's dominant color, or routing sense() through a tab-side render-and-readback
- * round trip once per sensor tick (~10/s here) - either is a real follow-up, not attempted in this
- * migration.
+ * Detects the nearest surface's registered flat color with a downward physics raycast.
+ * Raycasting works without WebGL in the simulation worker. Decorative Paper has no collider,
+ * so the sensor cannot detect its color or texture; use a collidable color patch instead.
  */
 export class ColorSensor implements Sensor<Color> {
   chassisWrapper: ChassisWrapper;

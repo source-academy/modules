@@ -70,14 +70,9 @@ export async function is_tree(evaluator: IDataHandler, value: TypedValue<DataTyp
 }
 
 /**
- * Reads a non-empty tree node, the list `[entry, left, right]`, into its three elements, or returns
- * `undefined` if the value is not a list of exactly three elements. The branches themselves are not
- * checked.
- *
- * A node built by make_tree is a chain of DataType.PAIRs. The same node passed back into this module
- * from a program arrives as a flat 3-element DataType.ARRAY instead: py-slang and js-slang both
- * flatten a proper list into one ARRAY on the way in. Walking that ARRAY with pair_head/pair_tail
- * would read its elements 0 and 1 as head and tail, so an ARRAY is read by index instead.
+ * Reads exactly three tree-node elements, or returns `undefined`; branches are not validated.
+ * Nodes may arrive as PAIR chains or flat ARRAYs. Read arrays by index because pair_tail would
+ * return element 1 rather than the remaining list.
  */
 async function readTreeNode(
   evaluator: IDataHandler,

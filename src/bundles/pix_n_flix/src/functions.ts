@@ -35,7 +35,11 @@ export function writeChannel(buffer: ImageBuffer, x: number, y: number, p: numbe
   buffer.view[(y * buffer.width + x) * 4 + p] = value;
 }
 
-/** The default filter: copies `src` to `dest` unchanged. Both buffers must be the same size. */
+/**
+ * Copies the source image into the destination unchanged. Both buffers must have the same size.
+ * @param src the source image
+ * @param dest the destination image
+ */
 export function copyImageBuffer(src: ImageBuffer, dest: ImageBuffer): void {
   if (src.width !== dest.width || src.height !== dest.height) {
     throw new EvaluatorParameterTypeError('copy_image', 'dest', `an image of the same size as source (${src.width}x${src.height})`, `${dest.width}x${dest.height}`);

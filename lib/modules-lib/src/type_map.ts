@@ -1,6 +1,7 @@
 /**
- * Utilites for creating and manipulating Bundle Type Maps
+ * Utilities for creating and populating bundle type maps.
  * @module Type Maps
+ * @hidden
  */
 
 /** @hidden */
@@ -16,10 +17,8 @@ export interface TypeMapUtilities {
 }
 
 /**
- * Utility function for creating type maps
- *
- * @returns A reference to a type map alongside decorators that are
- * used to populate it
+ * Creates an empty bundle type map and decorators for populating it.
+ * @returns the type map and its declaration decorators
  */
 export default function createTypeMap(): TypeMapUtilities {
   const type_map: Record<string, string> = {};

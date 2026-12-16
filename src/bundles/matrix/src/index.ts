@@ -1,9 +1,32 @@
 /**
- * The `matrix` module provides a 16x16 grid for composing patterns in the Matrix tab.
- * Click a cell to toggle it on or off. Use `get_matrix()` to read the pattern and `clear_matrix()`
- * to reset it. Clicking cells does not play sounds: to play a pattern, read its columns in sequence
- * and use the `sound` module to play the selected notes. Use your language's timing functions,
- * such as `set_timeout()` in Python, to schedule playback.
+ * The `matrix` module provides a 16-by-16 grid in the Matrix tab for composing note patterns.
+ * Click a cell to turn it on or off.
+ *
+ * ### Read or clear the pattern
+ *
+ * {@link !get_matrix} returns a list of 16 rows. Each row is a list of 16 boolean values:
+ * `true` means the cell is on and `false` means it is off.
+ * Rows are numbered from 0 at the bottom; columns are numbered from 0 at the left.
+ *
+ * ```js
+ * import { get_matrix, clear_matrix } from 'matrix';
+ *
+ * const pattern = get_matrix();
+ * const bottom_left_is_on = list_ref(list_ref(pattern, 0), 0);
+ * display(bottom_left_is_on);
+ * clear_matrix();
+ * ```
+ *
+ * Use list operations such as `list_ref` to read the result.
+ * Call `get_matrix()` again when you need the current pattern after further clicks.
+ * {@link !clear_matrix} turns every cell off.
+ *
+ * ### Play a pattern
+ *
+ * Clicking cells does not play sound, and this module does not schedule playback.
+ * Read successive columns and use functions from the `sound` module to play the selected notes.
+ * Use your language's timing functions, such as `set_timeout` in Python, to control when notes play.
+ * The grid is kept between runs so you can edit a pattern without rebuilding it in code.
  *
  * @module matrix
  * @author Samyukta Sounderraman

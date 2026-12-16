@@ -1,25 +1,11 @@
 /**
- * Conductor wiring for robot_simulation: two channels, following pix_n_flix's
- * (`pix_n_flix/src/protocol.ts`) precedent for splitting a real-time visual bundle across the
- * worker/main-thread boundary.
+ * Connects worker-owned physics and robot execution to main-thread rendering.
+ * The RobotSimulation tab owns WebGL, the canvas and camera controls.
  *
- * The module (this bundle's `BaseModulePlugin`) runs inside Conductor's runner Web Worker,
- * alongside the evaluator - it has no `window`, no `document`, no WebGL. It owns physics
- * (rapier3d-compat, WASM, worker-safe) and the robot control program's CSE stepping. It NEVER
- * constructs a `THREE.WebGLRenderer`, `OrbitControls`, or a canvas - see SceneRegistry's doc
- * comment. All of that - the camera, the canvas, the render loop, mouse-driven orbit controls -
- * is owned entirely by the RobotSimulation tab (real DOM, main thread), exactly like pix_n_flix's
- * tab owning the camera/video/canvas ("unlike the pre-migration version, the module never touches
- * DOM elements").
- *
- * - {@link ROBOT_SIMULATION_CONTROL_CHANNEL_ID}: infrequent RPC (module -> tab pushes: console
- *   log lines, world state changes, sensor snapshots for the debug panels) via Conductor's
- *   `makeRpc`.
- * - {@link ROBOT_SIMULATION_STATE_CHANNEL_ID}: a dedicated channel for the two things that need
- *   to move every physics tick - "a new entity was spawned" (rare) and "here are everyone's
- *   transforms" (every tick). Deliberately NOT routed through `makeRpc` (which structured-clones
- *   every argument): the per-tick transform snapshot is sent as a raw `Float32Array.buffer`
- *   transferred via `IChannel.send(message, [buffer])`, mirroring pix_n_flix's frame channel.
+ * - {@link ROBOT_SIMULATION_CONTROL_CHANNEL_ID} carries infrequent RPC calls for console output,
+ *   world state and sensor panels.
+ * - {@link ROBOT_SIMULATION_STATE_CHANNEL_ID} carries entity descriptors and per-tick transforms.
+ *   Transform buffers are transferred directly with `IChannel.send` to avoid RPC structured cloning.
  */
 export const ROBOT_SIMULATION_CONTROL_CHANNEL_ID = 'sourceacademy-robot-simulation-control-channel';
 export const ROBOT_SIMULATION_STATE_CHANNEL_ID = 'sourceacademy-robot-simulation-state-channel';
@@ -40,7 +26,8 @@ export type EntityDescriptor =
   | { kind: 'gltf', url: string, dimension: EntityDimension, offsetY: number };
 
 /** Module -> tab: a new entity was added to the scene registry. Replayed in full to a tab that
-  (re)connects after entities already exist - mirrors csg/rune's render backlog replay. */
+ *   (re)connects after entities already exist - mirrors csg/rune's render backlog replay.
+ */
 export interface EntitySpawnedMessage {
   kind: 'entity-spawned';
   id: number;
@@ -49,7 +36,8 @@ export interface EntitySpawnedMessage {
 
 /** Module -> tab: every tracked entity's current transform, laid out as
  * `[id, px, py, pz, qx, qy, qz, qw] * N` in a single `Float32Array` - sent as a transferable, not
-  cloned, since this goes out once per physics tick (~20Hz). */
+ *   cloned, since this goes out once per physics tick (~20Hz).
+ */
 export interface StateSnapshotMessage {
   kind: 'state-snapshot';
   buffer: ArrayBuffer;
@@ -67,7 +55,8 @@ export interface EditorCodeMessage {
 }
 
 /** Tab -> module: replay every entity spawned so far (a tab that just mounted / reconnected),
-  mirrors csg/rune's `{ type: 'request' }`. */
+ *   mirrors csg/rune's `{ type: 'request' }`.
+ */
 export interface RequestReplayMessage {
   kind: 'request-replay';
 }
@@ -95,20 +84,16 @@ export interface RobotSimulationTabRpc {
 }
 
 /**
- * Tab -> module operations, over the same {@link ROBOT_SIMULATION_CONTROL_CHANNEL_ID} `makeRpc`
- * pairing as {@link RobotSimulationTabRpc} (`makeRpc` is bidirectional over one channel - each side
- * supplies its own implementation and gets a caller for the other's). Exists for the RobotSimulation
- * tab's own embedded mini-editor (see the tab's doc comment) - a from-scratch, minimal alternative
- * to routing through the separate `repl` module/tab, which the frontend's side-content host only
- * ever shows one of at a time (see `showTab`'s "don't yank the student's focus" guard in
- * `SideContentManager`) - two *tabs* can't be on screen together, but a `Tab`'s own `body` can
- * render whatever a plugin wants, including its own split "3D view + code editor" layout in one.
+ * Defines tab-to-module operations on the bidirectional control RPC channel.
+ * The embedded editor shares a tab with the 3D view because the frontend displays only one tab at
+ * a time; a separate REPL tab could not remain visible beside the simulation.
  */
 export interface RobotSimulationModuleRpc {
   /** Runs `code` as the robot's control program against the shared REPL `pyContext`, replacing
    * whatever the previous run (or the `createPythonCSE` program) left ticking. Silently
    * a no-op (logged, not thrown - there is no caller/evaluator boundary here to catch or display a
    * throw) if no World exists yet (the embedded editor's Run button was clicked before the main
-    program set one up). */
+   *     program set one up).
+   */
   $runReplCode(code: string): void;
 }

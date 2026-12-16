@@ -5,7 +5,7 @@ export interface AnimationErrorProps {
 }
 
 /**
- * React component for displaying errors related to animations
+ * Displays an animation error.
  * @category Components
  */
 export default function AnimationError({ error }: AnimationErrorProps) {

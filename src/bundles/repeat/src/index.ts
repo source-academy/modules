@@ -20,15 +20,14 @@ export default class RepeatModulePlugin extends BaseModulePlugin {
     super(conduit, channels, evaluator);
   }
   /**
-   * Returns a new function which when applied to an argument, has the same effect
-   * as applying the specified function to the same argument n times.
+   * Returns a function that applies func n times, passing each result to the next call.
    * @example
    * ```
    * const plusTen = repeat(x => x + 2, 5);
    * plusTen(0); // Returns 10
    * ```
    * @param func the function to be repeated
-   * @param n the number of times to repeat the function
+   * @param n a non-negative integer specifying the number of applications
    * @returns the new function that has the same effect as func repeated n times
    */
   @moduleMethod([DataType.CLOSURE, DataType.NUMBER], DataType.CLOSURE)
@@ -54,8 +53,7 @@ export default class RepeatModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Returns a new function which when applied to an argument, has the same effect
-   * as applying the specified function to the same argument 2 times.
+   * Returns a function that applies func twice, passing the first result to the second call.
    * @example
    * ```
    * const plusTwo = twice(x => x + 1);
@@ -70,8 +68,7 @@ export default class RepeatModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Returns a new function which when applied to an argument, has the same effect
-   * as applying the specified function to the same argument 3 times.
+   * Returns a function that applies func three times, passing each result to the next call.
    * @example
    * ```
    * const plusNine = thrice(x => x + 3);

@@ -1,15 +1,7 @@
 /**
- * Best-effort conversion of an arbitrary Conductor value into REPL-display text, standing in for
- * js-slang's `stringify()` (which the pre-Conductor version of this bundle called directly on
- * native values - see the module doc comment in index.ts for why that no longer works).
- *
- * There is no Conductor primitive that renders an opaque DataType.ANY value the way `display()`
- * would - that logic lives inside each language's own evaluator, behind the CSE machine, not
- * behind IDataHandler. This recurses over pairs/arrays structurally (the only shapes IDataHandler
- * lets a bundle inspect) and falls back to a fixed placeholder for closures and opaque values,
- * matching how js-slang's own stringify hides bundle-function implementations behind
- * "[Function ... implementation hidden]". Closures/opaque values used as REPL output are
- * consequently lower-fidelity here than they were pre-migration.
+ * Formats evaluator-owned values for REPL output.
+ * IDataHandler has no language-specific display operation, so pairs and arrays are traversed
+ * structurally. Closures and opaque values use placeholders because their contents are unavailable.
  * @module repl
  */
 import { DataType, type IDataHandler, type TypedValue } from '@sourceacademy/conductor/types';

@@ -9,8 +9,10 @@ export type TabDefinition = {
 };
 
 /**
- * Helper for typing tabs
+ * Checks a tab definition while preserving its specific type.
  * @category Utilities
+ * @param tab the tab definition
+ * @returns the supplied definition with its specific type preserved
  */
 export function defineTab<T extends TabDefinition>(tab: T) {
   return tab;

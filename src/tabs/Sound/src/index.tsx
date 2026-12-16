@@ -201,17 +201,9 @@ export default class SoundTabPlugin implements IPlugin, SoundTabRpc {
   }
 
   destroy(): void {
-    // Called on every Run's teardown (the conductor is terminated as soon as the program
-    // finishes evaluating), but sound's play() is intentionally fire-and-forget - a Run can
-    // finish, and this conductor be terminated, well before audio dispatched via play() has
-    // actually started or finished playing. Stopping active sources here would silence audio
-    // right as playback begins. The mic, on the other hand, should always be released promptly.
-    // The AudioContext is only closed once whatever's still playing finishes naturally - see
-    // playSamples()'s completion handling below - or immediately here if nothing is playing. The
-    // tab itself is intentionally left registered (showing 'idle' once playback
-    // drains) rather than unregistered: it's replaced naturally when the next Run's
-    // SoundTabPlugin re-registers under the same id, and removing it here previously left the
-    // student on a blank tab strip the moment playback finished.
+    // Let dispatched audio finish after evaluator teardown; stopping it here can silence playback
+    // before it starts. Release the microphone immediately and close AudioContext after playback drains.
+    // Keep the idle tab registered so teardown does not leave a blank tab strip; the next run replaces it.
     this.__mediaRecorder?.stop();
     this.__mediaStream?.getTracks().forEach(track => track.stop());
     this.__destroyed = true;

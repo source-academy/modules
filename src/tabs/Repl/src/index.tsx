@@ -1,12 +1,7 @@
 /**
- * Tab for Source Academy Programmable REPL module - host-side (browser main thread) counterpart
- * of `ReplModulePlugin` (in the repl bundle). Owns the actual editor/output DOM (AceEditor only
- * works here, not inside Conductor's runner Worker) and relays `run` requests back to the bundle
- * over {@link REPL_CHANNEL_ID}. Mirrors Sound/Matrix's tab shape (one plugin instance is both the
- * channel's subscriber and the tab's real state owner; the rendered React component is a thin
- * view over it) but uses a raw subscribe/send channel rather than `makeRpc`, since the bundle
- * pushes output/editor-props/program-text updates unprompted rather than replying to calls - see
- * the repl bundle's protocol.ts doc comment.
+ * Browser-side editor and output view for the programmable REPL.
+ * Uses {@link REPL_CHANNEL_ID} for run requests and unsolicited output or editor updates;
+ * DOM access stays in the tab while evaluation stays in the bundle.
  * @module repl
  */
 import { Button } from '@blueprintjs/core';

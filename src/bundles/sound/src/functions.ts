@@ -1,31 +1,12 @@
 /**
- * Pure, evaluator-free implementations of the sound bundle's functions. `play`/`record`/
- * `record_for`/`init_record`/`stop` are the exception: actual audio I/O (AudioContext output,
- * getUserMedia/MediaRecorder) only works on the browser main thread, not inside Conductor's
- * runner Worker, so those go through the `SoundTabRpc` host bridge (wired up by
- * `SoundModulePlugin` in index.ts, over the module's own `SOUND_CHANNEL_ID` channel) instead of
- * touching those APIs directly. Everything else - oscillators, envelopes, combinators,
- * instruments - is plain math with no evaluator/browser dependency at all.
+ * Implements sound synthesis and transformation independently of the evaluator.
+ * Audio I/O uses `SoundTabRpc` because browser audio and microphone APIs require the main thread.
  *
- * A Sound is always stereo internally (`{leftWave, rightWave, duration}`); "mono" is just the
- * common case, produced by `make_sound`, where `leftWave` and `rightWave` have the same behavior -
- * `leftWave(t) == rightWave(t)` for all `t`. Every combinator below only ever has to deal with this
- * one shape, so combining a "mono" Sound with a genuinely stereo one is a non-issue - there's
- * nothing to convert. `make_sound` itself happens to implement this by giving both channels the
- * same Wave object (`leftWave === rightWave`, a real JS reference), and functions here take
- * advantage of that specific implementation choice where it holds to avoid redundantly recomputing
- * the same wave twice (see `play`, `samplesToSound`) - both for performance and so a user-supplied
- * wave's steps aren't doubled up for no reason. That's an implementation detail this file relies
- * on, not something the Sound Discipline promises a cadet program - two Waves with identical
- * behavior aren't required to be the same reference.
+ * Sounds contain left/right waves and a duration. `make_sound` shares one `Wave` object between
+ * channels; sampling can reuse its result. Equal behavior alone does not imply shared identity.
  *
- * Functions that sample a Wave (anything that might end up calling a user-supplied wave function
- * via a Conductor closure) are generators that `yield*` through nested wave calls, rather than
- * plain async functions, so that stepping/breakpoints inside a student's own wave function are
- * preserved all the way up to whatever's driving the top-level CSE machine. Only the outermost
- * orchestration functions (`record`/`record_for`/`play_recording_signal`), which never touch user
- * code, drain a generator down to a plain Promise for convenience.
- *
+ * Wave consumers use `yield*` to preserve debugger stepping through student closures.
+ * Only orchestration that never invokes student code drains generators into Promises.
  * @module sound
  * @author Koh Shang Hui
  * @author Samyukta Sounderraman
@@ -395,12 +376,7 @@ function play_recording_signal(): Promise<Sound> {
 }
 
 /**
- * Initialize recording by obtaining permission to use the default device microphone. Waits for
- * the user to actually respond to the (host-shown) permission prompt before returning, so a script
- * can safely call record()/record_for() right on the next line without racing the asynchronous
- * permission grant - calling init_record() and then immediately record() used to intermittently
- * fail with "Call init_record()..." even though permission had genuinely just been granted,
- * because record() ran before the prompt had actually been answered.
+ * Requests permission to use the microphone and waits for the response.
  * @returns string describing the outcome: "permission granted" or "permission denied"
  */
 export async function init_record(): Promise<string> {
@@ -440,23 +416,19 @@ function releaseRecording(generation: number): void {
 }
 
 /**
- * Records a sound until the returned stop function is called. Takes a buffer duration (in
- * seconds) as argument, and returns a nullary stop function. Calling the stop function returns a
- * Sound promise (a nullary function that waits for the recording to finish processing before
- * returning the recorded Sound - so evaluation genuinely pauses there rather than needing to be
- * called again later). The recorded Sound uses however many channels the input device actually
- * has - a mono microphone (by far the most common case) produces a Sound whose left and right
- * wave functions have the same behavior.
- *
+ * Records audio after a buffer delay and returns a stop function.
+ * Calling stop returns a Sound promise: call it to wait for processing and retrieve the recording.
+ * A mono microphone produces identical left and right channels.
  * @example
  * ```ts
  * init_record();
  * const stop = record(0.5); // record after 0.5 seconds.
  * const promise = stop();   // stop recording and get sound promise
  * const sound = promise();  // waits for processing to finish, then retrieves the recorded Sound
- * play(sound);              // and do whatever with it
+ * play(sound);
  * ```
  * @param buffer pause before recording, in seconds
+ * @returns a stop function that returns a Sound promise
  */
 export function record(buffer: number): () => () => Promise<Sound> {
   validateDuration('record', buffer);
@@ -488,22 +460,14 @@ export function record(buffer: number): () => () => Promise<Sound> {
 }
 
 /**
- * Records a sound of a given duration. Uses however many channels the input device actually has,
- * same as `record`.
- *
- * How the function behaves in detail:
- * 1. `record_for` is called.
- * 2. The function waits for the given buffer duration.
- * 3. The recording signal is played.
- * 4. Recording begins when the recording signal finishes.
- * 5. The recording signal plays to signal the end after the given duration.
- *
+ * Records audio for the given duration using the microphone's available channels.
+ * Waits for the buffer delay, plays a start signal, records, then plays an end signal.
  * @example
  * ```ts
  * init_record();
  * const promise = record_for(2, 0.5); // begin recording after 0.5s for 2s
  * const sound = promise();            // waits for it to finish, then retrieves the recorded Sound
- * play(sound);                        // and do whatever with it
+ * play(sound);
  * ```
  * @param duration duration in seconds
  * @param buffer pause before recording, in seconds
@@ -569,18 +533,10 @@ export async function* play_waves(left_wave: Wave, right_wave: Wave, duration: n
 }
 
 /**
- * Plays the given Sound using the computer's sound device, as soon as it has finished sampling -
- * concurrently with any Sound(s) already playing, rather than erroring or queueing behind them, so
- * repeated/looped play() calls overlap and are mixed together (like `simultaneously`, but built up
- * call-by-call rather than pre-combined into one Sound).
- *
- * The RPC call is dispatched immediately once sampling finishes (see `SoundTabPlugin.playSamples`)
- * rather than being queued here - this Run's evaluator Worker is terminated as soon as the program
- * finishes, which can happen well before a still-queued call would ever get to fire. Deferring the
- * RPC call itself until then would silently drop it.
+ * Plays a Sound after sampling, mixing it with any sounds already playing.
  * @example play(sine_sound(440, 5));
- * @returns the given Sound, without waiting for playback to finish - once the sound has been
- * dispatched to the host, matching the original module's fire-and-forget behaviour
+ * @returns the supplied Sound after dispatch, without waiting for playback to finish
+ * @param sound the Sound to play
  */
 export async function* play(sound: Sound): AsyncGenerator<void, Sound, undefined> {
   assertPlayableSound(play.name, sound);
@@ -596,8 +552,7 @@ export async function* play(sound: Sound): AsyncGenerator<void, Sound, undefined
   const { left: leftSamples, right: rightSamples } = yield* sampleSound(sound);
   globalVars.activePlayCount += 1;
   const generation = playGeneration;
-  // Fire-and-forget from the caller's perspective (matching the original's non-blocking
-  // semantics) - the script continues without waiting for this to settle.
+  // Dispatch before returning: evaluator teardown can discard a deferred playback request.
   void (async () => {
     try {
       await io().playSamples(leftSamples, rightSamples, FS);
@@ -613,16 +568,11 @@ export async function* play(sound: Sound): AsyncGenerator<void, Sound, undefined
 }
 
 /**
- * Adds the given Sound to the sound tab as a play bar with its own start/pause/scrub controls,
- * rather than playing it immediately - unlike play(), nothing is heard until the cadet presses
- * play in the tab. Each call adds a new bar (stacked below any earlier ones), so playing several
- * Sounds this way lets the cadet compare/replay each one independently, on their own schedule. A
- * zero-duration Sound (a valid neutral element for consecutively()/simultaneously(), not an error)
- * gets a "zero duration sound" placeholder entry instead of a play bar, since there's nothing to
- * play.
+ * Adds a separate play bar to the Sound tab without starting playback.
+ * Each bar has playback and scrub controls. A zero-duration Sound displays a placeholder.
  * @example play_in_tab(sine_sound(440, 5));
- * @returns the given Sound, without waiting for the cadet to interact with the bar - once it has
- * been added
+ * @returns the supplied Sound after its play bar is added
+ * @param sound the Sound to add
  */
 export async function* play_in_tab(sound: Sound): AsyncGenerator<void, Sound, undefined> {
   assertPlayableSound(play_in_tab.name, sound);
@@ -654,7 +604,9 @@ export function stop(): void {
 // Each `*_wave` function returns a bare, duration-independent Wave; the corresponding `*_sound`
 // function is a thin convenience wrapper: `sine_sound(freq, duration) = make_sound(sine_wave(freq), duration)`.
 
-/** A wave that is a random value every `1/FS` seconds. */
+/**
+ * Returns a random amplitude for each audio sample.
+ */
 export function noise_wave(): Wave {
   return syncWave(() => Math.random() * 2 - 1);
 }
@@ -665,7 +617,9 @@ export function noise_sound(duration: number): Sound {
   return make_sound(noise_wave(), duration);
 }
 
-/** A wave that is always 0. */
+/**
+ * Returns zero amplitude at every time.
+ */
 export function silence_wave(): Wave {
   return syncWave(() => 0);
 }
@@ -676,7 +630,11 @@ export function silence_sound(duration: number): Sound {
   return make_sound(silence_wave(), duration);
 }
 
-/** A sine wave of the given frequency. */
+/**
+ * Creates a sine wave of the given frequency.
+ * @param freq the frequency in hertz
+ * @returns the generated wave
+ */
 export function sine_wave(freq: number): Wave {
   return syncWave(t => Math.sin(2 * Math.PI * t * freq));
 }
@@ -687,7 +645,11 @@ export function sine_sound(freq: number, duration: number): Sound {
   return make_sound(sine_wave(freq), duration);
 }
 
-/** A square wave of the given frequency, approximated via a Fourier expansion. */
+/**
+ * Creates a square wave of the given frequency using a Fourier approximation.
+ * @param freq the frequency in hertz
+ * @returns the generated wave
+ */
 export function square_wave(freq: number): Wave {
   function fourier_expansion_square(t: number) {
     let answer = 0;
@@ -705,7 +667,11 @@ export function square_sound(freq: number, duration: number): Sound {
   return make_sound(square_wave(freq), duration);
 }
 
-/** A triangle wave of the given frequency, approximated via a Fourier expansion. */
+/**
+ * Creates a triangle wave of the given frequency using a Fourier approximation.
+ * @param freq the frequency in hertz
+ * @returns the generated wave
+ */
 export function triangle_wave(freq: number): Wave {
   function fourier_expansion_triangle(t: number) {
     let answer = 0;
@@ -725,7 +691,11 @@ export function triangle_sound(freq: number, duration: number): Sound {
   return make_sound(triangle_wave(freq), duration);
 }
 
-/** A sawtooth wave of the given frequency, approximated via a Fourier expansion. */
+/**
+ * Creates a sawtooth wave of the given frequency using a Fourier approximation.
+ * @param freq the frequency in hertz
+ * @returns the generated wave
+ */
 export function sawtooth_wave(freq: number): Wave {
   function fourier_expansion_sawtooth(t: number) {
     let answer = 0;
@@ -932,11 +902,9 @@ export function adsr(
 }
 
 /**
- * Applies a list of envelopes to a given wave form. The wave form is a Sound generator that
- * takes a frequency and a duration as arguments and produces a Sound with the given frequency
- * and duration. Each envelope is applied to a harmonic: the first harmonic has the given
- * frequency, the second has twice the frequency, the third three times the frequency etc. The
- * harmonics are then layered simultaneously to produce the resulting Sound.
+ * Combines harmonics shaped by the given envelopes.
+ * The waveform generates a Sound from a frequency and duration. Envelope n shapes the harmonic
+ * at n times the base frequency; the shaped harmonics are mixed together.
  * @param waveform function from (frequency, duration) to Sound
  * @param base_frequency frequency of the first harmonic
  * @param duration duration of the produced Sound, in seconds
@@ -966,11 +934,8 @@ function phaseModWave(modulatorWave: Wave, freq: number, amount: number): Wave {
 }
 
 /**
- * Builds a Sound transformer which uses its argument to modulate the phase of a (carrier) sine
- * wave of given frequency and duration with a given Sound, applied to each channel independently
- * (using that channel's own wave as the modulator). Modulating with a low frequency Sound results
- * in a vibrato effect. Modulating with a Sound with frequencies comparable to the sine wave
- * frequency results in more complex wave forms.
+ * Creates a transformer that phase-modulates a sine wave independently in each channel.
+ * Low-frequency modulation produces vibrato; frequencies near the carrier produce complex waveforms.
  * @param freq the frequency of the sine wave to be modulated
  * @param duration the duration of the output Sound
  * @param amount the amount of modulation to apply to the carrier sine wave

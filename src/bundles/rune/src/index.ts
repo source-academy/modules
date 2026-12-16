@@ -1,8 +1,55 @@
 /**
- * The module `rune` provides functions for drawing runes.
+ * The `rune` module creates pictures from supplied shapes such as `heart`, `circle` and `square`.
+ * Combine, transform and color those Rune values, then display the result in the Rune tab.
  *
- * Use the provided runes as building blocks, combine and transform them to create pictures,
- * and display the results with `show`, `anaglyph` or `hollusion`.
+ * ### Combine and display runes
+ *
+ * {@link !beside} places two runes side by side.
+ * {@link !stack} places the first above the second.
+ * Each occupies half of the resulting picture.
+ *
+ * ```js
+ * import { heart, circle, square, beside, stack, red, blue, show } from 'rune';
+ *
+ * const top_row = beside(red(heart), blue(circle));
+ * const picture = stack(top_row, square);
+ * show(picture);
+ * ```
+ *
+ * The combining and transformation functions produce Rune values.
+ * Keep their results and pass them to other rune functions; you can reuse the original values.
+ *
+ * ### Control size, position and color
+ *
+ * {@link !scale} changes size equally in both directions; {@link !scale_independent}
+ * takes separate horizontal and vertical factors.
+ * {@link !rotate} takes an angle in radians, and {@link !translate} takes horizontal and vertical offsets.
+ *
+ * {@link !stack_frac} gives the first rune the specified fraction of the height.
+ * {@link !beside_frac} gives it that fraction of the width.
+ * Use a fraction between 0 and 1. For example:
+ *
+ * ```js
+ * import { heart, circle, stack_frac, show } from 'rune';
+ *
+ * show(stack_frac(0.3, heart, circle));
+ * ```
+ *
+ * Named color functions such as `red` and `blue` take a Rune.
+ * {@link !color} takes a Rune followed by red, green and blue amounts from 0 to 1.
+ * These color amounts use a different range from the point colors in the `curve` module.
+ *
+ * ### Depth, images and animation
+ *
+ * {@link !overlay} and {@link !overlay_frac} combine runes at different depths.
+ * Use {@link !show} for an ordinary view, {@link !anaglyph} for an anaglyph view,
+ * or {@link !hollusion} for a moving view of its depth.
+ *
+ * {@link !from_url} creates a Rune from an image URL that the browser can load.
+ * {@link !animate_rune} and {@link !animate_anaglyph} take a duration in seconds,
+ * a frame rate, and a function that returns a Rune for each time.
+ * They return an animation value, which cannot be used in place of a Rune in combining functions.
+ *
  * @module rune
  * @author Hou Ruomu
  */
@@ -743,7 +790,8 @@ export default class RuneModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * The depth range of the z-axis of a rune is [0,-1], this function gives a [0, -frac] of the depth range to rune1 and the rest to rune2.
+   * Overlays two runes, assigning the front fraction of the depth range to rune1
+   * and the remaining depth to rune2.
    * @param frac - Fraction between 0 and 1 (inclusive)
    * @param rune1 - Given Rune
    * @param rune2 - Given Rune
@@ -754,6 +802,7 @@ export default class RuneModulePlugin extends BaseModulePlugin {
    * @publicType rune1: Rune
    * @publicType rune2: Rune
    * @publicReturnType Rune
+   * @function
    */
   async* overlay_frac(
     frac: TypedValue<DataType.NUMBER>,
@@ -768,7 +817,8 @@ export default class RuneModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * The depth range of the z-axis of a rune is [0,-1], this function maps the depth range of rune1 and rune2 to [0,-0.5] and [-0.5,-1] respectively.
+   * Overlays two runes, assigning the front half of the depth range to rune1
+   * and the back half to rune2.
    * @param rune1 - Given Rune
    * @param rune2 - Given Rune
    * @returns Resulting Runes
@@ -778,6 +828,7 @@ export default class RuneModulePlugin extends BaseModulePlugin {
    * @publicType rune1: Rune
    * @publicType rune2: Rune
    * @publicReturnType Rune
+   * @function
    */
   async* overlay(
     rune1: TypedValue<DataType.OPAQUE>,

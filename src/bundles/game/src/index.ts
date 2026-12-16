@@ -1,7 +1,65 @@
 /**
- * The module `game` lets students program the room of the Source Academy game: the functions
- * `preload()`, `create()` and `update()` that they define use the functions of this module to
- * load assets and to create, place and listen to game objects.
+ * The `game` module programs objects in a Source Academy game room.
+ * Use it in a room that supports room scripts.
+ *
+ * ### Room functions
+ *
+ * Register room functions with {@link !register_room_script}.
+ * The name must be `'preload'`, `'create'` or `'update'`, and the function takes no arguments.
+ * Use `preload` to load assets, `create` to make and display objects, and `update` for repeated updates.
+ *
+ * ### Create and display an object
+ *
+ * Creating an object does not display it. Pass it to {@link !add} when it should appear.
+ * Keep the returned object value to move it, change its appearance or remove it later.
+ *
+ * ```js
+ * import { register_room_script, create_rect, add, set_position } from 'game';
+ *
+ * function create_scene() {
+ *   const box = create_rect(100, 100, 80, 40, 0xff0000, 1);
+ *   add(box);
+ *   set_position(box, 160, 100);
+ * }
+ *
+ * register_room_script('create', create_scene);
+ * ```
+ *
+ * The same create-then-add pattern applies to images, text, ellipses, containers and awards.
+ * Use {@link !destroy_obj} to remove an object.
+ * Use the object's module functions rather than trying to access properties on it directly.
+ *
+ * ### Images, sounds and configuration
+ *
+ * Load images and sounds during `preload` with {@link !load_image} and {@link !load_sound}.
+ * Each asset has a string key. Use that same key when creating an image or playing a sound.
+ * Load a spritesheet before creating images or animation frames from it.
+ *
+ * Some functions require a configuration value. Use the matching constructor, such as
+ * {@link !create_text_config}, {@link !create_sound_config} or {@link !create_tween_config}.
+ * For a custom configuration, {@link !create_config} takes a list of name-value pairs:
+ *
+ * ```js
+ * import { create_config } from 'game';
+ *
+ * const text_style = create_config(list(
+ *   pair('fontSize', '24px'),
+ *   pair('color', '#ffffff')
+ * ));
+ * ```
+ *
+ * Check the receiving function's parameter description for the configuration it expects.
+ * Tween delays and durations use milliseconds; sound delays and seek positions use seconds.
+ *
+ * ### Input and layout
+ *
+ * {@link !add_listener} and {@link !add_keyboard_listener} take functions with no arguments.
+ * Keep the listener value if you want to pass it to {@link !remove_listener}.
+ * Make an object interactive with {@link !set_interactive} before expecting pointer events.
+ *
+ * Screen width and height are available in game coordinates and in displayed pixels.
+ * Choose the matching `get_screen_*` function for the measurement you need.
+ * Rotation uses radians. Alpha values run from 0 for invisible to 1 for fully visible.
  *
  * @module game
  * @author Source Academy

@@ -1,7 +1,35 @@
 /**
- * The `scrabble` Source Module provides the allowable
- * words in Scrabble in a list and in an array, according to
- * https://github.com/benjamincrom/scrabble/blob/master/scrabble/dictionary.json
+ * The `scrabble` module supplies word data from this
+ * [Scrabble dictionary](https://github.com/benjamincrom/scrabble/blob/master/scrabble/dictionary.json).
+ * Use it for word searches and word-game exercises.
+ *
+ * ### Choose a data set
+ *
+ * | Export | Contents |
+ * | --- | --- |
+ * | `scrabble_words` | An array of allowed words, each a string |
+ * | `scrabble_letters` | An array containing each word as an array of single-letter strings |
+ * | `scrabble_words_tiny` | Every 100th word from the full word array |
+ * | `scrabble_letters_tiny` | The matching letter arrays for the tiny word array |
+ *
+ * These exports are arrays, not Source lists.
+ * The word and letter arrays have corresponding entries at the same index.
+ * The tiny arrays are convenient when trying a program before using the full dictionary.
+ *
+ * ### Read words and letters
+ *
+ * ```js
+ * import { scrabble_words_tiny, scrabble_letters_tiny } from 'scrabble';
+ *
+ * const word = scrabble_words_tiny[0];
+ * const letters = scrabble_letters_tiny[0];
+ * display(word);
+ * display(letters[0]);
+ * ```
+ *
+ * Dictionary words use lowercase letters. Match that spelling when comparing a word with an entry.
+ * Use normal array operations to search or process the data.
+ * This module supplies the dictionary; it does not check board placement, available tiles or scores.
  *
  * @module scrabble
  * @author Martin Henz
@@ -89,14 +117,8 @@ export default class ScrabbleModulePlugin extends BaseModulePlugin {
    */
   scrabble_letters_tiny!: string[][];
 
-  // All four exports are static data, not closures, so there's nothing for the default
-  // exportedNames/@moduleMethod machinery to pick up. array_make has no bulk constructor (one
-  // array_set call per element), which looked prohibitive for 172,820 words on paper - measured
-  // it instead: ~246ms total (TestDataHandler, same-thread - the module and evaluator share a
-  // Runner, so no postMessage boundary in between) for both scrabble_words and the nested
-  // scrabble_letters, a one-time cost at module load. That's cheap enough to give students real,
-  // indexable arrays instead of DataType.OPAQUE, matching the policy that Python lists/JS arrays
-  // should be the only built-in data structure modules hand back.
+  // Export native indexable arrays, rather than opaque values, so programs can inspect the dictionary.
+  // Static data needs explicit initialization because exportedNames/moduleMethod only handles functions.
   override async initialise() {
     // A second call would otherwise rebuild all four Conductor arrays (~246ms
     // of array_set calls for ~173,000 words) and re-push every export onto
