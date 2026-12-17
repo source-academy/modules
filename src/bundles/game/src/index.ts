@@ -4,8 +4,8 @@
  *
  * ### Room functions
  *
- * Register room functions with {@link !register_room_script}.
- * The name must be `'preload'`, `'create'` or `'update'`, and the function takes no arguments.
+ * Define top-level functions named `preload`, `create` or `update`, each taking no arguments.
+ * The room detects these names and calls the functions automatically.
  * Use `preload` to load assets, `create` to make and display objects, and `update` for repeated updates.
  *
  * ### Create and display an object
@@ -14,16 +14,29 @@
  * Keep the returned object value to move it, change its appearance or remove it later.
  *
  * ```js
- * import { register_room_script, create_rect, add, set_position } from 'game';
+ * import { create_rect, add, set_position } from 'game';
  *
- * function create_scene() {
+ * function create() {
  *   const box = create_rect(100, 100, 80, 40, 0xff0000, 1);
  *   add(box);
  *   set_position(box, 160, 100);
  * }
- *
- * register_room_script('create', create_scene);
  * ```
+ *
+ * In a room using Python, the same example is:
+ *
+ * ```py
+ * from game import create_rect, add, set_position
+ *
+ * def create():
+ *     box = create_rect(100, 100, 80, 40, 16711680, 1)
+ *     add(box)
+ *     set_position(box, 160, 100)
+ * ```
+ *
+ * Run these examples through **Go to My Room** in the game. The room uses the first saved answer
+ * from the **Create My Room** assessment (`MYROOM`). The ordinary playground does not provide
+ * the game room required by this module.
  *
  * The same create-then-add pattern applies to images, text, ellipses, containers and awards.
  * Use {@link !destroy_obj} to remove an object.

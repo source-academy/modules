@@ -251,7 +251,6 @@ export default class CurveModulePlugin extends BaseModulePlugin {
    * const redPoint = make_color_point(0.5, 0.5, 255, 0, 0);
    * ```
    * @publicReturnType Point
-   * @function
    */
   async* make_color_point(
     x: TypedValue<DataType.NUMBER>,
@@ -279,7 +278,6 @@ export default class CurveModulePlugin extends BaseModulePlugin {
    * const redPoint = make_color_point(0.5, 0.5, 0.5, 255, 0, 0);
    * ```
    * @publicReturnType Point
-   * @function
    */
   async* make_3D_color_point(
     x: TypedValue<DataType.NUMBER>,
@@ -301,7 +299,6 @@ export default class CurveModulePlugin extends BaseModulePlugin {
    * @publicType curve1: Curve
    * @publicType curve2: Curve
    * @publicReturnType Curve
-   * @function
    */
   async* connect_ends(curve1: TypedValue<DataType.CLOSURE>, curve2: TypedValue<DataType.CLOSURE>): AsyncGenerator<void, TypedValue<DataType.CLOSURE>, undefined> {
     return yield* functions.connect_ends(this.evaluator, curve1, curve2);
@@ -316,7 +313,6 @@ export default class CurveModulePlugin extends BaseModulePlugin {
    * @publicType curve1: Curve
    * @publicType curve2: Curve
    * @publicReturnType Curve
-   * @function
    */
   async* connect_rigidly(curve1: TypedValue<DataType.CLOSURE>, curve2: TypedValue<DataType.CLOSURE>): AsyncGenerator<void, TypedValue<DataType.CLOSURE>, undefined> {
     return yield* functions.connect_rigidly(this.evaluator, curve1, curve2);
@@ -330,7 +326,6 @@ export default class CurveModulePlugin extends BaseModulePlugin {
    * @returns Curve transformation
    * @function
    * @publicReturnType CurveTransformer
-   * @function
    */
   async* translate(x0: TypedValue<DataType.NUMBER>, y0: TypedValue<DataType.NUMBER>, z0: TypedValue<DataType.NUMBER>): AsyncGenerator<void, TypedValue<DataType.CLOSURE>, undefined> {
     return yield* functions.translate(this.evaluator, x0.value, y0.value, z0.value);
@@ -383,7 +378,6 @@ export default class CurveModulePlugin extends BaseModulePlugin {
    * @returns function that takes a Curve and returns a Curve
    * @function
    * @publicReturnType CurveTransformer
-   * @function
    */
   async * rotate_around_origin_3D(a: TypedValue<DataType.NUMBER>, b: TypedValue<DataType.NUMBER>, c: TypedValue<DataType.NUMBER>): AsyncGenerator<void, TypedValue<DataType.CLOSURE>, undefined> {
     return yield* functions.rotate_around_origin_3D(this.evaluator, a.value, b.value, c.value);
@@ -395,7 +389,6 @@ export default class CurveModulePlugin extends BaseModulePlugin {
    * @returns function that takes a Curve and returns a Curve
    * @function
    * @publicReturnType CurveTransformer
-   * @function
    */
   async * rotate_around_origin(a: TypedValue<DataType.NUMBER>): AsyncGenerator<void, TypedValue<DataType.CLOSURE>, undefined> {
     return yield* functions.rotate_around_origin(this.evaluator, a.value);
@@ -409,7 +402,6 @@ export default class CurveModulePlugin extends BaseModulePlugin {
    * @returns function that takes a Curve and returns a Curve
    * @function
    * @publicReturnType CurveTransformer
-   * @function
    */
   async * scale(x: TypedValue<DataType.NUMBER>, y: TypedValue<DataType.NUMBER>, z: TypedValue<DataType.NUMBER>): AsyncGenerator<void, TypedValue<DataType.CLOSURE>, undefined> {
     return yield* functions.scale(this.evaluator, x.value, y.value, z.value);
@@ -421,7 +413,6 @@ export default class CurveModulePlugin extends BaseModulePlugin {
    * @returns function that takes a Curve and returns a Curve
    * @function
    * @publicReturnType CurveTransformer
-   * @function
    */
   async * scale_proportional(s: TypedValue<DataType.NUMBER>): AsyncGenerator<void, TypedValue<DataType.CLOSURE>, undefined> {
     return yield* functions.scale_proportional(this.evaluator, s.value);
@@ -561,7 +552,6 @@ export default class CurveModulePlugin extends BaseModulePlugin {
    * @returns horizontal Curve
    * @function
    * @publicReturnType Curve
-   * @function
    */
   async * unit_line_at(y: TypedValue<DataType.NUMBER>): AsyncGenerator<void, TypedValue<DataType.CLOSURE>, undefined> {
     return yield* functions.unit_line_at(this.evaluator, y);

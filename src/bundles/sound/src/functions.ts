@@ -605,7 +605,7 @@ export function stop(): void {
 // function is a thin convenience wrapper: `sine_sound(freq, duration) = make_sound(sine_wave(freq), duration)`.
 
 /**
- * Returns a random amplitude for each audio sample.
+ * Creates a wave function that returns a random amplitude for each audio sample.
  */
 export function noise_wave(): Wave {
   return syncWave(() => Math.random() * 2 - 1);
@@ -618,7 +618,7 @@ export function noise_sound(duration: number): Sound {
 }
 
 /**
- * Returns zero amplitude at every time.
+ * Creates a wave function that returns 0 for every time.
  */
 export function silence_wave(): Wave {
   return syncWave(() => 0);

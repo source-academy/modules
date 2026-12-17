@@ -9,14 +9,14 @@
  * When the user presses Run in that tab, the module calls your function and displays its result.
  * Registering another function replaces the previous one.
  *
- * This small example reports the number of characters entered. An evaluator would parse and
+ * This small example echoes the text entered. An evaluator would parse and
  * evaluate the supplied string instead:
  *
  * ```js
  * import { set_evaluator, repl_display } from 'repl';
  *
  * function handle_input(text) {
- *   return string_length(text);
+ *   return text;
  * }
  *
  * set_evaluator(handle_input);

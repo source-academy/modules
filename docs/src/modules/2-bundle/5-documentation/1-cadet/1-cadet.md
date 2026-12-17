@@ -96,7 +96,20 @@ Since modules are already written in Typescript, there is no need to use type-aw
 All type annotations should be written in directly Typescript
 so as not to confuse Typedoc and ensure that the Typescript compiler is able to ensure type safety.
 
-If you do need to the type of an export to be documented differently from its type in Typescript source code, you can use a [type map](../../7-type_map).
+Conductor argument and return types are converted to their public types when documentation is built.
+Use `@publicType parameterName: TypeName` to override a parameter's displayed type, or
+`@publicReturnType TypeName` to override a return type. For example:
+
+```ts
+/**
+ * Resizes a rune.
+ * @param rune the rune to resize
+ * @publicType rune: Rune
+ * @publicReturnType Rune
+ */
+```
+
+These tags affect documentation only. They do not change runtime validation or the function's behavior.
 :::
 
 Let us look at some examples.
@@ -384,26 +397,19 @@ want to hide something from cadet code but export it for other bundles to use).
 `@hidden` is used to hide something entirely (for example, a variable that is intended only to be visible from within
 your bundle).
 
-The example below is taken from the `rune` bundle:
+For example, a bundle can keep a version marker available to other code while excluding it from
+student-facing documentation:
 
 ```ts
-// rune/src/type_map.ts
-import createTypeMap from '@sourceacademy/modules-lib/type_map';
-
-const typeMapCreator = createTypeMap();
-
-export const { functionDeclaration, variableDeclaration, classDeclaration } = typeMapCreator;
-
-/** @internal */
-export const type_map = typeMapCreator.type_map;
+/**
+ * The protocol version shared by the bundle and its tab.
+ * @internal
+ */
+export const PROTOCOL_VERSION = 1;
 ```
 
-This causes `type_map` to be removed from the documentation, even if it is exported from `rune/src/index.ts`.
-
-> [!WARNING]
-> Bundle `type_map`s are supposed to be internal implementation details hidden from users. If you forget to hide
-> your bundle's type map export, the build tools will show a warning.
->
+Apply the tag to the declaration that should be excluded. Putting `@hidden` on the module overview
+hides the entire module, including its public functions.
 
 ### `@link`
 

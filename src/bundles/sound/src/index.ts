@@ -684,7 +684,7 @@ export default class SoundModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Returns a random amplitude for each audio sample (44100 samples per second).
+   * Creates a wave function that returns a random amplitude for each audio sample.
    */
   @moduleMethod([], DataType.CLOSURE)
   async* noise_wave(): AsyncGenerator<void, TypedValue<DataType.CLOSURE>, undefined> {
@@ -698,7 +698,7 @@ export default class SoundModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Returns zero amplitude at every time.
+   * Creates a wave function that returns 0 for every time.
    */
   @moduleMethod([], DataType.CLOSURE)
   async* silence_wave(): AsyncGenerator<void, TypedValue<DataType.CLOSURE>, undefined> {

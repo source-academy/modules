@@ -10,4 +10,3 @@ Table of Contents:
 4. [Conventions](./4-conventions/1-basic)
 5. [Documentation](./5-documentation/1-cadet/1-cadet.md)
 6. [Compilation](./6-compiling)
-7. [Type Maps](./7-type_map)

@@ -159,7 +159,6 @@ export default class PlotlyModulePlugin extends BaseModulePlugin {
    * draw_points_2d(100)(t => make_point(t, t));
    * ```
    * @publicReturnType (Curve) => Drawing
-   * @function
    */
   async* draw_points_2d(num: TypedValue<DataType.NUMBER>): AsyncGenerator<void, TypedValue<DataType.CLOSURE>, undefined> {
     return yield* this.draw_points_2d_cache(num.value);
@@ -176,7 +175,6 @@ export default class PlotlyModulePlugin extends BaseModulePlugin {
    * draw_points_3d(100)(t => make_point(t, t));
    * ```
    * @publicReturnType (Curve) => Drawing
-   * @function
    */
   async* draw_points_3d(num: TypedValue<DataType.NUMBER>): AsyncGenerator<void, TypedValue<DataType.CLOSURE>, undefined> {
     return yield* this.draw_points_3d_cache(num.value);

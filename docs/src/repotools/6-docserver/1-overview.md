@@ -56,7 +56,6 @@ children:
         - name: 4-documentation
           children:
             - 4-documentation.md
-        - 5-type_map.md
         - 6-compiling.md
         - index.md
 ```
