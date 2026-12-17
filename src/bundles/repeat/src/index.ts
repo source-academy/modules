@@ -1,7 +1,7 @@
 /**
  * The `repeat` module provides functions for repeated function application.
  *
- * Use {@link repeat} to create a function that adds 1 three times:
+ * Use {@link !repeat} to create a function that adds 1 three times:
  *
  * ```js
  * import { repeat } from 'repeat';
