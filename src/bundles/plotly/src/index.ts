@@ -1,5 +1,20 @@
 /**
  * The module `plotly` provides functions for drawing plots using the plotly.js library.
+ *
+ * Draw a line through three points. Each pair supplies a named plot setting;
+ * `x` and `y` contain the coordinates of the points.
+ *
+ * ```js
+ * import { new_plot } from 'plotly';
+ *
+ * new_plot(list(
+ *   pair('x', [1, 2, 3]),
+ *   pair('y', [1, 4, 9]),
+ *   pair('type', 'scatter'),
+ *   pair('mode', 'lines+markers')
+ * ));
+ * ```
+ *
  * @author Sourabh Raj Jaiswal
  * @module plotly
  */

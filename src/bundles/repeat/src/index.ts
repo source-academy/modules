@@ -1,5 +1,15 @@
 /**
  * The `repeat` module provides functions for repeated function application.
+ *
+ * Use {@link repeat} to create a function that adds 1 three times:
+ *
+ * ```js
+ * import { repeat } from 'repeat';
+ *
+ * const add_three = repeat(x => x + 1, 3);
+ * display(add_three(10)); // 13
+ * ```
+ *
  * @author Loh Xian Ze, Bryan
  * @author Tang Xin Kye, Marcus
  * @module repeat
