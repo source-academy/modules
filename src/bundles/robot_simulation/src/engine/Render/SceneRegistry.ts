@@ -2,15 +2,9 @@ import * as THREE from 'three';
 import type { EntityDescriptor, EntitySpawnedMessage } from '../../protocol';
 
 /**
- * Worker-safe replacement for the pre-migration `Renderer`. Physics/control-program code
- * (Cuboid, Chassis, Motor, Mesh, Paper, ...) runs inside Conductor's runner Web Worker, which has
- * no DOM/WebGL - so nothing here ever touches `THREE.WebGLRenderer`, `OrbitControls`, or a
- * canvas. `add()` allocates a bare `THREE.Object3D` transform node (safe in a worker - it's just
- * a plain JS scene-graph node, no rendering happens) that calling code positions exactly as it
- * always positioned its old `THREE.Mesh`/`GLTF.scene`, plus a serializable {@link EntityDescriptor}
- * describing what the entity should actually look like. The RobotSimulation tab (main thread,
- * real DOM/WebGL) builds the real THREE geometry from that descriptor and keeps it positioned at
- * this node's transform via the state channel - see protocol.ts.
+ * Tracks renderable entities without DOM or WebGL access in the simulation worker.
+ * Each entity has a THREE.Object3D transform and a serializable appearance descriptor.
+ * The tab builds geometry from the descriptor and applies transforms from the state channel.
  */
 export class SceneRegistry {
   private nextId = 1;
@@ -24,7 +18,8 @@ export class SceneRegistry {
   }
 
   /** Replays every entity spawned so far - for a tab that (re)connects after entities already
-    exist, mirrors csg/rune's render backlog replay. */
+   *     exist, mirrors csg/rune's render backlog replay.
+   */
   replaySpawns(): void {
     if (!this.onSpawn) return;
     for (const message of this.spawned) this.onSpawn(message);
@@ -41,7 +36,8 @@ export class SceneRegistry {
   }
 
   /** Serializes every tracked node's current transform into a flat `Float32Array`, laid out as
-    `[id, px, py, pz, qx, qy, qz, qw] * N` - sent as a transferable over the state channel. */
+   *     `[id, px, py, pz, qx, qy, qz, qw] * N` - sent as a transferable over the state channel.
+   */
   snapshot(): Float32Array {
     const stride = 8;
     const buffer = new Float32Array(this.nodes.size * stride);

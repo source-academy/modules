@@ -1,15 +1,7 @@
 /**
- * A language-neutral description of the types of a module's exports (see #996 and #997).
- *
- * A typed language that lets a program import a module (Python §4 Typed, for one) checks the program
- * against the module's description, and maps it to its own types: `number` and `function` become the
- * language's number and function types. The description is a superset of what the conductor knows:
- * the conductor's `DataType` says `CLOSURE`, the description says what the function takes and returns,
- * and it names the opaque types (`Rune`, not `OPAQUE`).
- *
- * A description is written next to the plugin (`description.ts` in the bundle) and checked against it
- * in the bundle's tests with {@link checkDescription}. It is JSON-serializable, so that a bundle can
- * publish it next to its code.
+ * Language-neutral types for module exports, including function signatures and named opaque types.
+ * Typed languages use these descriptions to check imports. Define a JSON-serializable description
+ * beside the bundle's plugin and validate it with {@link checkDescription}.
  * @module description
  */
 
@@ -66,13 +58,20 @@ export interface ModuleDescription {
   constants: { name: string, type: TypeDescription }[];
 }
 
-/** Short forms for writing a description by hand. */
+/** Creates a reference to a named opaque type, with optional type arguments. */
 export const opaque = (name: string, ...args: TypeDescription[]): TypeDescription => args.length ? { opaque: name, arguments: args } : { opaque: name };
 export const parameter = (name: string): TypeDescription => ({ parameter: name });
 export const fun = (params: TypeDescription[], returns: TypeDescription): TypeDescription => ({
   function: { params, returns }
 });
-/** `fn('scale', [['ratio', 'number'], ['rune', Rune]], Rune)`; `typeParameters` for a function that works for several types. */
+/**
+ * Creates a function description from named parameters and types.
+ * @param name the exported function name
+ * @param params the parameter names and types, in argument order
+ * @param returns the return type
+ * @param typeParameters the names of any generic type parameters
+ * @returns the function description
+ */
 export function fn(
   name: string,
   params: [string, TypeDescription][],
@@ -131,8 +130,9 @@ function typeProblems(
 }
 
 /**
- * What is wrong with a description in itself, as messages (none if it is fine): a name that is used
- * twice, an opaque type or type parameter that is not declared, an `integer` result.
+ * Validates a module description's format, names and types.
+ * @param description the module description to validate
+ * @returns validation errors, or an empty array if the description is valid
  */
 export function validateDescription(description: ModuleDescription): string[] {
   const problems: string[] = [];
@@ -164,9 +164,10 @@ export function validateDescription(description: ModuleDescription): string[] {
 }
 
 /**
- * What is wrong with a description of a plugin: {@link validateDescription}, and every name that the
- * plugin exports must be described, and no other. Give it the symbols of the plugin's `exports` after
- * `initialise()`, not `exportedNames`: a plugin can export names when it is loaded (`rune`'s shapes).
+ * Validates a module description and checks that it describes exactly the plugin's exports.
+ * @param description the module description to validate
+ * @param exportedSymbols the names from `exports` after `initialise()`, including dynamic exports
+ * @returns validation errors, or an empty array if the description is valid and matches the exports
  */
 export function checkDescription(description: ModuleDescription, exportedSymbols: readonly string[]): string[] {
   const described = new Set([...description.functions.map(each => each.name), ...description.constants.map(each => each.name)]);

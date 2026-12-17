@@ -144,23 +144,17 @@ export type GetTestConfigurationResult = ErrorResult | {
 };
 
 /**
- * Based on a starting directory, locate the package.json that directory belongs to, then check
- * if a vitest config is present next to that package.json.
- * - The package.json refers to either a bundle or a tab, then
- *   - No config was found
- *     - return config: null if the bundle or tab has no tests
- *     - return the shared config if there are tests
- *   - If a config was found, then combine it with the shared configs and return
- * - The package.json refers to a regular package:
- *   - If there was no config found:
- *     - Throw an error if tests were found
- *     - Ignore if no tests were found
- *   - Merge the shared config with the loaded config and return
+ * Resolves a package's test configuration from a starting directory.
+ * Bundles and tabs use shared defaults when they have tests but no configuration.
+ * Other packages with tests require a configuration. Returns no configuration when neither tests
+ * nor a configuration are found.
+ * @param directory the starting directory
+ * @param watch whether to enable watch mode
+ * @returns the resolved configuration, no configuration, or configuration errors
  */
 export async function getTestConfiguration(directory: string, watch: boolean): Promise<GetTestConfigurationResult> {
   /**
-   * Recurse upward from the current directory to find the nearest package json. If we're already at the git root
-   * directory, throw an error.
+   * Finds the nearest parent package definition, stopping at the repository root.
    */
   async function findPackageJson(directory: string): Promise<['bundle' | 'tab' | 'config', string] | null> {
     if (isSamePath(directory, gitRoot)) return null;
@@ -288,7 +282,9 @@ export async function getTestConfiguration(directory: string, watch: boolean): P
 }
 
 /**
- * Based on the root Vitest's configuration, get all the projects we need to test
+ * Resolves all test projects from the root Vitest configuration.
+ * @param watch whether to enable watch mode
+ * @returns the resolved test-project configurations
  */
 export async function getAllTestConfigurations(watch: boolean) {
   const rootConfig = await loadVitestConfigFromDir(gitRoot);

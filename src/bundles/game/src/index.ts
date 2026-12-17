@@ -1,11 +1,78 @@
 /**
- * The module `game` lets students program the room of the Source Academy game: the functions
- * `preload()`, `create()` and `update()` that they define use the functions of this module to
- * load assets and to create, place and listen to game objects.
+ * The `game` module programs objects in a Source Academy game room.
+ * Use it in a room that supports room scripts.
  *
- * The student's program does not run next to the game. It runs in a worker, so this module does
- * not touch the game itself: every function records a command, and the commands go to the game in
- * batches (see `protocol.ts`). A game object that the student holds is only a handle.
+ * ### Room functions
+ *
+ * Define top-level functions named `preload`, `create` or `update`, each taking no arguments.
+ * The room detects these names and calls the functions automatically.
+ * Use `preload` to load assets, `create` to make and display objects, and `update` for repeated updates.
+ *
+ * ### Create and display an object
+ *
+ * Creating an object does not display it. Pass it to {@link !add} when it should appear.
+ * Keep the returned object value to move it, change its appearance or remove it later.
+ *
+ * ```js
+ * import { create_rect, add, set_position } from 'game';
+ *
+ * function create() {
+ *   const box = create_rect(100, 100, 80, 40, 0xff0000, 1);
+ *   add(box);
+ *   set_position(box, 160, 100);
+ * }
+ * ```
+ *
+ * In a room using Python, the same example is:
+ *
+ * ```py
+ * from game import create_rect, add, set_position
+ *
+ * def create():
+ *     box = create_rect(100, 100, 80, 40, 16711680, 1)
+ *     add(box)
+ *     set_position(box, 160, 100)
+ * ```
+ *
+ * Run these examples through **Go to My Room** in the game. The room uses the first saved answer
+ * from the **Create My Room** assessment (`MYROOM`). The ordinary playground does not provide
+ * the game room required by this module.
+ *
+ * The same create-then-add pattern applies to images, text, ellipses, containers and awards.
+ * Use {@link !destroy_obj} to remove an object.
+ * Use the object's module functions rather than trying to access properties on it directly.
+ *
+ * ### Images, sounds and configuration
+ *
+ * Load images and sounds during `preload` with {@link !load_image} and {@link !load_sound}.
+ * Each asset has a string key. Use that same key when creating an image or playing a sound.
+ * Load a spritesheet before creating images or animation frames from it.
+ *
+ * Some functions require a configuration value. Use the matching constructor, such as
+ * {@link !create_text_config}, {@link !create_sound_config} or {@link !create_tween_config}.
+ * For a custom configuration, {@link !create_config} takes a list of name-value pairs:
+ *
+ * ```js
+ * import { create_config } from 'game';
+ *
+ * const text_style = create_config(list(
+ *   pair('fontSize', '24px'),
+ *   pair('color', '#ffffff')
+ * ));
+ * ```
+ *
+ * Check the receiving function's parameter description for the configuration it expects.
+ * Tween delays and durations use milliseconds; sound delays and seek positions use seconds.
+ *
+ * ### Input and layout
+ *
+ * {@link !add_listener} and {@link !add_keyboard_listener} take functions with no arguments.
+ * Keep the listener value if you want to pass it to {@link !remove_listener}.
+ * Make an object interactive with {@link !set_interactive} before expecting pointer events.
+ *
+ * Screen width and height are available in game coordinates and in displayed pixels.
+ * Choose the matching `get_screen_*` function for the measurement you need.
+ * Rotation uses radians. Alpha values run from 0 for invisible to 1 for fully visible.
  *
  * @module game
  * @author Source Academy
@@ -310,7 +377,7 @@ export default class GameModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Prepends the given asset key with the remote path (S3 path).
+   * Prepends the given asset key with the remote asset path.
    * @param asset_key the key of the asset
    * @returns the prepended path
    */

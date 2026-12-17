@@ -33,20 +33,19 @@ export class Program implements Controller {
    * all landed. `fixedUpdate` is a synchronous callback (see Controller.ts / World.ts), so it
    * cannot itself `await` — it kicks off a pump and returns immediately, and this flag stops a
    * second pump from overlapping the first if steps ever take longer than one physics tick to
-    resolve (e.g. a slow native/module call). */
+   *     resolve (e.g. a slow native/module call).
+   */
   private pumpBusy = false;
   /** Set by the async pump if a step throws. Since the pump is fire-and-forget (fixedUpdate can't
    * await it), the error can't be thrown synchronously from the tick that caused it — it's
    * stashed here and re-thrown from the *next* `fixedUpdate` call instead, so it still surfaces
-    to (and is convertible by) the same call site a synchronous evaluator would throw from. */
+   *     to (and is convertible by) the same call site a synchronous evaluator would throw from.
+   */
   private pendingError: unknown = null;
-  /** Set by `stop()` when a newer REPL run replaces this one - see `__runReplCode` (index.ts).
-   * Prevents this Program from pumping its (now-superseded) generator any further; several
-   * `Program`s can share one `pyContext` across REPL re-runs (that's how variables persist between
-   * runs), and `runPythonECEvaluator` reassigns `context.control`/`context.stash` at the *start* of
-   * a run, so an old Program still ticking after a new one has started would corrupt the new run's
-   * state. Public (not private) so `ev3_pause` (ev3_functions.ts) can tell old, superseded `Program`
-   * controllers apart from the one actually driving the current run - see its doc comment. */
+  /**
+   * Marks a replaced program so it cannot advance the shared context and corrupt a newer run.
+   * Public so `ev3_pause` can identify the active controller among stopped programs.
+   */
   isStopped = false;
   isPaused: boolean;
   callbackHandler = new CallbackHandler();

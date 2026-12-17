@@ -8,9 +8,7 @@ export interface MultiItemDisplayProps {
 };
 
 /**
- * React Component for displaying multiple items
- * ![image](./image.png)
- *
+ * Displays multiple items with controls for selecting the current item.
  * @category Components
  */
 export default function MultiItemDisplay(props: MultiItemDisplayProps) {

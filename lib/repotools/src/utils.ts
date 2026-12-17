@@ -16,7 +16,10 @@ export function isSeverity(obj: unknown): obj is Severity {
 }
 
 /**
- * Given two severity values, determine which is more severe.
+ * Returns the more severe of two severity values.
+ * @param lhs the first severity
+ * @param rhs the second severity
+ * @returns the more severe value
  */
 export function compareSeverity(lhs: Severity, rhs: Severity): Severity {
   switch (lhs) {
@@ -30,8 +33,10 @@ export function compareSeverity(lhs: Severity, rhs: Severity): Severity {
 }
 
 /**
- * Given an array of items, map them to {@link Severity | Severity} objects and then
- * determine the overall severity of all the given items
+ * Returns the highest severity produced by mapping the supplied items.
+ * @param items the items to evaluate
+ * @param mapper the function that assigns each item a severity
+ * @returns the highest severity, or success for an empty array
  */
 export function findSeverity<T>(items: T[], mapper: (each: T) => Severity): Severity {
   let output: Severity = 'success';
@@ -52,14 +57,20 @@ export function isNodeError(error: unknown): error is NodeJS.ErrnoException {
 }
 
 /**
- * `Array.map` but with a mapping function that returns a promise
+ * Maps items concurrently and waits for all results.
+ * @param items the items to map
+ * @param mapper the asynchronous mapping function
+ * @returns the mapped values in input order
  */
 export function mapAsync<T, U>(items: T[], mapper: (item: T, index: number) => Promise<U>) {
   return Promise.all(items.map(mapper));
 }
 
 /**
- * `Array.flatMap` but with a mapping function that returns a promise
+ * Maps items concurrently and flattens the resulting arrays.
+ * @param items the items to map
+ * @param mapper the asynchronous function returning an array for each item
+ * @returns the flattened results in input order
  */
 export async function flatMapAsync<T, U>(items: T[], mapper: (item: T, index: number) => Promise<U[]>) {
   const results = await Promise.all(items.map(mapper));
@@ -67,7 +78,10 @@ export async function flatMapAsync<T, U>(items: T[], mapper: (item: T, index: nu
 }
 
 /**
- * `Array.filter`, but with a filtering function that returns a promise
+ * Filters items with an asynchronous predicate, preserving their order.
+ * @param items the items to filter
+ * @param filter the asynchronous predicate
+ * @returns the matching items in input order
  */
 export async function filterAsync<T>(items: T[], filter: (item: T, index: number) => Promise<boolean>): Promise<T[]> {
   const results = await Promise.all(items.map(filter));
@@ -76,8 +90,10 @@ export async function filterAsync<T>(items: T[], filter: (item: T, index: number
 }
 
 /**
- * Beginning from the current directory, recurse upwards until a `package.json` is located or the git root is reached.\
- * Returns the name of the bundle/tab that the directory belongs to if it exists, `null` otherwise.
+ * Finds the enclosing bundle or tab by checking parent package definitions.
+ * Returns its kind and name, or null if none is found.
+ * @param directory the directory to inspect
+ * @returns the enclosing bundle or tab kind and name, or null
  */
 export async function isBundleOrTabDirectory(directory: string) {
   const RE = /^@sourceacademy\/(bundle|tab)-(.+)$/u;
@@ -108,14 +124,18 @@ type DeconstructRecord<T extends Record<string | symbol | number, unknown>> = {
 }[keyof T];
 
 /**
- * Type safe `Object.entries`
+ * Returns object entries with their key and value types preserved.
+ * @param obj the object to inspect
+ * @returns its enumerable string-keyed entries
  */
 export function objectEntries<T extends Record<string | symbol | number, unknown>>(obj: T) {
   return Object.entries(obj) as DeconstructRecord<T>[];
 }
 
 /**
- * Type safe `Object.values`
+ * Returns object values with their value type preserved.
+ * @param obj the object to inspect
+ * @returns its enumerable string-keyed values
  */
 export function objectValues<T>(obj: Record<string | symbol | number, T>): T[] {
   return Object.values(obj);
@@ -133,8 +153,10 @@ export function arrayIsLength<T extends number>(obj: unknown, length: T): obj is
 }
 
 /**
- * If the provided path is already a posix path, then this function does nothing.\
- * Otherwise, it will return Windows paths with the path separators replaced.
+ * Converts a path to POSIX form, mapping Windows drive letters to root directories.
+ * Leaves absolute POSIX paths unchanged.
+ * @param p the path to convert
+ * @returns the path with POSIX separators and any drive letter mapped to a root directory
  */
 export function convertToPosixPath(p: string) {
   if (p.startsWith('/')) {

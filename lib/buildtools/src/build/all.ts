@@ -34,8 +34,12 @@ interface BuildAllTabResult {
 export type BuildAllResult = BuildAllPrebuildError | BuildAllBundleResult | BuildAllTabResult;
 
 /**
- * For a bundle, builds both the bundle itself and its JSON documentation\
- * For a tab, build just the tab
+ * Builds a bundle and its JSON documentation, or builds a tab without module documentation.
+ * @param input the bundle or tab to build
+ * @param prebuild the lint and type-check options
+ * @param outDir the output directory
+ * @param logLevel the documentation log level
+ * @returns the build result, including prebuild failures
  */
 export async function buildAll(input: InputAsset, prebuild: PrebuildOptions, outDir: string, logLevel: LogLevel): Promise<BuildAllResult> {
   const [tscResult, lintResult] = await Promise.all([

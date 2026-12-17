@@ -53,11 +53,10 @@ const NAMED_ENTITIES: ReadonlyMap<string, string> = new Map([
 ]);
 
 /**
- * Rich text used to be inserted as HTML, so character references in it were decoded: `&lt;` was
- * the only way to show `<` (which is not allowed in rich text) and `&nbsp;` gave fixed spacing.
- * The tab now shows text literally, so the common references are decoded here to keep that
- * output the same. Numeric references and the names above are decoded; anything else is left as
- * typed. The result is only ever shown as text, never parsed as HTML.
+ * Decodes numeric and supported named character references, leaving others unchanged.
+ * Preserves rich-text character rendering; the result must be displayed as text rather than parsed as HTML.
+ * @param text the text containing character references
+ * @returns the text with supported references decoded
  */
 export function decodeHtmlEntities(text: string): string {
   return text.replace(/&(#[0-9]{1,7}|#[xX][0-9a-fA-F]{1,6}|[a-zA-Z]+);/gu, (reference, body: string) => {
@@ -81,9 +80,10 @@ function escapeHtml(text: string): string {
 }
 
 /**
- * HTML for a Repl tab from before structured segments (see `ReplRichTextEntry.content`). Uses the
- * same markup the bundle used to send, but every text is escaped, so a tab that inserts it as HTML
- * shows the text literally.
+ * Converts rich-text segments to HTML for tabs that do not support structured spans.
+ * Escapes all text so older tabs display it literally.
+ * @param segments the text spans and line breaks to render
+ * @returns HTML with escaped text and span styles
  */
 export function segmentsToLegacyHtml(segments: readonly RichTextSegment[]): string {
   return segments.map(segment => {

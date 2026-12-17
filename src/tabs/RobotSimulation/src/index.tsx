@@ -46,7 +46,8 @@ const MAX_LOGS = 200;
 const CAMERA_VIEW_STORAGE_KEY = 'robot_simulation:camera-view';
 
 /** Keyed like {@link CAMERA_VIEW_STORAGE_KEY} - per-browser, not per-program-run, so whatever the
-  student was iterating on survives a reload/re-run. See `EmbeddedReplEditor`. */
+ *   student was iterating on survives a reload/re-run. See `EmbeddedReplEditor`.
+ */
 const EMBEDDED_EDITOR_CODE_STORAGE_KEY = 'robot_simulation:embedded-editor-code';
 const EMBEDDED_EDITOR_PLACEHOLDER = `left = ev3_motorA()
 right = ev3_motorB()
@@ -66,18 +67,9 @@ function isStoredCameraView(value: unknown): value is StoredCameraView {
 }
 
 /**
- * Host-side (browser main thread) counterpart of `RobotSimulationModulePlugin` (in the
- * robot_simulation bundle) - owns everything DOM/WebGL-touching: `THREE.WebGLRenderer`,
- * `OrbitControls`, the canvas, and the render loop, none of which the module itself can touch any
- * more (see protocol.ts and SceneRegistry's doc comment in the bundle). Mirrors
- * `PixNFlixTabPlugin`'s shape: implements the module's RPC interface directly, and separately
- * subscribes to a dedicated state channel for the high-frequency (per physics tick) entity
- * transform stream, which is sent as a transferable rather than routed through RPC.
- *
- * Builds real THREE geometry from each `EntityDescriptor` the module streams over the state
- * channel the first time an entity is seen, then just keeps repositioning/reorienting that
- * geometry every tick from the transform snapshot - the module never sends geometry more than
- * once per entity.
+ * Renders the worker-owned simulation on the browser main thread.
+ * Builds geometry once per entity descriptor and applies per-tick transforms from transferable
+ * state buffers. Uses RPC separately for infrequent control operations.
  */
 // eslint-disable-next-line @sourceacademy/tab-type
 export default class RobotSimulationTabPlugin implements IPlugin, RobotSimulationTabRpc {
@@ -102,7 +94,8 @@ export default class RobotSimulationTabPlugin implements IPlugin, RobotSimulatio
 
   /** One entry per entity the module has ever told us about. For a 'gltf' entity this is a
    * placeholder `Object3D` added immediately (so transform updates never have nowhere to go) -
-    the actual loaded model is added as its child once `loadGLTF` resolves. */
+   *     the actual loaded model is added as its child once `loadGLTF` resolves.
+   */
   private readonly __entities = new Map<number, THREE.Object3D>();
 
   /** ids of every 'gltf'-kind entity seen so far - the EV3's chassis mesh (Mesh.ts) and its wheels
@@ -114,21 +107,15 @@ export default class RobotSimulationTabPlugin implements IPlugin, RobotSimulatio
   private readonly __ev3EntityIds = new Set<number>();
 
   /** Calls into the module - only `$runReplCode` for now, see protocol.ts's doc comment on
-    `RobotSimulationModuleRpc`. Used by the embedded mini-editor's Run button. */
+   *     `RobotSimulationModuleRpc`. Used by the embedded mini-editor's Run button.
+   */
   private readonly __moduleRpc: Remote<RobotSimulationModuleRpc>;
 
   private __keydownListener: ((e: KeyboardEvent) => void) | undefined;
   private __controlsEndListener: (() => void) | undefined;
   /**
-   * Whether the default auto-focus (see `__applySnapshot`) should stay suppressed for the
-   * *current* World - true once it has already fired for this run, or once a saved view exists
-   * (re-checked fresh from `localStorage` on every `$worldStateChanged('loading')`, i.e. every Run
-   * - not just cached from the tab's initial attach - so a manual drag/F-focus made *during* an
-   * earlier run still suppresses auto-focus on a later re-run of the program, matching
-   * `__loadCameraView`/`__saveCameraView`'s existing "the viewer's view survives a re-run" intent).
-   * Reset to that same "does a saved view exist" check (not unconditionally to `false`) so a fresh
-   * run still frames whatever the new World actually spawned, unless the viewer already has a view
-    they set up themselves.
+   * Suppresses automatic framing once it has run or the viewer has saved a camera view.
+   * Recheck localStorage when each world loads so a view saved during an earlier run survives reruns.
    */
   private __suppressAutoFocus = false;
 
@@ -389,7 +376,8 @@ export default class RobotSimulationTabPlugin implements IPlugin, RobotSimulatio
 
   /** Existence check only (no camera mutation) - unlike `__loadCameraView`, safe to call any time,
    * including before `__controls` exists. See `__suppressAutoFocus`'s doc comment for why this is
-    re-checked fresh on every Run rather than cached once. */
+   *     re-checked fresh on every Run rather than cached once.
+   */
   private __hasSavedCameraView(): boolean {
     try {
       const raw = window.localStorage.getItem(CAMERA_VIEW_STORAGE_KEY);
@@ -466,11 +454,8 @@ export default class RobotSimulationTabPlugin implements IPlugin, RobotSimulatio
   }
 
   /**
-   * Called by the embedded mini-editor's Run button (see `RobotSimulationView_`) - sends the
-   * student's typed code to the module's `$runReplCode` (see protocol.ts's doc comment on
-   * `RobotSimulationModuleRpc` for why the editor lives right next to the 3D view). Fire-and-forget: there's no return value to wait on, and any problem running
-   * the code shows up in this same tab's own Robot Console (routed via `$consoleLog`) rather than
-    coming back through this call.
+   * Sends editor code to the robot module without waiting for execution.
+   * Execution errors appear in the Robot Console through `$consoleLog`.
    */
   __runReplCode(code: string): void {
     this.__moduleRpc.$runReplCode(code);
@@ -544,15 +529,8 @@ function RobotSimulationView_({
 }
 
 /**
- * A minimal code editor + Run button living right next to the 3D view, in the same tab - see
- * protocol.ts's doc comment on `RobotSimulationModuleRpc` for why this exists instead of just
- * telling students to use the separate `repl` module/tab: the frontend's side-content host only
- * ever shows one tab at a time and won't switch focus away from wherever the student already is
- * (`SideContentManager.showTab`'s guard), so two *tabs* can never actually sit side by side - this
- * puts both halves (3D view, robot code) in one tab's own body instead, where there's no tab
- * switching involved at all. Deliberately not a full copy of the `repl` tab's own editor (rich
- * output history, background image, custom font size, `set_program_text` support, ...) - just
- * enough to type and run code, since output already has a home in this same tab's Robot Console.
+ * Displays a Python editor beside the 3D view so both remain visible within one tab.
+ * A separate REPL tab would hide the simulation. Output uses the existing Robot Console.
  */
 function EmbeddedReplEditor({ onRunCode, preset, height }: {
   onRunCode: (code: string) => void;

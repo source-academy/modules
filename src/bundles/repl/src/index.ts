@@ -1,30 +1,55 @@
 /**
- * The `repl` module lets a program build its own read-eval-print loop inside a Source Academy
- * tab. The primary use is a metacircular evaluator, as in SICP Chapter 4: a program writes its own
- * `parse_and_evaluate`-style function and registers it with {@link ReplModulePlugin#set_evaluator}.
- * From then on, whatever the cadet types into the Repl tab's editor and runs is captured by the
- * tab as a string and sent here, and this bundle calls the registered evaluator with that string.
- * {@link ReplModulePlugin#repl_display}/{@link ReplModulePlugin#rich_repl_display} let the
- * evaluator (or any other running code) print into the Repl tab's output area.
+ * The `repl` module lets a program control the editor and output in the Repl tab.
+ * It is useful for running an evaluator that you write, such as a metacircular evaluator
+ * from SICP Chapter 4.
  *
- * ### Example
+ * ### Supply the function that handles input
+ *
+ * {@link !set_evaluator} takes a function with one parameter: the editor's contents as a string.
+ * When the user presses Run in that tab, the module calls your function and displays its result.
+ * Registering another function replaces the previous one.
+ *
+ * This small example echoes the text entered. An evaluator would parse and
+ * evaluate the supplied string instead:
+ *
  * ```js
- * import { set_evaluator, repl_display } from "repl";
+ * import { set_evaluator, repl_display } from 'repl';
  *
- * function parse_and_evaluate(code) {
- *   // ...your metacircular evaluator's entry point...
+ * function handle_input(text) {
+ *   return text;
  * }
  *
- * set_evaluator(parse_and_evaluate);
+ * set_evaluator(handle_input);
+ * repl_display('Enter text in the Repl tab, then press Run.');
  * ```
  *
- * {@link ReplModulePlugin#default_js_slang}, which pre-Conductor let a program skip writing its
- * own evaluator by running Repl input directly through the real Source interpreter, is not
- * supported here. Conductor does not expose the enclosing interpreter's runtime context to
- * this bundle.
- * `default_js_slang` is kept as an exported symbol, so `set_evaluator(default_js_slang)` still
- * type-checks and runs, but it now throws a clear error explaining that a program-supplied
- * evaluator is required.
+ * The module does not provide a built-in evaluator.
+ * {@link !default_js_slang} is unsupported and throws when called.
+ * Your input-handling function can print output itself with `repl_display` or `rich_repl_display`.
+ * A function that returns no result has no additional result to display.
+ *
+ * ### Plain and styled output
+ *
+ * {@link !repl_display} writes a value as plain text and returns that same value.
+ * {@link !rich_repl_display} accepts text with styles expressed as nested pairs:
+ *
+ * ```js
+ * import { rich_repl_display } from 'repl';
+ *
+ * rich_repl_display(pair(pair('Ready', 'bold'), 'clrt#0000ff'));
+ * ```
+ *
+ * Styles include `bold`, `italic`, `underline`, `small`, `medium`, `large` and `gigantic`.
+ * Use `clrt#RRGGBB` for text color and `clrb#RRGGBB` for background color.
+ * Some words and characters are rejected in rich text; use plain output for arbitrary program text.
+ *
+ * ### Configure the editor
+ *
+ * {@link !set_program_text} replaces the text in the Repl editor.
+ * {@link !set_font_size} takes a size in pixels.
+ * {@link !set_background_image} takes an image URL and a background-color alpha from 0 to 1.
+ * These functions change the Repl tab, not the editor containing your setup program.
+ *
  * @module repl
  * @author Wang Zihan
  */
@@ -153,13 +178,8 @@ export default class ReplModulePlugin extends BaseModulePlugin {
     // this, a program whose only interaction with the module is set_evaluator() never opens the
     // tab at all, since nothing else would ever call __loadReplTab() first.
     this.__loadReplTab();
-    // Explicit, not just a side effect of the tab's own constructor already calling showTab once:
-    // a program that calls set_evaluator() again later (or whose module import order put another
-    // tab-opening call after this one) still ends up back on the Repl tab, since that's what
-    // set_evaluator succeeding means for the student - "go use the Repl now". If the tab has
-    // already connected (__tabRequested), send it directly; otherwise loadTab() just kicked off an
-    // async bootstrap the tab hasn't caught up with yet, so defer to the 'request' handler above,
-    // which can send it without racing that bootstrap.
+    // Refocus the REPL when an evaluator is registered again, even if another tab is open.
+    // If the tab is still loading, defer focus until its request arrives to avoid losing the message.
     if (this.__tabRequested) {
       this.__replChannel.send({ type: 'focus' });
     } else {
@@ -169,9 +189,8 @@ export default class ReplModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Displays message in Programmable Repl Tab. Functions as the regular `display` function does,
-   * writing the given output to the REPL in tab. This function won't try to decode rich text
-   * pairs - for that, use {@link rich_repl_display}.
+   * Displays a value as plain text in the Repl tab.
+   * Use {@link rich_repl_display} to apply styles supplied as nested pairs.
    * @category Main
    */
   @moduleMethod([DataType.ANY], DataType.ANY)
@@ -184,43 +203,18 @@ export default class ReplModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Display message in Programmable Repl Tab. If given a pair as the parameter, it will use the
-   * given pair to generate rich text and use rich text display mode to display the string in
-   * Programmable Repl Tab.
-   *
-   * **Rich Text Display**
-   *  - Format: pair(pair("string",style),style)...
-   *  - Examples:
-   *
+   * Displays a value in the Repl tab, applying styles supplied as nested pairs.
+   * Use `pair(content, style)` to apply a style; nest pairs to combine styles.
+   * Supported styles are bold, italic, underline, small, medium, large and gigantic.
+   * Use `clrt#RRGGBB` for text color and `clrb#RRGGBB` for background color.
+   * Conflicting styles cannot all take effect. Invalid rich text falls back to plain-text display;
+   * some words and characters are rejected.
+   * @example
    * ```js
-   * // A large italic underlined "Hello World"
-   * rich_repl_display(pair(pair(pair(pair("Hello World", "underline"), "italic"), "bold"), "gigantic"));
-   *
-   * // A large italic underlined "Hello World" in blue
-   * rich_repl_display(pair(pair(pair(pair(pair("Hello World", "underline"),"italic"), "bold"), "gigantic"), "clrt#0000ff"));
-   *
-   * // A large italic underlined "Hello World" with orange foreground and purple background
-   * rich_repl_display(pair(pair(pair(pair(pair(pair("Hello World", "underline"), "italic"), "bold"), "gigantic"), "clrb#A000A0"),"clrt#ff9700"));
+   * rich_repl_display(pair(pair('Hello World', 'bold'), 'clrt#0000ff'));
    * ```
-   *
-   * If the content you provided isn't valid as rich text, then it will be treated as a regular
-   * object and displayed as regular text.
-   *
-   *  - Coloring:
-   *    - `clrt` stands for text color, `clrb` stands for background color. The color string are in hexadecimal begin with "#" and followed by 6 hexadecimal digits.
-   *    - Example:  `pair("123","clrt#ff0000")` will produce a red "123";  `pair("456","clrb#00ff00")` will produce a green "456".
-   *  - Besides coloring, the following styles are also supported:
-   *    - `bold`: Make the text bold.
-   *    - `italic`: Make the text italic.
-   *    - `small`: Make the text in small size.
-   *    - `medium`: Make the text in medium size.
-   *    - `large`: Make the text in large size.
-   *    - `gigantic`: Make the text in very large size.
-   *    - `underline`: Underline the text.
-   *  - Note that if you apply conflicting attributes together, only one conflicting style will take effect and the others will be discarded.
-   *  - Also note that for safety, certain words and characters are not allowed to appear under rich text display mode.
-   *
-   * @param content the content you want to display
+   * @param content the value and any nested styles to display
+   * @returns the supplied content
    * @category Main
    */
   @moduleMethod([DataType.ANY], DataType.ANY)
@@ -280,7 +274,7 @@ export default class ReplModulePlugin extends BaseModulePlugin {
 
   /**
    * Running Repl input directly through the Source interpreter (skipping a program-supplied
-   * evaluator) is not supported by this module - see the module doc comment in index.ts for why.
+   * evaluator) is not supported by this module.
    * Write your own evaluator function and register it with {@link set_evaluator} instead.
    * @category Main
    */

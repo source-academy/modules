@@ -1,34 +1,71 @@
 /* eslint-disable @typescript-eslint/no-this-alias */
 /**
- * Module for drawing *curves*, i.e. collections of *points*, on a canvas in a tools tab
+ * The `curve` module constructs, transforms and draws curves in the Curves Canvas tab.
  *
- * A *point* is defined by its coordinates (x, y and z), and the color assigned to
- * it (r, g, and b). A few constructors for points is given, for example
- * {@link !make_color_point}. Selectors allow access to the coordinates and color
- * components, for example {@link !x_of}.
+ * ### Points and curves
  *
- * A *curve* is a unary function which takes a number argument within the unit interval `[0, 1]`
- * and returns a point. If `C` is a curve, then the starting point of the curve
- * is always `C(0)`, and the ending point is always `C(1)`.
+ * Create points with {@link !make_point} or {@link !make_3D_point}.
+ * For colored points, use {@link !make_color_point} or {@link !make_3D_color_point}.
+ * Their red, green and blue components range from 0 to 255; values outside that range are clamped.
+ * Use selectors such as {@link !x_of}, {@link !y_of} and {@link !r_of} to read a point.
  *
- * A *curve transformation* is a function that takes a curve as argument and
- * returns a curve. Examples of curve transformations are {@link !scale} and {@link !translate}.
+ * A Curve is a function that takes a number `t` from 0 to 1 and returns a Point.
+ * Its start is `curve(0)` and its end is `curve(1)`.
+ * You can write your own function or use supplied curves such as {@link !unit_circle}
+ * and {@link !unit_line}.
  *
- * A *render function* is function that takes a number argument and returns
- * a function that takes a curve as argument and visualises it in the output screen is
- * shown in the Source Academy in the tab with the "Curves Canvas" icon (image).
- * The following [example](https://share.sourceacademy.org/unitcircle) uses
- * the render function {@link !draw_connected_full_view} to display a curve called
- * `unit_circle`.
- * ```
- * import { make_point, draw_connected_full_view } from "curve";
- * function unit_circle(t) {
- *   return make_point(math_sin(2 * math_PI * t),
- *                     math_cos(2 * math_PI * t));
+ * ### Draw a curve
+ *
+ * Drawing functions are called in two steps: first give the number of samples, then the Curve.
+ * For example, `draw_connected_full_view(100)(unit_circle)` draws a sampled circle.
+ *
+ * ```js
+ * import { make_point, draw_connected_full_view } from 'curve';
+ *
+ * function diagonal(t) {
+ *   return make_point(t, t);
  * }
- * draw_connected_full_view(100)(unit_circle);
+ *
+ * draw_connected_full_view(100)(diagonal);
  * ```
- * draws a full circle in the display tab.
+ *
+ * The `draw_connected` functions connect neighboring samples with lines.
+ * The `draw_points` functions show the samples as separate dots.
+ * More samples can show more detail, but require more work to draw.
+ *
+ * The ordinary drawing functions use the fixed view.
+ * The `full_view` versions fit the curve to the view; versions ending in `proportional`
+ * preserve its proportions. For 3D curves, choose a drawing function whose name starts with `draw_3D`.
+ *
+ * ### Transform and join curves
+ *
+ * Transformations such as {@link !translate} and {@link !scale} also use two calls:
+ * supply the offsets or scale factors, then the Curve.
+ *
+ * ```js
+ * import {
+ *   unit_circle, scale_proportional, translate,
+ *   draw_connected_full_view_proportional
+ * } from 'curve';
+ *
+ * const small_circle = scale_proportional(0.5)(unit_circle);
+ * const moved_circle = translate(1, 0, 0)(small_circle);
+ * draw_connected_full_view_proportional(200)(moved_circle);
+ * ```
+ *
+ * {@link !connect_ends} moves the second curve so it starts where the first ends.
+ * {@link !connect_rigidly} leaves both curves in place, so the result can have a jump.
+ * {@link !invert} reverses a curve's direction.
+ * {@link !put_in_standard_position} requires different start and end points.
+ *
+ * ### Animate curves
+ *
+ * {@link !animate_curve} takes a duration in seconds, a frame rate, a drawing function
+ * and a function that produces a Curve for each animation step.
+ * Use a 2D drawing function with `animate_curve`, and a 3D drawing function with
+ * {@link !animate_3D_curve}. Duration and frame rate must be positive and produce at least one frame.
+ *
+ * See the [circle example](https://share.sourceacademy.org/unitcircle) for another complete program.
  *
  * @module curve
  * @author Lee Zheng Han
@@ -200,10 +237,8 @@ export default class CurveModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Makes a color Point with given x and y coordinates, and RGB values ranging
-   * from 0 to 255. Any input lower than 0 for RGB will be rounded up to 0, and
-   * any input higher than 255 will be rounded down to 255.
-   *
+   * Creates a colored Point at the given x and y coordinates.
+   * Clamps RGB components to [0, 255].
    * @param x x-coordinate of new point
    * @param y y-coordinate of new point
    * @param r red component of new point
@@ -228,10 +263,8 @@ export default class CurveModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Makes a 3D color Point with given x, y and z coordinates, and RGB values
-   * ranging from 0 to 255. Any input lower than 0 for RGB will be rounded up to
-   * 0, and any input higher than 255 will be rounded down to 255.
-   *
+   * Creates a colored 3D Point at the given x, y and z coordinates.
+   * Clamps RGB components to [0, 255].
    * @param x x-coordinate of new point
    * @param y y-coordinate of new point
    * @param z z-coordinate of new point
@@ -258,13 +291,7 @@ export default class CurveModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * This function is a binary Curve operator: It takes two Curves as arguments
-   * and returns a new Curve. The two Curves are combined by using the full first
-   * Curve for the first portion of the result and by using the full second Curve
-   * for the second portion of the result. The second Curve is translated such
-   * that its point at fraction 0 is the same as the Point of the first Curve at
-   * fraction 1.
-   *
+   * Joins two complete curves, translating the second to start at the first curve's endpoint.
    * @param curve1 first Curve
    * @param curve2 second Curve
    * @returns result Curve
@@ -278,12 +305,7 @@ export default class CurveModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * This function is a binary Curve operator: It takes two Curves as arguments
-   * and returns a new Curve. The two Curves are combined by using the full first
-   * Curve for the first portion of the result and by using the full second Curve
-   * for the second portion of the result. The second Curve is not changed, and
-   * therefore there might be a big jump in the middle of the result Curve.
-   *
+   * Joins two complete curves without moving them. A gap between their endpoints creates a jump.
    * @param curve1 first Curve
    * @param curve2 second Curve
    * @returns result Curve
@@ -297,11 +319,7 @@ export default class CurveModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * This function returns a Curve transformation: It takes an x-value x0, a
-   * y-value y0 and a z-value z0, as arguments and returns a Curve transformation
-   * that takes a Curve as argument and returns a new Curve, by translating the
-   * original by x0 in x-direction, y0 in y-direction and z0 in z-direction.
-   *
+   * Creates a transformation that moves a curve by the given x, y and z offsets.
    * @param x0 x-value
    * @param y0 y-value
    * @param z0 z-value
@@ -329,11 +347,7 @@ export default class CurveModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * This function is a Curve transformation: a function from a Curve to a Curve.
-   * The points of the result Curve are the same points as the points of the
-   * original Curve, but in reverse: The result Curve applied to 0 is the original
-   * Curve applied to 1 and vice versa.
-   *
+   * Reverses a curve's direction, swapping its start and end points.
    * @param curve original Curve
    * @returns result Curve
    * @publicType curve: Curve
@@ -344,14 +358,8 @@ export default class CurveModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * This function is a Curve transformation: It takes a Curve as argument and
-   * returns a new Curve, as follows. A Curve is in standard position if it
-   * starts at (0,0) ends at (1,0). This function puts the given Curve in
-   * standard position by rigidly translating it so its start Point is at the
-   * origin (0,0), then rotating it about the origin to put its endpoint on the
-   * x axis, then scaling it to put the endpoint at (1,0). Behavior is unspecified
-   * on closed Curves where start-point equal end-point.
-   *
+   * Transforms a curve to start at (0, 0) and end at (1, 0), preserving its shape.
+   * Behavior is unspecified when the start and end points coincide.
    * @param curve given Curve
    * @returns result Curve
    * @publicType curve: Curve
@@ -362,11 +370,8 @@ export default class CurveModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * This function takes 3 angles, a, b and c in radians as parameter
-   * and returns a Curve transformation: a function that takes a 3D Curve as argument
-   * and returns a new 3D Curve, which is the original Curve rotated
-   * extrinsically with Euler angles (a, b, c) about x, y, and z axes.
-   *
+   * Creates a transformation that rotates a 3D curve about the fixed x, y and z axes
+   * by the given Euler angles, in radians.
    * @param a given angle
    * @param b given angle
    * @param c given angle
@@ -379,11 +384,7 @@ export default class CurveModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * This function takes an angle a in radians as parameter and returns a Curve
-   * transformation: a function that takes a Curve as argument and returns a new
-   * Curve, which is the original Curve rotated extrinsically with Euler angle a
-   * about the z axis.
-   *
+   * Creates a transformation that rotates a curve about the z-axis by the given angle, in radians.
    * @param a given angle
    * @returns function that takes a Curve and returns a Curve
    * @function
@@ -394,9 +395,7 @@ export default class CurveModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * This function takes scaling factors `x`, `y` and `z` as arguments and
-   * returns a Curve transformation that scales a given Curve in each direction.
-   *
+   * Creates a transformation that scales a curve separately along the x, y and z axes.
    * @param x scaling factor in x-direction
    * @param y scaling factor in y-direction
    * @param z scaling factor in z-direction
@@ -409,9 +408,7 @@ export default class CurveModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * This function takes a scaling factor s argument and returns a Curve
-   * transformation that scales a given Curve by s in x, y and z direction.
-   *
+   * Creates a transformation that scales a curve equally along all three axes.
    * @param s scaling factor
    * @returns function that takes a Curve and returns a Curve
    * @function
@@ -530,9 +527,7 @@ export default class CurveModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * This function is a curve from a fraction t to a point on the unit circle.
-   * It starts at Point (1,0) when t is 0.
-   *
+   * Returns the point at fraction t around the unit circle, starting at (1, 0).
    * @param t fraction between 0 and 1
    * @returns Point on the circle at t
    * @publicReturnType Point
@@ -542,9 +537,7 @@ export default class CurveModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * This function is a curve from a fraction t to a point whose x-coordinate
-   * is t and whose y-coordinate is 0.
-   *
+   * Returns the point (t, 0) on the unit horizontal line.
    * @param t fraction between 0 and 1
    * @returns Point on the line at t
    * @publicReturnType Point
@@ -554,10 +547,7 @@ export default class CurveModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * This function is a Curve generator: it takes a number and returns a
-   * horizontal curve. The number is a y-coordinate, and the Curve generates only
-   * points with the given y-coordinate.
-   *
+   * Creates a horizontal unit curve at the given y-coordinate.
    * @param y fraction between 0 and 1
    * @returns horizontal Curve
    * @function

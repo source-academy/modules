@@ -1,52 +1,58 @@
 /**
- * The CSG module enables working with Constructive Solid Geometry in the Source
- * Academy. Users are able to program colored 3D models and interact with them
- * in a tab.
+ * The `csg` module creates and displays colored 3D models in the CSG tab.
  *
- * The main objects in use are called Shapes. Users can create, operate on,
- * transform, and finally render these Shapes.
+ * ### Shapes, groups and results
  *
- * There are also Groups, which contain Shapes, but can also contain other
- * nested Groups. Groups allow many Shapes to be transformed in tandem, as
- * opposed to having to call transform functions on each Shape individually.
+ * Start with a Shape such as {@link !cube}, {@link !sphere} or {@link !cone}. Each shape function
+ * takes a color, such as `silver` or `crimson`. You can also make a color with {@link !rgb},
+ * whose red, green and blue components range from 0 to 255.
  *
- * An object that is either a Shape or a Group is called an Operable. Operables
- * as a whole are stateless, which means that passing them into functions does
- * not modify the original Operable; instead, the newly created Operable is
- * returned. Therefore, it is safe to reuse existing Operables after passing
- * them into functions, as they remain immutable.
+ * Use {@link !union} to combine Shapes, {@link !subtract} to cut one Shape out of another,
+ * and {@link !intersect} to keep only their overlapping part.
  *
- * When you are done modeling your Operables, pass them to one of the CSG
- * rendering functions to have them displayed in a tab.
+ * {@link !group} takes a list of Shapes or other Groups so they can be moved together.
+ * A Shape or Group is called an Operable in the function descriptions.
+ * Transformations return new values; keep their results when building a model.
+ * The original Shapes and Groups remain available for reuse.
  *
- * When rendering, you may optionally render with a grid and/or axes displayed,
- * depending on the rendering function used. The grid appears on the XY-plane
- * with white lines every 1 unit of distance, and slightly fainter lines every
- * 0.25 units of distance. The axes for x, y, and z are coloured red, green, and
- * blue respectively. The positive z direction is upwards from the flat plane
- * (right-handed coordinate system).
+ * ### Build and display a model
  *
  * ```js
- * // Sample usage
  * import {
- *     silver, crimson, cyan,
- *     cube, cone, sphere,
- *     intersect, union, scale, translate,
- *     render_grid_axes
- * } from "csg";
+ *   silver, crimson, cyan, cube, cone, sphere,
+ *   intersect, union, scale, translate, render_grid_axes
+ * } from 'csg';
  *
  * const base = intersect(
- *     scale(cube(silver), 1, 1, 0.3),
- *     scale(cone(crimson), 1, 1, 3)
+ *   scale(cube(silver), 1, 1, 0.3),
+ *   scale(cone(crimson), 1, 1, 3)
  * );
  * const snowglobe = union(
- *     translate(sphere(cyan), 0, 0, 0.22),
- *     base
+ *   translate(sphere(cyan), 0, 0, 0.22),
+ *   base
  * );
  * render_grid_axes(snowglobe);
  * ```
- * More samples can be found at: https://github.com/source-academy/modules/tree/main/src/bundles/csg/samples
  *
+ * ### Positions and transformations
+ *
+ * {@link !translate} moves a model by x, y and z offsets.
+ * {@link !rotate} uses angles in radians and rotates about x, then y, then z.
+ * {@link !scale} takes three positive scale factors and scales about the origin.
+ * Check each shape function's dimensions and center before placing it in a larger model.
+ *
+ * The grid lies on the XY-plane. Positive z points upward. The x, y and z axes are
+ * red, green and blue. Grid lines are 0.25 units apart, with brighter lines every unit.
+ * Choose {@link !render}, {@link !render_grid}, {@link !render_axes} or
+ * {@link !render_grid_axes} to control which guides are shown.
+ *
+ * ### Measure or save a Shape
+ *
+ * {@link !bounding_box} returns a function. Call that function with an axis
+ * (`'x'`, `'y'` or `'z'`) and a bound (`'min'` or `'max'`).
+ * {@link !download_shape_stl} saves a Shape as an STL file; it does not accept a Group.
+ *
+ * See [more examples](https://github.com/source-academy/modules/tree/main/src/bundles/csg/samples).
  *
  * @module csg
  * @author Joel Leow
@@ -327,16 +333,9 @@ export default class CsgModulePlugin extends BaseModulePlugin {
   }
 
   private __display(message: CsgDisplayMessage): void {
-    /* NOTE
-      Only render messages belong in the replayable backlog. A download is a
-      one-shot side effect (it triggers a real file save) rather than
-      persistent scene state, so once the tab has already been requested at
-      least once, a download is sent live and never buffered - replaying it to
-      a later request (e.g. the tab being recreated) would silently re-save
-      the file and retain its STL ArrayBuffers in memory indefinitely. Before
-      the first request, it's still buffered (nothing has anywhere to go yet),
-      but the constructor's request handler strips it out of __displayed right
-      after that first flush, so later requests never see it again either.
+    /*
+    * Replay scene renders, but deliver each download only once to avoid repeated file saves and
+    * retained STL buffers. Buffer downloads until the first tab request, then discard them after flushing.
     */
     if (message.type === 'render' || !this.__tabRequested) {
       this.__displayed.push(message);
@@ -406,8 +405,7 @@ export default class CsgModulePlugin extends BaseModulePlugin {
   // [Primitives]
 
   /**
-   * An empty Shape.
-   *
+   * Creates an empty Shape.
    * @category Primitives
    * @publicReturnType Shape
    */
@@ -686,13 +684,8 @@ export default class CsgModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Sequentially rotates the specified Operable about the x, y, and z axes using
-   * the specified angles, in radians (i.e. 2π represents 360°).
-   *
-   * The order of rotation is: x, y, then z axis. The order of rotation can affect
-   * the result, so you may wish to make multiple separate calls to rotate() if
-   * you require a specific order of rotation.
-   *
+   * Rotates an Operable about the x, y and z axes, in that order, using angles in radians.
+   * Use separate calls when a different rotation order is needed.
    * @param operable Shape or Group
    * @param xAngle x angle in radians
    * @param yAngle y angle in radians
@@ -718,13 +711,8 @@ export default class CsgModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Scales the specified Operable in the x, y, and z directions using the
-   * specified factors. Scaling is done about the origin (0, 0, 0).
-   *
-   * For example, a factor of 0.5 results in a smaller Shape, while a factor of 2
-   * results in a larger Shape. A factor of 1 results in the original Shape.
-   * Factors must be greater than 0.
-   *
+   * Scales an Operable about the origin by separate positive x, y and z factors.
+   * Factors below 1 shrink it; factors above 1 enlarge it.
    * @param operable Shape or Group
    * @param xFactor x scaling factor
    * @param yFactor y scaling factor
@@ -845,24 +833,9 @@ export default class CsgModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Returns a function of type (string, string) → number, for getting the
-   * specified Shape's bounding box coordinates.
-   *
-   * Its first parameter must be "x", "y", or "z", indicating the coordinate axis.
-   *
-   * Its second parameter must be "min" or "max", indicating the minimum or
-   * maximum bounding box coordinate respectively.
-   *
-   * For example, if a sphere of radius 0.5 is centred at (0.5, 0.5, 0.5), its
-   * minimum bounding coordinates will be (0, 0, 0), and its maximum bounding
-   * coordinates will be (1, 1, 1).
-   *
-   * ```js
-   * // Sample usage
-   * const getter_function = bounding_box(sphere(silver));
-   * display(getter_function("y", "max")); // Displays 1, the maximum y coordinate
-   * ```
-   *
+   * Returns a getter for a Shape's bounding-box coordinates.
+   * Call the getter with an axis (`"x"`, `"y"` or `"z"`) and a bound (`"min"` or `"max"`).
+   * For example, `bounding_box(sphere(silver))("y", "max")` returns 1.
    * @param shape Shape to measure
    * @returns bounding box getter function
    *
