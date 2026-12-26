@@ -8,18 +8,10 @@ export const CSG_WEB_ID = 'csg-web';
 export const CSG_TAB_NAME = 'Csg';
 
 /* [Main] */
-/* NOTE
-  A JSCAD Geom3 is already plain data at runtime - polygons are objects holding
-  arrays of [x, y, z] number triples, transforms is a 16-number array, and
-  colours are 3- or 4-number arrays. Nothing here is a typed array or a class
-  instance, so a Solid would in principle survive structured cloning as-is.
-
-  We still serialize explicitly. The wire format is then something the tab can
-  be typed against, the shape is pinned down by protocol.test.ts rather than by
-  whatever JSCAD happens to hang off a geometry today, and copying defensively
-  means the runner never hands the host a reference to a Shape a student can
-  still reach.
-*/
+/*
+ * Serialize geometry explicitly to keep the tab's wire format independent of JSCAD internals.
+ * Defensive copies also prevent sharing geometry that student code can still access.
+ */
 
 export type SerializedPolygon = {
   vertices: number[][];

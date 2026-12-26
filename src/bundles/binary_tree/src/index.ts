@@ -3,6 +3,18 @@
  * [Structure and Interpretation of Computer Programs, JavaScript Adaptation (SICP JS)](https://sourceacademy.org/sicpjs)
  * in [section 2.3.3 Example: Representing Sets](https://sourceacademy.org/sicpjs/2.3.3#h3).
  * Click on a function name in the index below to see how the function is defined and used.
+ *
+ * Build a tree with a root entry of 10 and a left branch containing 5:
+ *
+ * ```js
+ * import { make_empty_tree, make_tree, entry, left_branch } from 'binary_tree';
+ *
+ * const empty = make_empty_tree();
+ * const tree = make_tree(10, make_tree(5, empty, empty), empty);
+ * display(entry(tree)); // 10
+ * display(entry(left_branch(tree))); // 5
+ * ```
+ *
  * @module binary_tree
  * @author Martin Henz
  * @author Joel Lee

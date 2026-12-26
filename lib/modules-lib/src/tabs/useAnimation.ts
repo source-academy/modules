@@ -121,8 +121,7 @@ export interface AnimationHookResult {
 }
 
 /**
- * Hook that returns a function that causes React to rerender
- * when called.
+ * Returns a callback that triggers a React rerender.
  */
 function useRerender() {
   const [, setRenderer] = useState(true);
@@ -130,7 +129,7 @@ function useRerender() {
 }
 
 /**
- * Hook for animations based around the `requestAnimationFrame` function. Calls the provided callback periodically.
+ * Schedules animation callbacks with requestAnimationFrame.
  * @category Hooks
  * @returns Animation Hook utilities
  */

@@ -16,24 +16,14 @@ type MotorFunctionReturnType = Motor | null;
  * These functions are mocking the the normal EV3 functions found
  * at https://docs.sourceacademy.org/EV3/global.html
  * @module robot_simulation
+ * @param deps the accessors for the current world and robot
+ * @returns robot operations shared by setup and control programs
  */
 
 /**
- * The `ev3_*` API needs to be reachable from two entirely different call paths:
- *
- *  - As ordinary `BaseModulePlugin` methods, when the *setup* program (any Conductor language -
- *    Source, Python, Scheme) calls them directly. Those go through `TypedValue`/`opaque_get`
- *    wrapping (see index.ts).
- *  - As plain synchronous native builtins, when the robot's *control* program (a `Program`
- *    controller's own private shadow CSE machine - see pythonRuntime.ts) calls them. That machine
- *    is not driven through Conductor's evaluator at all, so it needs the exact same underlying
- *    logic as a bare, synchronous function.
- *
- * Both paths need to read/write the *same* world/ev3 instance for one running program, which -
- * now that this bundle is a plugin instance rather than a `context.moduleContexts` singleton -
- * lives on that plugin instance. Rather than duplicate the logic once per call path, this factory
- * takes small accessors for "the current world" / "the current ev3" and returns bound functions
- * both call paths can share unchanged.
+ * Creates robot functions shared by setup programs and Python control programs.
+ * Setup calls use Conductor value wrappers; control programs invoke synchronous builtins directly.
+ * Both paths use these accessors to operate on the same plugin-owned world and EV3 instance.
  */
 export function createEv3Functions(deps: {
   getWorld: () => World;
@@ -43,19 +33,9 @@ export function createEv3Functions(deps: {
 
   return {
     /**
-     * Pauses for a period of time.
-     *
-     * Every `$runReplCode` call (each REPL/embedded-editor Run) adds a fresh
-     * `Program` controller rather than replacing one in place - see `Program`'s doc comment - so
-     * a World that has had more than one control-program run can have several `Program`s in
-     * `world.controllers.controllers` at once, all sharing the same `name`
-     * (`program_controller_identifier`). Only the *last* one added is actually still running (the
-     * others are `stop()`'d - see `Program.isStopped`'s doc comment); searching from the end for
-     * the first non-stopped match is what makes this find the program THIS call is actually
-     * running in, rather than whichever `Program` happened to be created first (which - since a
-     * stopped `Program`'s own `pause()` has no observable effect, its `fixedUpdate` already
-     * unconditionally no-ops - would otherwise make ev3_pause() silently do nothing on every
-     * control-program run after the first).
+     * Pauses the active robot program.
+     * Search from the end for a non-stopped Program: repeated runs leave stopped controllers in the
+     * world, and pausing one of those would have no effect.
      * @param duration The time to wait, in milliseconds.
      */
     ev3_pause(duration: number): void {

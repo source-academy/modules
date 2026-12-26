@@ -2,6 +2,16 @@
  * Bundle that provides functions for manipulating MIDI notes, converting between letter names
  * and frequencies.
  *
+ * Convert the note A4 to its MIDI number, then find its frequency in hertz:
+ *
+ * ```js
+ * import { letter_name_to_midi_note, midi_note_to_frequency } from 'midi';
+ *
+ * const note = letter_name_to_midi_note('A4');
+ * display(note); // 69
+ * display(midi_note_to_frequency(note)); // 440
+ * ```
+ *
  * @module MIDI
  * @author leeyi45
  */

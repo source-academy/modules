@@ -29,14 +29,8 @@ function xyToRowColumn(x: number, y: number): [row: number, column: number] {
   return [row, column];
 }
 
-// Needs to survive every Run (a fresh MatrixTabPlugin instance is constructed per Run) the way
-// the original pre-Conductor implementation's single `matrix` variable naturally did. A plain
-// module-level `let` does NOT actually achieve this here: the host loads this tab bundle via a
-// require-wrapper (`export default require => {...}`, see importExternalWebPlugin.ts's
-// resolvePluginClass), and that factory function is *called* fresh on every `hostLoadPlugin`
-// (i.e. every Run) - so anything declared inside its body, "module-level" or not, is reinitialised
-// each time. `globalThis` is the one thing that's actually the same object across those repeated
-// calls (same window, no iframe/worker), so the grid is stashed there instead of in a local binding.
+// Persist the grid on globalThis across runs. The host invokes the bundle's require-wrapper again
+// for each plugin load, so even module-level bindings would otherwise be reset.
 const GLOBAL_MATRIX_KEY = Symbol.for('sourceacademy.matrix.sharedMatrix');
 type GlobalWithMatrix = typeof globalThis & { [GLOBAL_MATRIX_KEY]?: boolean[][] };
 const globalScope = globalThis as GlobalWithMatrix;

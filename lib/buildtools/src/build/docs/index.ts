@@ -7,8 +7,11 @@ import { normalizeConductorDocs } from './conductor/index.js';
 import { initTypedocForHtml, initTypedocForJson, stripTypeDocSources } from './typedoc.js';
 
 /**
- * First builds an intermediate JSON file in the dist directory of the bundle\
- * Then it builds the JSON documentation for that bundle
+ * Builds TypeDoc and frontend JSON documentation for a bundle.
+ * @param bundle the bundle to document
+ * @param outDir the output directory
+ * @param logLevel the documentation log level
+ * @returns the documentation build result
  */
 export async function buildSingleBundleDocs(bundle: ResolvedBundle, outDir: string, logLevel: td.LogLevel): Promise<BuildResult> {
   const app = await initTypedocForJson(bundle, outDir, logLevel);

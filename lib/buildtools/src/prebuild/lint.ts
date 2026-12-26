@@ -119,18 +119,17 @@ interface LintGlobalResults {
 }
 
 /**
- * Function for linting the source directory excluding bundles and tabs. Since linting bundles and tabs
- * all together causes ESLint to run out of memory, we have this function that lints everything else
- * so that the bundles and tabs can be linted separately.
+ * Lints repository code outside bundles and tabs.
+ * @param opts the ESLint options
+ * @returns the lint results for repository code outside bundles and tabs
  */
 export async function lintGlobal(opts: LintOptions): Promise<LintGlobalResults> {
+  // Lint bundles and tabs separately to keep ESLint within its memory limit.
   const linter = new ESLint({ cwd: gitRoot, ...opts });
 
   /**
-   * Recursively determine what files to to lint. Just supplying folder paths
-   * doesn't quite work (they are still considered ignored) so we have to recurse
-   * into every subfolder to get the full path of every file and check if it is
-   * ignored
+   * Collects files that ESLint does not ignore. Folder paths alone can be treated as ignored,
+   * so inspect files within each directory.
    */
   async function getFiles(dir: string, noRecurse: boolean): Promise<string[]> {
     let files: Dirent[];

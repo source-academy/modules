@@ -11,34 +11,11 @@ import type { ColorSensor } from '../ev3/sensor/ColorSensor';
 import type { UltrasonicSensor } from '../ev3/sensor/UltrasonicSensor';
 
 /**
- * Builds the py-slang `Context` that a Python-flavoured {@link Program} evaluates against.
- *
- * ## Why this exists
- *
- * `robot_simulation` re-runs the robot's control program *inside* the simulation loop: the
- * `Program` controller (see Program.ts) owns a CSE machine that is stepped `stepsPerTick` steps
- * per physics tick, so `ev3_*` calls happen in simulated time rather than all at once. For a
- * Source program that machine would be js-slang's - see Program.ts's doc comment on why that path
- * isn't wired up yet.
- *
- * There is no equivalent of the pre-migration 'js-slang/context' injection for py-slang either:
- * nothing hands this bundle a populated py-slang `Context` (Conductor's runner Worker only hands
- * a `BaseModulePlugin` its `evaluator` - the setup program's own evaluator, an entirely different
- * thing from a shadow CSE context for the control program). So for the Python path the bundle
- * builds its own, here - a `Context` seeded with
- *
- *   * the standard SICPy builtins for the chosen chapter (`VARIANT_GROUPS`), and
- *   * the `ev3_*` robot API, wrapped as py-slang `BuiltinValue`s so a Python program can call
- *     them directly by name (no `import` needed - see the module-level doc comment in index.ts
- *     for why `from robot_simulation import ...` inside the *control* program specifically still
- *     isn't possible even now that the module is a proper Conductor plugin), and
- *   * an output stream routed into the simulation's own Robot Console panel.
- *
- * The group preludes (the parts of the SICPy library written in Python itself, e.g. `map`,
- * `filter`) are deliberately NOT evaluated here: doing so would need an async drain before the
- * first physics tick. Only the primitive builtins each group defines in TypeScript are
- * registered, which covers everything a robot control program realistically needs
- * (arithmetic, comparisons, `print`, `math`, ...).
+ * Creates the Python runtime for robot control programs, separate from the setup evaluator.
+ * Program advances its CSE machine each physics tick so robot commands follow simulated time.
+ * The context contains chapter builtins, synchronous ev3_* functions and Robot Console output.
+ * It has no module loader. Python preludes are omitted because evaluating them requires an async
+ * initialization step before the first physics tick.
  */
 
 /** The SICPy chapter the robot's Python control program is evaluated at. */

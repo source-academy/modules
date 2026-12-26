@@ -38,3 +38,20 @@ sequenceDiagram
 Tabs are web plugins, loaded by the frontend next to the bundle. The frontend constructs each tab plugin with a tab service, and the tab registers its React content with it (see [tab entry points](../../3-tabs/1-overview#tab-entry-point)). The frontend shows the registered tabs in the side content of the workspace.
 
 Each evaluator has its own tab service. The frontend forwards tab registrations to the side content only while that evaluator is the one currently in use, so an evaluator that is prepared in the background does not replace the tabs of the running one.
+
+## Runtime design decisions
+
+Keep DOM, WebGL, camera and browser audio access in tabs: bundles run in a worker where those APIs
+are unavailable. Bundles send commands or data to the tab instead of manipulating its rendered objects.
+See [tab entry points](../../3-tabs/1-overview#tab-entry-point) for registration and lifecycle details.
+
+Use RPC for occasional operations. For frequent updates, such as video frames and robot transforms,
+use a dedicated channel with transferable buffers to avoid copying each payload through RPC.
+
+Treat evaluator teardown separately from completion of work already dispatched to the tab. The Sound
+tab releases the microphone during teardown but lets dispatched audio finish before closing its audio
+context. Stopping playback immediately could silence audio as the program finishes.
+
+State that must survive runs needs a lifetime longer than a plugin instance. The Matrix tab stores
+its grid on `globalThis` because the host invokes the tab bundle's wrapper again on each run,
+recreating its module-level bindings.

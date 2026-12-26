@@ -1,8 +1,9 @@
 import type { RawPackageRecord } from '../commons.js';
 
 /**
- * Based on the dependencies and devDependencies fields of packages, create a topological
- * sorting that begins with packages with no dependencies first.
+ * Sorts packages so their dependencies and devDependencies precede them.
+ * @param packages the package records to order
+ * @returns package names in dependency order
  */
 export function topoSortPackages(packages: Record<string, RawPackageRecord>) {
   const nodeCount = Object.keys(packages).length;

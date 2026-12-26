@@ -168,8 +168,7 @@ export const white: string = '#FFFFFF';
 // [Functions - Primitives]
 
 /**
- * An empty Shape.
- *
+ * Creates an empty Shape.
  * @category Primitives
  */
 export function empty_shape(): Shape {
@@ -478,13 +477,8 @@ export function translate(
 }
 
 /**
- * Sequentially rotates the specified Operable about the x, y, and z axes using
- * the specified angles, in radians (i.e. 2π represents 360°).
- *
- * The order of rotation is: x, y, then z axis. The order of rotation can affect
- * the result, so you may wish to make multiple separate calls to rotate() if
- * you require a specific order of rotation.
- *
+ * Rotates an Operable about the x, y and z axes, in that order, using angles in radians.
+ * Use separate calls when a different rotation order is needed.
  * @param operable Shape or Group
  * @param xAngle x angle in radians
  * @param yAngle y angle in radians
@@ -503,13 +497,8 @@ export function rotate(
 }
 
 /**
- * Scales the specified Operable in the x, y, and z directions using the
- * specified factors. Scaling is done about the origin (0, 0, 0).
- *
- * For example, a factor of 0.5 results in a smaller Shape, while a factor of 2
- * results in a larger Shape. A factor of 1 results in the original Shape.
- * Factors must be greater than 0.
- *
+ * Scales an Operable about the origin by separate positive x, y and z factors.
+ * Factors below 1 shrink it; factors above 1 enlarge it.
  * @param operable Shape or Group
  * @param xFactor x scaling factor
  * @param yFactor y scaling factor
@@ -598,24 +587,9 @@ export function is_group(parameter: unknown) {
 }
 
 /**
- * Returns a function of type (string, string) → number, for getting the
- * specified Shape's bounding box coordinates.
- *
- * Its first parameter must be "x", "y", or "z", indicating the coordinate axis.
- *
- * Its second parameter must be "min" or "max", indicating the minimum or
- * maximum bounding box coordinate respectively.
- *
- * For example, if a sphere of radius 0.5 is centred at (0.5, 0.5, 0.5), its
- * minimum bounding coordinates will be (0, 0, 0), and its maximum bounding
- * coordinates will be (1, 1, 1).
- *
- * ```js
- * // Sample usage
- * const getter_function = bounding_box(sphere(silver));
- * display(getter_function("y", "max")); // Displays 1, the maximum y coordinate
- * ```
- *
+ * Returns a getter for a Shape's bounding-box coordinates.
+ * Call the getter with an axis (`"x"`, `"y"` or `"z"`) and a bound (`"min"` or `"max"`).
+ * For example, `bounding_box(sphere(silver))("y", "max")` returns 1.
  * @param shape Shape to measure
  * @returns bounding box getter function
  *

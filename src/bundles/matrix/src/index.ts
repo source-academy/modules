@@ -1,12 +1,32 @@
 /**
- * Support for CS1101S Mission 15, Sound mission - Tone Matrix: a 16x16 grid the student clicks to
- * compose a pattern, then plays back themselves by reading `get_matrix()` and sequencing through
- * columns with py-slang's built-in `set_timeout()`, calling `sound` module functions for whichever
- * cells are lit. This module only owns the grid state itself (`get_matrix`/`clear_matrix`); scheduling
- * is not matrix-specific, so it is left to the language builtin rather than reimplemented here.
- * Clicking a square is purely visual (toggle + redraw) and never touches this module at all - see
- * the Matrix tab, which owns the grid state and canvas rendering (DOM access only works on
- * the browser main thread, not inside Conductor's runner Worker).
+ * The `matrix` module provides a 16-by-16 grid in the Matrix tab for composing note patterns.
+ * Click a cell to turn it on or off.
+ *
+ * ### Read or clear the pattern
+ *
+ * {@link !get_matrix} returns a list of 16 rows. Each row is a list of 16 boolean values:
+ * `true` means the cell is on and `false` means it is off.
+ * Rows are numbered from 0 at the bottom; columns are numbered from 0 at the left.
+ *
+ * ```js
+ * import { get_matrix, clear_matrix } from 'matrix';
+ *
+ * const pattern = get_matrix();
+ * const bottom_left_is_on = list_ref(list_ref(pattern, 0), 0);
+ * display(bottom_left_is_on);
+ * clear_matrix();
+ * ```
+ *
+ * Use list operations such as `list_ref` to read the result.
+ * Call `get_matrix()` again when you need the current pattern after further clicks.
+ * {@link !clear_matrix} turns every cell off.
+ *
+ * ### Play a pattern
+ *
+ * Clicking cells does not play sound, and this module does not schedule playback.
+ * Read successive columns and use functions from the `sound` module to play the selected notes.
+ * Use your language's timing functions, such as `set_timeout` in Python, to control when notes play.
+ * The grid is kept between runs so you can edit a pattern without rebuilding it in code.
  *
  * @module matrix
  * @author Samyukta Sounderraman
@@ -74,8 +94,6 @@ export default class MatrixModulePlugin extends BaseModulePlugin {
    * @returns a list of 16 lists of 16 booleans
    * @function
    */
-  // moduleMethod requires an async generator (it drives closure-taking methods via yield* for
-  // CSE-machine stepping), but this one never touches a user closure, so it has nothing to yield.
   @moduleMethod([], DataType.LIST)
   async* get_matrix(): AsyncGenerator<void, TypedValue<DataType.LIST>, undefined> {
     this.__ensureTabLoaded();

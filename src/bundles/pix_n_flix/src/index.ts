@@ -1,20 +1,72 @@
 /**
- * The pix_n_flix module allows us to process still images and videos.
+ * The `pix_n_flix` module processes still images and video in the Pix N Flix tab.
  *
- * An image (a still image or a frame of a video) is an opaque handle - not a Source-level array -
- * accessed one channel at a time via get_pixel_value/set_pixel_value, where the channel index p
- * is 0 (red), 1 (green), 2 (blue) or 3 (alpha), each ranging from 0 to 255.
+ * ### Images and filters
  *
- * A central element of pix_n_flix is the notion of a Filter, a function that is applied
- * to two images: the source image and the destination image. When a Filter is installed
- * (using the function install_filter), it transforms each source image from the live camera
- * or from a local/remote file to a destination image that is then displayed on screen
- * in the Source Academy "Pix N Flix" tab (with a camera icon).
+ * A Filter takes two image values: the source to read and the destination to fill.
+ * Install it with {@link !install_filter}. The module calls it for each image or video frame
+ * and displays the destination. Do not return a replacement image; write into the supplied destination.
  *
- * The dimensions (i.e. width and height) of the displayed images can be set by the user using
- * the function set_dimensions, and all source and destination images of the Filters will
- * also be set to the same dimensions. To access the current dimensions of the images, the user
- * can use the functions image_width and image_height.
+ * Use {@link !get_pixel_value} and {@link !set_pixel_value} to access a pixel's channels.
+ * Images are not arrays that you index directly.
+ *
+ * | Channel number | Component | Range |
+ * | --- | --- | --- |
+ * | 0 | Red | 0 to 255 |
+ * | 1 | Green | 0 to 255 |
+ * | 2 | Blue | 0 to 255 |
+ * | 3 | Alpha: 0 is transparent, 255 is opaque | 0 to 255 |
+ *
+ * Coordinates are whole numbers: `x` runs from 0 to `image_width() - 1` and `y` from
+ * 0 to `image_height() - 1`. Pixel values must also be whole numbers in the allowed range.
+ *
+ * ### Install a filter
+ *
+ * This filter reverses the red, green and blue values while keeping the original transparency:
+ *
+ * ```js
+ * import {
+ *   image_width, image_height, get_pixel_value, set_pixel_value, install_filter
+ * } from 'pix_n_flix';
+ *
+ * function invert_colors(src, dest) {
+ *   for (let y = 0; y < image_height(); y = y + 1) {
+ *     for (let x = 0; x < image_width(); x = x + 1) {
+ *       for (let p = 0; p < 3; p = p + 1) {
+ *         set_pixel_value(dest, x, y, p, 255 - get_pixel_value(src, x, y, p));
+ *       }
+ *       set_pixel_value(dest, x, y, 3, get_pixel_value(src, x, y, 3));
+ *     }
+ *   }
+ * }
+ *
+ * install_filter(invert_colors);
+ * ```
+ *
+ * Write every destination channel that your filter needs. {@link !copy_image} copies all channels
+ * unchanged and can be useful before changing selected pixels.
+ * The older `get_pixel`, color-selector and `set_rgba` functions provide another way to access pixels.
+ *
+ * ### Dimensions and input
+ *
+ * {@link !set_dimensions} sets the width and height for source, destination and displayed images.
+ * Both dimensions must be whole numbers from 1 to 1024.
+ * {@link !set_fps} takes a whole number from 1 to 60.
+ * {@link !set_volume} uses a percentage from 0 to 100.
+ *
+ * Choose a file with {@link !use_local_file}, or provide an image or video URL with
+ * {@link !use_image_url} or {@link !use_video_url}. The browser may ask for camera access
+ * when using live video.
+ *
+ * ### Combine or stop filters
+ *
+ * {@link !compose_filter} makes a new filter that applies its first filter, then its second.
+ * Pass that result to `install_filter`. {@link !reset_filter} restores the default filter.
+ *
+ * Installing a filter keeps the feed running after the setup code finishes.
+ * Use {@link !stop}, the Stop button, or a new run to end it.
+ * Video helpers also provide the current time, a pause time, aspect-ratio control and a loop count;
+ * see their individual parameter descriptions before using them.
  *
  * @module pix_n_flix
  * @author Loh Xian Ze, Bryan
@@ -52,19 +104,9 @@ type PixNFlixTabLoader = {
 };
 
 /**
- * Calls a student filter closure, preferring the synchronous fast path over the mandatory
- * async-generator drain - mirrors sound's closureToWave probe. A filter closure crossing from
- * Python into this module (install_filter's/compose_filter's argument) already carries a `.sync`
- * twin of its own (py2js's moduleInterop.ts, pyClosureFunc.sync) with no engine-side fix needed -
- * that twin exists independently of get_pixel_value/set_pixel_value's own .sync twins, and without
- * attempting it here first, the filter always runs via its regular async-generator body, whose
- * *internal* get_pixel_value/set_pixel_value calls then also go through the async spine
- * regardless of those functions' own sync capability (dual-mode compilation gives every user
- * function two bodies over the same closure environment - which one runs is decided by how the
- * *filter itself* was invoked, not by each call it happens to make). closure_call_sync is not part
- * of conductor's own IDataHandler contract (implemented by py-slang's shared, engine-agnostic
- * GenericDataHandler) - present regardless of which engine is running, but only actually usable
- * when the specific closure carries a `.sync` twin (CSE/PVML closures never do).
+ * Invokes a filter synchronously when its closure supports it, otherwise drains its generator.
+ * The filter's invocation mode also determines whether its pixel-access calls use their synchronous
+ * versions. The presence of `closure_call_sync` alone does not guarantee that a closure supports it.
  */
 async function callFilterClosure(
   evaluator: IDataHandler,
@@ -87,18 +129,10 @@ async function callFilterClosure(
   while (!step.done) step = await gen.next();
 }
 
-// A "pixel reference" (get_pixel's return value, consumed by red_of/green_of/blue_of/alpha_of/
-// set_rgba - the legacy Pixel-accessor API, kept alongside get_pixel_value/set_pixel_value for
-// backward compatibility) packs an image's opaque handle plus an (x, y) coordinate into a single
-// number, wrapped as its own DataType.OPAQUE value. Deliberately never registered via
-// evaluator.opaque_make/opaque_get (both async-only, and conductor's generic OPAQUE
-// wrap/unwrap - see py-slang's moduleInterop.ts - never validates a value's origin either way) -
-// this is what lets get_pixel and all five accessors carry genuine `.sync` twins, matching
-// get_pixel_value/set_pixel_value's own performance, with no engine or conductor changes needed.
-// Bijective as long as x < MAX_WIDTH and y < MAX_HEIGHT (already enforced by
-// assertPixelCoordinates wherever one is constructed) - callers must still check the decoded
-// imageId actually resolves to a live buffer in `__buffers` before trusting it, since a forged or
-// stale reference decodes to *some* number either way.
+// Pixel references pack an image handle and coordinates into one opaque number. Avoiding async
+// opaque_make/opaque_get calls lets the legacy pixel accessors expose synchronous versions.
+// Encoding is bijective within MAX_WIDTH/MAX_HEIGHT; coordinate checks enforce those bounds.
+// Validate the decoded imageId against live buffers, since forged or stale references still decode.
 const PIXEL_REF_CELL = MAX_WIDTH * MAX_HEIGHT;
 
 function packPixelRef(imageId: number, x: number, y: number): number {
@@ -196,7 +230,8 @@ export default class PixNFlixModulePlugin extends BaseModulePlugin {
   }
 
   /** Loads the host-side tab lazily, only once the module is actually used (matches sound's
-    `__ensureTabLoaded`). */
+   *     `__ensureTabLoaded`).
+   */
   private __ensureTabLoaded(): void {
     if (this.__tabLoaded || this.__tabLoader === undefined) return;
     const tabName = this.__tabLoader.tabs[0];
@@ -206,17 +241,9 @@ export default class PixNFlixModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Tells the evaluator this module has ongoing work - a continuous per-frame video pipeline that
-   * keeps running well after install_filter's own call returns, the same shape of problem
-   * set_timeout's scheduled callbacks already have (source-academy/conductor#59, per Martin's
-   * comment there). Deferring RunnerStatus.STOPPED this way means install_filter can return
-   * immediately - unlike an earlier version of this fix, code after install_filter() in the same
-   * program keeps running normally, and the Run only reaches its terminal status once the video
-   * feed itself actually stops (stop(), or a hard Stop/new-Run Worker.terminate(), which is
-   * unaffected by pending work either way). beginPendingWork/endPendingWork aren't part of
-   * conductor's formal IDataHandler contract - they're BasicEvaluator's own public methods,
-   * reachable because a module's `evaluator` is always the same IInterfacableEvaluator instance
-   * the evaluator itself extends, just narrowed to IDataHandler's type here.
+   * Keeps the run active while video streaming continues after install_filter returns.
+   * Pending-work hooks belong to BasicEvaluator, outside the IDataHandler contract, so they are optional.
+   * Stopping the feed ends pending work; a hard Stop or a new run terminates the worker directly.
    */
   private __beginStreaming(): void {
     if (this.__streaming) return;
@@ -602,13 +629,9 @@ export default class PixNFlixModulePlugin extends BaseModulePlugin {
   }
 
   /**
-   * Actually stops the video feed, matching sound's stop(): tells the tab to stop its capture
-   * loop and release the camera (`$stopStreaming`), and lets the Run reach its terminal status
-   * naturally instead of running forever (`__endStreaming` - see its doc comment). Not required
-   * before the program otherwise ends (a hard Stop click or starting another Run terminates the
-   * Worker outright, tearing the tab down with it regardless of pending work), but without ever
-   * calling this, a program that calls install_filter and nothing else keeps the feed running
-   * until the student explicitly stops it.
+   * Stops the video feed and releases the camera. After `install_filter`, the feed continues
+   * until you call `stop`, click Stop or start another run. Calling this function lets the run
+   * finish when it has no other pending work.
    */
   @moduleMethod([], DataType.VOID)
   async* stop(): AsyncGenerator<void, TypedValue<DataType.VOID>, undefined> {

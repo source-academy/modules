@@ -30,13 +30,8 @@ const setCameraPosition = (camera: THREE.Camera, position: THREE.Vector3, lookAt
 };
 
 export function getCamera(cameraOptions: CameraOptions): THREE.Camera {
-  // The EV3's chassis alone is ~0.145 x 0.18 x 0.095m (diagonal ~0.25m), and the full robot with
-  // wheels/motors attached is only a little larger than that - so a camera sitting 2.8m away (the
-  // old (0, 2, -2) default) rendered it as a barely-visible speck. ~0.33m out (under 1.5x the
-  // chassis diagonal) and mostly overhead (a steep ~73 degree elevation) gives a close-in bird's
-  // eye default view - the robot fills a large, comfortable fraction of the frame and its heading
-  // reads clearly, while the slight tilt (vs. a dead-straight-down 90 degrees) keeps it looking
-  // like a 3D object instead of a flat silhouette.
+  // Keep the camera close enough to frame the small EV3 robot. A mostly overhead view exposes its
+  // heading, while a slight tilt preserves depth cues.
   const defaultPosition = new THREE.Vector3(0, 0.32, -0.1);
   switch (cameraOptions.type) {
     case 'perspective': {
