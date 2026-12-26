@@ -16,16 +16,16 @@ export default require => {
     writable: true,
     value
   }) : obj[key] = value;
-  var __spreadValues = (a3, b) => {
-    for (var prop in b || (b = {})) if (__hasOwnProp.call(b, prop)) __defNormalProp(a3, prop, b[prop]);
+  var __spreadValues = (a4, b) => {
+    for (var prop in b || (b = {})) if (__hasOwnProp.call(b, prop)) __defNormalProp(a4, prop, b[prop]);
     if (__getOwnPropSymbols) for (var prop of __getOwnPropSymbols(b)) {
-      if (__propIsEnum.call(b, prop)) __defNormalProp(a3, prop, b[prop]);
+      if (__propIsEnum.call(b, prop)) __defNormalProp(a4, prop, b[prop]);
     }
-    return a3;
+    return a4;
   };
-  var __spreadProps = (a3, b) => __defProps(a3, __getOwnPropDescs(b));
+  var __spreadProps = (a4, b) => __defProps(a4, __getOwnPropDescs(b));
   var __require = (x => typeof require !== "undefined" ? require : typeof Proxy !== "undefined" ? new Proxy(x, {
-    get: (a3, b) => (typeof require !== "undefined" ? require : a3)[b]
+    get: (a4, b) => (typeof require !== "undefined" ? require : a4)[b]
   }) : x)(function (x) {
     if (typeof require !== "undefined") return require.apply(this, arguments);
     throw Error('Dynamic require of "' + x + '" is not supported');
@@ -34,8 +34,8 @@ export default require => {
     if (err) throw err[0];
     try {
       return (fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res);
-    } catch (e5) {
-      throw (err = [e5], e5);
+    } catch (e4) {
+      throw (err = [e4], e4);
     }
   };
   var __commonJS = (cb, mod) => function __require2() {
@@ -43,8 +43,8 @@ export default require => {
       return (mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = {
         exports: {}
       }).exports, mod), mod.exports);
-    } catch (e5) {
-      throw (mod = 0, e5);
+    } catch (e4) {
+      throw (mod = 0, e4);
     }
   };
   var __export = (target, all) => {
@@ -75,15 +75,15 @@ export default require => {
       var fulfilled = value => {
         try {
           step(generator.next(value));
-        } catch (e5) {
-          reject(e5);
+        } catch (e4) {
+          reject(e4);
         }
       };
       var rejected = value => {
         try {
           step(generator.throw(value));
-        } catch (e5) {
-          reject(e5);
+        } catch (e4) {
+          reject(e4);
         }
       };
       var step = x => x.done ? resolve(x.value) : Promise.resolve(x.value).then(fulfilled, rejected);
@@ -598,8 +598,8 @@ export default require => {
   init_define_process();
   init_define_process();
   var _;
-  !(function (_2) {
-    (_2.UNKNOWN = "__unknown", _2.INTERNAL = "__internal", _2.EVALUATOR = "__evaluator", _2.EVALUATOR_SYNTAX = "__evaluator_syntax", _2.EVALUATOR_TYPE = "__evaluator_type", _2.EVALUATOR_RUNTIME = "__evaluator_runtime");
+  !(function (_3) {
+    (_3.UNKNOWN = "__unknown", _3.INTERNAL = "__internal", _3.EVALUATOR = "__evaluator", _3.EVALUATOR_SYNTAX = "__evaluator_syntax", _3.EVALUATOR_TYPE = "__evaluator_type", _3.EVALUATOR_RUNTIME = "__evaluator_runtime");
   })(_ || (_ = {}));
   var o = class extends Error {
     constructor(r3) {
@@ -611,21 +611,22 @@ export default require => {
   init_define_process();
   init_define_process();
   init_define_process();
+  init_define_process();
   var s = class extends o {
-    constructor(r3, o3, s6, e5) {
-      super(`${void 0 !== o3 ? `${e5 ? e5 + ":" : ""}${o3}${void 0 !== s6 ? ":" + s6 : ""}: ` : ""}${r3}`);
+    constructor(r3, o4, s7, e4) {
+      super(`${void 0 !== o4 ? `${e4 ? e4 + ":" : ""}${o4}${void 0 !== s7 ? ":" + s7 : ""}: ` : ""}${r3}`);
       __publicField(this, "name", "EvaluatorError");
       __publicField(this, "errorType", _.EVALUATOR);
       __publicField(this, "rawMessage");
       __publicField(this, "line");
       __publicField(this, "column");
       __publicField(this, "fileName");
-      (this.rawMessage = r3, this.line = o3, this.column = s6, this.fileName = e5);
+      (this.rawMessage = r3, this.line = o4, this.column = s7, this.fileName = e4);
     }
   };
   init_define_process();
   init_define_process();
-  var e = class extends s {
+  var t = class extends s {
     constructor() {
       super(...arguments);
       __publicField(this, "name", "EvaluatorRuntimeError");
@@ -818,8 +819,8 @@ export default require => {
   var WebGLCoordinateSystem = 2e3;
   var WebGPUCoordinateSystem = 2001;
   function arrayNeedsUint32(array) {
-    for (let i = array.length - 1; i >= 0; --i) {
-      if (array[i] >= 65535) return true;
+    for (let i2 = array.length - 1; i2 >= 0; --i2) {
+      if (array[i2] >= 65535) return true;
     }
     return false;
   }
@@ -951,8 +952,8 @@ export default require => {
       if (listenerArray !== void 0) {
         event.target = this;
         const array = listenerArray.slice(0);
-        for (let i = 0, l2 = array.length; i < l2; i++) {
-          array[i].call(this, event);
+        for (let i2 = 0, l2 = array.length; i2 < l2; i2++) {
+          array[i2].call(this, event);
         }
         event.target = null;
       }
@@ -973,8 +974,8 @@ export default require => {
   function clamp(value, min, max) {
     return Math.max(min, Math.min(max, value));
   }
-  function euclideanModulo(n4, m2) {
-    return (n4 % m2 + m2) % m2;
+  function euclideanModulo(n3, m2) {
+    return (n3 % m2 + m2) % m2;
   }
   function mapLinear(x, a1, a22, b1, b2) {
     return b1 + (x - a1) * (b2 - b1) / (a22 - a1);
@@ -986,8 +987,8 @@ export default require => {
       return 0;
     }
   }
-  function lerp(x, y, t4) {
-    return (1 - t4) * x + t4 * y;
+  function lerp(x, y, t5) {
+    return (1 - t5) * x + t5 * y;
   }
   function damp(x, y, lambda, dt) {
     return lerp(x, y, 1 - Math.exp(-lambda * dt));
@@ -1016,12 +1017,12 @@ export default require => {
   function randFloatSpread(range) {
     return range * (0.5 - Math.random());
   }
-  function seededRandom(s6) {
-    if (s6 !== void 0) _seed = s6;
-    let t4 = _seed += 1831565813;
-    t4 = Math.imul(t4 ^ t4 >>> 15, t4 | 1);
-    t4 ^= t4 + Math.imul(t4 ^ t4 >>> 7, t4 | 61);
-    return ((t4 ^ t4 >>> 14) >>> 0) / 4294967296;
+  function seededRandom(s7) {
+    if (s7 !== void 0) _seed = s7;
+    let t5 = _seed += 1831565813;
+    t5 = Math.imul(t5 ^ t5 >>> 15, t5 | 1);
+    t5 ^= t5 + Math.imul(t5 ^ t5 >>> 7, t5 | 61);
+    return ((t5 ^ t5 >>> 14) >>> 0) / 4294967296;
   }
   function degToRad(degrees) {
     return degrees * DEG2RAD;
@@ -1038,17 +1039,17 @@ export default require => {
   function floorPowerOfTwo(value) {
     return Math.pow(2, Math.floor(Math.log(value) / Math.LN2));
   }
-  function setQuaternionFromProperEuler(q, a3, b, c2, order) {
+  function setQuaternionFromProperEuler(q, a4, b, c3, order) {
     const cos = Math.cos;
     const sin = Math.sin;
     const c22 = cos(b / 2);
     const s22 = sin(b / 2);
-    const c13 = cos((a3 + c2) / 2);
-    const s13 = sin((a3 + c2) / 2);
-    const c1_3 = cos((a3 - c2) / 2);
-    const s1_3 = sin((a3 - c2) / 2);
-    const c3_1 = cos((c2 - a3) / 2);
-    const s3_1 = sin((c2 - a3) / 2);
+    const c13 = cos((a4 + c3) / 2);
+    const s13 = sin((a4 + c3) / 2);
+    const c1_3 = cos((a4 - c3) / 2);
+    const s1_3 = sin((a4 - c3) / 2);
+    const c3_1 = cos((c3 - a4) / 2);
+    const s3_1 = sin((c3 - a4) / 2);
     switch (order) {
       case "XYX":
         q.set(c22 * s13, s22 * c1_3, s22 * s1_3, c22 * c13);
@@ -1211,19 +1212,19 @@ export default require => {
       this.y += v.y;
       return this;
     }
-    addScalar(s6) {
-      this.x += s6;
-      this.y += s6;
+    addScalar(s7) {
+      this.x += s7;
+      this.y += s7;
       return this;
     }
-    addVectors(a3, b) {
-      this.x = a3.x + b.x;
-      this.y = a3.y + b.y;
+    addVectors(a4, b) {
+      this.x = a4.x + b.x;
+      this.y = a4.y + b.y;
       return this;
     }
-    addScaledVector(v, s6) {
-      this.x += v.x * s6;
-      this.y += v.y * s6;
+    addScaledVector(v, s7) {
+      this.x += v.x * s7;
+      this.y += v.y * s7;
       return this;
     }
     sub(v) {
@@ -1231,14 +1232,14 @@ export default require => {
       this.y -= v.y;
       return this;
     }
-    subScalar(s6) {
-      this.x -= s6;
-      this.y -= s6;
+    subScalar(s7) {
+      this.x -= s7;
+      this.y -= s7;
       return this;
     }
-    subVectors(a3, b) {
-      this.x = a3.x - b.x;
-      this.y = a3.y - b.y;
+    subVectors(a4, b) {
+      this.x = a4.x - b.x;
+      this.y = a4.y - b.y;
       return this;
     }
     multiply(v) {
@@ -1261,9 +1262,9 @@ export default require => {
     }
     applyMatrix3(m2) {
       const x = this.x, y = this.y;
-      const e5 = m2.elements;
-      this.x = e5[0] * x + e5[3] * y + e5[6];
-      this.y = e5[1] * x + e5[4] * y + e5[7];
+      const e4 = m2.elements;
+      this.x = e4[0] * x + e4[3] * y + e4[6];
+      this.y = e4[1] * x + e4[4] * y + e4[7];
       return this;
     }
     min(v) {
@@ -1385,11 +1386,11 @@ export default require => {
       return this;
     }
     rotateAround(center, angle) {
-      const c2 = Math.cos(angle), s6 = Math.sin(angle);
+      const c3 = Math.cos(angle), s7 = Math.sin(angle);
       const x = this.x - center.x;
       const y = this.y - center.y;
-      this.x = x * c2 - y * s6 + center.x;
-      this.y = x * s6 + y * c2 + center.y;
+      this.x = x * c3 - y * s7 + center.x;
+      this.y = x * s7 + y * c3 + center.y;
       return this;
     }
     random() {
@@ -1412,7 +1413,7 @@ export default require => {
       this._z = z;
       this._w = w;
     }
-    static slerpFlat(dst, dstOffset, src0, srcOffset0, src1, srcOffset1, t4) {
+    static slerpFlat(dst, dstOffset, src0, srcOffset0, src1, srcOffset1, t5) {
       let x0 = src0[srcOffset0 + 0], y0 = src0[srcOffset0 + 1], z0 = src0[srcOffset0 + 2], w0 = src0[srcOffset0 + 3];
       let x1 = src1[srcOffset1 + 0], y1 = src1[srcOffset1 + 1], z1 = src1[srcOffset1 + 2], w1 = src1[srcOffset1 + 3];
       if (w0 !== w1 || x0 !== x1 || y0 !== y1 || z0 !== z1) {
@@ -1424,21 +1425,21 @@ export default require => {
           w1 = -w1;
           dot = -dot;
         }
-        let s6 = 1 - t4;
+        let s7 = 1 - t5;
         if (dot < 0.9995) {
           const theta = Math.acos(dot);
           const sin = Math.sin(theta);
-          s6 = Math.sin(s6 * theta) / sin;
-          t4 = Math.sin(t4 * theta) / sin;
-          x0 = x0 * s6 + x1 * t4;
-          y0 = y0 * s6 + y1 * t4;
-          z0 = z0 * s6 + z1 * t4;
-          w0 = w0 * s6 + w1 * t4;
+          s7 = Math.sin(s7 * theta) / sin;
+          t5 = Math.sin(t5 * theta) / sin;
+          x0 = x0 * s7 + x1 * t5;
+          y0 = y0 * s7 + y1 * t5;
+          z0 = z0 * s7 + z1 * t5;
+          w0 = w0 * s7 + w1 * t5;
         } else {
-          x0 = x0 * s6 + x1 * t4;
-          y0 = y0 * s6 + y1 * t4;
-          z0 = z0 * s6 + z1 * t4;
-          w0 = w0 * s6 + w1 * t4;
+          x0 = x0 * s7 + x1 * t5;
+          y0 = y0 * s7 + y1 * t5;
+          z0 = z0 * s7 + z1 * t5;
+          w0 = w0 * s7 + w1 * t5;
           const f2 = 1 / Math.sqrt(x0 * x0 + y0 * y0 + z0 * z0 + w0 * w0);
           x0 *= f2;
           y0 *= f2;
@@ -1518,47 +1519,47 @@ export default require => {
       const cos = Math.cos;
       const sin = Math.sin;
       const c1 = cos(x / 2);
-      const c2 = cos(y / 2);
+      const c22 = cos(y / 2);
       const c3 = cos(z / 2);
       const s1 = sin(x / 2);
       const s22 = sin(y / 2);
       const s32 = sin(z / 2);
       switch (order) {
         case "XYZ":
-          this._x = s1 * c2 * c3 + c1 * s22 * s32;
-          this._y = c1 * s22 * c3 - s1 * c2 * s32;
-          this._z = c1 * c2 * s32 + s1 * s22 * c3;
-          this._w = c1 * c2 * c3 - s1 * s22 * s32;
+          this._x = s1 * c22 * c3 + c1 * s22 * s32;
+          this._y = c1 * s22 * c3 - s1 * c22 * s32;
+          this._z = c1 * c22 * s32 + s1 * s22 * c3;
+          this._w = c1 * c22 * c3 - s1 * s22 * s32;
           break;
         case "YXZ":
-          this._x = s1 * c2 * c3 + c1 * s22 * s32;
-          this._y = c1 * s22 * c3 - s1 * c2 * s32;
-          this._z = c1 * c2 * s32 - s1 * s22 * c3;
-          this._w = c1 * c2 * c3 + s1 * s22 * s32;
+          this._x = s1 * c22 * c3 + c1 * s22 * s32;
+          this._y = c1 * s22 * c3 - s1 * c22 * s32;
+          this._z = c1 * c22 * s32 - s1 * s22 * c3;
+          this._w = c1 * c22 * c3 + s1 * s22 * s32;
           break;
         case "ZXY":
-          this._x = s1 * c2 * c3 - c1 * s22 * s32;
-          this._y = c1 * s22 * c3 + s1 * c2 * s32;
-          this._z = c1 * c2 * s32 + s1 * s22 * c3;
-          this._w = c1 * c2 * c3 - s1 * s22 * s32;
+          this._x = s1 * c22 * c3 - c1 * s22 * s32;
+          this._y = c1 * s22 * c3 + s1 * c22 * s32;
+          this._z = c1 * c22 * s32 + s1 * s22 * c3;
+          this._w = c1 * c22 * c3 - s1 * s22 * s32;
           break;
         case "ZYX":
-          this._x = s1 * c2 * c3 - c1 * s22 * s32;
-          this._y = c1 * s22 * c3 + s1 * c2 * s32;
-          this._z = c1 * c2 * s32 - s1 * s22 * c3;
-          this._w = c1 * c2 * c3 + s1 * s22 * s32;
+          this._x = s1 * c22 * c3 - c1 * s22 * s32;
+          this._y = c1 * s22 * c3 + s1 * c22 * s32;
+          this._z = c1 * c22 * s32 - s1 * s22 * c3;
+          this._w = c1 * c22 * c3 + s1 * s22 * s32;
           break;
         case "YZX":
-          this._x = s1 * c2 * c3 + c1 * s22 * s32;
-          this._y = c1 * s22 * c3 + s1 * c2 * s32;
-          this._z = c1 * c2 * s32 - s1 * s22 * c3;
-          this._w = c1 * c2 * c3 - s1 * s22 * s32;
+          this._x = s1 * c22 * c3 + c1 * s22 * s32;
+          this._y = c1 * s22 * c3 + s1 * c22 * s32;
+          this._z = c1 * c22 * s32 - s1 * s22 * c3;
+          this._w = c1 * c22 * c3 - s1 * s22 * s32;
           break;
         case "XZY":
-          this._x = s1 * c2 * c3 - c1 * s22 * s32;
-          this._y = c1 * s22 * c3 - s1 * c2 * s32;
-          this._z = c1 * c2 * s32 + s1 * s22 * c3;
-          this._w = c1 * c2 * c3 + s1 * s22 * s32;
+          this._x = s1 * c22 * c3 - c1 * s22 * s32;
+          this._y = c1 * s22 * c3 - s1 * c22 * s32;
+          this._z = c1 * c22 * s32 + s1 * s22 * c3;
+          this._w = c1 * c22 * c3 + s1 * s22 * s32;
           break;
         default:
           warn("Quaternion: .setFromEuler() encountered an unknown order: " + order);
@@ -1567,10 +1568,10 @@ export default require => {
       return this;
     }
     setFromAxisAngle(axis, angle) {
-      const halfAngle = angle / 2, s6 = Math.sin(halfAngle);
-      this._x = axis.x * s6;
-      this._y = axis.y * s6;
-      this._z = axis.z * s6;
+      const halfAngle = angle / 2, s7 = Math.sin(halfAngle);
+      this._x = axis.x * s7;
+      this._y = axis.y * s7;
+      this._z = axis.z * s7;
       this._w = Math.cos(halfAngle);
       this._onChangeCallback();
       return this;
@@ -1578,29 +1579,29 @@ export default require => {
     setFromRotationMatrix(m2) {
       const te = m2.elements, m11 = te[0], m12 = te[4], m13 = te[8], m21 = te[1], m22 = te[5], m23 = te[9], m31 = te[2], m32 = te[6], m33 = te[10], trace = m11 + m22 + m33;
       if (trace > 0) {
-        const s6 = 0.5 / Math.sqrt(trace + 1);
-        this._w = 0.25 / s6;
-        this._x = (m32 - m23) * s6;
-        this._y = (m13 - m31) * s6;
-        this._z = (m21 - m12) * s6;
+        const s7 = 0.5 / Math.sqrt(trace + 1);
+        this._w = 0.25 / s7;
+        this._x = (m32 - m23) * s7;
+        this._y = (m13 - m31) * s7;
+        this._z = (m21 - m12) * s7;
       } else if (m11 > m22 && m11 > m33) {
-        const s6 = 2 * Math.sqrt(1 + m11 - m22 - m33);
-        this._w = (m32 - m23) / s6;
-        this._x = 0.25 * s6;
-        this._y = (m12 + m21) / s6;
-        this._z = (m13 + m31) / s6;
+        const s7 = 2 * Math.sqrt(1 + m11 - m22 - m33);
+        this._w = (m32 - m23) / s7;
+        this._x = 0.25 * s7;
+        this._y = (m12 + m21) / s7;
+        this._z = (m13 + m31) / s7;
       } else if (m22 > m33) {
-        const s6 = 2 * Math.sqrt(1 + m22 - m11 - m33);
-        this._w = (m13 - m31) / s6;
-        this._x = (m12 + m21) / s6;
-        this._y = 0.25 * s6;
-        this._z = (m23 + m32) / s6;
+        const s7 = 2 * Math.sqrt(1 + m22 - m11 - m33);
+        this._w = (m13 - m31) / s7;
+        this._x = (m12 + m21) / s7;
+        this._y = 0.25 * s7;
+        this._z = (m23 + m32) / s7;
       } else {
-        const s6 = 2 * Math.sqrt(1 + m33 - m11 - m22);
-        this._w = (m21 - m12) / s6;
-        this._x = (m13 + m31) / s6;
-        this._y = (m23 + m32) / s6;
-        this._z = 0.25 * s6;
+        const s7 = 2 * Math.sqrt(1 + m33 - m11 - m22);
+        this._w = (m21 - m12) / s7;
+        this._x = (m13 + m31) / s7;
+        this._y = (m23 + m32) / s7;
+        this._z = 0.25 * s7;
       }
       this._onChangeCallback();
       return this;
@@ -1634,8 +1635,8 @@ export default require => {
     rotateTowards(q, step) {
       const angle = this.angleTo(q);
       if (angle === 0) return this;
-      const t4 = Math.min(1, step / angle);
-      this.slerp(q, t4);
+      const t5 = Math.min(1, step / angle);
+      this.slerp(q, t5);
       return this;
     }
     identity() {
@@ -1683,8 +1684,8 @@ export default require => {
     premultiply(q) {
       return this.multiplyQuaternions(q, this);
     }
-    multiplyQuaternions(a3, b) {
-      const qax = a3._x, qay = a3._y, qaz = a3._z, qaw = a3._w;
+    multiplyQuaternions(a4, b) {
+      const qax = a4._x, qay = a4._y, qaz = a4._z, qaw = a4._w;
       const qbx = b._x, qby = b._y, qbz = b._z, qbw = b._w;
       this._x = qax * qbw + qaw * qbx + qay * qbz - qaz * qby;
       this._y = qay * qbw + qaw * qby + qaz * qbx - qax * qbz;
@@ -1693,7 +1694,7 @@ export default require => {
       this._onChangeCallback();
       return this;
     }
-    slerp(qb, t4) {
+    slerp(qb, t5) {
       let x = qb._x, y = qb._y, z = qb._z, w = qb._w;
       let dot = this.dot(qb);
       if (dot < 0) {
@@ -1703,28 +1704,28 @@ export default require => {
         w = -w;
         dot = -dot;
       }
-      let s6 = 1 - t4;
+      let s7 = 1 - t5;
       if (dot < 0.9995) {
         const theta = Math.acos(dot);
         const sin = Math.sin(theta);
-        s6 = Math.sin(s6 * theta) / sin;
-        t4 = Math.sin(t4 * theta) / sin;
-        this._x = this._x * s6 + x * t4;
-        this._y = this._y * s6 + y * t4;
-        this._z = this._z * s6 + z * t4;
-        this._w = this._w * s6 + w * t4;
+        s7 = Math.sin(s7 * theta) / sin;
+        t5 = Math.sin(t5 * theta) / sin;
+        this._x = this._x * s7 + x * t5;
+        this._y = this._y * s7 + y * t5;
+        this._z = this._z * s7 + z * t5;
+        this._w = this._w * s7 + w * t5;
         this._onChangeCallback();
       } else {
-        this._x = this._x * s6 + x * t4;
-        this._y = this._y * s6 + y * t4;
-        this._z = this._z * s6 + z * t4;
-        this._w = this._w * s6 + w * t4;
+        this._x = this._x * s7 + x * t5;
+        this._y = this._y * s7 + y * t5;
+        this._z = this._z * s7 + z * t5;
+        this._w = this._w * s7 + w * t5;
         this.normalize();
       }
       return this;
     }
-    slerpQuaternions(qa, qb, t4) {
-      return this.copy(qa).slerp(qb, t4);
+    slerpQuaternions(qa, qb, t5) {
+      return this.copy(qa).slerp(qb, t5);
     }
     random() {
       const theta1 = 2 * Math.PI * Math.random();
@@ -1849,22 +1850,22 @@ export default require => {
       this.z += v.z;
       return this;
     }
-    addScalar(s6) {
-      this.x += s6;
-      this.y += s6;
-      this.z += s6;
+    addScalar(s7) {
+      this.x += s7;
+      this.y += s7;
+      this.z += s7;
       return this;
     }
-    addVectors(a3, b) {
-      this.x = a3.x + b.x;
-      this.y = a3.y + b.y;
-      this.z = a3.z + b.z;
+    addVectors(a4, b) {
+      this.x = a4.x + b.x;
+      this.y = a4.y + b.y;
+      this.z = a4.z + b.z;
       return this;
     }
-    addScaledVector(v, s6) {
-      this.x += v.x * s6;
-      this.y += v.y * s6;
-      this.z += v.z * s6;
+    addScaledVector(v, s7) {
+      this.x += v.x * s7;
+      this.y += v.y * s7;
+      this.z += v.z * s7;
       return this;
     }
     sub(v) {
@@ -1873,16 +1874,16 @@ export default require => {
       this.z -= v.z;
       return this;
     }
-    subScalar(s6) {
-      this.x -= s6;
-      this.y -= s6;
-      this.z -= s6;
+    subScalar(s7) {
+      this.x -= s7;
+      this.y -= s7;
+      this.z -= s7;
       return this;
     }
-    subVectors(a3, b) {
-      this.x = a3.x - b.x;
-      this.y = a3.y - b.y;
-      this.z = a3.z - b.z;
+    subVectors(a4, b) {
+      this.x = a4.x - b.x;
+      this.y = a4.y - b.y;
+      this.z = a4.z - b.z;
       return this;
     }
     multiply(v) {
@@ -1897,10 +1898,10 @@ export default require => {
       this.z *= scalar;
       return this;
     }
-    multiplyVectors(a3, b) {
-      this.x = a3.x * b.x;
-      this.y = a3.y * b.y;
-      this.z = a3.z * b.z;
+    multiplyVectors(a4, b) {
+      this.x = a4.x * b.x;
+      this.y = a4.y * b.y;
+      this.z = a4.z * b.z;
       return this;
     }
     applyEuler(euler) {
@@ -1911,10 +1912,10 @@ export default require => {
     }
     applyMatrix3(m2) {
       const x = this.x, y = this.y, z = this.z;
-      const e5 = m2.elements;
-      this.x = e5[0] * x + e5[3] * y + e5[6] * z;
-      this.y = e5[1] * x + e5[4] * y + e5[7] * z;
-      this.z = e5[2] * x + e5[5] * y + e5[8] * z;
+      const e4 = m2.elements;
+      this.x = e4[0] * x + e4[3] * y + e4[6] * z;
+      this.y = e4[1] * x + e4[4] * y + e4[7] * z;
+      this.z = e4[2] * x + e4[5] * y + e4[8] * z;
       return this;
     }
     applyNormalMatrix(m2) {
@@ -1922,11 +1923,11 @@ export default require => {
     }
     applyMatrix4(m2) {
       const x = this.x, y = this.y, z = this.z;
-      const e5 = m2.elements;
-      const w = 1 / (e5[3] * x + e5[7] * y + e5[11] * z + e5[15]);
-      this.x = (e5[0] * x + e5[4] * y + e5[8] * z + e5[12]) * w;
-      this.y = (e5[1] * x + e5[5] * y + e5[9] * z + e5[13]) * w;
-      this.z = (e5[2] * x + e5[6] * y + e5[10] * z + e5[14]) * w;
+      const e4 = m2.elements;
+      const w = 1 / (e4[3] * x + e4[7] * y + e4[11] * z + e4[15]);
+      this.x = (e4[0] * x + e4[4] * y + e4[8] * z + e4[12]) * w;
+      this.y = (e4[1] * x + e4[5] * y + e4[9] * z + e4[13]) * w;
+      this.z = (e4[2] * x + e4[6] * y + e4[10] * z + e4[14]) * w;
       return this;
     }
     applyQuaternion(q) {
@@ -1948,10 +1949,10 @@ export default require => {
     }
     transformDirection(m2) {
       const x = this.x, y = this.y, z = this.z;
-      const e5 = m2.elements;
-      this.x = e5[0] * x + e5[4] * y + e5[8] * z;
-      this.y = e5[1] * x + e5[5] * y + e5[9] * z;
-      this.z = e5[2] * x + e5[6] * y + e5[10] * z;
+      const e4 = m2.elements;
+      this.x = e4[0] * x + e4[4] * y + e4[8] * z;
+      this.y = e4[1] * x + e4[5] * y + e4[9] * z;
+      this.z = e4[2] * x + e4[6] * y + e4[10] * z;
       return this.normalize();
     }
     divide(v) {
@@ -2054,8 +2055,8 @@ export default require => {
     cross(v) {
       return this.crossVectors(this, v);
     }
-    crossVectors(a3, b) {
-      const ax = a3.x, ay = a3.y, az = a3.z;
+    crossVectors(a4, b) {
+      const ax = a4.x, ay = a4.y, az = a4.z;
       const bx = b.x, by = b.y, bz = b.z;
       this.x = ay * bz - az * by;
       this.y = az * bx - ax * bz;
@@ -2091,8 +2092,8 @@ export default require => {
     manhattanDistanceTo(v) {
       return Math.abs(this.x - v.x) + Math.abs(this.y - v.y) + Math.abs(this.z - v.z);
     }
-    setFromSpherical(s6) {
-      return this.setFromSphericalCoords(s6.radius, s6.phi, s6.theta);
+    setFromSpherical(s7) {
+      return this.setFromSphericalCoords(s7.radius, s7.phi, s7.theta);
     }
     setFromSphericalCoords(radius, phi, theta) {
       const sinPhiRadius = Math.sin(phi) * radius;
@@ -2101,8 +2102,8 @@ export default require => {
       this.z = sinPhiRadius * Math.cos(theta);
       return this;
     }
-    setFromCylindrical(c2) {
-      return this.setFromCylindricalCoords(c2.radius, c2.theta, c2.y);
+    setFromCylindrical(c3) {
+      return this.setFromCylindricalCoords(c3.radius, c3.theta, c3.y);
     }
     setFromCylindricalCoords(radius, theta, y) {
       this.x = radius * Math.sin(theta);
@@ -2111,10 +2112,10 @@ export default require => {
       return this;
     }
     setFromMatrixPosition(m2) {
-      const e5 = m2.elements;
-      this.x = e5[12];
-      this.y = e5[13];
-      this.z = e5[14];
+      const e4 = m2.elements;
+      this.x = e4[12];
+      this.y = e4[13];
+      this.z = e4[14];
       return this;
     }
     setFromMatrixScale(m2) {
@@ -2132,16 +2133,16 @@ export default require => {
     setFromMatrix3Column(m2, index) {
       return this.fromArray(m2.elements, index * 3);
     }
-    setFromEuler(e5) {
-      this.x = e5._x;
-      this.y = e5._y;
-      this.z = e5._z;
+    setFromEuler(e4) {
+      this.x = e4._x;
+      this.y = e4._y;
+      this.z = e4._z;
       return this;
     }
-    setFromColor(c2) {
-      this.x = c2.r;
-      this.y = c2.g;
-      this.z = c2.b;
+    setFromColor(c3) {
+      this.x = c3.r;
+      this.y = c3.g;
+      this.z = c3.b;
       return this;
     }
     equals(v) {
@@ -2173,11 +2174,11 @@ export default require => {
     }
     randomDirection() {
       const theta = Math.random() * Math.PI * 2;
-      const u3 = Math.random() * 2 - 1;
-      const c2 = Math.sqrt(1 - u3 * u3);
-      this.x = c2 * Math.cos(theta);
-      this.y = u3;
-      this.z = c2 * Math.sin(theta);
+      const u4 = Math.random() * 2 - 1;
+      const c3 = Math.sqrt(1 - u4 * u4);
+      this.x = c3 * Math.cos(theta);
+      this.y = u4;
+      this.z = c3 * Math.sin(theta);
       return this;
     }
     *[Symbol.iterator]() {
@@ -2245,8 +2246,8 @@ export default require => {
     premultiply(m2) {
       return this.multiplyMatrices(m2, this);
     }
-    multiplyMatrices(a3, b) {
-      const ae = a3.elements;
+    multiplyMatrices(a4, b) {
+      const ae = a4.elements;
       const be = b.elements;
       const te = this.elements;
       const a11 = ae[0], a12 = ae[3], a13 = ae[6];
@@ -2266,23 +2267,23 @@ export default require => {
       te[8] = a31 * b13 + a32 * b23 + a33 * b33;
       return this;
     }
-    multiplyScalar(s6) {
+    multiplyScalar(s7) {
       const te = this.elements;
-      te[0] *= s6;
-      te[3] *= s6;
-      te[6] *= s6;
-      te[1] *= s6;
-      te[4] *= s6;
-      te[7] *= s6;
-      te[2] *= s6;
-      te[5] *= s6;
-      te[8] *= s6;
+      te[0] *= s7;
+      te[3] *= s7;
+      te[6] *= s7;
+      te[1] *= s7;
+      te[4] *= s7;
+      te[7] *= s7;
+      te[2] *= s7;
+      te[5] *= s7;
+      te[8] *= s7;
       return this;
     }
     determinant() {
       const te = this.elements;
-      const a3 = te[0], b = te[1], c2 = te[2], d2 = te[3], e5 = te[4], f2 = te[5], g = te[6], h2 = te[7], i = te[8];
-      return a3 * e5 * i - a3 * f2 * h2 - b * d2 * i + b * f2 * g + c2 * d2 * h2 - c2 * e5 * g;
+      const a4 = te[0], b = te[1], c3 = te[2], d2 = te[3], e4 = te[4], f2 = te[5], g = te[6], h = te[7], i2 = te[8];
+      return a4 * e4 * i2 - a4 * f2 * h - b * d2 * i2 + b * f2 * g + c3 * d2 * h - c3 * e4 * g;
     }
     invert() {
       const te = this.elements, n11 = te[0], n21 = te[1], n31 = te[2], n12 = te[3], n22 = te[4], n32 = te[5], n13 = te[6], n23 = te[7], n33 = te[8], t11 = n33 * n22 - n32 * n23, t12 = n32 * n13 - n33 * n12, t13 = n23 * n12 - n22 * n13, det = n11 * t11 + n21 * t12 + n31 * t13;
@@ -2330,9 +2331,9 @@ export default require => {
       return this;
     }
     setUvTransform(tx, ty, sx, sy, rotation, cx, cy) {
-      const c2 = Math.cos(rotation);
-      const s6 = Math.sin(rotation);
-      this.set(sx * c2, sx * s6, -sx * (c2 * cx + s6 * cy) + cx + tx, -sy * s6, sy * c2, -sy * (-s6 * cx + c2 * cy) + cy + ty, 0, 0, 1);
+      const c3 = Math.cos(rotation);
+      const s7 = Math.sin(rotation);
+      this.set(sx * c3, sx * s7, -sx * (c3 * cx + s7 * cy) + cx + tx, -sy * s7, sy * c3, -sy * (-s7 * cx + c3 * cy) + cy + ty, 0, 0, 1);
       return this;
     }
     scale(sx, sy) {
@@ -2359,9 +2360,9 @@ export default require => {
       return this;
     }
     makeRotation(theta) {
-      const c2 = Math.cos(theta);
-      const s6 = Math.sin(theta);
-      this.set(c2, -s6, 0, s6, c2, 0, 0, 0, 1);
+      const c3 = Math.cos(theta);
+      const s7 = Math.sin(theta);
+      this.set(c3, -s7, 0, s7, c3, 0, 0, 0, 1);
       return this;
     }
     makeScale(x, y) {
@@ -2371,14 +2372,14 @@ export default require => {
     equals(matrix) {
       const te = this.elements;
       const me = matrix.elements;
-      for (let i = 0; i < 9; i++) {
-        if (te[i] !== me[i]) return false;
+      for (let i2 = 0; i2 < 9; i2++) {
+        if (te[i2] !== me[i2]) return false;
       }
       return true;
     }
     fromArray(array, offset = 0) {
-      for (let i = 0; i < 9; i++) {
-        this.elements[i] = array[i + offset];
+      for (let i2 = 0; i2 < 9; i2++) {
+        this.elements[i2] = array[i2 + offset];
       }
       return this;
     }
@@ -2502,11 +2503,11 @@ export default require => {
     return ColorManagement2;
   }
   var ColorManagement = createColorManagement();
-  function SRGBToLinear(c2) {
-    return c2 < 0.04045 ? c2 * 0.0773993808 : Math.pow(c2 * 0.9478672986 + 0.0521327014, 2.4);
+  function SRGBToLinear(c3) {
+    return c3 < 0.04045 ? c3 * 0.0773993808 : Math.pow(c3 * 0.9478672986 + 0.0521327014, 2.4);
   }
-  function LinearToSRGB(c2) {
-    return c2 < 31308e-7 ? c2 * 12.92 : 1.055 * Math.pow(c2, 0.41666) - 0.055;
+  function LinearToSRGB(c3) {
+    return c3 < 31308e-7 ? c3 * 12.92 : 1.055 * Math.pow(c3, 0.41666) - 0.055;
   }
   var _canvas;
   var ImageUtils = class {
@@ -2543,18 +2544,18 @@ export default require => {
         context.drawImage(image, 0, 0, image.width, image.height);
         const imageData = context.getImageData(0, 0, image.width, image.height);
         const data = imageData.data;
-        for (let i = 0; i < data.length; i++) {
-          data[i] = SRGBToLinear(data[i] / 255) * 255;
+        for (let i2 = 0; i2 < data.length; i2++) {
+          data[i2] = SRGBToLinear(data[i2] / 255) * 255;
         }
         context.putImageData(imageData, 0, 0);
         return canvas;
       } else if (image.data) {
         const data = image.data.slice(0);
-        for (let i = 0; i < data.length; i++) {
+        for (let i2 = 0; i2 < data.length; i2++) {
           if (data instanceof Uint8Array || data instanceof Uint8ClampedArray) {
-            data[i] = Math.floor(SRGBToLinear(data[i] / 255) * 255);
+            data[i2] = Math.floor(SRGBToLinear(data[i2] / 255) * 255);
           } else {
-            data[i] = SRGBToLinear(data[i]);
+            data[i2] = SRGBToLinear(data[i2]);
           }
         }
         return {
@@ -2610,11 +2611,11 @@ export default require => {
         let url;
         if (Array.isArray(data)) {
           url = [];
-          for (let i = 0, l2 = data.length; i < l2; i++) {
-            if (data[i].isDataTexture) {
-              url.push(serializeImage(data[i].image));
+          for (let i2 = 0, l2 = data.length; i2 < l2; i2++) {
+            if (data[i2].isDataTexture) {
+              url.push(serializeImage(data[i2].image));
             } else {
-              url.push(serializeImage(data[i]));
+              url.push(serializeImage(data[i2]));
             }
           }
         } else {
@@ -2976,25 +2977,25 @@ export default require => {
       this.w += v.w;
       return this;
     }
-    addScalar(s6) {
-      this.x += s6;
-      this.y += s6;
-      this.z += s6;
-      this.w += s6;
+    addScalar(s7) {
+      this.x += s7;
+      this.y += s7;
+      this.z += s7;
+      this.w += s7;
       return this;
     }
-    addVectors(a3, b) {
-      this.x = a3.x + b.x;
-      this.y = a3.y + b.y;
-      this.z = a3.z + b.z;
-      this.w = a3.w + b.w;
+    addVectors(a4, b) {
+      this.x = a4.x + b.x;
+      this.y = a4.y + b.y;
+      this.z = a4.z + b.z;
+      this.w = a4.w + b.w;
       return this;
     }
-    addScaledVector(v, s6) {
-      this.x += v.x * s6;
-      this.y += v.y * s6;
-      this.z += v.z * s6;
-      this.w += v.w * s6;
+    addScaledVector(v, s7) {
+      this.x += v.x * s7;
+      this.y += v.y * s7;
+      this.z += v.z * s7;
+      this.w += v.w * s7;
       return this;
     }
     sub(v) {
@@ -3004,18 +3005,18 @@ export default require => {
       this.w -= v.w;
       return this;
     }
-    subScalar(s6) {
-      this.x -= s6;
-      this.y -= s6;
-      this.z -= s6;
-      this.w -= s6;
+    subScalar(s7) {
+      this.x -= s7;
+      this.y -= s7;
+      this.z -= s7;
+      this.w -= s7;
       return this;
     }
-    subVectors(a3, b) {
-      this.x = a3.x - b.x;
-      this.y = a3.y - b.y;
-      this.z = a3.z - b.z;
-      this.w = a3.w - b.w;
+    subVectors(a4, b) {
+      this.x = a4.x - b.x;
+      this.y = a4.y - b.y;
+      this.z = a4.z - b.z;
+      this.w = a4.w - b.w;
       return this;
     }
     multiply(v) {
@@ -3034,11 +3035,11 @@ export default require => {
     }
     applyMatrix4(m2) {
       const x = this.x, y = this.y, z = this.z, w = this.w;
-      const e5 = m2.elements;
-      this.x = e5[0] * x + e5[4] * y + e5[8] * z + e5[12] * w;
-      this.y = e5[1] * x + e5[5] * y + e5[9] * z + e5[13] * w;
-      this.z = e5[2] * x + e5[6] * y + e5[10] * z + e5[14] * w;
-      this.w = e5[3] * x + e5[7] * y + e5[11] * z + e5[15] * w;
+      const e4 = m2.elements;
+      this.x = e4[0] * x + e4[4] * y + e4[8] * z + e4[12] * w;
+      this.y = e4[1] * x + e4[5] * y + e4[9] * z + e4[13] * w;
+      this.z = e4[2] * x + e4[6] * y + e4[10] * z + e4[14] * w;
+      this.w = e4[3] * x + e4[7] * y + e4[11] * z + e4[15] * w;
       return this;
     }
     divide(v) {
@@ -3053,15 +3054,15 @@ export default require => {
     }
     setAxisAngleFromQuaternion(q) {
       this.w = 2 * Math.acos(q.w);
-      const s6 = Math.sqrt(1 - q.w * q.w);
-      if (s6 < 1e-4) {
+      const s7 = Math.sqrt(1 - q.w * q.w);
+      if (s7 < 1e-4) {
         this.x = 1;
         this.y = 0;
         this.z = 0;
       } else {
-        this.x = q.x / s6;
-        this.y = q.y / s6;
-        this.z = q.z / s6;
+        this.x = q.x / s7;
+        this.y = q.y / s7;
+        this.z = q.z / s7;
       }
       return this;
     }
@@ -3114,20 +3115,20 @@ export default require => {
         this.set(x, y, z, angle);
         return this;
       }
-      let s6 = Math.sqrt((m32 - m23) * (m32 - m23) + (m13 - m31) * (m13 - m31) + (m21 - m12) * (m21 - m12));
-      if (Math.abs(s6) < 1e-3) s6 = 1;
-      this.x = (m32 - m23) / s6;
-      this.y = (m13 - m31) / s6;
-      this.z = (m21 - m12) / s6;
+      let s7 = Math.sqrt((m32 - m23) * (m32 - m23) + (m13 - m31) * (m13 - m31) + (m21 - m12) * (m21 - m12));
+      if (Math.abs(s7) < 1e-3) s7 = 1;
+      this.x = (m32 - m23) / s7;
+      this.y = (m13 - m31) / s7;
+      this.z = (m21 - m12) / s7;
       this.w = Math.acos((m11 + m22 + m33 - 1) / 2);
       return this;
     }
     setFromMatrixPosition(m2) {
-      const e5 = m2.elements;
-      this.x = e5[12];
-      this.y = e5[13];
-      this.z = e5[14];
-      this.w = e5[15];
+      const e4 = m2.elements;
+      this.x = e4[12];
+      this.y = e4[13];
+      this.z = e4[14];
+      this.w = e4[15];
       return this;
     }
     min(v) {
@@ -3306,10 +3307,10 @@ export default require => {
       };
       const texture = new Texture(image);
       const count = options.count;
-      for (let i = 0; i < count; i++) {
-        this.textures[i] = texture.clone();
-        this.textures[i].isRenderTargetTexture = true;
-        this.textures[i].renderTarget = this;
+      for (let i2 = 0; i2 < count; i2++) {
+        this.textures[i2] = texture.clone();
+        this.textures[i2].isRenderTargetTexture = true;
+        this.textures[i2].renderTarget = this;
       }
       this._setTextureOptions(options);
       this.depthBuffer = options.depthBuffer;
@@ -3346,8 +3347,8 @@ export default require => {
       if (options.flipY !== void 0) values.flipY = options.flipY;
       if (options.generateMipmaps !== void 0) values.generateMipmaps = options.generateMipmaps;
       if (options.internalFormat !== void 0) values.internalFormat = options.internalFormat;
-      for (let i = 0; i < this.textures.length; i++) {
-        const texture = this.textures[i];
+      for (let i2 = 0; i2 < this.textures.length; i2++) {
+        const texture = this.textures[i2];
         texture.setValues(values);
       }
     }
@@ -3370,12 +3371,12 @@ export default require => {
         this.width = width;
         this.height = height;
         this.depth = depth;
-        for (let i = 0, il = this.textures.length; i < il; i++) {
-          this.textures[i].image.width = width;
-          this.textures[i].image.height = height;
-          this.textures[i].image.depth = depth;
-          if (this.textures[i].isData3DTexture !== true) {
-            this.textures[i].isArrayTexture = this.textures[i].image.depth > 1;
+        for (let i2 = 0, il = this.textures.length; i2 < il; i2++) {
+          this.textures[i2].image.width = width;
+          this.textures[i2].image.height = height;
+          this.textures[i2].image.depth = depth;
+          if (this.textures[i2].isData3DTexture !== true) {
+            this.textures[i2].isArrayTexture = this.textures[i2].image.depth > 1;
           }
         }
         this.dispose();
@@ -3394,12 +3395,12 @@ export default require => {
       this.scissorTest = source.scissorTest;
       this.viewport.copy(source.viewport);
       this.textures.length = 0;
-      for (let i = 0, il = source.textures.length; i < il; i++) {
-        this.textures[i] = source.textures[i].clone();
-        this.textures[i].isRenderTargetTexture = true;
-        this.textures[i].renderTarget = this;
-        const image = Object.assign({}, source.textures[i].image);
-        this.textures[i].source = new TextureSource(image);
+      for (let i2 = 0, il = source.textures.length; i2 < il; i2++) {
+        this.textures[i2] = source.textures[i2].clone();
+        this.textures[i2].isRenderTargetTexture = true;
+        this.textures[i2].renderTarget = this;
+        const image = Object.assign({}, source.textures[i2].image);
+        this.textures[i2].source = new TextureSource(image);
       }
       this.depthBuffer = source.depthBuffer;
       this.stencilBuffer = source.stencilBuffer;
@@ -3601,74 +3602,74 @@ export default require => {
     makeRotationFromEuler(euler) {
       const te = this.elements;
       const x = euler.x, y = euler.y, z = euler.z;
-      const a3 = Math.cos(x), b = Math.sin(x);
-      const c2 = Math.cos(y), d2 = Math.sin(y);
-      const e5 = Math.cos(z), f2 = Math.sin(z);
+      const a4 = Math.cos(x), b = Math.sin(x);
+      const c3 = Math.cos(y), d2 = Math.sin(y);
+      const e4 = Math.cos(z), f2 = Math.sin(z);
       if (euler.order === "XYZ") {
-        const ae = a3 * e5, af = a3 * f2, be = b * e5, bf = b * f2;
-        te[0] = c2 * e5;
-        te[4] = -c2 * f2;
+        const ae = a4 * e4, af = a4 * f2, be = b * e4, bf = b * f2;
+        te[0] = c3 * e4;
+        te[4] = -c3 * f2;
         te[8] = d2;
         te[1] = af + be * d2;
         te[5] = ae - bf * d2;
-        te[9] = -b * c2;
+        te[9] = -b * c3;
         te[2] = bf - ae * d2;
         te[6] = be + af * d2;
-        te[10] = a3 * c2;
+        te[10] = a4 * c3;
       } else if (euler.order === "YXZ") {
-        const ce = c2 * e5, cf = c2 * f2, de = d2 * e5, df = d2 * f2;
+        const ce = c3 * e4, cf = c3 * f2, de = d2 * e4, df = d2 * f2;
         te[0] = ce + df * b;
         te[4] = de * b - cf;
-        te[8] = a3 * d2;
-        te[1] = a3 * f2;
-        te[5] = a3 * e5;
+        te[8] = a4 * d2;
+        te[1] = a4 * f2;
+        te[5] = a4 * e4;
         te[9] = -b;
         te[2] = cf * b - de;
         te[6] = df + ce * b;
-        te[10] = a3 * c2;
+        te[10] = a4 * c3;
       } else if (euler.order === "ZXY") {
-        const ce = c2 * e5, cf = c2 * f2, de = d2 * e5, df = d2 * f2;
+        const ce = c3 * e4, cf = c3 * f2, de = d2 * e4, df = d2 * f2;
         te[0] = ce - df * b;
-        te[4] = -a3 * f2;
+        te[4] = -a4 * f2;
         te[8] = de + cf * b;
         te[1] = cf + de * b;
-        te[5] = a3 * e5;
+        te[5] = a4 * e4;
         te[9] = df - ce * b;
-        te[2] = -a3 * d2;
+        te[2] = -a4 * d2;
         te[6] = b;
-        te[10] = a3 * c2;
+        te[10] = a4 * c3;
       } else if (euler.order === "ZYX") {
-        const ae = a3 * e5, af = a3 * f2, be = b * e5, bf = b * f2;
-        te[0] = c2 * e5;
+        const ae = a4 * e4, af = a4 * f2, be = b * e4, bf = b * f2;
+        te[0] = c3 * e4;
         te[4] = be * d2 - af;
         te[8] = ae * d2 + bf;
-        te[1] = c2 * f2;
+        te[1] = c3 * f2;
         te[5] = bf * d2 + ae;
         te[9] = af * d2 - be;
         te[2] = -d2;
-        te[6] = b * c2;
-        te[10] = a3 * c2;
+        te[6] = b * c3;
+        te[10] = a4 * c3;
       } else if (euler.order === "YZX") {
-        const ac = a3 * c2, ad = a3 * d2, bc = b * c2, bd = b * d2;
-        te[0] = c2 * e5;
+        const ac = a4 * c3, ad = a4 * d2, bc = b * c3, bd = b * d2;
+        te[0] = c3 * e4;
         te[4] = bd - ac * f2;
         te[8] = bc * f2 + ad;
         te[1] = f2;
-        te[5] = a3 * e5;
-        te[9] = -b * e5;
-        te[2] = -d2 * e5;
+        te[5] = a4 * e4;
+        te[9] = -b * e4;
+        te[2] = -d2 * e4;
         te[6] = ad * f2 + bc;
         te[10] = ac - bd * f2;
       } else if (euler.order === "XZY") {
-        const ac = a3 * c2, ad = a3 * d2, bc = b * c2, bd = b * d2;
-        te[0] = c2 * e5;
+        const ac = a4 * c3, ad = a4 * d2, bc = b * c3, bd = b * d2;
+        te[0] = c3 * e4;
         te[4] = -f2;
-        te[8] = d2 * e5;
+        te[8] = d2 * e4;
         te[1] = ac * f2 + bd;
-        te[5] = a3 * e5;
+        te[5] = a4 * e4;
         te[9] = ad * f2 - bc;
         te[2] = bc * f2 - ad;
-        te[6] = b * e5;
+        te[6] = b * e4;
         te[10] = bd * f2 + ac;
       }
       te[3] = 0;
@@ -3719,8 +3720,8 @@ export default require => {
     premultiply(m2) {
       return this.multiplyMatrices(m2, this);
     }
-    multiplyMatrices(a3, b) {
-      const ae = a3.elements;
+    multiplyMatrices(a4, b) {
+      const ae = a4.elements;
       const be = b.elements;
       const te = this.elements;
       const a11 = ae[0], a12 = ae[4], a13 = ae[8], a14 = ae[12];
@@ -3749,24 +3750,24 @@ export default require => {
       te[15] = a41 * b14 + a42 * b24 + a43 * b34 + a44 * b44;
       return this;
     }
-    multiplyScalar(s6) {
+    multiplyScalar(s7) {
       const te = this.elements;
-      te[0] *= s6;
-      te[4] *= s6;
-      te[8] *= s6;
-      te[12] *= s6;
-      te[1] *= s6;
-      te[5] *= s6;
-      te[9] *= s6;
-      te[13] *= s6;
-      te[2] *= s6;
-      te[6] *= s6;
-      te[10] *= s6;
-      te[14] *= s6;
-      te[3] *= s6;
-      te[7] *= s6;
-      te[11] *= s6;
-      te[15] *= s6;
+      te[0] *= s7;
+      te[4] *= s7;
+      te[8] *= s7;
+      te[12] *= s7;
+      te[1] *= s7;
+      te[5] *= s7;
+      te[9] *= s7;
+      te[13] *= s7;
+      te[2] *= s7;
+      te[6] *= s7;
+      te[10] *= s7;
+      te[14] *= s7;
+      te[3] *= s7;
+      te[7] *= s7;
+      te[11] *= s7;
+      te[15] *= s7;
       return this;
     }
     determinant() {
@@ -3827,14 +3828,14 @@ export default require => {
       return this;
     }
     invert() {
-      const te = this.elements, n11 = te[0], n21 = te[1], n31 = te[2], n41 = te[3], n12 = te[4], n22 = te[5], n32 = te[6], n42 = te[7], n13 = te[8], n23 = te[9], n33 = te[10], n43 = te[11], n14 = te[12], n24 = te[13], n34 = te[14], n44 = te[15], t1 = n11 * n22 - n21 * n12, t22 = n11 * n32 - n31 * n12, t32 = n11 * n42 - n41 * n12, t4 = n21 * n32 - n31 * n22, t5 = n21 * n42 - n41 * n22, t6 = n31 * n42 - n41 * n32, t7 = n13 * n24 - n23 * n14, t8 = n13 * n34 - n33 * n14, t9 = n13 * n44 - n43 * n14, t10 = n23 * n34 - n33 * n24, t11 = n23 * n44 - n43 * n24, t12 = n33 * n44 - n43 * n34;
-      const det = t1 * t12 - t22 * t11 + t32 * t10 + t4 * t9 - t5 * t8 + t6 * t7;
+      const te = this.elements, n11 = te[0], n21 = te[1], n31 = te[2], n41 = te[3], n12 = te[4], n22 = te[5], n32 = te[6], n42 = te[7], n13 = te[8], n23 = te[9], n33 = te[10], n43 = te[11], n14 = te[12], n24 = te[13], n34 = te[14], n44 = te[15], t1 = n11 * n22 - n21 * n12, t22 = n11 * n32 - n31 * n12, t32 = n11 * n42 - n41 * n12, t42 = n21 * n32 - n31 * n22, t5 = n21 * n42 - n41 * n22, t6 = n31 * n42 - n41 * n32, t7 = n13 * n24 - n23 * n14, t8 = n13 * n34 - n33 * n14, t9 = n13 * n44 - n43 * n14, t10 = n23 * n34 - n33 * n24, t11 = n23 * n44 - n43 * n24, t12 = n33 * n44 - n43 * n34;
+      const det = t1 * t12 - t22 * t11 + t32 * t10 + t42 * t9 - t5 * t8 + t6 * t7;
       if (det === 0) return this.set(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
       const detInv = 1 / det;
       te[0] = (n22 * t12 - n32 * t11 + n42 * t10) * detInv;
       te[1] = (n31 * t11 - n21 * t12 - n41 * t10) * detInv;
-      te[2] = (n24 * t6 - n34 * t5 + n44 * t4) * detInv;
-      te[3] = (n33 * t5 - n23 * t6 - n43 * t4) * detInv;
+      te[2] = (n24 * t6 - n34 * t5 + n44 * t42) * detInv;
+      te[3] = (n33 * t5 - n23 * t6 - n43 * t42) * detInv;
       te[4] = (n32 * t9 - n12 * t12 - n42 * t8) * detInv;
       te[5] = (n11 * t12 - n31 * t9 + n41 * t8) * detInv;
       te[6] = (n34 * t32 - n14 * t6 - n44 * t22) * detInv;
@@ -3845,8 +3846,8 @@ export default require => {
       te[11] = (n23 * t32 - n13 * t5 - n43 * t1) * detInv;
       te[12] = (n22 * t8 - n12 * t10 - n32 * t7) * detInv;
       te[13] = (n11 * t10 - n21 * t8 + n31 * t7) * detInv;
-      te[14] = (n24 * t22 - n14 * t4 - n34 * t1) * detInv;
-      te[15] = (n13 * t4 - n23 * t22 + n33 * t1) * detInv;
+      te[14] = (n24 * t22 - n14 * t42 - n34 * t1) * detInv;
+      te[15] = (n13 * t42 - n23 * t22 + n33 * t1) * detInv;
       return this;
     }
     scale(v) {
@@ -3882,27 +3883,27 @@ export default require => {
       return this;
     }
     makeRotationX(theta) {
-      const c2 = Math.cos(theta), s6 = Math.sin(theta);
-      this.set(1, 0, 0, 0, 0, c2, -s6, 0, 0, s6, c2, 0, 0, 0, 0, 1);
+      const c3 = Math.cos(theta), s7 = Math.sin(theta);
+      this.set(1, 0, 0, 0, 0, c3, -s7, 0, 0, s7, c3, 0, 0, 0, 0, 1);
       return this;
     }
     makeRotationY(theta) {
-      const c2 = Math.cos(theta), s6 = Math.sin(theta);
-      this.set(c2, 0, s6, 0, 0, 1, 0, 0, -s6, 0, c2, 0, 0, 0, 0, 1);
+      const c3 = Math.cos(theta), s7 = Math.sin(theta);
+      this.set(c3, 0, s7, 0, 0, 1, 0, 0, -s7, 0, c3, 0, 0, 0, 0, 1);
       return this;
     }
     makeRotationZ(theta) {
-      const c2 = Math.cos(theta), s6 = Math.sin(theta);
-      this.set(c2, -s6, 0, 0, s6, c2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+      const c3 = Math.cos(theta), s7 = Math.sin(theta);
+      this.set(c3, -s7, 0, 0, s7, c3, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
       return this;
     }
     makeRotationAxis(axis, angle) {
-      const c2 = Math.cos(angle);
-      const s6 = Math.sin(angle);
-      const t4 = 1 - c2;
+      const c3 = Math.cos(angle);
+      const s7 = Math.sin(angle);
+      const t5 = 1 - c3;
       const x = axis.x, y = axis.y, z = axis.z;
-      const tx = t4 * x, ty = t4 * y;
-      this.set(tx * x + c2, tx * y - s6 * z, tx * z + s6 * y, 0, tx * y + s6 * z, ty * y + c2, ty * z - s6 * x, 0, tx * z - s6 * y, ty * z + s6 * x, t4 * z * z + c2, 0, 0, 0, 0, 1);
+      const tx = t5 * x, ty = t5 * y;
+      this.set(tx * x + c3, tx * y - s7 * z, tx * z + s7 * y, 0, tx * y + s7 * z, ty * y + c3, ty * z - s7 * x, 0, tx * z - s7 * y, ty * z + s7 * x, t5 * z * z + c3, 0, 0, 0, 0, 1);
       return this;
     }
     makeScale(x, y, z) {
@@ -3977,18 +3978,18 @@ export default require => {
       const te = this.elements;
       const x = 2 * near / (right - left);
       const y = 2 * near / (top - bottom);
-      const a3 = (right + left) / (right - left);
+      const a4 = (right + left) / (right - left);
       const b = (top + bottom) / (top - bottom);
-      let c2, d2;
+      let c3, d2;
       if (reversedDepth) {
-        c2 = near / (far - near);
+        c3 = near / (far - near);
         d2 = far * near / (far - near);
       } else {
         if (coordinateSystem === WebGLCoordinateSystem) {
-          c2 = -(far + near) / (far - near);
+          c3 = -(far + near) / (far - near);
           d2 = -2 * far * near / (far - near);
         } else if (coordinateSystem === WebGPUCoordinateSystem) {
-          c2 = -far / (far - near);
+          c3 = -far / (far - near);
           d2 = -far * near / (far - near);
         } else {
           throw new Error("THREE.Matrix4.makePerspective(): Invalid coordinate system: " + coordinateSystem);
@@ -3996,7 +3997,7 @@ export default require => {
       }
       te[0] = x;
       te[4] = 0;
-      te[8] = a3;
+      te[8] = a4;
       te[12] = 0;
       te[1] = 0;
       te[5] = y;
@@ -4004,7 +4005,7 @@ export default require => {
       te[13] = 0;
       te[2] = 0;
       te[6] = 0;
-      te[10] = c2;
+      te[10] = c3;
       te[14] = d2;
       te[3] = 0;
       te[7] = 0;
@@ -4016,18 +4017,18 @@ export default require => {
       const te = this.elements;
       const x = 2 / (right - left);
       const y = 2 / (top - bottom);
-      const a3 = -(right + left) / (right - left);
+      const a4 = -(right + left) / (right - left);
       const b = -(top + bottom) / (top - bottom);
-      let c2, d2;
+      let c3, d2;
       if (reversedDepth) {
-        c2 = 1 / (far - near);
+        c3 = 1 / (far - near);
         d2 = far / (far - near);
       } else {
         if (coordinateSystem === WebGLCoordinateSystem) {
-          c2 = -2 / (far - near);
+          c3 = -2 / (far - near);
           d2 = -(far + near) / (far - near);
         } else if (coordinateSystem === WebGPUCoordinateSystem) {
-          c2 = -1 / (far - near);
+          c3 = -1 / (far - near);
           d2 = -near / (far - near);
         } else {
           throw new Error("THREE.Matrix4.makeOrthographic(): Invalid coordinate system: " + coordinateSystem);
@@ -4036,14 +4037,14 @@ export default require => {
       te[0] = x;
       te[4] = 0;
       te[8] = 0;
-      te[12] = a3;
+      te[12] = a4;
       te[1] = 0;
       te[5] = y;
       te[9] = 0;
       te[13] = b;
       te[2] = 0;
       te[6] = 0;
-      te[10] = c2;
+      te[10] = c3;
       te[14] = d2;
       te[3] = 0;
       te[7] = 0;
@@ -4054,14 +4055,14 @@ export default require => {
     equals(matrix) {
       const te = this.elements;
       const me = matrix.elements;
-      for (let i = 0; i < 16; i++) {
-        if (te[i] !== me[i]) return false;
+      for (let i2 = 0; i2 < 16; i2++) {
+        if (te[i2] !== me[i2]) return false;
       }
       return true;
     }
     fromArray(array, offset = 0) {
-      for (let i = 0; i < 16; i++) {
-        this.elements[i] = array[i + offset];
+      for (let i2 = 0; i2 < 16; i2++) {
+        this.elements[i2] = array[i2 + offset];
       }
       return this;
     }
@@ -4481,8 +4482,8 @@ export default require => {
     }
     add(object) {
       if (arguments.length > 1) {
-        for (let i = 0; i < arguments.length; i++) {
-          this.add(arguments[i]);
+        for (let i2 = 0; i2 < arguments.length; i2++) {
+          this.add(arguments[i2]);
         }
         return this;
       }
@@ -4505,8 +4506,8 @@ export default require => {
     }
     remove(object) {
       if (arguments.length > 1) {
-        for (let i = 0; i < arguments.length; i++) {
-          this.remove(arguments[i]);
+        for (let i2 = 0; i2 < arguments.length; i2++) {
+          this.remove(arguments[i2]);
         }
         return this;
       }
@@ -4557,8 +4558,8 @@ export default require => {
     }
     getObjectByProperty(name, value) {
       if (this[name] === value) return this;
-      for (let i = 0, l2 = this.children.length; i < l2; i++) {
-        const child = this.children[i];
+      for (let i2 = 0, l2 = this.children.length; i2 < l2; i2++) {
+        const child = this.children[i2];
         const object = child.getObjectByProperty(name, value);
         if (object !== void 0) {
           return object;
@@ -4569,8 +4570,8 @@ export default require => {
     getObjectsByProperty(name, value, result = []) {
       if (this[name] === value) result.push(this);
       const children = this.children;
-      for (let i = 0, l2 = children.length; i < l2; i++) {
-        children[i].getObjectsByProperty(name, value, result);
+      for (let i2 = 0, l2 = children.length; i2 < l2; i2++) {
+        children[i2].getObjectsByProperty(name, value, result);
       }
       return result;
     }
@@ -4590,24 +4591,24 @@ export default require => {
     }
     getWorldDirection(target) {
       this.updateWorldMatrix(true, false);
-      const e5 = this.matrixWorld.elements;
-      return target.set(e5[8], e5[9], e5[10]).normalize();
+      const e4 = this.matrixWorld.elements;
+      return target.set(e4[8], e4[9], e4[10]).normalize();
     }
     raycast() {}
     intersectsFrustum() {}
     traverse(callback) {
       callback(this);
       const children = this.children;
-      for (let i = 0, l2 = children.length; i < l2; i++) {
-        children[i].traverse(callback);
+      for (let i2 = 0, l2 = children.length; i2 < l2; i2++) {
+        children[i2].traverse(callback);
       }
     }
     traverseVisible(callback) {
       if (this.visible === false) return;
       callback(this);
       const children = this.children;
-      for (let i = 0, l2 = children.length; i < l2; i++) {
-        children[i].traverseVisible(callback);
+      for (let i2 = 0, l2 = children.length; i2 < l2; i2++) {
+        children[i2].traverseVisible(callback);
       }
     }
     traverseAncestors(callback) {
@@ -4643,8 +4644,8 @@ export default require => {
         force = true;
       }
       const children = this.children;
-      for (let i = 0, l2 = children.length; i < l2; i++) {
-        const child = children[i];
+      for (let i2 = 0, l2 = children.length; i2 < l2; i2++) {
+        const child = children[i2];
         child.updateMatrixWorld(force);
       }
     }
@@ -4667,8 +4668,8 @@ export default require => {
       }
       if (updateChildren === true) {
         const children = this.children;
-        for (let i = 0, l2 = children.length; i < l2; i++) {
-          const child = children[i];
+        for (let i2 = 0, l2 = children.length; i2 < l2; i2++) {
+          const child = children[i2];
           child.updateWorldMatrix(false, true, force);
         }
       }
@@ -4772,8 +4773,8 @@ export default require => {
         if (parameters !== void 0 && parameters.shapes !== void 0) {
           const shapes = parameters.shapes;
           if (Array.isArray(shapes)) {
-            for (let i = 0, l2 = shapes.length; i < l2; i++) {
-              const shape = shapes[i];
+            for (let i2 = 0, l2 = shapes.length; i2 < l2; i2++) {
+              const shape = shapes[i2];
               serialize(meta.shapes, shape);
             }
           } else {
@@ -4792,8 +4793,8 @@ export default require => {
       if (this.material !== void 0) {
         if (Array.isArray(this.material)) {
           const uuids = [];
-          for (let i = 0, l2 = this.material.length; i < l2; i++) {
-            uuids.push(serialize(meta.materials, this.material[i]));
+          for (let i2 = 0, l2 = this.material.length; i2 < l2; i2++) {
+            uuids.push(serialize(meta.materials, this.material[i2]));
           }
           object.material = uuids;
         } else {
@@ -4802,14 +4803,14 @@ export default require => {
       }
       if (this.children.length > 0) {
         object.children = [];
-        for (let i = 0; i < this.children.length; i++) {
-          object.children.push(this.children[i].toJSON(meta).object);
+        for (let i2 = 0; i2 < this.children.length; i2++) {
+          object.children.push(this.children[i2].toJSON(meta).object);
         }
       }
       if (this.animations.length > 0) {
         object.animations = [];
-        for (let i = 0; i < this.animations.length; i++) {
-          const animation = this.animations[i];
+        for (let i2 = 0; i2 < this.animations.length; i2++) {
+          const animation = this.animations[i2];
           object.animations.push(serialize(meta.animations, animation));
         }
       }
@@ -4869,8 +4870,8 @@ export default require => {
       this.animations = source.animations.slice();
       this.userData = JSON.parse(JSON.stringify(source.userData));
       if (recursive === true) {
-        for (let i = 0; i < source.children.length; i++) {
-          const child = source.children[i];
+        for (let i2 = 0; i2 < source.children.length; i2++) {
+          const child = source.children[i2];
           this.add(child.clone());
         }
       }
@@ -5258,12 +5259,12 @@ export default require => {
     s: 0,
     l: 0
   };
-  function hue2rgb(p2, q, t4) {
-    if (t4 < 0) t4 += 1;
-    if (t4 > 1) t4 -= 1;
-    if (t4 < 1 / 6) return p2 + (q - p2) * 6 * t4;
-    if (t4 < 1 / 2) return q;
-    if (t4 < 2 / 3) return p2 + (q - p2) * 6 * (2 / 3 - t4);
+  function hue2rgb(p2, q, t5) {
+    if (t5 < 0) t5 += 1;
+    if (t5 > 1) t5 -= 1;
+    if (t5 < 1 / 6) return p2 + (q - p2) * 6 * t5;
+    if (t5 < 1 / 2) return q;
+    if (t5 < 2 / 3) return p2 + (q - p2) * 6 * (2 / 3 - t5);
     return p2;
   }
   var Color = class {
@@ -5310,18 +5311,18 @@ export default require => {
       ColorManagement.colorSpaceToWorking(this, colorSpace);
       return this;
     }
-    setHSL(h2, s6, l2, colorSpace = ColorManagement.workingColorSpace) {
-      h2 = euclideanModulo(h2, 1);
-      s6 = clamp(s6, 0, 1);
+    setHSL(h, s7, l2, colorSpace = ColorManagement.workingColorSpace) {
+      h = euclideanModulo(h, 1);
+      s7 = clamp(s7, 0, 1);
       l2 = clamp(l2, 0, 1);
-      if (s6 === 0) {
+      if (s7 === 0) {
         this.r = this.g = this.b = l2;
       } else {
-        const p2 = l2 <= 0.5 ? l2 * (1 + s6) : l2 + s6 - l2 * s6;
+        const p2 = l2 <= 0.5 ? l2 * (1 + s7) : l2 + s7 - l2 * s7;
         const q = 2 * l2 - p2;
-        this.r = hue2rgb(q, p2, h2 + 1 / 3);
-        this.g = hue2rgb(q, p2, h2);
-        this.b = hue2rgb(q, p2, h2 - 1 / 3);
+        this.r = hue2rgb(q, p2, h + 1 / 3);
+        this.g = hue2rgb(q, p2, h);
+        this.b = hue2rgb(q, p2, h - 1 / 3);
       }
       ColorManagement.colorSpaceToWorking(this, colorSpace);
       return this;
@@ -5466,9 +5467,9 @@ export default require => {
       }
       return `rgb(${Math.round(r3 * 255)},${Math.round(g * 255)},${Math.round(b * 255)})`;
     }
-    offsetHSL(h2, s6, l2) {
+    offsetHSL(h, s7, l2) {
       this.getHSL(_hslA);
-      return this.setHSL(_hslA.h + h2, _hslA.s + s6, _hslA.l + l2);
+      return this.setHSL(_hslA.h + h, _hslA.s + s7, _hslA.l + l2);
     }
     add(color) {
       this.r += color.r;
@@ -5482,10 +5483,10 @@ export default require => {
       this.b = color1.b + color2.b;
       return this;
     }
-    addScalar(s6) {
-      this.r += s6;
-      this.g += s6;
-      this.b += s6;
+    addScalar(s7) {
+      this.r += s7;
+      this.g += s7;
+      this.b += s7;
       return this;
     }
     sub(color) {
@@ -5500,10 +5501,10 @@ export default require => {
       this.b *= color.b;
       return this;
     }
-    multiplyScalar(s6) {
-      this.r *= s6;
-      this.g *= s6;
-      this.b *= s6;
+    multiplyScalar(s7) {
+      this.r *= s7;
+      this.g *= s7;
+      this.b *= s7;
       return this;
     }
     lerp(color, alpha) {
@@ -5521,10 +5522,10 @@ export default require => {
     lerpHSL(color, alpha) {
       this.getHSL(_hslA);
       color.getHSL(_hslB);
-      const h2 = lerp(_hslA.h, _hslB.h, alpha);
-      const s6 = lerp(_hslA.s, _hslB.s, alpha);
+      const h = lerp(_hslA.h, _hslB.h, alpha);
+      const s7 = lerp(_hslA.s, _hslB.s, alpha);
       const l2 = lerp(_hslA.l, _hslB.l, alpha);
-      this.setHSL(h2, s6, l2);
+      this.setHSL(h, s7, l2);
       return this;
     }
     setFromVector3(v) {
@@ -5535,14 +5536,14 @@ export default require => {
     }
     applyMatrix3(m2) {
       const r3 = this.r, g = this.g, b = this.b;
-      const e5 = m2.elements;
-      this.r = e5[0] * r3 + e5[3] * g + e5[6] * b;
-      this.g = e5[1] * r3 + e5[4] * g + e5[7] * b;
-      this.b = e5[2] * r3 + e5[5] * g + e5[8] * b;
+      const e4 = m2.elements;
+      this.r = e4[0] * r3 + e4[3] * g + e4[6] * b;
+      this.g = e4[1] * r3 + e4[4] * g + e4[7] * b;
+      this.b = e4[2] * r3 + e4[5] * g + e4[8] * b;
       return this;
     }
-    equals(c2) {
-      return c2.r === this.r && c2.g === this.g && c2.b === this.b;
+    equals(c3) {
+      return c3.r === this.r && c3.g === this.g && c3.b === this.b;
     }
     fromArray(array, offset = 0) {
       this.r = array[offset];
@@ -5632,14 +5633,14 @@ export default require => {
   var _v41 = new Vector4();
   var _v42 = new Vector4();
   var Triangle = class _Triangle {
-    constructor(a3 = new Vector3(), b = new Vector3(), c2 = new Vector3()) {
-      this.a = a3;
+    constructor(a4 = new Vector3(), b = new Vector3(), c3 = new Vector3()) {
+      this.a = a4;
       this.b = b;
-      this.c = c2;
+      this.c = c3;
     }
-    static getNormal(a3, b, c2, target) {
-      target.subVectors(c2, b);
-      _v0$2.subVectors(a3, b);
+    static getNormal(a4, b, c3, target) {
+      target.subVectors(c3, b);
+      _v0$2.subVectors(a4, b);
       target.cross(_v0$2);
       const targetLengthSq = target.lengthSq();
       if (targetLengthSq > 0) {
@@ -5647,10 +5648,10 @@ export default require => {
       }
       return target.set(0, 0, 0);
     }
-    static getBarycoord(point, a3, b, c2, target) {
-      _v0$2.subVectors(c2, a3);
-      _v1$5.subVectors(b, a3);
-      _v2$4.subVectors(point, a3);
+    static getBarycoord(point, a4, b, c3, target) {
+      _v0$2.subVectors(c3, a4);
+      _v1$5.subVectors(b, a4);
+      _v2$4.subVectors(point, a4);
       const dot00 = _v0$2.dot(_v0$2);
       const dot01 = _v0$2.dot(_v1$5);
       const dot02 = _v0$2.dot(_v2$4);
@@ -5662,12 +5663,12 @@ export default require => {
         return null;
       }
       const invDenom = 1 / denom;
-      const u3 = (dot11 * dot02 - dot01 * dot12) * invDenom;
+      const u4 = (dot11 * dot02 - dot01 * dot12) * invDenom;
       const v = (dot00 * dot12 - dot01 * dot02) * invDenom;
-      return target.set(1 - u3 - v, v, u3);
+      return target.set(1 - u4 - v, v, u4);
     }
-    static containsPoint(point, a3, b, c2) {
-      if (this.getBarycoord(point, a3, b, c2, _v3$2) === null) {
+    static containsPoint(point, a4, b, c3) {
+      if (this.getBarycoord(point, a4, b, c3, _v3$2) === null) {
         return false;
       }
       return _v3$2.x >= 0 && _v3$2.y >= 0 && _v3$2.x + _v3$2.y <= 1;
@@ -5699,15 +5700,15 @@ export default require => {
       target.addScaledVector(_v42, barycoord.z);
       return target;
     }
-    static isFrontFacing(a3, b, c2, direction) {
-      _v0$2.subVectors(c2, b);
-      _v1$5.subVectors(a3, b);
+    static isFrontFacing(a4, b, c3, direction) {
+      _v0$2.subVectors(c3, b);
+      _v1$5.subVectors(a4, b);
       return _v0$2.cross(_v1$5).dot(direction) < 0;
     }
-    set(a3, b, c2) {
-      this.a.copy(a3);
+    set(a4, b, c3) {
+      this.a.copy(a4);
       this.b.copy(b);
-      this.c.copy(c2);
+      this.c.copy(c3);
       return this;
     }
     setFromPointsAndIndices(points, i0, i1, i2) {
@@ -5761,15 +5762,15 @@ export default require => {
       return box.intersectsTriangle(this);
     }
     closestPointToPoint(p2, target) {
-      const a3 = this.a, b = this.b, c2 = this.c;
+      const a4 = this.a, b = this.b, c3 = this.c;
       let v, w;
-      _vab.subVectors(b, a3);
-      _vac.subVectors(c2, a3);
-      _vap.subVectors(p2, a3);
+      _vab.subVectors(b, a4);
+      _vac.subVectors(c3, a4);
+      _vap.subVectors(p2, a4);
       const d1 = _vab.dot(_vap);
       const d2 = _vac.dot(_vap);
       if (d1 <= 0 && d2 <= 0) {
-        return target.copy(a3);
+        return target.copy(a4);
       }
       _vbp.subVectors(p2, b);
       const d3 = _vab.dot(_vbp);
@@ -5780,29 +5781,29 @@ export default require => {
       const vc = d1 * d4 - d3 * d2;
       if (vc <= 0 && d1 >= 0 && d3 <= 0) {
         v = d1 / (d1 - d3);
-        return target.copy(a3).addScaledVector(_vab, v);
+        return target.copy(a4).addScaledVector(_vab, v);
       }
-      _vcp.subVectors(p2, c2);
+      _vcp.subVectors(p2, c3);
       const d5 = _vab.dot(_vcp);
       const d6 = _vac.dot(_vcp);
       if (d6 >= 0 && d5 <= d6) {
-        return target.copy(c2);
+        return target.copy(c3);
       }
       const vb = d5 * d2 - d1 * d6;
       if (vb <= 0 && d2 >= 0 && d6 <= 0) {
         w = d2 / (d2 - d6);
-        return target.copy(a3).addScaledVector(_vac, w);
+        return target.copy(a4).addScaledVector(_vac, w);
       }
       const va = d3 * d6 - d5 * d4;
       if (va <= 0 && d4 - d3 >= 0 && d5 - d6 >= 0) {
-        _vbc.subVectors(c2, b);
+        _vbc.subVectors(c3, b);
         w = (d4 - d3) / (d4 - d3 + (d5 - d6));
         return target.copy(b).addScaledVector(_vbc, w);
       }
       const denom = 1 / (va + vb + vc);
       v = vb * denom;
       w = vc * denom;
-      return target.copy(a3).addScaledVector(_vab, v).addScaledVector(_vac, w);
+      return target.copy(a4).addScaledVector(_vab, v).addScaledVector(_vac, w);
     }
     equals(triangle) {
       return triangle.a.equals(this.a) && triangle.b.equals(this.b) && triangle.c.equals(this.c);
@@ -5821,22 +5822,22 @@ export default require => {
     }
     setFromArray(array) {
       this.makeEmpty();
-      for (let i = 0, il = array.length; i < il; i += 3) {
-        this.expandByPoint(_vector$b.fromArray(array, i));
+      for (let i2 = 0, il = array.length; i2 < il; i2 += 3) {
+        this.expandByPoint(_vector$b.fromArray(array, i2));
       }
       return this;
     }
     setFromBufferAttribute(attribute) {
       this.makeEmpty();
-      for (let i = 0, il = attribute.count; i < il; i++) {
-        this.expandByPoint(_vector$b.fromBufferAttribute(attribute, i));
+      for (let i2 = 0, il = attribute.count; i2 < il; i2++) {
+        this.expandByPoint(_vector$b.fromBufferAttribute(attribute, i2));
       }
       return this;
     }
     setFromPoints(points) {
       this.makeEmpty();
-      for (let i = 0, il = points.length; i < il; i++) {
-        this.expandByPoint(points[i]);
+      for (let i2 = 0, il = points.length; i2 < il; i2++) {
+        this.expandByPoint(points[i2]);
       }
       return this;
     }
@@ -5893,11 +5894,11 @@ export default require => {
       if (geometry !== void 0) {
         const positionAttribute = geometry.getAttribute("position");
         if (precise === true && positionAttribute !== void 0 && object.isInstancedMesh !== true) {
-          for (let i = 0, l2 = positionAttribute.count; i < l2; i++) {
+          for (let i2 = 0, l2 = positionAttribute.count; i2 < l2; i2++) {
             if (object.isMesh === true) {
-              object.getVertexPosition(i, _vector$b);
+              object.getVertexPosition(i2, _vector$b);
             } else {
-              _vector$b.fromBufferAttribute(positionAttribute, i);
+              _vector$b.fromBufferAttribute(positionAttribute, i2);
             }
             _vector$b.applyMatrix4(object.matrixWorld);
             this.expandByPoint(_vector$b);
@@ -5919,8 +5920,8 @@ export default require => {
         }
       }
       const children = object.children;
-      for (let i = 0, l2 = children.length; i < l2; i++) {
-        this.expandByObject(children[i], precise);
+      for (let i2 = 0, l2 = children.length; i2 < l2; i2++) {
+        this.expandByObject(children[i2], precise);
       }
       return this;
     }
@@ -6062,8 +6063,8 @@ export default require => {
   var _triangleNormal = new Vector3();
   var _testAxis = new Vector3();
   function satForAxes(axes, v0, v1, v2, extents) {
-    for (let i = 0, j = axes.length - 3; i <= j; i += 3) {
-      _testAxis.fromArray(axes, i);
+    for (let i2 = 0, j = axes.length - 3; i2 <= j; i2 += 3) {
+      _testAxis.fromArray(axes, i2);
       const r3 = extents.x * Math.abs(_testAxis.x) + extents.y * Math.abs(_testAxis.y) + extents.z * Math.abs(_testAxis.z);
       const p0 = v0.dot(_testAxis);
       const p1 = v1.dot(_testAxis);
@@ -6127,8 +6128,8 @@ export default require => {
     copyAt(index1, attribute, index2) {
       index1 *= this.itemSize;
       index2 *= attribute.itemSize;
-      for (let i = 0, l2 = this.itemSize; i < l2; i++) {
-        this.array[index1 + i] = attribute.array[index2 + i];
+      for (let i2 = 0, l2 = this.itemSize; i2 < l2; i2++) {
+        this.array[index1 + i2] = attribute.array[index2 + i2];
       }
       return this;
     }
@@ -6138,41 +6139,41 @@ export default require => {
     }
     applyMatrix3(m2) {
       if (this.itemSize === 2) {
-        for (let i = 0, l2 = this.count; i < l2; i++) {
-          _vector2$1.fromBufferAttribute(this, i);
+        for (let i2 = 0, l2 = this.count; i2 < l2; i2++) {
+          _vector2$1.fromBufferAttribute(this, i2);
           _vector2$1.applyMatrix3(m2);
-          this.setXY(i, _vector2$1.x, _vector2$1.y);
+          this.setXY(i2, _vector2$1.x, _vector2$1.y);
         }
       } else if (this.itemSize === 3) {
-        for (let i = 0, l2 = this.count; i < l2; i++) {
-          _vector$a.fromBufferAttribute(this, i);
+        for (let i2 = 0, l2 = this.count; i2 < l2; i2++) {
+          _vector$a.fromBufferAttribute(this, i2);
           _vector$a.applyMatrix3(m2);
-          this.setXYZ(i, _vector$a.x, _vector$a.y, _vector$a.z);
+          this.setXYZ(i2, _vector$a.x, _vector$a.y, _vector$a.z);
         }
       }
       return this;
     }
     applyMatrix4(m2) {
-      for (let i = 0, l2 = this.count; i < l2; i++) {
-        _vector$a.fromBufferAttribute(this, i);
+      for (let i2 = 0, l2 = this.count; i2 < l2; i2++) {
+        _vector$a.fromBufferAttribute(this, i2);
         _vector$a.applyMatrix4(m2);
-        this.setXYZ(i, _vector$a.x, _vector$a.y, _vector$a.z);
+        this.setXYZ(i2, _vector$a.x, _vector$a.y, _vector$a.z);
       }
       return this;
     }
     applyNormalMatrix(m2) {
-      for (let i = 0, l2 = this.count; i < l2; i++) {
-        _vector$a.fromBufferAttribute(this, i);
+      for (let i2 = 0, l2 = this.count; i2 < l2; i2++) {
+        _vector$a.fromBufferAttribute(this, i2);
         _vector$a.applyNormalMatrix(m2);
-        this.setXYZ(i, _vector$a.x, _vector$a.y, _vector$a.z);
+        this.setXYZ(i2, _vector$a.x, _vector$a.y, _vector$a.z);
       }
       return this;
     }
     transformDirection(m2) {
-      for (let i = 0, l2 = this.count; i < l2; i++) {
-        _vector$a.fromBufferAttribute(this, i);
+      for (let i2 = 0, l2 = this.count; i2 < l2; i2++) {
+        _vector$a.fromBufferAttribute(this, i2);
         _vector$a.transformDirection(m2);
-        this.setXYZ(i, _vector$a.x, _vector$a.y, _vector$a.z);
+        this.setXYZ(i2, _vector$a.x, _vector$a.y, _vector$a.z);
       }
       return this;
     }
@@ -6328,8 +6329,8 @@ export default require => {
         _box$3.setFromPoints(points).getCenter(center);
       }
       let maxRadiusSq = 0;
-      for (let i = 0, il = points.length; i < il; i++) {
-        maxRadiusSq = Math.max(maxRadiusSq, center.distanceToSquared(points[i]));
+      for (let i2 = 0, il = points.length; i2 < il; i2++) {
+        maxRadiusSq = Math.max(maxRadiusSq, center.distanceToSquared(points[i2]));
       }
       this.radius = Math.sqrt(maxRadiusSq);
       return this;
@@ -6593,16 +6594,16 @@ export default require => {
       const positionAttribute = this.getAttribute("position");
       if (positionAttribute === void 0) {
         const position = [];
-        for (let i = 0, l2 = points.length; i < l2; i++) {
-          const point = points[i];
+        for (let i2 = 0, l2 = points.length; i2 < l2; i2++) {
+          const point = points[i2];
           position.push(point.x, point.y, point.z || 0);
         }
         this.setAttribute("position", new Float32BufferAttribute(position, 3));
       } else {
         const l2 = Math.min(points.length, positionAttribute.count);
-        for (let i = 0; i < l2; i++) {
-          const point = points[i];
-          positionAttribute.setXYZ(i, point.x, point.y, point.z || 0);
+        for (let i2 = 0; i2 < l2; i2++) {
+          const point = points[i2];
+          positionAttribute.setXYZ(i2, point.x, point.y, point.z || 0);
         }
         if (points.length > positionAttribute.count) {
           warn("BufferGeometry: Buffer size too small for points data. Use .dispose() and create a new geometry.");
@@ -6625,8 +6626,8 @@ export default require => {
       if (position !== void 0) {
         this.boundingBox.setFromBufferAttribute(position);
         if (morphAttributesPosition) {
-          for (let i = 0, il = morphAttributesPosition.length; i < il; i++) {
-            const morphAttribute = morphAttributesPosition[i];
+          for (let i2 = 0, il = morphAttributesPosition.length; i2 < il; i2++) {
+            const morphAttribute = morphAttributesPosition[i2];
             _box$2.setFromBufferAttribute(morphAttribute);
             if (this.morphTargetsRelative) {
               _vector$9.addVectors(this.boundingBox.min, _box$2.min);
@@ -6661,8 +6662,8 @@ export default require => {
         const center = this.boundingSphere.center;
         _box$2.setFromBufferAttribute(position);
         if (morphAttributesPosition) {
-          for (let i = 0, il = morphAttributesPosition.length; i < il; i++) {
-            const morphAttribute = morphAttributesPosition[i];
+          for (let i2 = 0, il = morphAttributesPosition.length; i2 < il; i2++) {
+            const morphAttribute = morphAttributesPosition[i2];
             _boxMorphTargets.setFromBufferAttribute(morphAttribute);
             if (this.morphTargetsRelative) {
               _vector$9.addVectors(_box$2.min, _boxMorphTargets.min);
@@ -6677,13 +6678,13 @@ export default require => {
         }
         _box$2.getCenter(center);
         let maxRadiusSq = 0;
-        for (let i = 0, il = position.count; i < il; i++) {
-          _vector$9.fromBufferAttribute(position, i);
+        for (let i2 = 0, il = position.count; i2 < il; i2++) {
+          _vector$9.fromBufferAttribute(position, i2);
           maxRadiusSq = Math.max(maxRadiusSq, center.distanceToSquared(_vector$9));
         }
         if (morphAttributesPosition) {
-          for (let i = 0, il = morphAttributesPosition.length; i < il; i++) {
-            const morphAttribute = morphAttributesPosition[i];
+          for (let i2 = 0, il = morphAttributesPosition.length; i2 < il; i2++) {
+            const morphAttribute = morphAttributesPosition[i2];
             const morphTargetsRelative = this.morphTargetsRelative;
             for (let j = 0, jl = morphAttribute.count; j < jl; j++) {
               _vector$9.fromBufferAttribute(morphAttribute, j);
@@ -6717,18 +6718,18 @@ export default require => {
         this.setAttribute("tangent", tangentAttribute);
       }
       const tan1 = [], tan2 = [];
-      for (let i = 0; i < positionAttribute.count; i++) {
-        tan1[i] = new Vector3();
-        tan2[i] = new Vector3();
+      for (let i2 = 0; i2 < positionAttribute.count; i2++) {
+        tan1[i2] = new Vector3();
+        tan2[i2] = new Vector3();
       }
       const vA = new Vector3(), vB = new Vector3(), vC = new Vector3(), uvA = new Vector2(), uvB = new Vector2(), uvC = new Vector2(), sdir = new Vector3(), tdir = new Vector3();
-      function handleTriangle(a3, b, c2) {
-        vA.fromBufferAttribute(positionAttribute, a3);
+      function handleTriangle(a4, b, c3) {
+        vA.fromBufferAttribute(positionAttribute, a4);
         vB.fromBufferAttribute(positionAttribute, b);
-        vC.fromBufferAttribute(positionAttribute, c2);
-        uvA.fromBufferAttribute(uvAttribute, a3);
+        vC.fromBufferAttribute(positionAttribute, c3);
+        uvA.fromBufferAttribute(uvAttribute, a4);
         uvB.fromBufferAttribute(uvAttribute, b);
-        uvC.fromBufferAttribute(uvAttribute, c2);
+        uvC.fromBufferAttribute(uvAttribute, c3);
         vB.sub(vA);
         vC.sub(vA);
         uvB.sub(uvA);
@@ -6737,12 +6738,12 @@ export default require => {
         if (!isFinite(r3)) return;
         sdir.copy(vB).multiplyScalar(uvC.y).addScaledVector(vC, -uvB.y).multiplyScalar(r3);
         tdir.copy(vC).multiplyScalar(uvB.x).addScaledVector(vB, -uvC.x).multiplyScalar(r3);
-        tan1[a3].add(sdir);
+        tan1[a4].add(sdir);
         tan1[b].add(sdir);
-        tan1[c2].add(sdir);
-        tan2[a3].add(tdir);
+        tan1[c3].add(sdir);
+        tan2[a4].add(tdir);
         tan2[b].add(tdir);
-        tan2[c2].add(tdir);
+        tan2[c3].add(tdir);
       }
       let groups = this.groups;
       if (groups.length === 0) {
@@ -6751,8 +6752,8 @@ export default require => {
           count: index.count
         }];
       }
-      for (let i = 0, il = groups.length; i < il; ++i) {
-        const group = groups[i];
+      for (let i2 = 0, il = groups.length; i2 < il; ++i2) {
+        const group = groups[i2];
         const start = group.start;
         const count = group.count;
         for (let j = start, jl = start + count; j < jl; j += 3) {
@@ -6760,20 +6761,20 @@ export default require => {
         }
       }
       const tmp = new Vector3(), tmp2 = new Vector3();
-      const n4 = new Vector3(), n22 = new Vector3();
+      const n3 = new Vector3(), n22 = new Vector3();
       function handleVertex(v) {
-        n4.fromBufferAttribute(normalAttribute, v);
-        n22.copy(n4);
-        const t4 = tan1[v];
-        tmp.copy(t4);
-        tmp.sub(n4.multiplyScalar(n4.dot(t4))).normalize();
-        tmp2.crossVectors(n22, t4);
+        n3.fromBufferAttribute(normalAttribute, v);
+        n22.copy(n3);
+        const t5 = tan1[v];
+        tmp.copy(t5);
+        tmp.sub(n3.multiplyScalar(n3.dot(t5))).normalize();
+        tmp2.crossVectors(n22, t5);
         const test = tmp2.dot(tan2[v]);
         const w = test < 0 ? -1 : 1;
         tangentAttribute.setXYZW(v, tmp.x, tmp.y, tmp.z, w);
       }
-      for (let i = 0, il = groups.length; i < il; ++i) {
-        const group = groups[i];
+      for (let i2 = 0, il = groups.length; i2 < il; ++i2) {
+        const group = groups[i2];
         const start = group.start;
         const count = group.count;
         for (let j = start, jl = start + count; j < jl; j += 3) {
@@ -6793,18 +6794,18 @@ export default require => {
           normalAttribute = new BufferAttribute(new Float32Array(positionAttribute.count * 3), 3);
           this.setAttribute("normal", normalAttribute);
         } else {
-          for (let i = 0, il = normalAttribute.count; i < il; i++) {
-            normalAttribute.setXYZ(i, 0, 0, 0);
+          for (let i2 = 0, il = normalAttribute.count; i2 < il; i2++) {
+            normalAttribute.setXYZ(i2, 0, 0, 0);
           }
         }
         const pA = new Vector3(), pB = new Vector3(), pC = new Vector3();
         const nA = new Vector3(), nB = new Vector3(), nC = new Vector3();
         const cb = new Vector3(), ab = new Vector3();
         if (index) {
-          for (let i = 0, il = index.count; i < il; i += 3) {
-            const vA = index.getX(i + 0);
-            const vB = index.getX(i + 1);
-            const vC = index.getX(i + 2);
+          for (let i2 = 0, il = index.count; i2 < il; i2 += 3) {
+            const vA = index.getX(i2 + 0);
+            const vB = index.getX(i2 + 1);
+            const vC = index.getX(i2 + 2);
             pA.fromBufferAttribute(positionAttribute, vA);
             pB.fromBufferAttribute(positionAttribute, vB);
             pC.fromBufferAttribute(positionAttribute, vC);
@@ -6822,16 +6823,16 @@ export default require => {
             normalAttribute.setXYZ(vC, nC.x, nC.y, nC.z);
           }
         } else {
-          for (let i = 0, il = positionAttribute.count; i < il; i += 3) {
-            pA.fromBufferAttribute(positionAttribute, i + 0);
-            pB.fromBufferAttribute(positionAttribute, i + 1);
-            pC.fromBufferAttribute(positionAttribute, i + 2);
+          for (let i2 = 0, il = positionAttribute.count; i2 < il; i2 += 3) {
+            pA.fromBufferAttribute(positionAttribute, i2 + 0);
+            pB.fromBufferAttribute(positionAttribute, i2 + 1);
+            pC.fromBufferAttribute(positionAttribute, i2 + 2);
             cb.subVectors(pC, pB);
             ab.subVectors(pA, pB);
             cb.cross(ab);
-            normalAttribute.setXYZ(i + 0, cb.x, cb.y, cb.z);
-            normalAttribute.setXYZ(i + 1, cb.x, cb.y, cb.z);
-            normalAttribute.setXYZ(i + 2, cb.x, cb.y, cb.z);
+            normalAttribute.setXYZ(i2 + 0, cb.x, cb.y, cb.z);
+            normalAttribute.setXYZ(i2 + 1, cb.x, cb.y, cb.z);
+            normalAttribute.setXYZ(i2 + 2, cb.x, cb.y, cb.z);
           }
         }
         this.normalizeNormals();
@@ -6840,10 +6841,10 @@ export default require => {
     }
     normalizeNormals() {
       const normals = this.attributes.normal;
-      for (let i = 0, il = normals.count; i < il; i++) {
-        _vector$9.fromBufferAttribute(normals, i);
+      for (let i2 = 0, il = normals.count; i2 < il; i2++) {
+        _vector$9.fromBufferAttribute(normals, i2);
         _vector$9.normalize();
-        normals.setXYZ(i, _vector$9.x, _vector$9.y, _vector$9.z);
+        normals.setXYZ(i2, _vector$9.x, _vector$9.y, _vector$9.z);
       }
     }
     toNonIndexed() {
@@ -6853,11 +6854,11 @@ export default require => {
         const normalized = attribute.normalized;
         const array2 = new array.constructor(indices2.length * itemSize);
         let index = 0, index2 = 0;
-        for (let i = 0, l2 = indices2.length; i < l2; i++) {
+        for (let i2 = 0, l2 = indices2.length; i2 < l2; i2++) {
           if (attribute.isInterleavedBufferAttribute) {
-            index = indices2[i] * attribute.data.stride + attribute.offset;
+            index = indices2[i2] * attribute.data.stride + attribute.offset;
           } else {
-            index = indices2[i] * itemSize;
+            index = indices2[i2] * itemSize;
           }
           for (let j = 0; j < itemSize; j++) {
             array2[index2++] = array[index++];
@@ -6881,8 +6882,8 @@ export default require => {
       for (const name in morphAttributes) {
         const morphArray = [];
         const morphAttribute = morphAttributes[name];
-        for (let i = 0, il = morphAttribute.length; i < il; i++) {
-          const attribute = morphAttribute[i];
+        for (let i2 = 0, il = morphAttribute.length; i2 < il; i2++) {
+          const attribute = morphAttribute[i2];
           const newAttribute = convertBufferAttribute(attribute, indices);
           morphArray.push(newAttribute);
         }
@@ -6890,8 +6891,8 @@ export default require => {
       }
       geometry2.morphTargetsRelative = this.morphTargetsRelative;
       const groups = this.groups;
-      for (let i = 0, l2 = groups.length; i < l2; i++) {
-        const group = groups[i];
+      for (let i2 = 0, l2 = groups.length; i2 < l2; i2++) {
+        const group = groups[i2];
         geometry2.addGroup(group.start, group.count, group.materialIndex);
       }
       return geometry2;
@@ -6935,8 +6936,8 @@ export default require => {
       for (const key in this.morphAttributes) {
         const attributeArray = this.morphAttributes[key];
         const array = [];
-        for (let i = 0, il = attributeArray.length; i < il; i++) {
-          const attribute = attributeArray[i];
+        for (let i2 = 0, il = attributeArray.length; i2 < il; i2++) {
+          const attribute = attributeArray[i2];
           array.push(attribute.toJSON(data.data));
         }
         if (array.length > 0) {
@@ -6983,15 +6984,15 @@ export default require => {
       for (const name in morphAttributes) {
         const array = [];
         const morphAttribute = morphAttributes[name];
-        for (let i = 0, l2 = morphAttribute.length; i < l2; i++) {
-          array.push(morphAttribute[i].clone(data));
+        for (let i2 = 0, l2 = morphAttribute.length; i2 < l2; i2++) {
+          array.push(morphAttribute[i2].clone(data));
         }
         this.morphAttributes[name] = array;
       }
       this.morphTargetsRelative = source.morphTargetsRelative;
       const groups = source.groups;
-      for (let i = 0, l2 = groups.length; i < l2; i++) {
-        const group = groups[i];
+      for (let i2 = 0, l2 = groups.length; i2 < l2; i2++) {
+        const group = groups[i2];
         this.addGroup(group.start, group.count, group.materialIndex);
       }
       const boundingBox = source.boundingBox;
@@ -7052,8 +7053,8 @@ export default require => {
     copyAt(index1, interleavedBuffer, index2) {
       index1 *= this.stride;
       index2 *= interleavedBuffer.stride;
-      for (let i = 0, l2 = this.stride; i < l2; i++) {
-        this.array[index1 + i] = interleavedBuffer.array[index2 + i];
+      for (let i2 = 0, l2 = this.stride; i2 < l2; i2++) {
+        this.array[index1 + i2] = interleavedBuffer.array[index2 + i2];
       }
       return this;
     }
@@ -7120,26 +7121,26 @@ export default require => {
       this.data.needsUpdate = value;
     }
     applyMatrix4(m2) {
-      for (let i = 0, l2 = this.data.count; i < l2; i++) {
-        _vector$8.fromBufferAttribute(this, i);
+      for (let i2 = 0, l2 = this.data.count; i2 < l2; i2++) {
+        _vector$8.fromBufferAttribute(this, i2);
         _vector$8.applyMatrix4(m2);
-        this.setXYZ(i, _vector$8.x, _vector$8.y, _vector$8.z);
+        this.setXYZ(i2, _vector$8.x, _vector$8.y, _vector$8.z);
       }
       return this;
     }
     applyNormalMatrix(m2) {
-      for (let i = 0, l2 = this.count; i < l2; i++) {
-        _vector$8.fromBufferAttribute(this, i);
+      for (let i2 = 0, l2 = this.count; i2 < l2; i2++) {
+        _vector$8.fromBufferAttribute(this, i2);
         _vector$8.applyNormalMatrix(m2);
-        this.setXYZ(i, _vector$8.x, _vector$8.y, _vector$8.z);
+        this.setXYZ(i2, _vector$8.x, _vector$8.y, _vector$8.z);
       }
       return this;
     }
     transformDirection(m2) {
-      for (let i = 0, l2 = this.count; i < l2; i++) {
-        _vector$8.fromBufferAttribute(this, i);
+      for (let i2 = 0, l2 = this.count; i2 < l2; i2++) {
+        _vector$8.fromBufferAttribute(this, i2);
         _vector$8.transformDirection(m2);
-        this.setXYZ(i, _vector$8.x, _vector$8.y, _vector$8.z);
+        this.setXYZ(i2, _vector$8.x, _vector$8.y, _vector$8.z);
       }
       return this;
     }
@@ -7233,8 +7234,8 @@ export default require => {
       if (data === void 0) {
         log("InterleavedBufferAttribute.clone(): Cloning an interleaved buffer attribute will de-interleave buffer data.");
         const array = [];
-        for (let i = 0; i < this.count; i++) {
-          const index = i * this.data.stride + this.offset;
+        for (let i2 = 0; i2 < this.count; i2++) {
+          const index = i2 * this.data.stride + this.offset;
           for (let j = 0; j < this.itemSize; j++) {
             array.push(this.data.array[index + j]);
           }
@@ -7254,8 +7255,8 @@ export default require => {
       if (data === void 0) {
         log("InterleavedBufferAttribute.toJSON(): Serializing an interleaved buffer attribute will de-interleave buffer data.");
         const array = [];
-        for (let i = 0; i < this.count; i++) {
-          const index = i * this.data.stride + this.offset;
+        for (let i2 = 0; i2 < this.count; i2++) {
+          const index = i2 * this.data.stride + this.offset;
           for (let j = 0; j < this.itemSize; j++) {
             array.push(this.data.array[index + j]);
           }
@@ -7307,9 +7308,9 @@ export default require => {
       this.constant = -point.dot(this.normal);
       return this;
     }
-    setFromCoplanarPoints(a3, b, c2) {
-      const normal = _vector1.subVectors(c2, b).cross(_vector2.subVectors(a3, b)).normalize();
-      this.setFromNormalAndCoplanarPoint(normal, a3);
+    setFromCoplanarPoints(a4, b, c3) {
+      const normal = _vector1.subVectors(c3, b).cross(_vector2.subVectors(a4, b)).normalize();
+      this.setFromNormalAndCoplanarPoint(normal, a4);
       return this;
     }
     copy(plane) {
@@ -7346,11 +7347,11 @@ export default require => {
         }
         return null;
       }
-      const t4 = -(line.start.dot(this.normal) + this.constant) / denominator;
-      if (clampToLine === true && (t4 < 0 || t4 > 1)) {
+      const t5 = -(line.start.dot(this.normal) + this.constant) / denominator;
+      if (clampToLine === true && (t5 < 0 || t5 > 1)) {
         return null;
       }
-      return target.copy(line.start).addScaledVector(direction, t4);
+      return target.copy(line.start).addScaledVector(direction, t5);
     }
     intersectsLine(line) {
       const startSign = this.distanceToPoint(line.start);
@@ -7847,10 +7848,10 @@ export default require => {
       const srcPlanes = source.clippingPlanes;
       let dstPlanes = null;
       if (srcPlanes !== null) {
-        const n4 = srcPlanes.length;
-        dstPlanes = new Array(n4);
-        for (let i = 0; i !== n4; ++i) {
-          dstPlanes[i] = srcPlanes[i].clone();
+        const n3 = srcPlanes.length;
+        dstPlanes = new Array(n3);
+        for (let i2 = 0; i2 !== n3; ++i2) {
+          dstPlanes[i2] = srcPlanes[i2].clone();
         }
       }
       this.clippingPlanes = dstPlanes;
@@ -7902,15 +7903,15 @@ export default require => {
       this.direction.copy(ray.direction);
       return this;
     }
-    at(t4, target) {
-      return target.copy(this.origin).addScaledVector(this.direction, t4);
+    at(t5, target) {
+      return target.copy(this.origin).addScaledVector(this.direction, t5);
     }
     lookAt(v) {
       this.direction.copy(v).sub(this.origin).normalize();
       return this;
     }
-    recast(t4) {
-      this.origin.copy(this.at(t4, _vector$7));
+    recast(t5) {
+      this.origin.copy(this.at(t5, _vector$7));
       return this;
     }
     closestPointToPoint(point, target) {
@@ -7940,7 +7941,7 @@ export default require => {
       const a01 = -this.direction.dot(_segDir);
       const b0 = _diff.dot(this.direction);
       const b1 = -_diff.dot(_segDir);
-      const c2 = _diff.lengthSq();
+      const c3 = _diff.lengthSq();
       const det = Math.abs(1 - a01 * a01);
       let s0, s1, sqrDist, extDet;
       if (det > 0) {
@@ -7953,36 +7954,36 @@ export default require => {
               const invDet = 1 / det;
               s0 *= invDet;
               s1 *= invDet;
-              sqrDist = s0 * (s0 + a01 * s1 + 2 * b0) + s1 * (a01 * s0 + s1 + 2 * b1) + c2;
+              sqrDist = s0 * (s0 + a01 * s1 + 2 * b0) + s1 * (a01 * s0 + s1 + 2 * b1) + c3;
             } else {
               s1 = segExtent;
               s0 = Math.max(0, -(a01 * s1 + b0));
-              sqrDist = -s0 * s0 + s1 * (s1 + 2 * b1) + c2;
+              sqrDist = -s0 * s0 + s1 * (s1 + 2 * b1) + c3;
             }
           } else {
             s1 = -segExtent;
             s0 = Math.max(0, -(a01 * s1 + b0));
-            sqrDist = -s0 * s0 + s1 * (s1 + 2 * b1) + c2;
+            sqrDist = -s0 * s0 + s1 * (s1 + 2 * b1) + c3;
           }
         } else {
           if (s1 <= -extDet) {
             s0 = Math.max(0, -(-a01 * segExtent + b0));
             s1 = s0 > 0 ? -segExtent : Math.min(Math.max(-segExtent, -b1), segExtent);
-            sqrDist = -s0 * s0 + s1 * (s1 + 2 * b1) + c2;
+            sqrDist = -s0 * s0 + s1 * (s1 + 2 * b1) + c3;
           } else if (s1 <= extDet) {
             s0 = 0;
             s1 = Math.min(Math.max(-segExtent, -b1), segExtent);
-            sqrDist = s1 * (s1 + 2 * b1) + c2;
+            sqrDist = s1 * (s1 + 2 * b1) + c3;
           } else {
             s0 = Math.max(0, -(a01 * segExtent + b0));
             s1 = s0 > 0 ? segExtent : Math.min(Math.max(-segExtent, -b1), segExtent);
-            sqrDist = -s0 * s0 + s1 * (s1 + 2 * b1) + c2;
+            sqrDist = -s0 * s0 + s1 * (s1 + 2 * b1) + c3;
           }
         }
       } else {
         s1 = a01 > 0 ? -segExtent : segExtent;
         s0 = Math.max(0, -(a01 * s1 + b0));
-        sqrDist = -s0 * s0 + s1 * (s1 + 2 * b1) + c2;
+        sqrDist = -s0 * s0 + s1 * (s1 + 2 * b1) + c3;
       }
       if (optionalPointOnRay) {
         optionalPointOnRay.copy(this.origin).addScaledVector(this.direction, s0);
@@ -8018,15 +8019,15 @@ export default require => {
         }
         return null;
       }
-      const t4 = -(this.origin.dot(plane.normal) + plane.constant) / denominator;
-      return t4 >= 0 ? t4 : null;
+      const t5 = -(this.origin.dot(plane.normal) + plane.constant) / denominator;
+      return t5 >= 0 ? t5 : null;
     }
     intersectPlane(plane, target) {
-      const t4 = this.distanceToPlane(plane);
-      if (t4 === null) {
+      const t5 = this.distanceToPlane(plane);
+      if (t5 === null) {
         return null;
       }
-      return this.at(t4, target);
+      return this.at(t5, target);
     }
     intersectsPlane(plane) {
       const distToPoint = plane.distanceToPoint(this.origin);
@@ -8076,15 +8077,15 @@ export default require => {
     intersectsBox(box) {
       return this.intersectBox(box, _vector$7) !== null;
     }
-    intersectTriangle(a3, b, c2, backfaceCulling, target) {
+    intersectTriangle(a4, b, c3, backfaceCulling, target) {
       const origin = this.origin;
       const direction = this.direction;
       const dx = direction.x;
       const dy = direction.y;
       const dz = direction.z;
-      const aox = a3.x - origin.x, aoy = a3.y - origin.y, aoz = a3.z - origin.z;
+      const aox = a4.x - origin.x, aoy = a4.y - origin.y, aoz = a4.z - origin.z;
       const box = b.x - origin.x, boy = b.y - origin.y, boz = b.z - origin.z;
-      const cox = c2.x - origin.x, coy = c2.y - origin.y, coz = c2.z - origin.z;
+      const cox = c3.x - origin.x, coy = c3.y - origin.y, coz = c3.z - origin.z;
       const adx = Math.abs(dx), ady = Math.abs(dy), adz = Math.abs(dz);
       let dkx, dky, dkz;
       let akx, aky, akz, bkx, bky, bkz, ckx, cky, ckz;
@@ -8166,17 +8167,17 @@ export default require => {
       const ax = akx - sx * akz, ay = aky - sy * akz;
       const bx = bkx - sx * bkz, by = bky - sy * bkz;
       const cx = ckx - sx * ckz, cy = cky - sy * ckz;
-      const u3 = cx * by - cy * bx;
+      const u4 = cx * by - cy * bx;
       const v = ax * cy - ay * cx;
       const w = bx * ay - by * ax;
       if (backfaceCulling) {
-        if (u3 < 0 || v < 0 || w < 0) return null;
+        if (u4 < 0 || v < 0 || w < 0) return null;
       } else {
-        if ((u3 < 0 || v < 0 || w < 0) && (u3 > 0 || v > 0 || w > 0)) return null;
+        if ((u4 < 0 || v < 0 || w < 0) && (u4 > 0 || v > 0 || w > 0)) return null;
       }
-      const det = u3 + v + w;
+      const det = u4 + v + w;
       if (det === 0) return null;
-      const tScaled = sz * (u3 * akz + v * bkz + w * ckz);
+      const tScaled = sz * (u4 * akz + v * bkz + w * ckz);
       if (det > 0 ? tScaled < 0 : tScaled > 0) return null;
       return this.at(tScaled / det, target);
     }
@@ -8301,9 +8302,9 @@ export default require => {
       const morphInfluences = this.morphTargetInfluences;
       if (morphPosition && morphInfluences) {
         _morphA.set(0, 0, 0);
-        for (let i = 0, il = morphPosition.length; i < il; i++) {
-          const influence = morphInfluences[i];
-          const morphAttribute = morphPosition[i];
+        for (let i2 = 0, il = morphPosition.length; i2 < il; i2++) {
+          const influence = morphInfluences[i2];
+          const morphAttribute = morphPosition[i2];
           if (influence === 0) continue;
           _tempA.fromBufferAttribute(morphAttribute, index);
           if (morphTargetsRelative) {
@@ -8352,16 +8353,16 @@ export default require => {
       const drawRange = geometry.drawRange;
       if (index !== null) {
         if (Array.isArray(material)) {
-          for (let i = 0, il = groups.length; i < il; i++) {
-            const group = groups[i];
+          for (let i2 = 0, il = groups.length; i2 < il; i2++) {
+            const group = groups[i2];
             const groupMaterial = material[group.materialIndex];
             const start = Math.max(group.start, drawRange.start);
             const end = Math.min(index.count, Math.min(group.start + group.count, drawRange.start + drawRange.count));
             for (let j = start, jl = end; j < jl; j += 3) {
-              const a3 = index.getX(j);
+              const a4 = index.getX(j);
               const b = index.getX(j + 1);
-              const c2 = index.getX(j + 2);
-              intersection = checkGeometryIntersection(this, groupMaterial, raycaster, rayLocalSpace, uv, uv1, normal, a3, b, c2);
+              const c3 = index.getX(j + 2);
+              intersection = checkGeometryIntersection(this, groupMaterial, raycaster, rayLocalSpace, uv, uv1, normal, a4, b, c3);
               if (intersection) {
                 intersection.faceIndex = Math.floor(j / 3);
                 intersection.face.materialIndex = group.materialIndex;
@@ -8372,29 +8373,29 @@ export default require => {
         } else {
           const start = Math.max(0, drawRange.start);
           const end = Math.min(index.count, drawRange.start + drawRange.count);
-          for (let i = start, il = end; i < il; i += 3) {
-            const a3 = index.getX(i);
-            const b = index.getX(i + 1);
-            const c2 = index.getX(i + 2);
-            intersection = checkGeometryIntersection(this, material, raycaster, rayLocalSpace, uv, uv1, normal, a3, b, c2);
+          for (let i2 = start, il = end; i2 < il; i2 += 3) {
+            const a4 = index.getX(i2);
+            const b = index.getX(i2 + 1);
+            const c3 = index.getX(i2 + 2);
+            intersection = checkGeometryIntersection(this, material, raycaster, rayLocalSpace, uv, uv1, normal, a4, b, c3);
             if (intersection) {
-              intersection.faceIndex = Math.floor(i / 3);
+              intersection.faceIndex = Math.floor(i2 / 3);
               intersects.push(intersection);
             }
           }
         }
       } else if (position !== void 0) {
         if (Array.isArray(material)) {
-          for (let i = 0, il = groups.length; i < il; i++) {
-            const group = groups[i];
+          for (let i2 = 0, il = groups.length; i2 < il; i2++) {
+            const group = groups[i2];
             const groupMaterial = material[group.materialIndex];
             const start = Math.max(group.start, drawRange.start);
             const end = Math.min(position.count, Math.min(group.start + group.count, drawRange.start + drawRange.count));
             for (let j = start, jl = end; j < jl; j += 3) {
-              const a3 = j;
+              const a4 = j;
               const b = j + 1;
-              const c2 = j + 2;
-              intersection = checkGeometryIntersection(this, groupMaterial, raycaster, rayLocalSpace, uv, uv1, normal, a3, b, c2);
+              const c3 = j + 2;
+              intersection = checkGeometryIntersection(this, groupMaterial, raycaster, rayLocalSpace, uv, uv1, normal, a4, b, c3);
               if (intersection) {
                 intersection.faceIndex = Math.floor(j / 3);
                 intersection.face.materialIndex = group.materialIndex;
@@ -8405,13 +8406,13 @@ export default require => {
         } else {
           const start = Math.max(0, drawRange.start);
           const end = Math.min(position.count, drawRange.start + drawRange.count);
-          for (let i = start, il = end; i < il; i += 3) {
-            const a3 = i;
-            const b = i + 1;
-            const c2 = i + 2;
-            intersection = checkGeometryIntersection(this, material, raycaster, rayLocalSpace, uv, uv1, normal, a3, b, c2);
+          for (let i2 = start, il = end; i2 < il; i2 += 3) {
+            const a4 = i2;
+            const b = i2 + 1;
+            const c3 = i2 + 2;
+            intersection = checkGeometryIntersection(this, material, raycaster, rayLocalSpace, uv, uv1, normal, a4, b, c3);
             if (intersection) {
-              intersection.faceIndex = Math.floor(i / 3);
+              intersection.faceIndex = Math.floor(i2 / 3);
               intersects.push(intersection);
             }
           }
@@ -8437,30 +8438,30 @@ export default require => {
       object
     };
   }
-  function checkGeometryIntersection(object, material, raycaster, ray, uv, uv1, normal, a3, b, c2) {
-    object.getVertexPosition(a3, _vA);
+  function checkGeometryIntersection(object, material, raycaster, ray, uv, uv1, normal, a4, b, c3) {
+    object.getVertexPosition(a4, _vA);
     object.getVertexPosition(b, _vB);
-    object.getVertexPosition(c2, _vC);
+    object.getVertexPosition(c3, _vC);
     const intersection = checkIntersection$1(object, material, raycaster, ray, _vA, _vB, _vC, _intersectionPoint);
     if (intersection) {
       const barycoord = new Vector3();
       Triangle.getBarycoord(_intersectionPoint, _vA, _vB, _vC, barycoord);
       if (uv) {
-        intersection.uv = Triangle.getInterpolatedAttribute(uv, a3, b, c2, barycoord, new Vector2());
+        intersection.uv = Triangle.getInterpolatedAttribute(uv, a4, b, c3, barycoord, new Vector2());
       }
       if (uv1) {
-        intersection.uv1 = Triangle.getInterpolatedAttribute(uv1, a3, b, c2, barycoord, new Vector2());
+        intersection.uv1 = Triangle.getInterpolatedAttribute(uv1, a4, b, c3, barycoord, new Vector2());
       }
       if (normal) {
-        intersection.normal = Triangle.getInterpolatedAttribute(normal, a3, b, c2, barycoord, new Vector3());
+        intersection.normal = Triangle.getInterpolatedAttribute(normal, a4, b, c3, barycoord, new Vector3());
         if (intersection.normal.dot(ray.direction) > 0) {
           intersection.normal.multiplyScalar(-1);
         }
       }
       const face = {
-        a: a3,
+        a: a4,
         b,
-        c: c2,
+        c: c3,
         normal: new Vector3(),
         materialIndex: 0
       };
@@ -8497,8 +8498,8 @@ export default require => {
       }
       this.boundingBox.makeEmpty();
       const positionAttribute = geometry.getAttribute("position");
-      for (let i = 0; i < positionAttribute.count; i++) {
-        this.getVertexPosition(i, _vertex);
+      for (let i2 = 0; i2 < positionAttribute.count; i2++) {
+        this.getVertexPosition(i2, _vertex);
         this.boundingBox.expandByPoint(_vertex);
       }
     }
@@ -8509,8 +8510,8 @@ export default require => {
       }
       this.boundingSphere.makeEmpty();
       const positionAttribute = geometry.getAttribute("position");
-      for (let i = 0; i < positionAttribute.count; i++) {
-        this.getVertexPosition(i, _vertex);
+      for (let i2 = 0; i2 < positionAttribute.count; i2++) {
+        this.getVertexPosition(i2, _vertex);
         this.boundingSphere.expandByPoint(_vertex);
       }
     }
@@ -8560,15 +8561,15 @@ export default require => {
     normalizeSkinWeights() {
       const vector = new Vector4();
       const skinWeight = this.geometry.attributes.skinWeight;
-      for (let i = 0, l2 = skinWeight.count; i < l2; i++) {
-        vector.fromBufferAttribute(skinWeight, i);
+      for (let i2 = 0, l2 = skinWeight.count; i2 < l2; i2++) {
+        vector.fromBufferAttribute(skinWeight, i2);
         const scale = 1 / vector.manhattanLength();
         if (scale !== Infinity) {
           vector.multiplyScalar(scale);
         } else {
           vector.set(1, 0, 0, 0);
         }
-        skinWeight.setXYZW(i, vector.x, vector.y, vector.z, vector.w);
+        skinWeight.setXYZW(i2, vector.x, vector.y, vector.z, vector.w);
       }
     }
     updateMatrixWorld(force) {
@@ -8594,10 +8595,10 @@ export default require => {
         target.set(0, 0, 0);
       }
       _baseVector.applyMatrix4(this.bindMatrix);
-      for (let i = 0; i < 4; i++) {
-        const weight = _skinWeight.getComponent(i);
+      for (let i2 = 0; i2 < 4; i2++) {
+        const weight = _skinWeight.getComponent(i2);
         if (weight !== 0) {
-          const boneIndex = _skinIndex.getComponent(i);
+          const boneIndex = _skinIndex.getComponent(i2);
           _matrix4.multiplyMatrices(skeleton.bones[boneIndex].matrixWorld, skeleton.boneInverses[boneIndex]);
           target.addScaledVector(_vector4.copy(_baseVector).applyMatrix4(_matrix4), weight);
         }
@@ -8650,7 +8651,7 @@ export default require => {
         if (bones.length !== boneInverses.length) {
           warn("Skeleton: Number of inverse bone matrices does not match amount of bones.");
           this.boneInverses = [];
-          for (let i = 0, il = this.bones.length; i < il; i++) {
+          for (let i2 = 0, il = this.bones.length; i2 < il; i2++) {
             this.boneInverses.push(new Matrix4());
           }
         }
@@ -8658,23 +8659,23 @@ export default require => {
     }
     calculateInverses() {
       this.boneInverses.length = 0;
-      for (let i = 0, il = this.bones.length; i < il; i++) {
+      for (let i2 = 0, il = this.bones.length; i2 < il; i2++) {
         const inverse = new Matrix4();
-        if (this.bones[i]) {
-          inverse.copy(this.bones[i].matrixWorld).invert();
+        if (this.bones[i2]) {
+          inverse.copy(this.bones[i2].matrixWorld).invert();
         }
         this.boneInverses.push(inverse);
       }
     }
     pose() {
-      for (let i = 0, il = this.bones.length; i < il; i++) {
-        const bone = this.bones[i];
+      for (let i2 = 0, il = this.bones.length; i2 < il; i2++) {
+        const bone = this.bones[i2];
         if (bone) {
-          bone.matrixWorld.copy(this.boneInverses[i]).invert();
+          bone.matrixWorld.copy(this.boneInverses[i2]).invert();
         }
       }
-      for (let i = 0, il = this.bones.length; i < il; i++) {
-        const bone = this.bones[i];
+      for (let i2 = 0, il = this.bones.length; i2 < il; i2++) {
+        const bone = this.bones[i2];
         if (bone) {
           if (bone.parent && bone.parent.isBone) {
             bone.matrix.copy(bone.parent.matrixWorld).invert();
@@ -8691,10 +8692,10 @@ export default require => {
       const boneInverses = this.boneInverses;
       const boneMatrices = this.boneMatrices;
       const boneTexture = this.boneTexture;
-      for (let i = 0, il = bones.length; i < il; i++) {
-        const matrix = bones[i] ? bones[i].matrixWorld : _identityMatrix;
-        _offsetMatrix.multiplyMatrices(matrix, boneInverses[i]);
-        _offsetMatrix.toArray(boneMatrices, i * 16);
+      for (let i2 = 0, il = bones.length; i2 < il; i2++) {
+        const matrix = bones[i2] ? bones[i2].matrixWorld : _identityMatrix;
+        _offsetMatrix.multiplyMatrices(matrix, boneInverses[i2]);
+        _offsetMatrix.toArray(boneMatrices, i2 * 16);
       }
       if (boneTexture !== null) {
         boneTexture.needsUpdate = true;
@@ -8716,8 +8717,8 @@ export default require => {
       return this;
     }
     getBoneByName(name) {
-      for (let i = 0, il = this.bones.length; i < il; i++) {
-        const bone = this.bones[i];
+      for (let i2 = 0, il = this.bones.length; i2 < il; i2++) {
+        const bone = this.bones[i2];
         if (bone.name === name) {
           return bone;
         }
@@ -8732,15 +8733,15 @@ export default require => {
     }
     fromJSON(json, bones) {
       this.uuid = json.uuid;
-      for (let i = 0, l2 = json.bones.length; i < l2; i++) {
-        const uuid = json.bones[i];
+      for (let i2 = 0, l2 = json.bones.length; i2 < l2; i2++) {
+        const uuid = json.bones[i2];
         let bone = bones[uuid];
         if (bone === void 0) {
           warn("Skeleton: No bone found with UUID:", uuid);
           bone = new Bone();
         }
         this.bones.push(bone);
-        this.boneInverses.push(new Matrix4().fromArray(json.boneInverses[i]));
+        this.boneInverses.push(new Matrix4().fromArray(json.boneInverses[i2]));
       }
       this.init();
       return this;
@@ -8758,10 +8759,10 @@ export default require => {
       data.uuid = this.uuid;
       const bones = this.bones;
       const boneInverses = this.boneInverses;
-      for (let i = 0, l2 = bones.length; i < l2; i++) {
-        const bone = bones[i];
+      for (let i2 = 0, l2 = bones.length; i2 < l2; i2++) {
+        const bone = bones[i2];
         data.bones.push(bone.uuid);
-        const boneInverse = boneInverses[i];
+        const boneInverse = boneInverses[i2];
         data.boneInverses.push(boneInverse.toArray());
       }
       return data;
@@ -8802,8 +8803,8 @@ export default require => {
       this.count = count;
       this.boundingBox = null;
       this.boundingSphere = null;
-      for (let i = 0; i < count; i++) {
-        this.setMatrixAt(i, _identity);
+      for (let i2 = 0; i2 < count; i2++) {
+        this.setMatrixAt(i2, _identity);
       }
     }
     computeBoundingBox() {
@@ -8816,8 +8817,8 @@ export default require => {
         geometry.computeBoundingBox();
       }
       this.boundingBox.makeEmpty();
-      for (let i = 0; i < count; i++) {
-        this.getMatrixAt(i, _instanceLocalMatrix);
+      for (let i2 = 0; i2 < count; i2++) {
+        this.getMatrixAt(i2, _instanceLocalMatrix);
         _box3.copy(geometry.boundingBox).applyMatrix4(_instanceLocalMatrix);
         this.boundingBox.union(_box3);
       }
@@ -8832,8 +8833,8 @@ export default require => {
         geometry.computeBoundingSphere();
       }
       this.boundingSphere.makeEmpty();
-      for (let i = 0; i < count; i++) {
-        this.getMatrixAt(i, _instanceLocalMatrix);
+      for (let i2 = 0; i2 < count; i2++) {
+        this.getMatrixAt(i2, _instanceLocalMatrix);
         _sphere$4.copy(geometry.boundingSphere).applyMatrix4(_instanceLocalMatrix);
         this.boundingSphere.union(_sphere$4);
       }
@@ -8863,8 +8864,8 @@ export default require => {
       const array = this.morphTexture.source.data.data;
       const len = objectInfluences.length + 1;
       const dataIndex = index * len + 1;
-      for (let i = 0; i < objectInfluences.length; i++) {
-        objectInfluences[i] = array[dataIndex + i];
+      for (let i2 = 0; i2 < objectInfluences.length; i2++) {
+        objectInfluences[i2] = array[dataIndex + i2];
       }
     }
     raycast(raycaster, intersects) {
@@ -8882,8 +8883,8 @@ export default require => {
         _instanceWorldMatrix.multiplyMatrices(matrixWorld, _instanceLocalMatrix);
         _mesh$1.matrixWorld = _instanceWorldMatrix;
         _mesh$1.raycast(raycaster, _instanceIntersects);
-        for (let i = 0, l2 = _instanceIntersects.length; i < l2; i++) {
-          const intersect = _instanceIntersects[i];
+        for (let i2 = 0, l2 = _instanceIntersects.length; i2 < l2; i2++) {
+          const intersect = _instanceIntersects[i2];
           intersect.instanceId = instanceId;
           intersect.object = this;
           intersects.push(intersect);
@@ -8910,8 +8911,8 @@ export default require => {
       }
       const array = this.morphTexture.source.data.data;
       let morphInfluencesSum = 0;
-      for (let i = 0; i < objectInfluences.length; i++) {
-        morphInfluencesSum += objectInfluences[i];
+      for (let i2 = 0; i2 < objectInfluences.length; i2++) {
+        morphInfluencesSum += objectInfluences[i2];
       }
       const morphBaseInfluence = this.geometry.morphTargetsRelative ? 1 : 1 - morphInfluencesSum;
       const dataIndex = len * index;
@@ -8947,8 +8948,8 @@ export default require => {
     }
     copy(frustum) {
       const planes = this.planes;
-      for (let i = 0; i < 6; i++) {
-        planes[i].copy(frustum.planes[i]);
+      for (let i2 = 0; i2 < 6; i2++) {
+        planes[i2].copy(frustum.planes[i2]);
       }
       return this;
     }
@@ -9000,8 +9001,8 @@ export default require => {
       const planes = this.planes;
       const center = sphere.center;
       const negRadius = -sphere.radius;
-      for (let i = 0; i < 6; i++) {
-        const distance = planes[i].distanceToPoint(center);
+      for (let i2 = 0; i2 < 6; i2++) {
+        const distance = planes[i2].distanceToPoint(center);
         if (distance < negRadius) {
           return false;
         }
@@ -9010,8 +9011,8 @@ export default require => {
     }
     intersectsBox(box) {
       const planes = this.planes;
-      for (let i = 0; i < 6; i++) {
-        const plane = planes[i];
+      for (let i2 = 0; i2 < 6; i2++) {
+        const plane = planes[i2];
         _vector$6.x = plane.normal.x > 0 ? box.max.x : box.min.x;
         _vector$6.y = plane.normal.y > 0 ? box.max.y : box.min.y;
         _vector$6.z = plane.normal.z > 0 ? box.max.z : box.min.z;
@@ -9023,8 +9024,8 @@ export default require => {
     }
     containsPoint(point) {
       const planes = this.planes;
-      for (let i = 0; i < 6; i++) {
-        if (planes[i].distanceToPoint(point) < 0) {
+      for (let i2 = 0; i2 < 6; i2++) {
+        if (planes[i2].distanceToPoint(point) < 0) {
           return false;
         }
       }
@@ -9087,11 +9088,11 @@ export default require => {
       if (geometry.index === null) {
         const positionAttribute = geometry.attributes.position;
         const lineDistances = [0];
-        for (let i = 1, l2 = positionAttribute.count; i < l2; i++) {
-          _vStart.fromBufferAttribute(positionAttribute, i - 1);
-          _vEnd.fromBufferAttribute(positionAttribute, i);
-          lineDistances[i] = lineDistances[i - 1];
-          lineDistances[i] += _vStart.distanceTo(_vEnd);
+        for (let i2 = 1, l2 = positionAttribute.count; i2 < l2; i2++) {
+          _vStart.fromBufferAttribute(positionAttribute, i2 - 1);
+          _vEnd.fromBufferAttribute(positionAttribute, i2);
+          lineDistances[i2] = lineDistances[i2 - 1];
+          lineDistances[i2] += _vStart.distanceTo(_vEnd);
         }
         geometry.setAttribute("lineDistance", new Float32BufferAttribute(lineDistances, 1));
       } else {
@@ -9123,18 +9124,18 @@ export default require => {
       if (index !== null) {
         const start = Math.max(0, drawRange.start);
         const end = Math.min(index.count, drawRange.start + drawRange.count);
-        for (let i = start, l2 = end - 1; i < l2; i += step) {
-          const a3 = index.getX(i);
-          const b = index.getX(i + 1);
-          const intersect = checkIntersection(this, raycaster, _ray$1, localThresholdSq, a3, b, i);
+        for (let i2 = start, l2 = end - 1; i2 < l2; i2 += step) {
+          const a4 = index.getX(i2);
+          const b = index.getX(i2 + 1);
+          const intersect = checkIntersection(this, raycaster, _ray$1, localThresholdSq, a4, b, i2);
           if (intersect) {
             intersects.push(intersect);
           }
         }
         if (this.isLineLoop) {
-          const a3 = index.getX(end - 1);
+          const a4 = index.getX(end - 1);
           const b = index.getX(start);
-          const intersect = checkIntersection(this, raycaster, _ray$1, localThresholdSq, a3, b, end - 1);
+          const intersect = checkIntersection(this, raycaster, _ray$1, localThresholdSq, a4, b, end - 1);
           if (intersect) {
             intersects.push(intersect);
           }
@@ -9142,8 +9143,8 @@ export default require => {
       } else {
         const start = Math.max(0, drawRange.start);
         const end = Math.min(positionAttribute.count, drawRange.start + drawRange.count);
-        for (let i = start, l2 = end - 1; i < l2; i += step) {
-          const intersect = checkIntersection(this, raycaster, _ray$1, localThresholdSq, i, i + 1, i);
+        for (let i2 = start, l2 = end - 1; i2 < l2; i2 += step) {
+          const intersect = checkIntersection(this, raycaster, _ray$1, localThresholdSq, i2, i2 + 1, i2);
           if (intersect) {
             intersects.push(intersect);
           }
@@ -9174,9 +9175,9 @@ export default require => {
       }
     }
   };
-  function checkIntersection(object, raycaster, ray, thresholdSq, a3, b, i) {
+  function checkIntersection(object, raycaster, ray, thresholdSq, a4, b, i2) {
     const positionAttribute = object.geometry.attributes.position;
-    _vStart.fromBufferAttribute(positionAttribute, a3);
+    _vStart.fromBufferAttribute(positionAttribute, a4);
     _vEnd.fromBufferAttribute(positionAttribute, b);
     const distSq = ray.distanceSqToSegment(_vStart, _vEnd, _intersectPointOnRay, _intersectPointOnSegment);
     if (distSq > thresholdSq) return;
@@ -9186,7 +9187,7 @@ export default require => {
     return {
       distance,
       point: _intersectPointOnSegment.clone().applyMatrix4(object.matrixWorld),
-      index: i,
+      index: i2,
       face: null,
       faceIndex: null,
       barycoord: null,
@@ -9206,11 +9207,11 @@ export default require => {
       if (geometry.index === null) {
         const positionAttribute = geometry.attributes.position;
         const lineDistances = [];
-        for (let i = 0, l2 = positionAttribute.count; i < l2; i += 2) {
-          _start.fromBufferAttribute(positionAttribute, i);
-          _end.fromBufferAttribute(positionAttribute, i + 1);
-          lineDistances[i] = i === 0 ? 0 : lineDistances[i - 1];
-          lineDistances[i + 1] = lineDistances[i] + _start.distanceTo(_end);
+        for (let i2 = 0, l2 = positionAttribute.count; i2 < l2; i2 += 2) {
+          _start.fromBufferAttribute(positionAttribute, i2);
+          _end.fromBufferAttribute(positionAttribute, i2 + 1);
+          lineDistances[i2] = i2 === 0 ? 0 : lineDistances[i2 - 1];
+          lineDistances[i2 + 1] = lineDistances[i2] + _start.distanceTo(_end);
         }
         geometry.setAttribute("lineDistance", new Float32BufferAttribute(lineDistances, 1));
       } else {
@@ -9294,17 +9295,17 @@ export default require => {
       if (index !== null) {
         const start = Math.max(0, drawRange.start);
         const end = Math.min(index.count, drawRange.start + drawRange.count);
-        for (let i = start, il = end; i < il; i++) {
-          const a3 = index.getX(i);
-          _position$3.fromBufferAttribute(positionAttribute, a3);
-          testPoint(_position$3, a3, localThresholdSq, matrixWorld, raycaster, intersects, this);
+        for (let i2 = start, il = end; i2 < il; i2++) {
+          const a4 = index.getX(i2);
+          _position$3.fromBufferAttribute(positionAttribute, a4);
+          testPoint(_position$3, a4, localThresholdSq, matrixWorld, raycaster, intersects, this);
         }
       } else {
         const start = Math.max(0, drawRange.start);
         const end = Math.min(positionAttribute.count, drawRange.start + drawRange.count);
-        for (let i = start, l2 = end; i < l2; i++) {
-          _position$3.fromBufferAttribute(positionAttribute, i);
-          testPoint(_position$3, i, localThresholdSq, matrixWorld, raycaster, intersects, this);
+        for (let i2 = start, l2 = end; i2 < l2; i2++) {
+          _position$3.fromBufferAttribute(positionAttribute, i2);
+          testPoint(_position$3, i2, localThresholdSq, matrixWorld, raycaster, intersects, this);
         }
       }
     }
@@ -9451,7 +9452,7 @@ export default require => {
       this.setAttribute("position", new Float32BufferAttribute(vertices, 3));
       this.setAttribute("normal", new Float32BufferAttribute(normals, 3));
       this.setAttribute("uv", new Float32BufferAttribute(uvs, 2));
-      function buildPlane(u3, v, w, udir, vdir, width2, height2, depth2, gridX, gridY, materialIndex) {
+      function buildPlane(u4, v, w, udir, vdir, width2, height2, depth2, gridX, gridY, materialIndex) {
         const segmentWidth = width2 / gridX;
         const segmentHeight = height2 / gridY;
         const widthHalf = width2 / 2;
@@ -9466,11 +9467,11 @@ export default require => {
           const y = iy * segmentHeight - heightHalf;
           for (let ix = 0; ix < gridX1; ix++) {
             const x = ix * segmentWidth - widthHalf;
-            vector[u3] = x * udir;
+            vector[u4] = x * udir;
             vector[v] = y * vdir;
             vector[w] = depthHalf;
             vertices.push(vector.x, vector.y, vector.z);
-            vector[u3] = 0;
+            vector[u4] = 0;
             vector[v] = 0;
             vector[w] = depth2 > 0 ? 1 : -1;
             normals.push(vector.x, vector.y, vector.z);
@@ -9481,12 +9482,12 @@ export default require => {
         }
         for (let iy = 0; iy < gridY; iy++) {
           for (let ix = 0; ix < gridX; ix++) {
-            const a3 = numberOfVertices + ix + gridX1 * iy;
+            const a4 = numberOfVertices + ix + gridX1 * iy;
             const b = numberOfVertices + ix + gridX1 * (iy + 1);
-            const c2 = numberOfVertices + (ix + 1) + gridX1 * (iy + 1);
+            const c3 = numberOfVertices + (ix + 1) + gridX1 * (iy + 1);
             const d2 = numberOfVertices + (ix + 1) + gridX1 * iy;
-            indices.push(a3, b, d2);
-            indices.push(b, c2, d2);
+            indices.push(a4, b, d2);
+            indices.push(b, c3, d2);
             groupCount += 6;
           }
         }
@@ -9538,12 +9539,12 @@ export default require => {
       }
       for (let iy = 0; iy < gridY; iy++) {
         for (let ix = 0; ix < gridX; ix++) {
-          const a3 = ix + gridX1 * iy;
+          const a4 = ix + gridX1 * iy;
           const b = ix + gridX1 * (iy + 1);
-          const c2 = ix + 1 + gridX1 * (iy + 1);
+          const c3 = ix + 1 + gridX1 * (iy + 1);
           const d2 = ix + 1 + gridX1 * iy;
-          indices.push(a3, b, d2);
-          indices.push(b, c2, d2);
+          indices.push(a4, b, d2);
+          indices.push(b, c3, d2);
         }
       }
       this.setIndex(indices);
@@ -9562,29 +9563,29 @@ export default require => {
   };
   function cloneUniforms(src) {
     const dst = {};
-    for (const u3 in src) {
-      dst[u3] = {};
-      for (const p2 in src[u3]) {
-        const property = src[u3][p2];
+    for (const u4 in src) {
+      dst[u4] = {};
+      for (const p2 in src[u4]) {
+        const property = src[u4][p2];
         if (isThreeObject(property)) {
           if (property.isRenderTargetTexture) {
             warn("UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms().");
-            dst[u3][p2] = null;
+            dst[u4][p2] = null;
           } else {
-            dst[u3][p2] = property.clone();
+            dst[u4][p2] = property.clone();
           }
         } else if (Array.isArray(property)) {
           if (isThreeObject(property[0])) {
             const clonedProperty = [];
-            for (let i = 0, l2 = property.length; i < l2; i++) {
-              clonedProperty[i] = property[i].clone();
+            for (let i2 = 0, l2 = property.length; i2 < l2; i2++) {
+              clonedProperty[i2] = property[i2].clone();
             }
-            dst[u3][p2] = clonedProperty;
+            dst[u4][p2] = clonedProperty;
           } else {
-            dst[u3][p2] = property.slice();
+            dst[u4][p2] = property.slice();
           }
         } else {
-          dst[u3][p2] = property;
+          dst[u4][p2] = property;
         }
       }
     }
@@ -9592,8 +9593,8 @@ export default require => {
   }
   function mergeUniforms(uniforms) {
     const merged = {};
-    for (let u3 = 0; u3 < uniforms.length; u3++) {
-      const tmp = cloneUniforms(uniforms[u3]);
+    for (let u4 = 0; u4 < uniforms.length; u4++) {
+      const tmp = cloneUniforms(uniforms[u4]);
       for (const p2 in tmp) {
         merged[p2] = tmp[p2];
       }
@@ -9605,8 +9606,8 @@ export default require => {
   }
   function cloneUniformsGroups(src) {
     const dst = [];
-    for (let u3 = 0; u3 < src.length; u3++) {
-      dst.push(src[u3].clone());
+    for (let u4 = 0; u4 < src.length; u4++) {
+      dst.push(src[u4].clone());
     }
     return dst;
   }
@@ -10088,20 +10089,20 @@ export default require => {
     return settings !== void 0 && settings.inTangents !== void 0 && settings.outTangents !== void 0;
   }
   function getKeyframeOrder(times) {
-    function compareTime(i, j) {
-      return times[i] - times[j];
+    function compareTime(i2, j) {
+      return times[i2] - times[j];
     }
-    const n4 = times.length;
-    const result = new Array(n4);
-    for (let i = 0; i !== n4; ++i) result[i] = i;
+    const n3 = times.length;
+    const result = new Array(n3);
+    for (let i2 = 0; i2 !== n3; ++i2) result[i2] = i2;
     result.sort(compareTime);
     return result;
   }
   function sortedArray(values, stride, order) {
     const nValues = values.length;
     const result = new values.constructor(nValues);
-    for (let i = 0, dstOffset = 0; dstOffset !== nValues; ++i) {
-      const srcOffset = order[i] * stride;
+    for (let i2 = 0, dstOffset = 0; dstOffset !== nValues; ++i2) {
+      const srcOffset = order[i2] * stride;
       for (let j = 0; j !== stride; ++j) {
         result[dstOffset++] = values[srcOffset + j];
       }
@@ -10109,9 +10110,9 @@ export default require => {
     return result;
   }
   function flattenJSON(jsonKeys, times, values, valuePropertyName) {
-    let i = 1, key = jsonKeys[0];
+    let i2 = 1, key = jsonKeys[0];
     while (key !== void 0 && key[valuePropertyName] === void 0) {
-      key = jsonKeys[i++];
+      key = jsonKeys[i2++];
     }
     if (key === void 0) return;
     let value = key[valuePropertyName];
@@ -10123,7 +10124,7 @@ export default require => {
           times.push(key.time);
           values.push(...value);
         }
-        key = jsonKeys[i++];
+        key = jsonKeys[i2++];
       } while (key !== void 0);
     } else if (value.toArray !== void 0) {
       do {
@@ -10132,7 +10133,7 @@ export default require => {
           times.push(key.time);
           value.toArray(values, values.length);
         }
-        key = jsonKeys[i++];
+        key = jsonKeys[i2++];
       } while (key !== void 0);
     } else {
       do {
@@ -10141,7 +10142,7 @@ export default require => {
           times.push(key.time);
           values.push(value);
         }
-        key = jsonKeys[i++];
+        key = jsonKeys[i2++];
       } while (key !== void 0);
     }
   }
@@ -10155,17 +10156,17 @@ export default require => {
       this.settings = null;
       this.DefaultSettings_ = {};
     }
-    evaluate(t4) {
+    evaluate(t5) {
       const pp = this.parameterPositions;
       let i1 = this._cachedIndex, t1 = pp[i1], t0 = pp[i1 - 1];
       validate_interval: {
         seek: {
           let right;
           linear_scan: {
-            forward_scan: if (!(t4 < t1)) {
+            forward_scan: if (!(t5 < t1)) {
               for (let giveUpAt = i1 + 2; ; ) {
                 if (t1 === void 0) {
-                  if (t4 < t0) break forward_scan;
+                  if (t5 < t0) break forward_scan;
                   i1 = pp.length;
                   this._cachedIndex = i1;
                   return this.copySampleValue_(i1 - 1);
@@ -10173,16 +10174,16 @@ export default require => {
                 if (i1 === giveUpAt) break;
                 t0 = t1;
                 t1 = pp[++i1];
-                if (t4 < t1) {
+                if (t5 < t1) {
                   break seek;
                 }
               }
               right = pp.length;
               break linear_scan;
             }
-            if (!(t4 >= t0)) {
+            if (!(t5 >= t0)) {
               const t1global = pp[1];
-              if (t4 < t1global) {
+              if (t5 < t1global) {
                 i1 = 2;
                 t0 = t1global;
               }
@@ -10194,7 +10195,7 @@ export default require => {
                 if (i1 === giveUpAt) break;
                 t1 = t0;
                 t0 = pp[--i1 - 1];
-                if (t4 >= t0) {
+                if (t5 >= t0) {
                   break seek;
                 }
               }
@@ -10206,7 +10207,7 @@ export default require => {
           }
           while (i1 < right) {
             const mid = i1 + right >>> 1;
-            if (t4 < pp[mid]) {
+            if (t5 < pp[mid]) {
               right = mid;
             } else {
               i1 = mid + 1;
@@ -10227,15 +10228,15 @@ export default require => {
         this._cachedIndex = i1;
         this.intervalChanged_(i1, t0, t1);
       }
-      return this.interpolate_(i1, t0, t4, t1);
+      return this.interpolate_(i1, t0, t5, t1);
     }
     getSettings_() {
       return this.settings || this.DefaultSettings_;
     }
     copySampleValue_(index) {
       const result = this.resultBuffer, values = this.sampleValues, stride = this.valueSize, offset = index * stride;
-      for (let i = 0; i !== stride; ++i) {
-        result[i] = values[offset + i];
+      for (let i2 = 0; i2 !== stride; ++i2) {
+        result[i2] = values[offset + i2];
       }
       return result;
     }
@@ -10295,14 +10296,14 @@ export default require => {
       this._offsetPrev = iPrev * stride;
       this._offsetNext = iNext * stride;
     }
-    interpolate_(i1, t0, t4, t1) {
-      const result = this.resultBuffer, values = this.sampleValues, stride = this.valueSize, o1 = i1 * stride, o0 = o1 - stride, oP = this._offsetPrev, oN = this._offsetNext, wP = this._weightPrev, wN = this._weightNext, p2 = (t4 - t0) / (t1 - t0), pp = p2 * p2, ppp = pp * p2;
+    interpolate_(i1, t0, t5, t1) {
+      const result = this.resultBuffer, values = this.sampleValues, stride = this.valueSize, o1 = i1 * stride, o0 = o1 - stride, oP = this._offsetPrev, oN = this._offsetNext, wP = this._weightPrev, wN = this._weightNext, p2 = (t5 - t0) / (t1 - t0), pp = p2 * p2, ppp = pp * p2;
       const sP = -wP * ppp + 2 * wP * pp - wP * p2;
       const s0 = (1 + wP) * ppp + (-1.5 - 2 * wP) * pp + (-0.5 + wP) * p2 + 1;
       const s1 = (-1 - wN) * ppp + (1.5 + wN) * pp + 0.5 * p2;
       const sN = wN * ppp - wN * pp;
-      for (let i = 0; i !== stride; ++i) {
-        result[i] = sP * values[oP + i] + s0 * values[o0 + i] + s1 * values[o1 + i] + sN * values[oN + i];
+      for (let i2 = 0; i2 !== stride; ++i2) {
+        result[i2] = sP * values[oP + i2] + s0 * values[o0 + i2] + s1 * values[o1 + i2] + sN * values[oN + i2];
       }
       return result;
     }
@@ -10311,10 +10312,10 @@ export default require => {
     constructor(parameterPositions, sampleValues, sampleSize, resultBuffer) {
       super(parameterPositions, sampleValues, sampleSize, resultBuffer);
     }
-    interpolate_(i1, t0, t4, t1) {
-      const result = this.resultBuffer, values = this.sampleValues, stride = this.valueSize, offset1 = i1 * stride, offset0 = offset1 - stride, weight1 = (t4 - t0) / (t1 - t0), weight0 = 1 - weight1;
-      for (let i = 0; i !== stride; ++i) {
-        result[i] = values[offset0 + i] * weight0 + values[offset1 + i] * weight1;
+    interpolate_(i1, t0, t5, t1) {
+      const result = this.resultBuffer, values = this.sampleValues, stride = this.valueSize, offset1 = i1 * stride, offset0 = offset1 - stride, weight1 = (t5 - t0) / (t1 - t0), weight0 = 1 - weight1;
+      for (let i2 = 0; i2 !== stride; ++i2) {
+        result[i2] = values[offset0 + i2] * weight0 + values[offset1 + i2] * weight1;
       }
       return result;
     }
@@ -10328,7 +10329,7 @@ export default require => {
     }
   };
   var BezierInterpolant = class extends Interpolant {
-    interpolate_(i1, t0, t4, t1) {
+    interpolate_(i1, t0, t5, t1) {
       const result = this.resultBuffer;
       const values = this.sampleValues;
       const stride = this.valueSize;
@@ -10337,48 +10338,48 @@ export default require => {
       const inTangents = this.inTangents;
       const outTangents = this.outTangents;
       if (!inTangents || !outTangents) {
-        const weight1 = (t4 - t0) / (t1 - t0);
+        const weight1 = (t5 - t0) / (t1 - t0);
         const weight0 = 1 - weight1;
-        for (let i = 0; i !== stride; ++i) {
-          result[i] = values[offset0 + i] * weight0 + values[offset1 + i] * weight1;
+        for (let i2 = 0; i2 !== stride; ++i2) {
+          result[i2] = values[offset0 + i2] * weight0 + values[offset1 + i2] * weight1;
         }
         return result;
       }
       const tangentStride = stride * 2;
       const i0 = i1 - 1;
-      for (let i = 0; i !== stride; ++i) {
-        const v0 = values[offset0 + i];
-        const v1 = values[offset1 + i];
-        const outTangentOffset = i0 * tangentStride + i * 2;
+      for (let i2 = 0; i2 !== stride; ++i2) {
+        const v0 = values[offset0 + i2];
+        const v1 = values[offset1 + i2];
+        const outTangentOffset = i0 * tangentStride + i2 * 2;
         const c0x = outTangents[outTangentOffset];
         const c0y = outTangents[outTangentOffset + 1];
-        const inTangentOffset = i1 * tangentStride + i * 2;
+        const inTangentOffset = i1 * tangentStride + i2 * 2;
         const c1x = inTangents[inTangentOffset];
         const c1y = inTangents[inTangentOffset + 1];
-        const s6 = solveBezierParameter(t4, t0, c0x, c1x, t1);
-        result[i] = cubicBezier(s6, v0, c0y, c1y, v1);
+        const s7 = solveBezierParameter(t5, t0, c0x, c1x, t1);
+        result[i2] = cubicBezier(s7, v0, c0y, c1y, v1);
       }
       return result;
     }
   };
-  function cubicBezier(s6, p0, p1, p2, p3) {
-    const k = 1 - s6;
-    return k * k * k * p0 + 3 * k * k * s6 * p1 + 3 * k * s6 * s6 * p2 + s6 * s6 * s6 * p3;
+  function cubicBezier(s7, p0, p1, p2, p3) {
+    const k = 1 - s7;
+    return k * k * k * p0 + 3 * k * k * s7 * p1 + 3 * k * s7 * s7 * p2 + s7 * s7 * s7 * p3;
   }
-  function cubicBezierSlope(s6, p0, p1, p2, p3) {
-    const k = 1 - s6;
-    return 3 * k * k * (p1 - p0) + 6 * k * s6 * (p2 - p1) + 3 * s6 * s6 * (p3 - p2);
+  function cubicBezierSlope(s7, p0, p1, p2, p3) {
+    const k = 1 - s7;
+    return 3 * k * k * (p1 - p0) + 6 * k * s7 * (p2 - p1) + 3 * s7 * s7 * (p3 - p2);
   }
   function solveBezierParameter(x, x0, x1, x2, x3) {
-    let s6 = (x - x0) / (x3 - x0);
-    for (let i = 0; i < 8; i++) {
-      const error2 = cubicBezier(s6, x0, x1, x2, x3) - x;
+    let s7 = (x - x0) / (x3 - x0);
+    for (let i2 = 0; i2 < 8; i2++) {
+      const error2 = cubicBezier(s7, x0, x1, x2, x3) - x;
       if (Math.abs(error2) < 1e-10) break;
-      const slope = cubicBezierSlope(s6, x0, x1, x2, x3);
+      const slope = cubicBezierSlope(s7, x0, x1, x2, x3);
       if (Math.abs(slope) < 1e-10) break;
-      s6 = Math.max(0, Math.min(1, s6 - error2 / slope));
+      s7 = Math.max(0, Math.min(1, s7 - error2 / slope));
     }
-    return s6;
+    return s7;
   }
   var KeyframeTrack = class {
     constructor(name, times, values, interpolation) {
@@ -10480,8 +10481,8 @@ export default require => {
     shift(timeOffset) {
       if (timeOffset !== 0) {
         const times = this.times;
-        for (let i = 0, n4 = times.length; i !== n4; ++i) {
-          times[i] += timeOffset;
+        for (let i2 = 0, n3 = times.length; i2 !== n3; ++i2) {
+          times[i2] += timeOffset;
         }
       }
       return this;
@@ -10489,8 +10490,8 @@ export default require => {
     scale(timeScale) {
       if (timeScale !== 1) {
         const times = this.times;
-        for (let i = 0, n4 = times.length; i !== n4; ++i) {
-          times[i] *= timeScale;
+        for (let i2 = 0, n3 = times.length; i2 !== n3; ++i2) {
+          times[i2] *= timeScale;
         }
         if (hasTangents(this.settings)) {
           scaleTangentTimes(this.settings.inTangents, timeScale);
@@ -10533,15 +10534,15 @@ export default require => {
         valid = false;
       }
       let prevTime = null;
-      for (let i = 0; i !== nKeys; i++) {
-        const currTime = times[i];
+      for (let i2 = 0; i2 !== nKeys; i2++) {
+        const currTime = times[i2];
         if (typeof currTime === "number" && isNaN(currTime)) {
-          error("KeyframeTrack: Time is not a valid number.", this, i, currTime);
+          error("KeyframeTrack: Time is not a valid number.", this, i2, currTime);
           valid = false;
           break;
         }
         if (prevTime !== null && prevTime > currTime) {
-          error("KeyframeTrack: Out of order keys.", this, i, currTime, prevTime);
+          error("KeyframeTrack: Out of order keys.", this, i2, currTime, prevTime);
           valid = false;
           break;
         }
@@ -10549,10 +10550,10 @@ export default require => {
       }
       if (values !== void 0) {
         if (isTypedArray(values)) {
-          for (let i = 0, n4 = values.length; i !== n4; ++i) {
-            const value = values[i];
+          for (let i2 = 0, n3 = values.length; i2 !== n3; ++i2) {
+            const value = values[i2];
             if (isNaN(value)) {
-              error("KeyframeTrack: Value is not a valid number.", this, i, value);
+              error("KeyframeTrack: Value is not a valid number.", this, i2, value);
               valid = false;
               break;
             }
@@ -10564,13 +10565,13 @@ export default require => {
     optimize() {
       const times = this.times.slice(), values = this.values.slice(), stride = this.getValueSize(), smoothInterpolation = this.getInterpolation() === InterpolateSmooth, lastIndex = times.length - 1;
       let writeIndex = 1;
-      for (let i = 1; i < lastIndex; ++i) {
+      for (let i2 = 1; i2 < lastIndex; ++i2) {
         let keep = false;
-        const time = times[i];
-        const timeNext = times[i + 1];
-        if (time !== timeNext && (i !== 1 || time !== times[0])) {
+        const time = times[i2];
+        const timeNext = times[i2 + 1];
+        if (time !== timeNext && (i2 !== 1 || time !== times[0])) {
           if (!smoothInterpolation) {
-            const offset = i * stride, offsetP = offset - stride, offsetN = offset + stride;
+            const offset = i2 * stride, offsetP = offset - stride, offsetN = offset + stride;
             for (let j = 0; j !== stride; ++j) {
               const value = values[offset + j];
               if (value !== values[offsetP + j] || value !== values[offsetN + j]) {
@@ -10583,9 +10584,9 @@ export default require => {
           }
         }
         if (keep) {
-          if (i !== writeIndex) {
-            times[writeIndex] = times[i];
-            const readOffset = i * stride, writeOffset = writeIndex * stride;
+          if (i2 !== writeIndex) {
+            times[writeIndex] = times[i2];
+            const readOffset = i2 * stride, writeOffset = writeIndex * stride;
             for (let j = 0; j !== stride; ++j) {
               values[writeOffset + j] = values[readOffset + j];
             }
@@ -10625,8 +10626,8 @@ export default require => {
     }
   };
   function scaleTangentTimes(tangents, timeScale) {
-    for (let i = 0, n4 = tangents.length; i !== n4; i += 2) {
-      tangents[i] *= timeScale;
+    for (let i2 = 0, n3 = tangents.length; i2 !== n3; i2 += 2) {
+      tangents[i2] *= timeScale;
     }
   }
   KeyframeTrack.prototype.ValueTypeName = "";
@@ -10659,8 +10660,8 @@ export default require => {
     constructor(parameterPositions, sampleValues, sampleSize, resultBuffer) {
       super(parameterPositions, sampleValues, sampleSize, resultBuffer);
     }
-    interpolate_(i1, t0, t4, t1) {
-      const result = this.resultBuffer, values = this.sampleValues, stride = this.valueSize, alpha = (t4 - t0) / (t1 - t0);
+    interpolate_(i1, t0, t5, t1) {
+      const result = this.resultBuffer, values = this.sampleValues, stride = this.valueSize, alpha = (t5 - t0) / (t1 - t0);
       let offset = i1 * stride;
       for (let end = offset + stride; offset !== end; offset += 4) {
         Quaternion.slerpFlat(result, 0, values, offset - stride, values, offset, alpha);
@@ -10708,8 +10709,8 @@ export default require => {
     }
     static parse(json) {
       const tracks = [], jsonTracks = json.tracks, frameTime = 1 / (json.fps || 1);
-      for (let i = 0, n4 = jsonTracks.length; i !== n4; ++i) {
-        tracks.push(parseKeyframeTrack(jsonTracks[i]).scale(frameTime));
+      for (let i2 = 0, n3 = jsonTracks.length; i2 !== n3; ++i2) {
+        tracks.push(parseKeyframeTrack(jsonTracks[i2]).scale(frameTime));
       }
       const clip = new this(json.name, json.duration, tracks, json.blendMode);
       clip.uuid = json.uuid;
@@ -10726,18 +10727,18 @@ export default require => {
         "blendMode": clip.blendMode,
         "userData": JSON.stringify(clip.userData)
       };
-      for (let i = 0, n4 = clipTracks.length; i !== n4; ++i) {
-        tracks.push(KeyframeTrack.toJSON(clipTracks[i]));
+      for (let i2 = 0, n3 = clipTracks.length; i2 !== n3; ++i2) {
+        tracks.push(KeyframeTrack.toJSON(clipTracks[i2]));
       }
       return json;
     }
     static CreateFromMorphTargetSequence(name, morphTargetSequence, fps, noLoop) {
       const numMorphTargets = morphTargetSequence.length;
       const tracks = [];
-      for (let i = 0; i < numMorphTargets; i++) {
+      for (let i2 = 0; i2 < numMorphTargets; i2++) {
         let times = [];
         let values = [];
-        times.push((i + numMorphTargets - 1) % numMorphTargets, i, (i + 1) % numMorphTargets);
+        times.push((i2 + numMorphTargets - 1) % numMorphTargets, i2, (i2 + 1) % numMorphTargets);
         values.push(0, 1, 0);
         const order = getKeyframeOrder(times);
         times = sortedArray(times, 1, order);
@@ -10746,19 +10747,19 @@ export default require => {
           times.push(numMorphTargets);
           values.push(values[0]);
         }
-        tracks.push(new NumberKeyframeTrack(".morphTargetInfluences[" + morphTargetSequence[i].name + "]", times, values).scale(1 / fps));
+        tracks.push(new NumberKeyframeTrack(".morphTargetInfluences[" + morphTargetSequence[i2].name + "]", times, values).scale(1 / fps));
       }
       return new this(name, -1, tracks);
     }
     static findByName(objectOrClipArray, name) {
       let clipArray = objectOrClipArray;
       if (!Array.isArray(objectOrClipArray)) {
-        const o3 = objectOrClipArray;
-        clipArray = o3.geometry && o3.geometry.animations || o3.animations;
+        const o4 = objectOrClipArray;
+        clipArray = o4.geometry && o4.geometry.animations || o4.animations;
       }
-      for (let i = 0; i < clipArray.length; i++) {
-        if (clipArray[i].name === name) {
-          return clipArray[i];
+      for (let i2 = 0; i2 < clipArray.length; i2++) {
+        if (clipArray[i2].name === name) {
+          return clipArray[i2];
         }
       }
       return null;
@@ -10766,8 +10767,8 @@ export default require => {
     static CreateClipsFromMorphTargetSequences(morphTargets, fps, noLoop) {
       const animationToMorphTargets = {};
       const pattern = /^([\w-]*?)([\d]+)$/;
-      for (let i = 0, il = morphTargets.length; i < il; i++) {
-        const morphTarget = morphTargets[i];
+      for (let i2 = 0, il = morphTargets.length; i2 < il; i2++) {
+        const morphTarget = morphTargets[i2];
         const parts = morphTarget.name.match(pattern);
         if (parts && parts.length > 1) {
           const name = parts[1];
@@ -10787,36 +10788,36 @@ export default require => {
     resetDuration() {
       const tracks = this.tracks;
       let duration = 0;
-      for (let i = 0, n4 = tracks.length; i !== n4; ++i) {
-        const track = this.tracks[i];
+      for (let i2 = 0, n3 = tracks.length; i2 !== n3; ++i2) {
+        const track = this.tracks[i2];
         duration = Math.max(duration, track.times[track.times.length - 1]);
       }
       this.duration = duration;
       return this;
     }
     trim() {
-      for (let i = 0; i < this.tracks.length; i++) {
-        this.tracks[i].trim(0, this.duration);
+      for (let i2 = 0; i2 < this.tracks.length; i2++) {
+        this.tracks[i2].trim(0, this.duration);
       }
       return this;
     }
     validate() {
       let valid = true;
-      for (let i = 0; i < this.tracks.length; i++) {
-        valid = valid && this.tracks[i].validate();
+      for (let i2 = 0; i2 < this.tracks.length; i2++) {
+        valid = valid && this.tracks[i2].validate();
       }
       return valid;
     }
     optimize() {
-      for (let i = 0; i < this.tracks.length; i++) {
-        this.tracks[i].optimize();
+      for (let i2 = 0; i2 < this.tracks.length; i2++) {
+        this.tracks[i2].optimize();
       }
       return this;
     }
     clone() {
       const tracks = [];
-      for (let i = 0; i < this.tracks.length; i++) {
-        tracks.push(this.tracks[i].clone());
+      for (let i2 = 0; i2 < this.tracks.length; i2++) {
+        tracks.push(this.tracks[i2].clone());
       }
       const clip = new this.constructor(this.name, this.duration, tracks, this.blendMode);
       clip.userData = JSON.parse(JSON.stringify(this.userData));
@@ -10901,7 +10902,7 @@ export default require => {
       const urlString = key.slice(key.indexOf(":") + 1);
       const url = new URL(urlString);
       return url.protocol === "blob:";
-    } catch (e5) {
+    } catch (e4) {
       return false;
     }
   }
@@ -10967,9 +10968,9 @@ export default require => {
         return this;
       };
       this.getHandler = function (file) {
-        for (let i = 0, l2 = handlers.length; i < l2; i += 2) {
-          const regex = handlers[i];
-          const loader = handlers[i + 1];
+        for (let i2 = 0, l2 = handlers.length; i2 < l2; i2 += 2) {
+          const regex = handlers[i2];
+          const loader = handlers[i2 + 1];
           if (regex.global) regex.lastIndex = 0;
           if (regex.test(file)) {
             return loader;
@@ -11114,15 +11115,15 @@ export default require => {
                       loaded,
                       total
                     });
-                    for (let i = 0, il = callbacks.length; i < il; i++) {
-                      const callback = callbacks[i];
+                    for (let i2 = 0, il = callbacks.length; i2 < il; i2++) {
+                      const callback = callbacks[i2];
                       if (callback.onProgress) callback.onProgress(event);
                     }
                     controller.enqueue(value);
                     readData();
                   }
-                }, e5 => {
-                  controller.error(e5);
+                }, e4 => {
+                  controller.error(e4);
                 });
               }
             }
@@ -11159,8 +11160,8 @@ export default require => {
         Cache.add(`file:${url}`, data);
         const callbacks = loading[url];
         delete loading[url];
-        for (let i = 0, il = callbacks.length; i < il; i++) {
-          const callback = callbacks[i];
+        for (let i2 = 0, il = callbacks.length; i2 < il; i2++) {
+          const callback = callbacks[i2];
           if (callback.onLoad) callback.onLoad(data);
         }
       }).catch(err => {
@@ -11170,8 +11171,8 @@ export default require => {
           throw err;
         }
         delete loading[url];
-        for (let i = 0, il = callbacks.length; i < il; i++) {
-          const callback = callbacks[i];
+        for (let i2 = 0, il = callbacks.length; i2 < il; i2++) {
+          const callback = callbacks[i2];
           if (callback.onError) callback.onError(err);
         }
         this.manager.itemError(url);
@@ -11229,8 +11230,8 @@ export default require => {
         removeEventListeners();
         if (onLoad) onLoad(this);
         const callbacks = _loading.get(this) || [];
-        for (let i = 0; i < callbacks.length; i++) {
-          const callback = callbacks[i];
+        for (let i2 = 0; i2 < callbacks.length; i2++) {
+          const callback = callbacks[i2];
           if (callback.onLoad) callback.onLoad(this);
         }
         _loading.delete(this);
@@ -11241,8 +11242,8 @@ export default require => {
         if (onError) onError(event);
         Cache.remove(`image:${url}`);
         const callbacks = _loading.get(this) || [];
-        for (let i = 0; i < callbacks.length; i++) {
-          const callback = callbacks[i];
+        for (let i2 = 0; i2 < callbacks.length; i2++) {
+          const callback = callbacks[i2];
           if (callback.onError) callback.onError(event);
         }
         _loading.delete(this);
@@ -11902,9 +11903,9 @@ export default require => {
         if (onLoad) onLoad(imageBitmap);
         scope.manager.itemEnd(url);
         return imageBitmap;
-      }).catch(function (e5) {
-        if (onError) onError(e5);
-        _errorMap.set(promise, e5);
+      }).catch(function (e4) {
+        if (onError) onError(e4);
+        _errorMap.set(promise, e4);
         Cache.remove(`image-bitmap:${url}`);
         scope.manager.itemError(url);
         scope.manager.itemEnd(url);
@@ -12061,20 +12062,20 @@ export default require => {
     }
     setValue(array, offset) {
       const bindings = this._bindings;
-      for (let i = this._targetGroup.nCachedObjects_, n4 = bindings.length; i !== n4; ++i) {
-        bindings[i].setValue(array, offset);
+      for (let i2 = this._targetGroup.nCachedObjects_, n3 = bindings.length; i2 !== n3; ++i2) {
+        bindings[i2].setValue(array, offset);
       }
     }
     bind() {
       const bindings = this._bindings;
-      for (let i = this._targetGroup.nCachedObjects_, n4 = bindings.length; i !== n4; ++i) {
-        bindings[i].bind();
+      for (let i2 = this._targetGroup.nCachedObjects_, n3 = bindings.length; i2 !== n3; ++i2) {
+        bindings[i2].bind();
       }
     }
     unbind() {
       const bindings = this._bindings;
-      for (let i = this._targetGroup.nCachedObjects_, n4 = bindings.length; i !== n4; ++i) {
-        bindings[i].unbind();
+      for (let i2 = this._targetGroup.nCachedObjects_, n3 = bindings.length; i2 !== n3; ++i2) {
+        bindings[i2].unbind();
       }
     }
   };
@@ -12134,8 +12135,8 @@ export default require => {
       }
       if (root.children) {
         const searchNodeSubtree = function (children) {
-          for (let i = 0; i < children.length; i++) {
-            const childNode = children[i];
+          for (let i2 = 0; i2 < children.length; i2++) {
+            const childNode = children[i2];
             if (childNode.name === nodeName || childNode.uuid === nodeName) {
               return childNode;
             }
@@ -12158,8 +12159,8 @@ export default require => {
     }
     _getValue_array(buffer, offset) {
       const source = this.resolvedProperty;
-      for (let i = 0, n4 = source.length; i !== n4; ++i) {
-        buffer[offset++] = source[i];
+      for (let i2 = 0, n3 = source.length; i2 !== n3; ++i2) {
+        buffer[offset++] = source[i2];
       }
     }
     _getValue_arrayElement(buffer, offset) {
@@ -12181,21 +12182,21 @@ export default require => {
     }
     _setValue_array(buffer, offset) {
       const dest = this.resolvedProperty;
-      for (let i = 0, n4 = dest.length; i !== n4; ++i) {
-        dest[i] = buffer[offset++];
+      for (let i2 = 0, n3 = dest.length; i2 !== n3; ++i2) {
+        dest[i2] = buffer[offset++];
       }
     }
     _setValue_array_setNeedsUpdate(buffer, offset) {
       const dest = this.resolvedProperty;
-      for (let i = 0, n4 = dest.length; i !== n4; ++i) {
-        dest[i] = buffer[offset++];
+      for (let i2 = 0, n3 = dest.length; i2 !== n3; ++i2) {
+        dest[i2] = buffer[offset++];
       }
       this.targetObject.needsUpdate = true;
     }
     _setValue_array_setMatrixWorldNeedsUpdate(buffer, offset) {
       const dest = this.resolvedProperty;
-      for (let i = 0, n4 = dest.length; i !== n4; ++i) {
-        dest[i] = buffer[offset++];
+      for (let i2 = 0, n3 = dest.length; i2 !== n3; ++i2) {
+        dest[i2] = buffer[offset++];
       }
       this.targetObject.matrixWorldNeedsUpdate = true;
     }
@@ -12265,9 +12266,9 @@ export default require => {
               return;
             }
             targetObject = targetObject.skeleton.bones;
-            for (let i = 0; i < targetObject.length; i++) {
-              if (targetObject[i].name === objectIndex) {
-                objectIndex = i;
+            for (let i2 = 0; i2 < targetObject.length; i2++) {
+              if (targetObject[i2].name === objectIndex) {
+                objectIndex = i2;
                 break;
               }
             }
@@ -12419,8 +12420,8 @@ export default require => {
       return this;
     }
     fromArray(array, offset = 0) {
-      for (let i = 0; i < 4; i++) {
-        this.elements[i] = array[i + offset];
+      for (let i2 = 0; i2 < 4; i2++) {
+        this.elements[i2] = array[i2 + offset];
       }
       return this;
     }
@@ -12673,11 +12674,11 @@ export default require => {
       if (updateRanges.length === 0) {
         gl.bufferSubData(bufferType, 0, array);
       } else {
-        updateRanges.sort((a3, b) => a3.start - b.start);
+        updateRanges.sort((a4, b) => a4.start - b.start);
         let mergeIndex = 0;
-        for (let i = 1; i < updateRanges.length; i++) {
+        for (let i2 = 1; i2 < updateRanges.length; i2++) {
           const previousRange = updateRanges[mergeIndex];
-          const range = updateRanges[i];
+          const range = updateRanges[i2];
           if (range.start <= previousRange.start + previousRange.count + 1) {
             previousRange.count = Math.max(previousRange.count, range.start + range.count - previousRange.start);
           } else {
@@ -12686,8 +12687,8 @@ export default require => {
           }
         }
         updateRanges.length = mergeIndex + 1;
-        for (let i = 0, l2 = updateRanges.length; i < l2; i++) {
-          const range = updateRanges[i];
+        for (let i2 = 0, l2 = updateRanges.length; i2 < l2; i2++) {
+          const range = updateRanges[i2];
           gl.bufferSubData(bufferType, range.start * array.BYTES_PER_ELEMENT, array, range.start, range.count);
         }
         attribute.clearUpdateRanges();
@@ -13938,10 +13939,10 @@ export default require => {
       const newAttributes = [];
       const enabledAttributes = [];
       const attributeDivisors = [];
-      for (let i = 0; i < maxVertexAttributes; i++) {
-        newAttributes[i] = 0;
-        enabledAttributes[i] = 0;
-        attributeDivisors[i] = 0;
+      for (let i2 = 0; i2 < maxVertexAttributes; i2++) {
+        newAttributes[i2] = 0;
+        enabledAttributes[i2] = 0;
+        attributeDivisors[i2] = 0;
       }
       return {
         geometry: null,
@@ -14007,8 +14008,8 @@ export default require => {
     }
     function initAttributes() {
       const newAttributes = currentState.newAttributes;
-      for (let i = 0, il = newAttributes.length; i < il; i++) {
-        newAttributes[i] = 0;
+      for (let i2 = 0, il = newAttributes.length; i2 < il; i2++) {
+        newAttributes[i2] = 0;
       }
     }
     function enableAttribute(attribute) {
@@ -14031,10 +14032,10 @@ export default require => {
     function disableUnusedAttributes() {
       const newAttributes = currentState.newAttributes;
       const enabledAttributes = currentState.enabledAttributes;
-      for (let i = 0, il = enabledAttributes.length; i < il; i++) {
-        if (enabledAttributes[i] !== newAttributes[i]) {
-          gl.disableVertexAttribArray(i);
-          enabledAttributes[i] = 0;
+      for (let i2 = 0, il = enabledAttributes.length; i2 < il; i2++) {
+        if (enabledAttributes[i2] !== newAttributes[i2]) {
+          gl.disableVertexAttribArray(i2);
+          enabledAttributes[i2] = 0;
         }
       }
     }
@@ -14072,37 +14073,37 @@ export default require => {
               const stride = data.stride;
               const offset = geometryAttribute.offset;
               if (data.isInstancedInterleavedBuffer) {
-                for (let i = 0; i < programAttribute.locationSize; i++) {
-                  enableAttributeAndDivisor(programAttribute.location + i, data.meshPerAttribute);
+                for (let i2 = 0; i2 < programAttribute.locationSize; i2++) {
+                  enableAttributeAndDivisor(programAttribute.location + i2, data.meshPerAttribute);
                 }
                 if (object.isInstancedMesh !== true && geometry._maxInstanceCount === void 0) {
                   geometry._maxInstanceCount = data.meshPerAttribute * data.count;
                 }
               } else {
-                for (let i = 0; i < programAttribute.locationSize; i++) {
-                  enableAttribute(programAttribute.location + i);
+                for (let i2 = 0; i2 < programAttribute.locationSize; i2++) {
+                  enableAttribute(programAttribute.location + i2);
                 }
               }
               gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-              for (let i = 0; i < programAttribute.locationSize; i++) {
-                vertexAttribPointer(programAttribute.location + i, size / programAttribute.locationSize, type, normalized, stride * bytesPerElement, (offset + size / programAttribute.locationSize * i) * bytesPerElement, integer);
+              for (let i2 = 0; i2 < programAttribute.locationSize; i2++) {
+                vertexAttribPointer(programAttribute.location + i2, size / programAttribute.locationSize, type, normalized, stride * bytesPerElement, (offset + size / programAttribute.locationSize * i2) * bytesPerElement, integer);
               }
             } else {
               if (geometryAttribute.isInstancedBufferAttribute) {
-                for (let i = 0; i < programAttribute.locationSize; i++) {
-                  enableAttributeAndDivisor(programAttribute.location + i, geometryAttribute.meshPerAttribute);
+                for (let i2 = 0; i2 < programAttribute.locationSize; i2++) {
+                  enableAttributeAndDivisor(programAttribute.location + i2, geometryAttribute.meshPerAttribute);
                 }
                 if (object.isInstancedMesh !== true && geometry._maxInstanceCount === void 0) {
                   geometry._maxInstanceCount = geometryAttribute.meshPerAttribute * geometryAttribute.count;
                 }
               } else {
-                for (let i = 0; i < programAttribute.locationSize; i++) {
-                  enableAttribute(programAttribute.location + i);
+                for (let i2 = 0; i2 < programAttribute.locationSize; i2++) {
+                  enableAttribute(programAttribute.location + i2);
                 }
               }
               gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-              for (let i = 0; i < programAttribute.locationSize; i++) {
-                vertexAttribPointer(programAttribute.location + i, size / programAttribute.locationSize, type, normalized, size * bytesPerElement, size / programAttribute.locationSize * i * bytesPerElement, integer);
+              for (let i2 = 0; i2 < programAttribute.locationSize; i2++) {
+                vertexAttribPointer(programAttribute.location + i2, size / programAttribute.locationSize, type, normalized, size * bytesPerElement, size / programAttribute.locationSize * i2 * bytesPerElement, integer);
               }
             }
           } else if (materialDefaultAttributeValues !== void 0) {
@@ -14240,8 +14241,8 @@ export default require => {
       const extension = extensions.get("WEBGL_multi_draw");
       extension.multiDrawArraysWEBGL(mode, starts, 0, counts, 0, drawCount);
       let elementCount = 0;
-      for (let i = 0; i < drawCount; i++) {
-        elementCount += counts[i];
+      for (let i2 = 0; i2 < drawCount; i2++) {
+        elementCount += counts[i2];
       }
       info.update(elementCount, mode, 1);
     }
@@ -14371,8 +14372,8 @@ export default require => {
         let dstArray = materialProperties.clippingState || null;
         uniform.value = dstArray;
         dstArray = projectPlanes(planes, camera, lGlobal, useCache);
-        for (let i = 0; i !== lGlobal; ++i) {
-          dstArray[i] = globalState[i];
+        for (let i2 = 0; i2 !== lGlobal; ++i2) {
+          dstArray[i2] = globalState[i2];
         }
         materialProperties.clippingState = dstArray;
         this.numIntersection = clipIntersection ? this.numPlanes : 0;
@@ -14398,8 +14399,8 @@ export default require => {
           if (dstArray === null || dstArray.length < flatSize) {
             dstArray = new Float32Array(flatSize);
           }
-          for (let i = 0, i4 = dstOffset; i !== nPlanes; (++i, i4 += 4)) {
-            plane.copy(planes[i]).applyMatrix4(viewMatrix, viewNormalMatrix);
+          for (let i2 = 0, i4 = dstOffset; i2 !== nPlanes; (++i2, i4 += 4)) {
+            plane.copy(planes[i2]).applyMatrix4(viewMatrix, viewNormalMatrix);
             plane.normal.toArray(dstArray, i4);
             dstArray[i4 + 3] = plane.constant;
           }
@@ -14491,8 +14492,8 @@ export default require => {
       if (this._blurMaterial !== null) this._blurMaterial.dispose();
       if (this._ggxMaterial !== null) this._ggxMaterial.dispose();
       if (this._pingPongRenderTarget !== null) this._pingPongRenderTarget.dispose();
-      for (let i = 0; i < this._lodMeshes.length; i++) {
-        this._lodMeshes[i].geometry.dispose();
+      for (let i2 = 0; i2 < this._lodMeshes.length; i2++) {
+        this._lodMeshes[i2].geometry.dispose();
       }
     }
     _cleanup(outputTarget) {
@@ -14587,23 +14588,23 @@ export default require => {
         backgroundMaterial.color.copy(_clearColor);
         useSolidColor = true;
       }
-      for (let i = 0; i < 6; i++) {
-        const col = i % 3;
+      for (let i2 = 0; i2 < 6; i2++) {
+        const col = i2 % 3;
         if (col === 0) {
-          cubeCamera.up.set(0, upSign[i], 0);
+          cubeCamera.up.set(0, upSign[i2], 0);
           cubeCamera.position.set(position.x, position.y, position.z);
-          cubeCamera.lookAt(position.x + forwardSign[i], position.y, position.z);
+          cubeCamera.lookAt(position.x + forwardSign[i2], position.y, position.z);
         } else if (col === 1) {
-          cubeCamera.up.set(0, 0, upSign[i]);
+          cubeCamera.up.set(0, 0, upSign[i2]);
           cubeCamera.position.set(position.x, position.y, position.z);
-          cubeCamera.lookAt(position.x, position.y + forwardSign[i], position.z);
+          cubeCamera.lookAt(position.x, position.y + forwardSign[i2], position.z);
         } else {
-          cubeCamera.up.set(0, upSign[i], 0);
+          cubeCamera.up.set(0, upSign[i2], 0);
           cubeCamera.position.set(position.x, position.y, position.z);
-          cubeCamera.lookAt(position.x, position.y, position.z + forwardSign[i]);
+          cubeCamera.lookAt(position.x, position.y, position.z + forwardSign[i2]);
         }
         const size = this._cubeSize;
-        _setViewport(cubeUVRenderTarget, col * size, i > 2 ? size : 0, size, size);
+        _setViewport(cubeUVRenderTarget, col * size, i2 > 2 ? size : 0, size, size);
         renderer.setRenderTarget(cubeUVRenderTarget);
         if (useSolidColor) {
           renderer.render(backgroundBox, cubeCamera);
@@ -14641,9 +14642,9 @@ export default require => {
       const renderer = this._renderer;
       const autoClear = renderer.autoClear;
       renderer.autoClear = false;
-      const n4 = this._lodMeshes.length;
-      for (let i = 1; i < n4; i++) {
-        this._applyGGXFilter(cubeUVRenderTarget, i - 1, i);
+      const n3 = this._lodMeshes.length;
+      for (let i2 = 1; i2 < n3; i2++) {
+        this._applyGGXFilter(cubeUVRenderTarget, i2 - 1, i2);
       }
       renderer.autoClear = autoClear;
     }
@@ -14704,7 +14705,7 @@ export default require => {
     const lodMeshes = [];
     let lod = lodMax;
     const totalLods = lodMax - LOD_MIN + 1 + EXTRA_LODS;
-    for (let i = 0; i < totalLods; i++) {
+    for (let i2 = 0; i2 < totalLods; i2++) {
       const sizeLod = Math.pow(2, lod);
       sizeLods.push(sizeLod);
       const texelSize = 1 / (sizeLod - 2);
@@ -14722,20 +14723,20 @@ export default require => {
         const coordinates = [x, y, 0, x + 2 / 3, y, 0, x + 2 / 3, y + 1, 0, x, y, 0, x + 2 / 3, y + 1, 0, x, y + 1, 0];
         position.set(coordinates, positionSize * vertices * face);
         for (let vertex2 = 0; vertex2 < vertices; vertex2++) {
-          const u3 = uv1[vertex2 * 2] * 2 - 1;
+          const u4 = uv1[vertex2 * 2] * 2 - 1;
           const v = uv1[vertex2 * 2 + 1] * 2 - 1;
           if (face === 0) {
-            _direction.set(1, v, u3);
+            _direction.set(1, v, u4);
           } else if (face === 1) {
-            _direction.set(-u3, 1, -v);
+            _direction.set(-u4, 1, -v);
           } else if (face === 2) {
-            _direction.set(-u3, v, 1);
+            _direction.set(-u4, v, 1);
           } else if (face === 3) {
-            _direction.set(-1, v, -u3);
+            _direction.set(-1, v, -u4);
           } else if (face === 4) {
-            _direction.set(-u3, -1, v);
+            _direction.set(-u4, -1, v);
           } else {
-            _direction.set(u3, v, -1);
+            _direction.set(u4, v, -1);
           }
           _direction.toArray(outputDirection, (face * vertices + vertex2) * positionSize);
         }
@@ -15156,8 +15157,8 @@ export default require => {
     }
     clear(renderer, color = true, depth = true, stencil = true) {
       const currentRenderTarget = renderer.getRenderTarget();
-      for (let i = 0; i < 6; i++) {
-        renderer.setRenderTarget(this, i);
+      for (let i2 = 0; i2 < 6; i2++) {
+        renderer.setRenderTarget(this, i2);
         renderer.clear(color, depth, stencil);
       }
       renderer.setRenderTarget(currentRenderTarget);
@@ -15243,8 +15244,8 @@ export default require => {
     function isCubeTextureComplete(image) {
       let count = 0;
       const length = 6;
-      for (let i = 0; i < length; i++) {
-        if (image[i] !== void 0) count++;
+      for (let i2 = 0; i2 < length; i2++) {
+        if (image[i2] !== void 0) count++;
       }
       return count === length;
     }
@@ -15358,20 +15359,20 @@ export default require => {
       if (geometryIndex !== null) {
         const array = geometryIndex.array;
         version = geometryIndex.version;
-        for (let i = 0, l2 = array.length; i < l2; i += 3) {
-          const a3 = array[i + 0];
-          const b = array[i + 1];
-          const c2 = array[i + 2];
-          indices.push(a3, b, b, c2, c2, a3);
+        for (let i2 = 0, l2 = array.length; i2 < l2; i2 += 3) {
+          const a4 = array[i2 + 0];
+          const b = array[i2 + 1];
+          const c3 = array[i2 + 2];
+          indices.push(a4, b, b, c3, c3, a4);
         }
       } else {
         const array = geometryPosition.array;
         version = geometryPosition.version;
-        for (let i = 0, l2 = array.length / 3 - 1; i < l2; i += 3) {
-          const a3 = i + 0;
-          const b = i + 1;
-          const c2 = i + 2;
-          indices.push(a3, b, b, c2, c2, a3);
+        for (let i2 = 0, l2 = array.length / 3 - 1; i2 < l2; i2 += 3) {
+          const a4 = i2 + 0;
+          const b = i2 + 1;
+          const c3 = i2 + 2;
+          indices.push(a4, b, b, c3, c3, a4);
         }
       }
       const attribute = new (geometryPosition.count >= 65535 ? Uint32BufferAttribute : Uint16BufferAttribute)(indices, 1);
@@ -15424,8 +15425,8 @@ export default require => {
       const extension = extensions.get("WEBGL_multi_draw");
       extension.multiDrawElementsWEBGL(mode, counts, 0, type, starts, 0, drawCount);
       let elementCount = 0;
-      for (let i = 0; i < drawCount; i++) {
-        elementCount += counts[i];
+      for (let i2 = 0; i2 < drawCount; i2++) {
+        elementCount += counts[i2];
       }
       info.update(elementCount, mode, 1);
     }
@@ -15522,11 +15523,11 @@ export default require => {
         texture.type = FloatType;
         texture.needsUpdate = true;
         const vertexDataStride = vertexDataCount * 4;
-        for (let i = 0; i < morphTargetsCount; i++) {
-          const morphTarget = morphTargets[i];
-          const morphNormal = morphNormals[i];
-          const morphColor = morphColors[i];
-          const offset = width * height * 4 * i;
+        for (let i2 = 0; i2 < morphTargetsCount; i2++) {
+          const morphTarget = morphTargets[i2];
+          const morphNormal = morphNormals[i2];
+          const morphColor = morphColors[i2];
+          const offset = width * height * 4 * i2;
           for (let j = 0; j < morphTarget.count; j++) {
             const stride = j * vertexDataStride;
             if (hasMorphPosition === true) {
@@ -15564,8 +15565,8 @@ export default require => {
         program.getUniforms().setValue(gl, "morphTexture", object.morphTexture, textures);
       } else {
         let morphInfluencesSum = 0;
-        for (let i = 0; i < objectInfluences.length; i++) {
-          morphInfluencesSum += objectInfluences[i];
+        for (let i2 = 0; i2 < objectInfluences.length; i2++) {
+          morphInfluencesSum += objectInfluences[i2];
         }
         const morphBaseInfluence = geometry.morphTargetsRelative ? 1 : 1 - morphInfluencesSum;
         program.getUniforms().setValue(gl, "morphTargetBaseInfluence", morphBaseInfluence);
@@ -15719,8 +15720,8 @@ export default require => {
       targetScene.setSize(width2, height2);
       if (targetA !== null) targetA.setSize(width2, height2);
       if (targetB !== null) targetB.setSize(width2, height2);
-      for (let i = 0; i < _effects.length; i++) {
-        const effect = _effects[i];
+      for (let i2 = 0; i2 < _effects.length; i2++) {
+        const effect = _effects[i2];
         if (effect.setSize) effect.setSize(width2, height2);
       }
     };
@@ -15741,8 +15742,8 @@ export default require => {
           stencilBuffer: false
         });
       }
-      for (let i = 0; i < _effects.length; i++) {
-        const effect = _effects[i];
+      for (let i2 = 0; i2 < _effects.length; i2++) {
+        const effect = _effects[i2];
         if (effect.setSize) effect.setSize(width2, height2);
       }
     };
@@ -15772,8 +15773,8 @@ export default require => {
       _isCompositing = true;
       let readBuffer = targetScene;
       let writeBuffer = targetA;
-      for (let i = 0; i < _effects.length; i++) {
-        const effect = _effects[i];
+      for (let i2 = 0; i2 < _effects.length; i2++) {
+        const effect = _effects[i2];
         if (effect.enabled === false) continue;
         effect.render(renderer, writeBuffer, readBuffer, deltaTime);
         if (effect.needsSwap !== false) {
@@ -15820,41 +15821,41 @@ export default require => {
   function flatten(array, nBlocks, blockSize) {
     const firstElem = array[0];
     if (firstElem <= 0 || firstElem > 0) return array;
-    const n4 = nBlocks * blockSize;
-    let r3 = arrayCacheF32[n4];
+    const n3 = nBlocks * blockSize;
+    let r3 = arrayCacheF32[n3];
     if (r3 === void 0) {
-      r3 = new Float32Array(n4);
-      arrayCacheF32[n4] = r3;
+      r3 = new Float32Array(n3);
+      arrayCacheF32[n3] = r3;
     }
     if (nBlocks !== 0) {
       firstElem.toArray(r3, 0);
-      for (let i = 1, offset = 0; i !== nBlocks; ++i) {
+      for (let i2 = 1, offset = 0; i2 !== nBlocks; ++i2) {
         offset += blockSize;
-        array[i].toArray(r3, offset);
+        array[i2].toArray(r3, offset);
       }
     }
     return r3;
   }
-  function arraysEqual(a3, b) {
-    if (a3.length !== b.length) return false;
-    for (let i = 0, l2 = a3.length; i < l2; i++) {
-      if (a3[i] !== b[i]) return false;
+  function arraysEqual(a4, b) {
+    if (a4.length !== b.length) return false;
+    for (let i2 = 0, l2 = a4.length; i2 < l2; i2++) {
+      if (a4[i2] !== b[i2]) return false;
     }
     return true;
   }
-  function copyArray(a3, b) {
-    for (let i = 0, l2 = b.length; i < l2; i++) {
-      a3[i] = b[i];
+  function copyArray(a4, b) {
+    for (let i2 = 0, l2 = b.length; i2 < l2; i2++) {
+      a4[i2] = b[i2];
     }
   }
-  function allocTexUnits(textures, n4) {
-    let r3 = arrayCacheI32[n4];
+  function allocTexUnits(textures, n3) {
+    let r3 = arrayCacheI32[n3];
     if (r3 === void 0) {
-      r3 = new Int32Array(n4);
-      arrayCacheI32[n4] = r3;
+      r3 = new Int32Array(n3);
+      arrayCacheI32[n3] = r3;
     }
-    for (let i = 0; i !== n4; ++i) {
-      r3[i] = textures.allocateTextureUnit();
+    for (let i2 = 0; i2 !== n3; ++i2) {
+      r3[i2] = textures.allocateTextureUnit();
     }
     return r3;
   }
@@ -16214,8 +16215,8 @@ export default require => {
   }
   function setValueT1Array(gl, v, textures) {
     const cache = this.cache;
-    const n4 = v.length;
-    const units = allocTexUnits(textures, n4);
+    const n3 = v.length;
+    const units = allocTexUnits(textures, n3);
     if (!arraysEqual(cache, units)) {
       gl.uniform1iv(this.addr, units);
       copyArray(cache, units);
@@ -16226,44 +16227,44 @@ export default require => {
     } else {
       emptyTexture2D = emptyTexture;
     }
-    for (let i = 0; i !== n4; ++i) {
-      textures.setTexture2D(v[i] || emptyTexture2D, units[i]);
+    for (let i2 = 0; i2 !== n3; ++i2) {
+      textures.setTexture2D(v[i2] || emptyTexture2D, units[i2]);
     }
   }
   function setValueT3DArray(gl, v, textures) {
     const cache = this.cache;
-    const n4 = v.length;
-    const units = allocTexUnits(textures, n4);
+    const n3 = v.length;
+    const units = allocTexUnits(textures, n3);
     if (!arraysEqual(cache, units)) {
       gl.uniform1iv(this.addr, units);
       copyArray(cache, units);
     }
-    for (let i = 0; i !== n4; ++i) {
-      textures.setTexture3D(v[i] || empty3dTexture, units[i]);
+    for (let i2 = 0; i2 !== n3; ++i2) {
+      textures.setTexture3D(v[i2] || empty3dTexture, units[i2]);
     }
   }
   function setValueT6Array(gl, v, textures) {
     const cache = this.cache;
-    const n4 = v.length;
-    const units = allocTexUnits(textures, n4);
+    const n3 = v.length;
+    const units = allocTexUnits(textures, n3);
     if (!arraysEqual(cache, units)) {
       gl.uniform1iv(this.addr, units);
       copyArray(cache, units);
     }
-    for (let i = 0; i !== n4; ++i) {
-      textures.setTextureCube(v[i] || emptyCubeTexture, units[i]);
+    for (let i2 = 0; i2 !== n3; ++i2) {
+      textures.setTextureCube(v[i2] || emptyCubeTexture, units[i2]);
     }
   }
   function setValueT2DArrayArray(gl, v, textures) {
     const cache = this.cache;
-    const n4 = v.length;
-    const units = allocTexUnits(textures, n4);
+    const n3 = v.length;
+    const units = allocTexUnits(textures, n3);
     if (!arraysEqual(cache, units)) {
       gl.uniform1iv(this.addr, units);
       copyArray(cache, units);
     }
-    for (let i = 0; i !== n4; ++i) {
-      textures.setTexture2DArray(v[i] || emptyArrayTexture, units[i]);
+    for (let i2 = 0; i2 !== n3; ++i2) {
+      textures.setTexture2DArray(v[i2] || emptyArrayTexture, units[i2]);
     }
   }
   function getPureArraySetter(type) {
@@ -16351,9 +16352,9 @@ export default require => {
     }
     setValue(gl, value, textures) {
       const seq = this.seq;
-      for (let i = 0, n4 = seq.length; i !== n4; ++i) {
-        const u3 = seq[i];
-        u3.setValue(gl, value[u3.id], textures);
+      for (let i2 = 0, n3 = seq.length; i2 !== n3; ++i2) {
+        const u4 = seq[i2];
+        u4.setValue(gl, value[u4.id], textures);
       }
     }
   };
@@ -16388,18 +16389,18 @@ export default require => {
     constructor(gl, program) {
       this.seq = [];
       this.map = {};
-      const n4 = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
-      for (let i = 0; i < n4; ++i) {
-        const info = gl.getActiveUniform(program, i), addr = gl.getUniformLocation(program, info.name);
+      const n3 = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
+      for (let i2 = 0; i2 < n3; ++i2) {
+        const info = gl.getActiveUniform(program, i2), addr = gl.getUniformLocation(program, info.name);
         parseUniform(info, addr, this);
       }
       const shadowSamplers = [];
       const otherUniforms = [];
-      for (const u3 of this.seq) {
-        if (u3.type === gl.SAMPLER_2D_SHADOW || u3.type === gl.SAMPLER_CUBE_SHADOW || u3.type === gl.SAMPLER_2D_ARRAY_SHADOW) {
-          shadowSamplers.push(u3);
+      for (const u4 of this.seq) {
+        if (u4.type === gl.SAMPLER_2D_SHADOW || u4.type === gl.SAMPLER_CUBE_SHADOW || u4.type === gl.SAMPLER_2D_ARRAY_SHADOW) {
+          shadowSamplers.push(u4);
         } else {
-          otherUniforms.push(u3);
+          otherUniforms.push(u4);
         }
       }
       if (shadowSamplers.length > 0) {
@@ -16407,26 +16408,26 @@ export default require => {
       }
     }
     setValue(gl, name, value, textures) {
-      const u3 = this.map[name];
-      if (u3 !== void 0) u3.setValue(gl, value, textures);
+      const u4 = this.map[name];
+      if (u4 !== void 0) u4.setValue(gl, value, textures);
     }
     setOptional(gl, object, name) {
       const v = object[name];
       if (v !== void 0) this.setValue(gl, name, v);
     }
     static upload(gl, seq, values, textures) {
-      for (let i = 0, n4 = seq.length; i !== n4; ++i) {
-        const u3 = seq[i], v = values[u3.id];
+      for (let i2 = 0, n3 = seq.length; i2 !== n3; ++i2) {
+        const u4 = seq[i2], v = values[u4.id];
         if (v.needsUpdate !== false) {
-          u3.setValue(gl, v.value, textures);
+          u4.setValue(gl, v.value, textures);
         }
       }
     }
     static seqWithValue(seq, values) {
       const r3 = [];
-      for (let i = 0, n4 = seq.length; i !== n4; ++i) {
-        const u3 = seq[i];
-        if ((u3.id in values)) r3.push(u3);
+      for (let i2 = 0, n3 = seq.length; i2 !== n3; ++i2) {
+        const u4 = seq[i2];
+        if ((u4.id in values)) r3.push(u4);
       }
       return r3;
     }
@@ -16444,9 +16445,9 @@ export default require => {
     const lines2 = [];
     const from = Math.max(errorLine - 6, 0);
     const to = Math.min(errorLine + 6, lines.length);
-    for (let i = from; i < to; i++) {
-      const line = i + 1;
-      lines2.push(`${line === errorLine ? ">" : " "} ${line}: ${lines[i]}`);
+    for (let i2 = from; i2 < to; i2++) {
+      const line = i2 + 1;
+      lines2.push(`${line === errorLine ? ">" : " "} ${line}: ${lines[i2]}`);
     }
     return lines2.join("\n");
   }
@@ -16521,9 +16522,9 @@ export default require => {
   }
   function fetchAttributeLocations(gl, program) {
     const attributes = {};
-    const n4 = gl.getProgramParameter(program, gl.ACTIVE_ATTRIBUTES);
-    for (let i = 0; i < n4; i++) {
-      const info = gl.getActiveAttrib(program, i);
+    const n3 = gl.getProgramParameter(program, gl.ACTIVE_ATTRIBUTES);
+    for (let i2 = 0; i2 < n3; i2++) {
+      const info = gl.getActiveAttrib(program, i2);
       const name = info.name;
       let locationSize = 1;
       if (info.type === gl.FLOAT_MAT2) locationSize = 2;
@@ -16571,8 +16572,8 @@ export default require => {
   }
   function loopReplacer(match, start, end, snippet) {
     let string = "";
-    for (let i = parseInt(start); i < parseInt(end); i++) {
-      string += snippet.replace(/\[\s*i\s*\]/g, "[ " + i + " ]").replace(/UNROLLED_LOOP_INDEX/g, i);
+    for (let i2 = parseInt(start); i2 < parseInt(end); i2++) {
+      string += snippet.replace(/\[\s*i\s*\]/g, "[ " + i2 + " ]").replace(/UNROLLED_LOOP_INDEX/g, i2);
     }
     return string;
   }
@@ -17253,8 +17254,8 @@ export default require => {
     }
     function releaseProgram(program) {
       if (--program.usedTimes === 0) {
-        const i = programs.indexOf(program);
-        programs[i] = programs[programs.length - 1];
+        const i2 = programs.indexOf(program);
+        programs[i2] = programs[programs.length - 1];
         programs.pop();
         programsMap.delete(program.cacheKey);
         program.destroy();
@@ -17307,30 +17308,30 @@ export default require => {
       dispose
     };
   }
-  function painterSortStable(a3, b) {
-    if (a3.groupOrder !== b.groupOrder) {
-      return a3.groupOrder - b.groupOrder;
-    } else if (a3.renderOrder !== b.renderOrder) {
-      return a3.renderOrder - b.renderOrder;
-    } else if (a3.material.id !== b.material.id) {
-      return a3.material.id - b.material.id;
-    } else if (a3.materialVariant !== b.materialVariant) {
-      return a3.materialVariant - b.materialVariant;
-    } else if (a3.z !== b.z) {
-      return a3.z - b.z;
+  function painterSortStable(a4, b) {
+    if (a4.groupOrder !== b.groupOrder) {
+      return a4.groupOrder - b.groupOrder;
+    } else if (a4.renderOrder !== b.renderOrder) {
+      return a4.renderOrder - b.renderOrder;
+    } else if (a4.material.id !== b.material.id) {
+      return a4.material.id - b.material.id;
+    } else if (a4.materialVariant !== b.materialVariant) {
+      return a4.materialVariant - b.materialVariant;
+    } else if (a4.z !== b.z) {
+      return a4.z - b.z;
     } else {
-      return a3.id - b.id;
+      return a4.id - b.id;
     }
   }
-  function reversePainterSortStable(a3, b) {
-    if (a3.groupOrder !== b.groupOrder) {
-      return a3.groupOrder - b.groupOrder;
-    } else if (a3.renderOrder !== b.renderOrder) {
-      return a3.renderOrder - b.renderOrder;
-    } else if (a3.z !== b.z) {
-      return b.z - a3.z;
+  function reversePainterSortStable(a4, b) {
+    if (a4.groupOrder !== b.groupOrder) {
+      return a4.groupOrder - b.groupOrder;
+    } else if (a4.renderOrder !== b.renderOrder) {
+      return a4.renderOrder - b.renderOrder;
+    } else if (a4.z !== b.z) {
+      return b.z - a4.z;
     } else {
-      return a3.id - b.id;
+      return a4.id - b.id;
     }
   }
   function WebGLRenderList() {
@@ -17407,8 +17408,8 @@ export default require => {
       if (transparent.length > 1) transparent.sort(customTransparentSort || reversePainterSortStable);
     }
     function finish() {
-      for (let i = renderItemsIndex, il = renderItems.length; i < il; i++) {
-        const renderItem = renderItems[i];
+      for (let i2 = renderItemsIndex, il = renderItems.length; i2 < il; i2++) {
+        const renderItem = renderItems[i2];
         if (renderItem.id === null) break;
         renderItem.id = null;
         renderItem.object = null;
@@ -17605,13 +17606,13 @@ export default require => {
       numSpotLightShadowsWithMaps: 0,
       numLightProbes: 0
     };
-    for (let i = 0; i < 9; i++) state.probe.push(new Vector3());
+    for (let i2 = 0; i2 < 9; i2++) state.probe.push(new Vector3());
     const vector3 = new Vector3();
     const matrix4 = new Matrix4();
     const matrix42 = new Matrix4();
     function setup(lights) {
       let r3 = 0, g = 0, b = 0;
-      for (let i = 0; i < 9; i++) state.probe[i].set(0, 0, 0);
+      for (let i2 = 0; i2 < 9; i2++) state.probe[i2].set(0, 0, 0);
       let sunLength = 0;
       let numSunShadows = 0;
       let numSunShadowCascades = 0;
@@ -17627,8 +17628,8 @@ export default require => {
       let numSpotShadowsWithMaps = 0;
       let numLightProbes = 0;
       lights.sort(shadowCastingAndTexturingLightsFirst);
-      for (let i = 0, l2 = lights.length; i < l2; i++) {
-        const light = lights[i];
+      for (let i2 = 0, l2 = lights.length; i2 < l2; i2++) {
+        const light = lights[i2];
         const color = light.color;
         const intensity = light.intensity;
         const distance = light.distance;
@@ -17815,8 +17816,8 @@ export default require => {
       let rectAreaLength = 0;
       let hemiLength = 0;
       const viewMatrix = camera.matrixWorldInverse;
-      for (let i = 0, l2 = lights.length; i < l2; i++) {
-        const light = lights[i];
+      for (let i2 = 0, l2 = lights.length; i2 < l2; i2++) {
+        const light = lights[i2];
         if (light.isSunLight) {
           const uniforms = state.sun[sunLength];
           uniforms.direction.setFromMatrixPosition(light.matrixWorld);
@@ -18017,8 +18018,8 @@ export default require => {
           }
         });
       }
-      for (let i = 0, il = lights.length; i < il; i++) {
-        const light = lights[i];
+      for (let i2 = 0, il = lights.length; i2 < il; i2++) {
+        const light = lights[i2];
         const shadow = light.shadow;
         if (shadow === void 0) {
           warn("WebGLShadowMap:", light, "has no shadow.");
@@ -18247,8 +18248,8 @@ export default require => {
         }
       }
       const children = object.children;
-      for (let i = 0, l2 = children.length; i < l2; i++) {
-        renderObject(children[i], camera, shadowCamera, light, type);
+      for (let i2 = 0, l2 = children.length; i2 < l2; i2++) {
+        renderObject(children[i2], camera, shadowCamera, light, type);
       }
     }
     function onMaterialDispose(event) {
@@ -18281,15 +18282,15 @@ export default require => {
         setLocked: function (lock) {
           locked = lock;
         },
-        setClear: function (r3, g, b, a3, premultipliedAlpha) {
+        setClear: function (r3, g, b, a4, premultipliedAlpha) {
           if (premultipliedAlpha === true) {
-            r3 *= a3;
-            g *= a3;
-            b *= a3;
+            r3 *= a4;
+            g *= a4;
+            b *= a4;
           }
-          color.set(r3, g, b, a3);
+          color.set(r3, g, b, a4);
           if (currentColorClear.equals(color) === false) {
-            gl.clearColor(r3, g, b, a3);
+            gl.clearColor(r3, g, b, a4);
             currentColorClear.copy(color);
           }
         },
@@ -18506,11 +18507,11 @@ export default require => {
       gl.bindTexture(type, texture);
       gl.texParameteri(type, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
       gl.texParameteri(type, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-      for (let i = 0; i < count; i++) {
+      for (let i2 = 0; i2 < count; i2++) {
         if (type === gl.TEXTURE_3D || type === gl.TEXTURE_2D_ARRAY) {
           gl.texImage3D(target, 0, gl.RGBA, 1, 1, dimensions, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
         } else {
-          gl.texImage2D(target + i, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
+          gl.texImage2D(target + i2, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
         }
       }
       return texture;
@@ -18566,8 +18567,8 @@ export default require => {
         }
         const textures = renderTarget.textures;
         if (drawBuffers2.length !== textures.length || drawBuffers2[0] !== gl.COLOR_ATTACHMENT0) {
-          for (let i = 0, il = textures.length; i < il; i++) {
-            drawBuffers2[i] = gl.COLOR_ATTACHMENT0 + i;
+          for (let i2 = 0, il = textures.length; i2 < il; i2++) {
+            drawBuffers2[i2] = gl.COLOR_ATTACHMENT0 + i2;
           }
           drawBuffers2.length = textures.length;
           needsUpdate = true;
@@ -18823,71 +18824,71 @@ export default require => {
     function compressedTexImage2D() {
       try {
         gl.compressedTexImage2D(...arguments);
-      } catch (e5) {
-        error("WebGLState:", e5);
+      } catch (e4) {
+        error("WebGLState:", e4);
       }
     }
     function compressedTexImage3D() {
       try {
         gl.compressedTexImage3D(...arguments);
-      } catch (e5) {
-        error("WebGLState:", e5);
+      } catch (e4) {
+        error("WebGLState:", e4);
       }
     }
     function texSubImage2D() {
       try {
         gl.texSubImage2D(...arguments);
-      } catch (e5) {
-        error("WebGLState:", e5);
+      } catch (e4) {
+        error("WebGLState:", e4);
       }
     }
     function texSubImage3D() {
       try {
         gl.texSubImage3D(...arguments);
-      } catch (e5) {
-        error("WebGLState:", e5);
+      } catch (e4) {
+        error("WebGLState:", e4);
       }
     }
     function compressedTexSubImage2D() {
       try {
         gl.compressedTexSubImage2D(...arguments);
-      } catch (e5) {
-        error("WebGLState:", e5);
+      } catch (e4) {
+        error("WebGLState:", e4);
       }
     }
     function compressedTexSubImage3D() {
       try {
         gl.compressedTexSubImage3D(...arguments);
-      } catch (e5) {
-        error("WebGLState:", e5);
+      } catch (e4) {
+        error("WebGLState:", e4);
       }
     }
     function texStorage2D() {
       try {
         gl.texStorage2D(...arguments);
-      } catch (e5) {
-        error("WebGLState:", e5);
+      } catch (e4) {
+        error("WebGLState:", e4);
       }
     }
     function texStorage3D() {
       try {
         gl.texStorage3D(...arguments);
-      } catch (e5) {
-        error("WebGLState:", e5);
+      } catch (e4) {
+        error("WebGLState:", e4);
       }
     }
     function texImage2D() {
       try {
         gl.texImage2D(...arguments);
-      } catch (e5) {
-        error("WebGLState:", e5);
+      } catch (e4) {
+        error("WebGLState:", e4);
       }
     }
     function texImage3D() {
       try {
         gl.texImage3D(...arguments);
-      } catch (e5) {
-        error("WebGLState:", e5);
+      } catch (e4) {
+        error("WebGLState:", e4);
       }
     }
     function getParameter(name) {
@@ -19266,13 +19267,13 @@ export default require => {
         properties.remove(renderTarget.depthTexture);
       }
       if (renderTarget.isWebGLCubeRenderTarget) {
-        for (let i = 0; i < 6; i++) {
-          if (Array.isArray(renderTargetProperties.__webglFramebuffer[i])) {
-            for (let level = 0; level < renderTargetProperties.__webglFramebuffer[i].length; level++) _gl.deleteFramebuffer(renderTargetProperties.__webglFramebuffer[i][level]);
+        for (let i2 = 0; i2 < 6; i2++) {
+          if (Array.isArray(renderTargetProperties.__webglFramebuffer[i2])) {
+            for (let level = 0; level < renderTargetProperties.__webglFramebuffer[i2].length; level++) _gl.deleteFramebuffer(renderTargetProperties.__webglFramebuffer[i2][level]);
           } else {
-            _gl.deleteFramebuffer(renderTargetProperties.__webglFramebuffer[i]);
+            _gl.deleteFramebuffer(renderTargetProperties.__webglFramebuffer[i2]);
           }
-          if (renderTargetProperties.__webglDepthbuffer) _gl.deleteRenderbuffer(renderTargetProperties.__webglDepthbuffer[i]);
+          if (renderTargetProperties.__webglDepthbuffer) _gl.deleteRenderbuffer(renderTargetProperties.__webglDepthbuffer[i2]);
         }
       } else {
         if (Array.isArray(renderTargetProperties.__webglFramebuffer)) {
@@ -19283,20 +19284,20 @@ export default require => {
         if (renderTargetProperties.__webglDepthbuffer) _gl.deleteRenderbuffer(renderTargetProperties.__webglDepthbuffer);
         if (renderTargetProperties.__webglMultisampledFramebuffer) _gl.deleteFramebuffer(renderTargetProperties.__webglMultisampledFramebuffer);
         if (renderTargetProperties.__webglColorRenderbuffer) {
-          for (let i = 0; i < renderTargetProperties.__webglColorRenderbuffer.length; i++) {
-            if (renderTargetProperties.__webglColorRenderbuffer[i]) _gl.deleteRenderbuffer(renderTargetProperties.__webglColorRenderbuffer[i]);
+          for (let i2 = 0; i2 < renderTargetProperties.__webglColorRenderbuffer.length; i2++) {
+            if (renderTargetProperties.__webglColorRenderbuffer[i2]) _gl.deleteRenderbuffer(renderTargetProperties.__webglColorRenderbuffer[i2]);
           }
         }
         if (renderTargetProperties.__webglDepthRenderbuffer) _gl.deleteRenderbuffer(renderTargetProperties.__webglDepthRenderbuffer);
       }
       const textures = renderTarget.textures;
-      for (let i = 0, il = textures.length; i < il; i++) {
-        const attachmentProperties = properties.get(textures[i]);
+      for (let i2 = 0, il = textures.length; i2 < il; i2++) {
+        const attachmentProperties = properties.get(textures[i2]);
         if (attachmentProperties.__webglTexture) {
           _gl.deleteTexture(attachmentProperties.__webglTexture);
           info.memory.textures--;
         }
-        properties.remove(textures[i]);
+        properties.remove(textures[i2]);
       }
       properties.remove(renderTarget);
     }
@@ -19473,11 +19474,11 @@ export default require => {
       if (updateRanges.length === 0) {
         state.texSubImage2D(_gl.TEXTURE_2D, 0, 0, 0, image.width, image.height, glFormat, glType, image.data);
       } else {
-        updateRanges.sort((a3, b) => a3.start - b.start);
+        updateRanges.sort((a4, b) => a4.start - b.start);
         let mergeIndex = 0;
-        for (let i = 1; i < updateRanges.length; i++) {
+        for (let i2 = 1; i2 < updateRanges.length; i2++) {
           const previousRange = updateRanges[mergeIndex];
-          const range = updateRanges[i];
+          const range = updateRanges[i2];
           const previousEnd = previousRange.start + previousRange.count;
           const currentRow = getRow(range.start, image.width, componentStride);
           const previousRow = getRow(previousRange.start, image.width, componentStride);
@@ -19493,8 +19494,8 @@ export default require => {
         const currentUnpackSkipPixels = state.getParameter(_gl.UNPACK_SKIP_PIXELS);
         const currentUnpackSkipRows = state.getParameter(_gl.UNPACK_SKIP_ROWS);
         state.pixelStorei(_gl.UNPACK_ROW_LENGTH, image.width);
-        for (let i = 0, l2 = updateRanges.length; i < l2; i++) {
-          const range = updateRanges[i];
+        for (let i2 = 0, l2 = updateRanges.length; i2 < l2; i2++) {
+          const range = updateRanges[i2];
           const pixelStart = Math.floor(range.start / componentStride);
           const pixelCount = Math.ceil(range.count / componentStride);
           const x = pixelStart % image.width;
@@ -19557,14 +19558,14 @@ export default require => {
             if (useTexStorage && allocateMemory) {
               state.texStorage2D(_gl.TEXTURE_2D, levels, glInternalFormat, mipmaps[0].width, mipmaps[0].height);
             }
-            for (let i = 0, il = mipmaps.length; i < il; i++) {
-              mipmap = mipmaps[i];
+            for (let i2 = 0, il = mipmaps.length; i2 < il; i2++) {
+              mipmap = mipmaps[i2];
               if (useTexStorage) {
                 if (dataReady) {
-                  state.texSubImage2D(_gl.TEXTURE_2D, i, 0, 0, mipmap.width, mipmap.height, glFormat, glType, mipmap.data);
+                  state.texSubImage2D(_gl.TEXTURE_2D, i2, 0, 0, mipmap.width, mipmap.height, glFormat, glType, mipmap.data);
                 }
               } else {
-                state.texImage2D(_gl.TEXTURE_2D, i, glInternalFormat, mipmap.width, mipmap.height, 0, glFormat, glType, mipmap.data);
+                state.texImage2D(_gl.TEXTURE_2D, i2, glInternalFormat, mipmap.width, mipmap.height, 0, glFormat, glType, mipmap.data);
               }
             }
             texture.generateMipmaps = false;
@@ -19585,8 +19586,8 @@ export default require => {
             if (useTexStorage && allocateMemory) {
               state.texStorage3D(_gl.TEXTURE_2D_ARRAY, levels, glInternalFormat, mipmaps[0].width, mipmaps[0].height, image.depth);
             }
-            for (let i = 0, il = mipmaps.length; i < il; i++) {
-              mipmap = mipmaps[i];
+            for (let i2 = 0, il = mipmaps.length; i2 < il; i2++) {
+              mipmap = mipmaps[i2];
               if (texture.format !== RGBAFormat) {
                 if (glFormat !== null) {
                   if (useTexStorage) {
@@ -19595,14 +19596,14 @@ export default require => {
                         const layerByteLength = getByteLength(mipmap.width, mipmap.height, texture.format, texture.type);
                         for (const layerIndex of texture.layerUpdates) {
                           const layerData = mipmap.data.subarray(layerIndex * layerByteLength / mipmap.data.BYTES_PER_ELEMENT, (layerIndex + 1) * layerByteLength / mipmap.data.BYTES_PER_ELEMENT);
-                          state.compressedTexSubImage3D(_gl.TEXTURE_2D_ARRAY, i, 0, 0, layerIndex, mipmap.width, mipmap.height, 1, glFormat, layerData);
+                          state.compressedTexSubImage3D(_gl.TEXTURE_2D_ARRAY, i2, 0, 0, layerIndex, mipmap.width, mipmap.height, 1, glFormat, layerData);
                         }
                       } else {
-                        state.compressedTexSubImage3D(_gl.TEXTURE_2D_ARRAY, i, 0, 0, 0, mipmap.width, mipmap.height, image.depth, glFormat, mipmap.data);
+                        state.compressedTexSubImage3D(_gl.TEXTURE_2D_ARRAY, i2, 0, 0, 0, mipmap.width, mipmap.height, image.depth, glFormat, mipmap.data);
                       }
                     }
                   } else {
-                    state.compressedTexImage3D(_gl.TEXTURE_2D_ARRAY, i, glInternalFormat, mipmap.width, mipmap.height, image.depth, 0, mipmap.data, 0, 0);
+                    state.compressedTexImage3D(_gl.TEXTURE_2D_ARRAY, i2, glInternalFormat, mipmap.width, mipmap.height, image.depth, 0, mipmap.data, 0, 0);
                   }
                 } else {
                   warn("WebGLRenderer: Attempt to load unsupported compressed texture format in .uploadTexture()");
@@ -19610,10 +19611,10 @@ export default require => {
               } else {
                 if (useTexStorage) {
                   if (dataReady) {
-                    state.texSubImage3D(_gl.TEXTURE_2D_ARRAY, i, 0, 0, 0, mipmap.width, mipmap.height, image.depth, glFormat, glType, mipmap.data);
+                    state.texSubImage3D(_gl.TEXTURE_2D_ARRAY, i2, 0, 0, 0, mipmap.width, mipmap.height, image.depth, glFormat, glType, mipmap.data);
                   }
                 } else {
-                  state.texImage3D(_gl.TEXTURE_2D_ARRAY, i, glInternalFormat, mipmap.width, mipmap.height, image.depth, 0, glFormat, glType, mipmap.data);
+                  state.texImage3D(_gl.TEXTURE_2D_ARRAY, i2, glInternalFormat, mipmap.width, mipmap.height, image.depth, 0, glFormat, glType, mipmap.data);
                 }
               }
             }
@@ -19622,16 +19623,16 @@ export default require => {
             if (useTexStorage && allocateMemory) {
               state.texStorage2D(_gl.TEXTURE_2D, levels, glInternalFormat, mipmaps[0].width, mipmaps[0].height);
             }
-            for (let i = 0, il = mipmaps.length; i < il; i++) {
-              mipmap = mipmaps[i];
+            for (let i2 = 0, il = mipmaps.length; i2 < il; i2++) {
+              mipmap = mipmaps[i2];
               if (texture.format !== RGBAFormat) {
                 if (glFormat !== null) {
                   if (useTexStorage) {
                     if (dataReady) {
-                      state.compressedTexSubImage2D(_gl.TEXTURE_2D, i, 0, 0, mipmap.width, mipmap.height, glFormat, mipmap.data);
+                      state.compressedTexSubImage2D(_gl.TEXTURE_2D, i2, 0, 0, mipmap.width, mipmap.height, glFormat, mipmap.data);
                     }
                   } else {
-                    state.compressedTexImage2D(_gl.TEXTURE_2D, i, glInternalFormat, mipmap.width, mipmap.height, 0, mipmap.data);
+                    state.compressedTexImage2D(_gl.TEXTURE_2D, i2, glInternalFormat, mipmap.width, mipmap.height, 0, mipmap.data);
                   }
                 } else {
                   warn("WebGLRenderer: Attempt to load unsupported compressed texture format in .uploadTexture()");
@@ -19639,10 +19640,10 @@ export default require => {
               } else {
                 if (useTexStorage) {
                   if (dataReady) {
-                    state.texSubImage2D(_gl.TEXTURE_2D, i, 0, 0, mipmap.width, mipmap.height, glFormat, glType, mipmap.data);
+                    state.texSubImage2D(_gl.TEXTURE_2D, i2, 0, 0, mipmap.width, mipmap.height, glFormat, glType, mipmap.data);
                   }
                 } else {
-                  state.texImage2D(_gl.TEXTURE_2D, i, glInternalFormat, mipmap.width, mipmap.height, 0, glFormat, glType, mipmap.data);
+                  state.texImage2D(_gl.TEXTURE_2D, i2, glInternalFormat, mipmap.width, mipmap.height, 0, glFormat, glType, mipmap.data);
                 }
               }
             }
@@ -19684,8 +19685,8 @@ export default require => {
               state.texStorage2D(_gl.TEXTURE_2D, levels, glInternalFormat, image.width, image.height);
             } else {
               let width = image.width, height = image.height;
-              for (let i = 0; i < levels; i++) {
-                state.texImage2D(_gl.TEXTURE_2D, i, glInternalFormat, width, height, 0, glFormat, glType, null);
+              for (let i2 = 0; i2 < levels; i2++) {
+                state.texImage2D(_gl.TEXTURE_2D, i2, glInternalFormat, width, height, 0, glFormat, glType, null);
                 width >>= 1;
                 height >>= 1;
               }
@@ -19702,9 +19703,9 @@ export default require => {
               _htmlTextures.add(texture);
               canvas.onpaint = event => {
                 const changed = event.changedElements;
-                for (const t4 of _htmlTextures) {
-                  if (changed.includes(t4.image)) {
-                    t4.needsUpdate = true;
+                for (const t5 of _htmlTextures) {
+                  if (changed.includes(t5.image)) {
+                    t5.needsUpdate = true;
                   }
                 }
               };
@@ -19730,14 +19731,14 @@ export default require => {
               const dimensions = getDimensions(mipmaps[0]);
               state.texStorage2D(_gl.TEXTURE_2D, levels, glInternalFormat, dimensions.width, dimensions.height);
             }
-            for (let i = 0, il = mipmaps.length; i < il; i++) {
-              mipmap = mipmaps[i];
+            for (let i2 = 0, il = mipmaps.length; i2 < il; i2++) {
+              mipmap = mipmaps[i2];
               if (useTexStorage) {
                 if (dataReady) {
-                  state.texSubImage2D(_gl.TEXTURE_2D, i, 0, 0, glFormat, glType, mipmap);
+                  state.texSubImage2D(_gl.TEXTURE_2D, i2, 0, 0, glFormat, glType, mipmap);
                 }
               } else {
-                state.texImage2D(_gl.TEXTURE_2D, i, glInternalFormat, glFormat, glType, mipmap);
+                state.texImage2D(_gl.TEXTURE_2D, i2, glInternalFormat, glFormat, glType, mipmap);
               }
             }
             texture.generateMipmaps = false;
@@ -19781,13 +19782,13 @@ export default require => {
         const isCompressed = texture.isCompressedTexture || texture.image[0].isCompressedTexture;
         const isDataTexture = texture.image[0] && texture.image[0].isDataTexture;
         const cubeImage = [];
-        for (let i = 0; i < 6; i++) {
+        for (let i2 = 0; i2 < 6; i2++) {
           if (!isCompressed && !isDataTexture) {
-            cubeImage[i] = resizeImage(texture.image[i], true, capabilities.maxCubemapSize);
+            cubeImage[i2] = resizeImage(texture.image[i2], true, capabilities.maxCubemapSize);
           } else {
-            cubeImage[i] = isDataTexture ? texture.image[i].image : texture.image[i];
+            cubeImage[i2] = isDataTexture ? texture.image[i2].image : texture.image[i2];
           }
-          cubeImage[i] = verifyColorSpace(texture, cubeImage[i]);
+          cubeImage[i2] = verifyColorSpace(texture, cubeImage[i2]);
         }
         const image = cubeImage[0], glFormat = utils.convert(texture.format, texture.colorSpace), glType = utils.convert(texture.type), glInternalFormat = getInternalFormat(texture.internalFormat, glFormat, glType, texture.normalized, texture.colorSpace);
         const useTexStorage = texture.isVideoTexture !== true;
@@ -19800,18 +19801,18 @@ export default require => {
           if (useTexStorage && allocateMemory) {
             state.texStorage2D(_gl.TEXTURE_CUBE_MAP, levels, glInternalFormat, image.width, image.height);
           }
-          for (let i = 0; i < 6; i++) {
-            mipmaps = cubeImage[i].mipmaps;
+          for (let i2 = 0; i2 < 6; i2++) {
+            mipmaps = cubeImage[i2].mipmaps;
             for (let j = 0; j < mipmaps.length; j++) {
               const mipmap = mipmaps[j];
               if (texture.format !== RGBAFormat) {
                 if (glFormat !== null) {
                   if (useTexStorage) {
                     if (dataReady) {
-                      state.compressedTexSubImage2D(_gl.TEXTURE_CUBE_MAP_POSITIVE_X + i, j, 0, 0, mipmap.width, mipmap.height, glFormat, mipmap.data);
+                      state.compressedTexSubImage2D(_gl.TEXTURE_CUBE_MAP_POSITIVE_X + i2, j, 0, 0, mipmap.width, mipmap.height, glFormat, mipmap.data);
                     }
                   } else {
-                    state.compressedTexImage2D(_gl.TEXTURE_CUBE_MAP_POSITIVE_X + i, j, glInternalFormat, mipmap.width, mipmap.height, 0, mipmap.data);
+                    state.compressedTexImage2D(_gl.TEXTURE_CUBE_MAP_POSITIVE_X + i2, j, glInternalFormat, mipmap.width, mipmap.height, 0, mipmap.data);
                   }
                 } else {
                   warn("WebGLRenderer: Attempt to load unsupported compressed texture format in .setTextureCube()");
@@ -19819,10 +19820,10 @@ export default require => {
               } else {
                 if (useTexStorage) {
                   if (dataReady) {
-                    state.texSubImage2D(_gl.TEXTURE_CUBE_MAP_POSITIVE_X + i, j, 0, 0, mipmap.width, mipmap.height, glFormat, glType, mipmap.data);
+                    state.texSubImage2D(_gl.TEXTURE_CUBE_MAP_POSITIVE_X + i2, j, 0, 0, mipmap.width, mipmap.height, glFormat, glType, mipmap.data);
                   }
                 } else {
-                  state.texImage2D(_gl.TEXTURE_CUBE_MAP_POSITIVE_X + i, j, glInternalFormat, mipmap.width, mipmap.height, 0, glFormat, glType, mipmap.data);
+                  state.texImage2D(_gl.TEXTURE_CUBE_MAP_POSITIVE_X + i2, j, glInternalFormat, mipmap.width, mipmap.height, 0, glFormat, glType, mipmap.data);
                 }
               }
             }
@@ -19834,42 +19835,42 @@ export default require => {
             const dimensions = getDimensions(cubeImage[0]);
             state.texStorage2D(_gl.TEXTURE_CUBE_MAP, levels, glInternalFormat, dimensions.width, dimensions.height);
           }
-          for (let i = 0; i < 6; i++) {
+          for (let i2 = 0; i2 < 6; i2++) {
             if (isDataTexture) {
               if (useTexStorage) {
                 if (dataReady) {
-                  state.texSubImage2D(_gl.TEXTURE_CUBE_MAP_POSITIVE_X + i, 0, 0, 0, cubeImage[i].width, cubeImage[i].height, glFormat, glType, cubeImage[i].data);
+                  state.texSubImage2D(_gl.TEXTURE_CUBE_MAP_POSITIVE_X + i2, 0, 0, 0, cubeImage[i2].width, cubeImage[i2].height, glFormat, glType, cubeImage[i2].data);
                 }
               } else {
-                state.texImage2D(_gl.TEXTURE_CUBE_MAP_POSITIVE_X + i, 0, glInternalFormat, cubeImage[i].width, cubeImage[i].height, 0, glFormat, glType, cubeImage[i].data);
+                state.texImage2D(_gl.TEXTURE_CUBE_MAP_POSITIVE_X + i2, 0, glInternalFormat, cubeImage[i2].width, cubeImage[i2].height, 0, glFormat, glType, cubeImage[i2].data);
               }
               for (let j = 0; j < mipmaps.length; j++) {
                 const mipmap = mipmaps[j];
-                const mipmapImage = mipmap.image[i].image;
+                const mipmapImage = mipmap.image[i2].image;
                 if (useTexStorage) {
                   if (dataReady) {
-                    state.texSubImage2D(_gl.TEXTURE_CUBE_MAP_POSITIVE_X + i, j + 1, 0, 0, mipmapImage.width, mipmapImage.height, glFormat, glType, mipmapImage.data);
+                    state.texSubImage2D(_gl.TEXTURE_CUBE_MAP_POSITIVE_X + i2, j + 1, 0, 0, mipmapImage.width, mipmapImage.height, glFormat, glType, mipmapImage.data);
                   }
                 } else {
-                  state.texImage2D(_gl.TEXTURE_CUBE_MAP_POSITIVE_X + i, j + 1, glInternalFormat, mipmapImage.width, mipmapImage.height, 0, glFormat, glType, mipmapImage.data);
+                  state.texImage2D(_gl.TEXTURE_CUBE_MAP_POSITIVE_X + i2, j + 1, glInternalFormat, mipmapImage.width, mipmapImage.height, 0, glFormat, glType, mipmapImage.data);
                 }
               }
             } else {
               if (useTexStorage) {
                 if (dataReady) {
-                  state.texSubImage2D(_gl.TEXTURE_CUBE_MAP_POSITIVE_X + i, 0, 0, 0, glFormat, glType, cubeImage[i]);
+                  state.texSubImage2D(_gl.TEXTURE_CUBE_MAP_POSITIVE_X + i2, 0, 0, 0, glFormat, glType, cubeImage[i2]);
                 }
               } else {
-                state.texImage2D(_gl.TEXTURE_CUBE_MAP_POSITIVE_X + i, 0, glInternalFormat, glFormat, glType, cubeImage[i]);
+                state.texImage2D(_gl.TEXTURE_CUBE_MAP_POSITIVE_X + i2, 0, glInternalFormat, glFormat, glType, cubeImage[i2]);
               }
               for (let j = 0; j < mipmaps.length; j++) {
                 const mipmap = mipmaps[j];
                 if (useTexStorage) {
                   if (dataReady) {
-                    state.texSubImage2D(_gl.TEXTURE_CUBE_MAP_POSITIVE_X + i, j + 1, 0, 0, glFormat, glType, mipmap.image[i]);
+                    state.texSubImage2D(_gl.TEXTURE_CUBE_MAP_POSITIVE_X + i2, j + 1, 0, 0, glFormat, glType, mipmap.image[i2]);
                   }
                 } else {
-                  state.texImage2D(_gl.TEXTURE_CUBE_MAP_POSITIVE_X + i, j + 1, glInternalFormat, glFormat, glType, mipmap.image[i]);
+                  state.texImage2D(_gl.TEXTURE_CUBE_MAP_POSITIVE_X + i2, j + 1, glInternalFormat, glFormat, glType, mipmap.image[i2]);
                 }
               }
             }
@@ -19924,8 +19925,8 @@ export default require => {
         _gl.framebufferRenderbuffer(_gl.FRAMEBUFFER, glAttachmentType, _gl.RENDERBUFFER, renderbuffer);
       } else {
         const textures = renderTarget.textures;
-        for (let i = 0; i < textures.length; i++) {
-          const texture = textures[i];
+        for (let i2 = 0; i2 < textures.length; i2++) {
+          const texture = textures[i2];
           const glFormat = utils.convert(texture.format, texture.colorSpace);
           const glType = utils.convert(texture.type);
           const glInternalFormat = getInternalFormat(texture.internalFormat, glFormat, glType, texture.normalized, texture.colorSpace);
@@ -19970,8 +19971,8 @@ export default require => {
           } else if (renderTarget.depthTexture.format === DepthStencilFormat) {
             glInternalFormat = _gl.DEPTH24_STENCIL8;
           }
-          for (let i = 0; i < 6; i++) {
-            _gl.texImage2D(_gl.TEXTURE_CUBE_MAP_POSITIVE_X + i, 0, glInternalFormat, renderTarget.width, renderTarget.height, 0, glFormat, glType, null);
+          for (let i2 = 0; i2 < 6; i2++) {
+            _gl.texImage2D(_gl.TEXTURE_CUBE_MAP_POSITIVE_X + i2, 0, glInternalFormat, renderTarget.width, renderTarget.height, 0, glFormat, glType, null);
           }
         }
       } else {
@@ -20018,8 +20019,8 @@ export default require => {
       }
       if (renderTarget.depthTexture && !renderTargetProperties.__autoAllocateDepthBuffer) {
         if (isCube) {
-          for (let i = 0; i < 6; i++) {
-            setupDepthTexture(renderTargetProperties.__webglFramebuffer[i], renderTarget, i);
+          for (let i2 = 0; i2 < 6; i2++) {
+            setupDepthTexture(renderTargetProperties.__webglFramebuffer[i2], renderTarget, i2);
           }
         } else {
           const mipmaps = renderTarget.texture.mipmaps;
@@ -20032,14 +20033,14 @@ export default require => {
       } else {
         if (isCube) {
           renderTargetProperties.__webglDepthbuffer = [];
-          for (let i = 0; i < 6; i++) {
-            state.bindFramebuffer(_gl.FRAMEBUFFER, renderTargetProperties.__webglFramebuffer[i]);
-            if (renderTargetProperties.__webglDepthbuffer[i] === void 0) {
-              renderTargetProperties.__webglDepthbuffer[i] = _gl.createRenderbuffer();
-              setupRenderBufferStorage(renderTargetProperties.__webglDepthbuffer[i], renderTarget, false);
+          for (let i2 = 0; i2 < 6; i2++) {
+            state.bindFramebuffer(_gl.FRAMEBUFFER, renderTargetProperties.__webglFramebuffer[i2]);
+            if (renderTargetProperties.__webglDepthbuffer[i2] === void 0) {
+              renderTargetProperties.__webglDepthbuffer[i2] = _gl.createRenderbuffer();
+              setupRenderBufferStorage(renderTargetProperties.__webglDepthbuffer[i2], renderTarget, false);
             } else {
               const glAttachmentType = renderTarget.stencilBuffer ? _gl.DEPTH_STENCIL_ATTACHMENT : _gl.DEPTH_ATTACHMENT;
-              const renderbuffer = renderTargetProperties.__webglDepthbuffer[i];
+              const renderbuffer = renderTargetProperties.__webglDepthbuffer[i2];
               _gl.bindRenderbuffer(_gl.RENDERBUFFER, renderbuffer);
               _gl.framebufferRenderbuffer(_gl.FRAMEBUFFER, glAttachmentType, _gl.RENDERBUFFER, renderbuffer);
             }
@@ -20090,14 +20091,14 @@ export default require => {
       }
       if (isCube) {
         renderTargetProperties.__webglFramebuffer = [];
-        for (let i = 0; i < 6; i++) {
+        for (let i2 = 0; i2 < 6; i2++) {
           if (texture.mipmaps && texture.mipmaps.length > 0) {
-            renderTargetProperties.__webglFramebuffer[i] = [];
+            renderTargetProperties.__webglFramebuffer[i2] = [];
             for (let level = 0; level < texture.mipmaps.length; level++) {
-              renderTargetProperties.__webglFramebuffer[i][level] = _gl.createFramebuffer();
+              renderTargetProperties.__webglFramebuffer[i2][level] = _gl.createFramebuffer();
             }
           } else {
-            renderTargetProperties.__webglFramebuffer[i] = _gl.createFramebuffer();
+            renderTargetProperties.__webglFramebuffer[i2] = _gl.createFramebuffer();
           }
         }
       } else {
@@ -20110,8 +20111,8 @@ export default require => {
           renderTargetProperties.__webglFramebuffer = _gl.createFramebuffer();
         }
         if (isMultipleRenderTargets) {
-          for (let i = 0, il = textures.length; i < il; i++) {
-            const attachmentProperties = properties.get(textures[i]);
+          for (let i2 = 0, il = textures.length; i2 < il; i2++) {
+            const attachmentProperties = properties.get(textures[i2]);
             if (attachmentProperties.__webglTexture === void 0) {
               attachmentProperties.__webglTexture = _gl.createTexture();
               info.memory.textures++;
@@ -20122,16 +20123,16 @@ export default require => {
           renderTargetProperties.__webglMultisampledFramebuffer = _gl.createFramebuffer();
           renderTargetProperties.__webglColorRenderbuffer = [];
           state.bindFramebuffer(_gl.FRAMEBUFFER, renderTargetProperties.__webglMultisampledFramebuffer);
-          for (let i = 0; i < textures.length; i++) {
-            const texture2 = textures[i];
-            renderTargetProperties.__webglColorRenderbuffer[i] = _gl.createRenderbuffer();
-            _gl.bindRenderbuffer(_gl.RENDERBUFFER, renderTargetProperties.__webglColorRenderbuffer[i]);
+          for (let i2 = 0; i2 < textures.length; i2++) {
+            const texture2 = textures[i2];
+            renderTargetProperties.__webglColorRenderbuffer[i2] = _gl.createRenderbuffer();
+            _gl.bindRenderbuffer(_gl.RENDERBUFFER, renderTargetProperties.__webglColorRenderbuffer[i2]);
             const glFormat = utils.convert(texture2.format, texture2.colorSpace);
             const glType = utils.convert(texture2.type);
             const glInternalFormat = getInternalFormat(texture2.internalFormat, glFormat, glType, texture2.normalized, texture2.colorSpace, renderTarget.isXRRenderTarget === true);
             const samples = getRenderTargetSamples(renderTarget);
             _gl.renderbufferStorageMultisample(_gl.RENDERBUFFER, samples, glInternalFormat, renderTarget.width, renderTarget.height);
-            _gl.framebufferRenderbuffer(_gl.FRAMEBUFFER, _gl.COLOR_ATTACHMENT0 + i, _gl.RENDERBUFFER, renderTargetProperties.__webglColorRenderbuffer[i]);
+            _gl.framebufferRenderbuffer(_gl.FRAMEBUFFER, _gl.COLOR_ATTACHMENT0 + i2, _gl.RENDERBUFFER, renderTargetProperties.__webglColorRenderbuffer[i2]);
           }
           _gl.bindRenderbuffer(_gl.RENDERBUFFER, null);
           if (renderTarget.depthBuffer) {
@@ -20144,13 +20145,13 @@ export default require => {
       if (isCube) {
         state.bindTexture(_gl.TEXTURE_CUBE_MAP, textureProperties.__webglTexture);
         setTextureParameters(_gl.TEXTURE_CUBE_MAP, texture);
-        for (let i = 0; i < 6; i++) {
+        for (let i2 = 0; i2 < 6; i2++) {
           if (texture.mipmaps && texture.mipmaps.length > 0) {
             for (let level = 0; level < texture.mipmaps.length; level++) {
-              setupFrameBufferTexture(renderTargetProperties.__webglFramebuffer[i][level], renderTarget, texture, _gl.COLOR_ATTACHMENT0, _gl.TEXTURE_CUBE_MAP_POSITIVE_X + i, level);
+              setupFrameBufferTexture(renderTargetProperties.__webglFramebuffer[i2][level], renderTarget, texture, _gl.COLOR_ATTACHMENT0, _gl.TEXTURE_CUBE_MAP_POSITIVE_X + i2, level);
             }
           } else {
-            setupFrameBufferTexture(renderTargetProperties.__webglFramebuffer[i], renderTarget, texture, _gl.COLOR_ATTACHMENT0, _gl.TEXTURE_CUBE_MAP_POSITIVE_X + i, 0);
+            setupFrameBufferTexture(renderTargetProperties.__webglFramebuffer[i2], renderTarget, texture, _gl.COLOR_ATTACHMENT0, _gl.TEXTURE_CUBE_MAP_POSITIVE_X + i2, 0);
           }
         }
         if (textureNeedsGenerateMipmaps(texture)) {
@@ -20158,8 +20159,8 @@ export default require => {
         }
         state.unbindTexture();
       } else if (isMultipleRenderTargets) {
-        for (let i = 0, il = textures.length; i < il; i++) {
-          const attachment = textures[i];
+        for (let i2 = 0, il = textures.length; i2 < il; i2++) {
+          const attachment = textures[i2];
           const attachmentProperties = properties.get(attachment);
           let glTextureType = _gl.TEXTURE_2D;
           if (renderTarget.isWebGL3DRenderTarget || renderTarget.isWebGLArrayRenderTarget) {
@@ -20167,7 +20168,7 @@ export default require => {
           }
           state.bindTexture(glTextureType, attachmentProperties.__webglTexture);
           setTextureParameters(glTextureType, attachment);
-          setupFrameBufferTexture(renderTargetProperties.__webglFramebuffer, renderTarget, attachment, _gl.COLOR_ATTACHMENT0 + i, glTextureType, 0);
+          setupFrameBufferTexture(renderTargetProperties.__webglFramebuffer, renderTarget, attachment, _gl.COLOR_ATTACHMENT0 + i2, glTextureType, 0);
           if (textureNeedsGenerateMipmaps(attachment)) {
             generateMipmap(glTextureType);
           }
@@ -20198,8 +20199,8 @@ export default require => {
     }
     function updateRenderTargetMipmap(renderTarget) {
       const textures = renderTarget.textures;
-      for (let i = 0, il = textures.length; i < il; i++) {
-        const texture = textures[i];
+      for (let i2 = 0, il = textures.length; i2 < il; i2++) {
+        const texture = textures[i2];
         if (textureNeedsGenerateMipmaps(texture)) {
           const targetType = getTargetType(renderTarget);
           const webglTexture = properties.get(texture).__webglTexture;
@@ -20222,11 +20223,11 @@ export default require => {
           const renderTargetProperties = properties.get(renderTarget);
           const isMultipleRenderTargets = textures.length > 1;
           if (isMultipleRenderTargets) {
-            for (let i = 0; i < textures.length; i++) {
+            for (let i2 = 0; i2 < textures.length; i2++) {
               state.bindFramebuffer(_gl.FRAMEBUFFER, renderTargetProperties.__webglMultisampledFramebuffer);
-              _gl.framebufferRenderbuffer(_gl.FRAMEBUFFER, _gl.COLOR_ATTACHMENT0 + i, _gl.RENDERBUFFER, null);
+              _gl.framebufferRenderbuffer(_gl.FRAMEBUFFER, _gl.COLOR_ATTACHMENT0 + i2, _gl.RENDERBUFFER, null);
               state.bindFramebuffer(_gl.FRAMEBUFFER, renderTargetProperties.__webglFramebuffer);
-              _gl.framebufferTexture2D(_gl.DRAW_FRAMEBUFFER, _gl.COLOR_ATTACHMENT0 + i, _gl.TEXTURE_2D, null, 0);
+              _gl.framebufferTexture2D(_gl.DRAW_FRAMEBUFFER, _gl.COLOR_ATTACHMENT0 + i2, _gl.TEXTURE_2D, null, 0);
             }
           }
           state.bindFramebuffer(_gl.READ_FRAMEBUFFER, renderTargetProperties.__webglMultisampledFramebuffer);
@@ -20236,21 +20237,21 @@ export default require => {
           } else {
             state.bindFramebuffer(_gl.DRAW_FRAMEBUFFER, renderTargetProperties.__webglFramebuffer);
           }
-          for (let i = 0; i < textures.length; i++) {
+          for (let i2 = 0; i2 < textures.length; i2++) {
             if (renderTarget.resolveDepthBuffer) {
               if (renderTarget.depthBuffer) mask |= _gl.DEPTH_BUFFER_BIT;
               if (renderTarget.stencilBuffer && renderTarget.resolveStencilBuffer) mask |= _gl.STENCIL_BUFFER_BIT;
             }
             if (isMultipleRenderTargets) {
-              _gl.framebufferRenderbuffer(_gl.READ_FRAMEBUFFER, _gl.COLOR_ATTACHMENT0, _gl.RENDERBUFFER, renderTargetProperties.__webglColorRenderbuffer[i]);
-              const webglTexture = properties.get(textures[i]).__webglTexture;
+              _gl.framebufferRenderbuffer(_gl.READ_FRAMEBUFFER, _gl.COLOR_ATTACHMENT0, _gl.RENDERBUFFER, renderTargetProperties.__webglColorRenderbuffer[i2]);
+              const webglTexture = properties.get(textures[i2]).__webglTexture;
               _gl.framebufferTexture2D(_gl.DRAW_FRAMEBUFFER, _gl.COLOR_ATTACHMENT0, _gl.TEXTURE_2D, webglTexture, 0);
             }
             _gl.blitFramebuffer(0, 0, width, height, 0, 0, width, height, mask, _gl.NEAREST);
             if (supportsInvalidateFramebuffer === true) {
               invalidationArrayRead.length = 0;
               invalidationArrayDraw.length = 0;
-              invalidationArrayRead.push(_gl.COLOR_ATTACHMENT0 + i);
+              invalidationArrayRead.push(_gl.COLOR_ATTACHMENT0 + i2);
               if (renderTarget.depthBuffer && renderTarget.storeMultisampledDepthBuffer === false) {
                 invalidationArrayRead.push(depthStyle);
                 invalidationArrayDraw.push(depthStyle);
@@ -20262,12 +20263,12 @@ export default require => {
           state.bindFramebuffer(_gl.READ_FRAMEBUFFER, null);
           state.bindFramebuffer(_gl.DRAW_FRAMEBUFFER, null);
           if (isMultipleRenderTargets) {
-            for (let i = 0; i < textures.length; i++) {
+            for (let i2 = 0; i2 < textures.length; i2++) {
               state.bindFramebuffer(_gl.FRAMEBUFFER, renderTargetProperties.__webglMultisampledFramebuffer);
-              _gl.framebufferRenderbuffer(_gl.FRAMEBUFFER, _gl.COLOR_ATTACHMENT0 + i, _gl.RENDERBUFFER, renderTargetProperties.__webglColorRenderbuffer[i]);
-              const webglTexture = properties.get(textures[i]).__webglTexture;
+              _gl.framebufferRenderbuffer(_gl.FRAMEBUFFER, _gl.COLOR_ATTACHMENT0 + i2, _gl.RENDERBUFFER, renderTargetProperties.__webglColorRenderbuffer[i2]);
+              const webglTexture = properties.get(textures[i2]).__webglTexture;
               state.bindFramebuffer(_gl.FRAMEBUFFER, renderTargetProperties.__webglFramebuffer);
-              _gl.framebufferTexture2D(_gl.DRAW_FRAMEBUFFER, _gl.COLOR_ATTACHMENT0 + i, _gl.TEXTURE_2D, webglTexture, 0);
+              _gl.framebufferTexture2D(_gl.DRAW_FRAMEBUFFER, _gl.COLOR_ATTACHMENT0 + i2, _gl.TEXTURE_2D, webglTexture, 0);
             }
           }
           state.bindFramebuffer(_gl.DRAW_FRAMEBUFFER, renderTargetProperties.__webglMultisampledFramebuffer);
@@ -20622,11 +20623,11 @@ void main() {
         session.removeEventListener("squeezeend", onSessionEvent);
         session.removeEventListener("end", onSessionEnd);
         session.removeEventListener("inputsourceschange", onInputSourcesChange);
-        for (let i = 0; i < controllers.length; i++) {
-          const inputSource = controllerInputSources[i];
+        for (let i2 = 0; i2 < controllers.length; i2++) {
+          const inputSource = controllerInputSources[i2];
           if (inputSource === null) continue;
-          controllerInputSources[i] = null;
-          controllers[i].disconnect(inputSource);
+          controllerInputSources[i2] = null;
+          controllers[i2].disconnect(inputSource);
         }
         _currentDepthNear = null;
         _currentDepthFar = null;
@@ -20787,26 +20788,26 @@ void main() {
         return depthSensing.getDepthTexture();
       };
       function onInputSourcesChange(event) {
-        for (let i = 0; i < event.removed.length; i++) {
-          const inputSource = event.removed[i];
+        for (let i2 = 0; i2 < event.removed.length; i2++) {
+          const inputSource = event.removed[i2];
           const index = controllerInputSources.indexOf(inputSource);
           if (index >= 0) {
             controllerInputSources[index] = null;
             controllers[index].disconnect(inputSource);
           }
         }
-        for (let i = 0; i < event.added.length; i++) {
-          const inputSource = event.added[i];
+        for (let i2 = 0; i2 < event.added.length; i2++) {
+          const inputSource = event.added[i2];
           let controllerIndex = controllerInputSources.indexOf(inputSource);
           if (controllerIndex === -1) {
-            for (let i2 = 0; i2 < controllers.length; i2++) {
-              if (i2 >= controllerInputSources.length) {
+            for (let i3 = 0; i3 < controllers.length; i3++) {
+              if (i3 >= controllerInputSources.length) {
                 controllerInputSources.push(inputSource);
-                controllerIndex = i2;
+                controllerIndex = i3;
                 break;
-              } else if (controllerInputSources[i2] === null) {
-                controllerInputSources[i2] = inputSource;
-                controllerIndex = i2;
+              } else if (controllerInputSources[i3] === null) {
+                controllerInputSources[i3] = inputSource;
+                controllerIndex = i3;
                 break;
               }
             }
@@ -20887,8 +20888,8 @@ void main() {
         const parent = camera.parent;
         const cameras2 = cameraXR.cameras;
         updateCamera(cameraXR, parent);
-        for (let i = 0; i < cameras2.length; i++) {
-          updateCamera(cameras2[i], parent);
+        for (let i2 = 0; i2 < cameras2.length; i2++) {
+          updateCamera(cameras2[i2], parent);
         }
         if (cameras2.length === 2) {
           setProjectionFromUnion(cameraXR, cameraL, cameraR);
@@ -20963,32 +20964,32 @@ void main() {
             cameraXR.cameras.length = 0;
             cameraXRNeedsUpdate = true;
           }
-          for (let i = 0; i < views.length; i++) {
-            const view = views[i];
+          for (let i2 = 0; i2 < views.length; i2++) {
+            const view = views[i2];
             let viewport = null;
             if (glBaseLayer !== null) {
               viewport = glBaseLayer.getViewport(view);
             } else {
               const glSubImage = glBinding.getViewSubImage(glProjLayer, view);
               viewport = glSubImage.viewport;
-              if (i === 0) {
+              if (i2 === 0) {
                 renderer.setRenderTargetTextures(newRenderTarget, glSubImage.colorTexture, glSubImage.depthStencilTexture);
                 renderer.setRenderTarget(newRenderTarget);
               }
             }
-            let camera = cameras[i];
+            let camera = cameras[i2];
             if (camera === void 0) {
               camera = new PerspectiveCamera();
-              camera.layers.enable(i);
+              camera.layers.enable(i2);
               camera.viewport = new Vector4();
-              cameras[i] = camera;
+              cameras[i2] = camera;
             }
             camera.matrix.fromArray(view.transform.matrix);
             camera.matrix.decompose(camera.position, camera.quaternion, camera.scale);
             camera.projectionMatrix.fromArray(view.projectionMatrix);
             camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
             camera.viewport.set(viewport.x, viewport.y, viewport.width, viewport.height);
-            if (i === 0) {
+            if (i2 === 0) {
               cameraXR.matrix.copy(camera.matrix);
               cameraXR.matrix.decompose(cameraXR.position, cameraXR.quaternion, cameraXR.scale);
             }
@@ -21009,8 +21010,8 @@ void main() {
           if (cameraAccessEnabled && supportsGlBinding) {
             renderer.state.unbindTexture();
             glBinding = scope.getBinding();
-            for (let i = 0; i < views.length; i++) {
-              const camera = views[i].camera;
+            for (let i2 = 0; i2 < views.length; i2++) {
+              const camera = views[i2].camera;
               if (camera) {
                 let cameraTex = cameraAccessTextures[camera];
                 if (!cameraTex) {
@@ -21023,9 +21024,9 @@ void main() {
             }
           }
         }
-        for (let i = 0; i < controllers.length; i++) {
-          const inputSource = controllerInputSources[i];
-          const controller = controllers[i];
+        for (let i2 = 0; i2 < controllers.length; i2++) {
+          const inputSource = controllerInputSources[i2];
+          const controller = controllers[i2];
           if (inputSource !== null && controller !== void 0) {
             controller.update(inputSource, frame, customReferenceSpace || referenceSpace);
           }
@@ -21402,10 +21403,10 @@ void main() {
       return buffer;
     }
     function allocateBindingPointIndex() {
-      for (let i = 0; i < maxBindingPoints; i++) {
-        if (allocatedBindingPoints.indexOf(i) === -1) {
-          allocatedBindingPoints.push(i);
-          return i;
+      for (let i2 = 0; i2 < maxBindingPoints; i2++) {
+        if (allocatedBindingPoints.indexOf(i2) === -1) {
+          allocatedBindingPoints.push(i2);
+          return i2;
         }
       }
       error("WebGLRenderer: Maximum number of simultaneously usable uniforms groups reached.");
@@ -21416,14 +21417,14 @@ void main() {
       const uniforms = uniformsGroup.uniforms;
       const cache = uniformsGroup.__cache;
       gl.bindBuffer(gl.UNIFORM_BUFFER, buffer);
-      for (let i = 0, il = uniforms.length; i < il; i++) {
-        const uniformItem = uniforms[i];
+      for (let i2 = 0, il = uniforms.length; i2 < il; i2++) {
+        const uniformItem = uniforms[i2];
         if (Array.isArray(uniformItem)) {
           for (let j = 0, jl = uniformItem.length; j < jl; j++) {
-            updateUniform(uniformItem[j], i, j, cache);
+            updateUniform(uniformItem[j], i2, j, cache);
           }
         } else {
-          updateUniform(uniformItem, i, 0, cache);
+          updateUniform(uniformItem, i2, 0, cache);
         }
       }
       gl.bindBuffer(gl.UNIFORM_BUFFER, null);
@@ -21504,8 +21505,8 @@ void main() {
       const uniforms = uniformsGroup.uniforms;
       let offset = 0;
       const chunkSize = 16;
-      for (let i = 0, l2 = uniforms.length; i < l2; i++) {
-        const uniformArray = Array.isArray(uniforms[i]) ? uniforms[i] : [uniforms[i]];
+      for (let i2 = 0, l2 = uniforms.length; i2 < l2; i2++) {
+        const uniformArray = Array.isArray(uniforms[i2]) ? uniforms[i2] : [uniforms[i2]];
         for (let j = 0, jl = uniformArray.length; j < jl; j++) {
           const uniform = uniformArray[j];
           const values = Array.isArray(uniform.value) ? uniform.value : [uniform.value];
@@ -21722,12 +21723,12 @@ void main() {
           }
         }
         initGLContext();
-      } catch (e5) {
+      } catch (e4) {
         canvas.removeEventListener("webglcontextlost", onContextLost, false);
         canvas.removeEventListener("webglcontextrestored", onContextRestore, false);
         canvas.removeEventListener("webglcontextcreationerror", onContextCreationError, false);
-        error("WebGLRenderer: " + e5.message);
-        throw e5;
+        error("WebGLRenderer: " + e4.message);
+        throw e4;
       }
       function initGLContext() {
         extensions = new WebGLExtensions(_gl);
@@ -21834,8 +21835,8 @@ void main() {
           return;
         }
         if (effects) {
-          for (let i = 0; i < effects.length; i++) {
-            if (effects[i].isOutputPass === true) {
+          for (let i2 = 0; i2 < effects.length; i2++) {
+            if (effects[i2].isOutputPass === true) {
               warn("WebGLRenderer: OutputPass is not needed in setEffects(). Tone mapping and color space conversion are applied automatically.");
               break;
             }
@@ -21904,7 +21905,7 @@ void main() {
             const targetType = _currentRenderTarget.texture.type;
             const isUnsignedType = UNSIGNED_TYPES.has(targetType);
             const clearColor = background.getClearColor();
-            const a3 = background.getClearAlpha();
+            const a4 = background.getClearAlpha();
             const r3 = clearColor.r;
             const g = clearColor.g;
             const b = clearColor.b;
@@ -21912,13 +21913,13 @@ void main() {
               uintClearColor[0] = r3;
               uintClearColor[1] = g;
               uintClearColor[2] = b;
-              uintClearColor[3] = a3;
+              uintClearColor[3] = a4;
               _gl.clearBufferuiv(_gl.COLOR, 0, uintClearColor);
             } else {
               intClearColor[0] = r3;
               intClearColor[1] = g;
               intClearColor[2] = b;
-              intClearColor[3] = a3;
+              intClearColor[3] = a4;
               _gl.clearBufferiv(_gl.COLOR, 0, intClearColor);
             }
           } else {
@@ -22078,9 +22079,9 @@ void main() {
             const drawCount2 = object._multiDrawCount;
             const bytesPerElement = index ? attributes.get(index).bytesPerElement : 1;
             const uniforms = properties.get(material).currentProgram.getUniforms();
-            for (let i = 0; i < drawCount2; i++) {
-              uniforms.setValue(_gl, "_gl_DrawID", i);
-              renderer.render(starts[i] / bytesPerElement, counts[i]);
+            for (let i2 = 0; i2 < drawCount2; i2++) {
+              uniforms.setValue(_gl, "_gl_DrawID", i2);
+              renderer.render(starts[i2] / bytesPerElement, counts[i2]);
             }
           } else {
             renderer.renderMultiDraw(object._multiDrawStarts, object._multiDrawCounts, object._multiDrawCount);
@@ -22148,8 +22149,8 @@ void main() {
           const material = object.material;
           if (material) {
             if (Array.isArray(material)) {
-              for (let i = 0; i < material.length; i++) {
-                const material2 = material[i];
+              for (let i2 = 0; i2 < material.length; i2++) {
+                const material2 = material[i2];
                 prepareMaterial(material2, targetScene, camera, object);
                 materials2.add(material2);
               }
@@ -22266,14 +22267,14 @@ void main() {
           if (camera.isArrayCamera) {
             const cameras = camera.cameras;
             if (transmissiveObjects.length > 0) {
-              for (let i = 0, l2 = cameras.length; i < l2; i++) {
-                const camera2 = cameras[i];
+              for (let i2 = 0, l2 = cameras.length; i2 < l2; i2++) {
+                const camera2 = cameras[i2];
                 renderTransmissionPass(opaqueObjects, transmissiveObjects, scene, camera2);
               }
             }
             if (_renderBackground) background.render(scene);
-            for (let i = 0, l2 = cameras.length; i < l2; i++) {
-              const camera2 = cameras[i];
+            for (let i2 = 0, l2 = cameras.length; i2 < l2; i2++) {
+              const camera2 = cameras[i2];
               renderScene(currentRenderList, scene, camera2, camera2.viewport);
             }
           } else {
@@ -22353,8 +22354,8 @@ void main() {
               }
               if (Array.isArray(material)) {
                 const groups = geometry.groups;
-                for (let i = 0, l2 = groups.length; i < l2; i++) {
-                  const group = groups[i];
+                for (let i2 = 0, l2 = groups.length; i2 < l2; i2++) {
+                  const group = groups[i2];
                   const groupMaterial = material[group.materialIndex];
                   if (groupMaterial && groupMaterial.visible) {
                     currentRenderList.push(object, geometry, groupMaterial, groupOrder, _vector42.z, group, camera);
@@ -22367,8 +22368,8 @@ void main() {
           }
         }
         const children = object.children;
-        for (let i = 0, l2 = children.length; i < l2; i++) {
-          projectObject(children[i], camera, groupOrder, sortObjects);
+        for (let i2 = 0, l2 = children.length; i2 < l2; i2++) {
+          projectObject(children[i2], camera, groupOrder, sortObjects);
         }
       }
       function renderScene(currentRenderList2, scene, camera, viewport) {
@@ -22427,8 +22428,8 @@ void main() {
         textures.updateRenderTargetMipmap(transmissionRenderTarget);
         if (extensions.has("WEBGL_multisampled_render_to_texture") === false) {
           let renderTargetNeedsUpdate = false;
-          for (let i = 0, l2 = transmissiveObjects.length; i < l2; i++) {
-            const renderItem = transmissiveObjects[i];
+          for (let i2 = 0, l2 = transmissiveObjects.length; i2 < l2; i2++) {
+            const renderItem = transmissiveObjects[i2];
             const {object, geometry, material, group} = renderItem;
             if (material.side === DoubleSide && object.layers.test(camera.layers)) {
               const currentSide = material.side;
@@ -22452,8 +22453,8 @@ void main() {
       }
       function renderObjects(renderList, scene, camera) {
         const overrideMaterial = scene.isScene === true ? scene.overrideMaterial : null;
-        for (let i = 0, l2 = renderList.length; i < l2; i++) {
-          const renderItem = renderList[i];
+        for (let i2 = 0, l2 = renderList.length; i2 < l2; i2++) {
+          const renderItem = renderList[i2];
           const {object, geometry, group} = renderItem;
           let material = renderItem.material;
           if (material.allowOverride === true && overrideMaterial !== null) {
@@ -22584,8 +22585,8 @@ void main() {
           return volumes[0].texture !== null ? volumes[0] : null;
         }
         objectPosition.setFromMatrixPosition(object.matrixWorld);
-        for (let i = 0, l2 = volumes.length; i < l2; i++) {
-          const v = volumes[i];
+        for (let i2 = 0, l2 = volumes.length; i2 < l2; i2++) {
+          const v = volumes[i2];
           if (v.texture !== null && v.boundingBox.containsPoint(objectPosition)) return v;
         }
         return null;
@@ -22804,8 +22805,8 @@ void main() {
         p_uniforms.setValue(_gl, "modelMatrix", object.matrixWorld);
         if (material.uniformsGroups !== void 0) {
           const groups = material.uniformsGroups;
-          for (let i = 0, l2 = groups.length; i < l2; i++) {
-            const group = groups[i];
+          for (let i2 = 0, l2 = groups.length; i2 < l2; i2++) {
+            const group = groups[i2];
             uniformsGroups.update(group, program);
             uniformsGroups.bind(group, program);
           }
@@ -22929,9 +22930,9 @@ void main() {
           _gl.framebufferTexture2D(_gl.FRAMEBUFFER, _gl.COLOR_ATTACHMENT0, _gl.TEXTURE_CUBE_MAP_POSITIVE_X + activeCubeFace, textureProperties.__webglTexture, activeMipmapLevel);
         } else if (isRenderTarget3D) {
           const layer = activeCubeFace;
-          for (let i = 0; i < renderTarget.textures.length; i++) {
-            const textureProperties = properties.get(renderTarget.textures[i]);
-            _gl.framebufferTextureLayer(_gl.FRAMEBUFFER, _gl.COLOR_ATTACHMENT0 + i, textureProperties.__webglTexture, activeMipmapLevel, layer);
+          for (let i2 = 0; i2 < renderTarget.textures.length; i2++) {
+            const textureProperties = properties.get(renderTarget.textures[i2]);
+            _gl.framebufferTextureLayer(_gl.FRAMEBUFFER, _gl.COLOR_ATTACHMENT0 + i2, textureProperties.__webglTexture, activeMipmapLevel, layer);
           }
         } else if (renderTarget !== null && activeMipmapLevel !== 0) {
           const textureProperties = properties.get(renderTarget.texture);
@@ -23109,10 +23110,10 @@ void main() {
           const dstRenderTargetProperties = properties.get(dstTextureProperties.__renderTarget);
           state.bindFramebuffer(_gl.READ_FRAMEBUFFER, srcRenderTargetProperties.__webglFramebuffer);
           state.bindFramebuffer(_gl.DRAW_FRAMEBUFFER, dstRenderTargetProperties.__webglFramebuffer);
-          for (let i = 0; i < depth2; i++) {
+          for (let i2 = 0; i2 < depth2; i2++) {
             if (isSrc3D) {
-              _gl.framebufferTextureLayer(_gl.READ_FRAMEBUFFER, _gl.COLOR_ATTACHMENT0, properties.get(srcTexture).__webglTexture, srcLevel, minZ + i);
-              _gl.framebufferTextureLayer(_gl.DRAW_FRAMEBUFFER, _gl.COLOR_ATTACHMENT0, properties.get(dstTexture).__webglTexture, dstLevel, dstZ + i);
+              _gl.framebufferTextureLayer(_gl.READ_FRAMEBUFFER, _gl.COLOR_ATTACHMENT0, properties.get(srcTexture).__webglTexture, srcLevel, minZ + i2);
+              _gl.framebufferTextureLayer(_gl.DRAW_FRAMEBUFFER, _gl.COLOR_ATTACHMENT0, properties.get(dstTexture).__webglTexture, dstLevel, dstZ + i2);
             }
             _gl.blitFramebuffer(minX, minY, width, height, dstX, dstY, width, height, _gl.DEPTH_BUFFER_BIT, _gl.NEAREST);
           }
@@ -23123,21 +23124,21 @@ void main() {
           const dstTextureProperties = properties.get(dstTexture);
           state.bindFramebuffer(_gl.READ_FRAMEBUFFER, _srcFramebuffer);
           state.bindFramebuffer(_gl.DRAW_FRAMEBUFFER, _dstFramebuffer);
-          for (let i = 0; i < depth2; i++) {
+          for (let i2 = 0; i2 < depth2; i2++) {
             if (isSrc3D) {
-              _gl.framebufferTextureLayer(_gl.READ_FRAMEBUFFER, _gl.COLOR_ATTACHMENT0, srcTextureProperties.__webglTexture, srcLevel, minZ + i);
+              _gl.framebufferTextureLayer(_gl.READ_FRAMEBUFFER, _gl.COLOR_ATTACHMENT0, srcTextureProperties.__webglTexture, srcLevel, minZ + i2);
             } else {
               _gl.framebufferTexture2D(_gl.READ_FRAMEBUFFER, _gl.COLOR_ATTACHMENT0, _gl.TEXTURE_2D, srcTextureProperties.__webglTexture, srcLevel);
             }
             if (isDst3D) {
-              _gl.framebufferTextureLayer(_gl.DRAW_FRAMEBUFFER, _gl.COLOR_ATTACHMENT0, dstTextureProperties.__webglTexture, dstLevel, dstZ + i);
+              _gl.framebufferTextureLayer(_gl.DRAW_FRAMEBUFFER, _gl.COLOR_ATTACHMENT0, dstTextureProperties.__webglTexture, dstLevel, dstZ + i2);
             } else {
               _gl.framebufferTexture2D(_gl.DRAW_FRAMEBUFFER, _gl.COLOR_ATTACHMENT0, _gl.TEXTURE_2D, dstTextureProperties.__webglTexture, dstLevel);
             }
             if (srcLevel !== 0) {
               _gl.blitFramebuffer(minX, minY, width, height, dstX, dstY, width, height, _gl.COLOR_BUFFER_BIT, _gl.NEAREST);
             } else if (isDst3D) {
-              _gl.copyTexSubImage3D(glTarget, dstLevel, dstX, dstY, dstZ + i, minX, minY, width, height);
+              _gl.copyTexSubImage3D(glTarget, dstLevel, dstX, dstY, dstZ + i2, minX, minY, width, height);
             } else {
               _gl.copyTexSubImage2D(glTarget, dstLevel, dstX, dstY, minX, minY, width, height);
             }
@@ -23366,7 +23367,7 @@ void main() {
         }
       default:
         {
-          throw new e(`Unknown camera type: ${cameraOptions.type}`);
+          throw new t(`Unknown camera type: ${cameraOptions.type}`);
         }
     }
   }
@@ -23384,8 +23385,8 @@ void main() {
         const indices = [];
         const position = geometry.getAttribute("position");
         if (position !== void 0) {
-          for (let i = 0; i < position.count; i++) {
-            indices.push(i);
+          for (let i2 = 0; i2 < position.count; i2++) {
+            indices.push(i2);
           }
           geometry.setIndex(indices);
           index = geometry.getIndex();
@@ -23397,21 +23398,21 @@ void main() {
       const numberOfTriangles = index.count - 2;
       const newIndices = [];
       if (drawMode === TriangleFanDrawMode) {
-        for (let i = 1; i <= numberOfTriangles; i++) {
+        for (let i2 = 1; i2 <= numberOfTriangles; i2++) {
           newIndices.push(index.getX(0));
-          newIndices.push(index.getX(i));
-          newIndices.push(index.getX(i + 1));
+          newIndices.push(index.getX(i2));
+          newIndices.push(index.getX(i2 + 1));
         }
       } else {
-        for (let i = 0; i < numberOfTriangles; i++) {
-          if (i % 2 === 0) {
-            newIndices.push(index.getX(i));
-            newIndices.push(index.getX(i + 1));
-            newIndices.push(index.getX(i + 2));
+        for (let i2 = 0; i2 < numberOfTriangles; i2++) {
+          if (i2 % 2 === 0) {
+            newIndices.push(index.getX(i2));
+            newIndices.push(index.getX(i2 + 1));
+            newIndices.push(index.getX(i2 + 2));
           } else {
-            newIndices.push(index.getX(i + 2));
-            newIndices.push(index.getX(i + 1));
-            newIndices.push(index.getX(i));
+            newIndices.push(index.getX(i2 + 2));
+            newIndices.push(index.getX(i2 + 1));
+            newIndices.push(index.getX(i2));
           }
         }
       }
@@ -23449,10 +23450,10 @@ void main() {
     });
     return clone2;
   }
-  function parallelTraverse(a3, b, callback) {
-    callback(a3, b);
-    for (let i = 0; i < a3.children.length; i++) {
-      parallelTraverse(a3.children[i], b.children[i], callback);
+  function parallelTraverse(a4, b, callback) {
+    callback(a4, b);
+    for (let i2 = 0; i2 < a4.children.length; i2++) {
+      parallelTraverse(a4.children[i2], b.children[i2], callback);
     }
   }
   var GLTFLoader = class extends Loader {
@@ -23529,11 +23530,11 @@ void main() {
         resourcePath = LoaderUtils.extractUrlBase(url);
       }
       this.manager.itemStart(url);
-      const _onError = function (e5) {
+      const _onError = function (e4) {
         if (onError) {
-          onError(e5);
+          onError(e4);
         } else {
-          console.error(e5);
+          console.error(e4);
         }
         scope.manager.itemError(url);
         scope.manager.itemEnd(url);
@@ -23549,8 +23550,8 @@ void main() {
             onLoad(gltf);
             scope.manager.itemEnd(url);
           }, _onError);
-        } catch (e5) {
-          _onError(e5);
+        } catch (e4) {
+          _onError(e4);
         }
       }, onProgress, _onError);
     }
@@ -23614,15 +23615,15 @@ void main() {
         meshoptDecoder: this.meshoptDecoder
       });
       parser.fileLoader.setRequestHeader(this.requestHeader);
-      for (let i = 0; i < this.pluginCallbacks.length; i++) {
-        const plugin = this.pluginCallbacks[i](parser);
+      for (let i2 = 0; i2 < this.pluginCallbacks.length; i2++) {
+        const plugin = this.pluginCallbacks[i2](parser);
         if (!plugin.name) console.error("THREE.GLTFLoader: Invalid plugin found: missing name");
         plugins[plugin.name] = plugin;
         extensions[plugin.name] = true;
       }
       if (json.extensionsUsed) {
-        for (let i = 0; i < json.extensionsUsed.length; ++i) {
-          const extensionName = json.extensionsUsed[i];
+        for (let i2 = 0; i2 < json.extensionsUsed.length; ++i2) {
+          const extensionName = json.extensionsUsed[i2];
           const extensionsRequired = json.extensionsRequired || [];
           switch (extensionName) {
             case EXTENSIONS.KHR_MATERIALS_UNLIT:
@@ -24228,19 +24229,19 @@ void main() {
           const m2 = new Matrix4();
           const p2 = new Vector3();
           const q = new Quaternion();
-          const s6 = new Vector3(1, 1, 1);
+          const s7 = new Vector3(1, 1, 1);
           const instancedMesh = new InstancedMesh(mesh.geometry, mesh.material, count);
-          for (let i = 0; i < count; i++) {
+          for (let i2 = 0; i2 < count; i2++) {
             if (attributes.TRANSLATION) {
-              p2.fromBufferAttribute(attributes.TRANSLATION, i);
+              p2.fromBufferAttribute(attributes.TRANSLATION, i2);
             }
             if (attributes.ROTATION) {
-              q.fromBufferAttribute(attributes.ROTATION, i);
+              q.fromBufferAttribute(attributes.ROTATION, i2);
             }
             if (attributes.SCALE) {
-              s6.fromBufferAttribute(attributes.SCALE, i);
+              s7.fromBufferAttribute(attributes.SCALE, i2);
             }
-            instancedMesh.setMatrixAt(i, m2.compose(p2, q, s6));
+            instancedMesh.setMatrixAt(i2, m2.compose(p2, q, s7));
           }
           let instanceGeometry = null;
           for (const attributeName in attributes) {
@@ -24393,9 +24394,9 @@ void main() {
         texture.repeat.fromArray(transform.scale);
       }
       if (transform.rotation !== void 0) {
-        const c2 = Math.cos(texture.rotation);
-        const s6 = Math.sin(texture.rotation);
-        texture.matrix.set(texture.repeat.x * c2, texture.repeat.y * s6, texture.offset.x, -texture.repeat.x * s6, texture.repeat.y * c2, texture.offset.y, 0, 0, 1);
+        const c3 = Math.cos(texture.rotation);
+        const s7 = Math.sin(texture.rotation);
+        texture.matrix.set(texture.repeat.x * c3, texture.repeat.y * s7, texture.offset.x, -texture.repeat.x * s7, texture.repeat.y * c3, texture.offset.y, 0, 0, 1);
         texture.matrixAutoUpdate = false;
       }
       texture.needsUpdate = true;
@@ -24413,19 +24414,19 @@ void main() {
     }
     copySampleValue_(index) {
       const result = this.resultBuffer, values = this.sampleValues, valueSize = this.valueSize, offset = index * valueSize * 3 + valueSize;
-      for (let i = 0; i !== valueSize; i++) {
-        result[i] = values[offset + i];
+      for (let i2 = 0; i2 !== valueSize; i2++) {
+        result[i2] = values[offset + i2];
       }
       return result;
     }
-    interpolate_(i1, t0, t4, t1) {
+    interpolate_(i1, t0, t5, t1) {
       const result = this.resultBuffer;
       const values = this.sampleValues;
       const stride = this.valueSize;
       const stride2 = stride * 2;
       const stride3 = stride * 3;
       const td = t1 - t0;
-      const p2 = (t4 - t0) / td;
+      const p2 = (t5 - t0) / td;
       const pp = p2 * p2;
       const ppp = pp * p2;
       const offset1 = i1 * stride3;
@@ -24434,20 +24435,20 @@ void main() {
       const s32 = ppp - pp;
       const s0 = 1 - s22;
       const s1 = s32 - pp + p2;
-      for (let i = 0; i !== stride; i++) {
-        const p0 = values[offset0 + i + stride];
-        const m0 = values[offset0 + i + stride2] * td;
-        const p1 = values[offset1 + i + stride];
-        const m1 = values[offset1 + i] * td;
-        result[i] = s0 * p0 + s1 * m0 + s22 * p1 + s32 * m1;
+      for (let i2 = 0; i2 !== stride; i2++) {
+        const p0 = values[offset0 + i2 + stride];
+        const m0 = values[offset0 + i2 + stride2] * td;
+        const p1 = values[offset1 + i2 + stride];
+        const m1 = values[offset1 + i2] * td;
+        result[i2] = s0 * p0 + s1 * m0 + s22 * p1 + s32 * m1;
       }
       return result;
     }
   };
   var _quaternion = new Quaternion();
   var GLTFCubicSplineQuaternionInterpolant = class extends GLTFCubicSplineInterpolant {
-    interpolate_(i1, t0, t4, t1) {
-      const result = super.interpolate_(i1, t0, t4, t1);
+    interpolate_(i1, t0, t5, t1) {
+      const result = super.interpolate_(i1, t0, t5, t1);
       _quaternion.fromArray(result).normalize().toArray(result);
       return result;
     }
@@ -24565,8 +24566,8 @@ void main() {
     let hasMorphPosition = false;
     let hasMorphNormal = false;
     let hasMorphColor = false;
-    for (let i = 0, il = targets.length; i < il; i++) {
-      const target = targets[i];
+    for (let i2 = 0, il = targets.length; i2 < il; i2++) {
+      const target = targets[i2];
       if (target.POSITION !== void 0) hasMorphPosition = true;
       if (target.NORMAL !== void 0) hasMorphNormal = true;
       if (target.COLOR_0 !== void 0) hasMorphColor = true;
@@ -24576,8 +24577,8 @@ void main() {
     const pendingPositionAccessors = [];
     const pendingNormalAccessors = [];
     const pendingColorAccessors = [];
-    for (let i = 0, il = targets.length; i < il; i++) {
-      const target = targets[i];
+    for (let i2 = 0, il = targets.length; i2 < il; i2++) {
+      const target = targets[i2];
       if (hasMorphPosition) {
         const pendingAccessor = target.POSITION !== void 0 ? parser.getDependency("accessor", target.POSITION) : geometry.attributes.position;
         pendingPositionAccessors.push(pendingAccessor);
@@ -24605,16 +24606,16 @@ void main() {
   function updateMorphTargets(mesh, meshDef) {
     mesh.updateMorphTargets();
     if (meshDef.weights !== void 0) {
-      for (let i = 0, il = meshDef.weights.length; i < il; i++) {
-        mesh.morphTargetInfluences[i] = meshDef.weights[i];
+      for (let i2 = 0, il = meshDef.weights.length; i2 < il; i2++) {
+        mesh.morphTargetInfluences[i2] = meshDef.weights[i2];
       }
     }
     if (meshDef.extras && Array.isArray(meshDef.extras.targetNames)) {
       const targetNames = meshDef.extras.targetNames;
       if (mesh.morphTargetInfluences.length === targetNames.length) {
         mesh.morphTargetDictionary = {};
-        for (let i = 0, il = targetNames.length; i < il; i++) {
-          mesh.morphTargetDictionary[targetNames[i]] = i;
+        for (let i2 = 0, il = targetNames.length; i2 < il; i2++) {
+          mesh.morphTargetDictionary[targetNames[i2]] = i2;
         }
       } else {
         console.warn("THREE.GLTFLoader: Invalid extras.targetNames length. Ignoring names.");
@@ -24630,8 +24631,8 @@ void main() {
       geometryKey = primitiveDef.indices + ":" + createAttributesKey(primitiveDef.attributes) + ":" + primitiveDef.mode;
     }
     if (primitiveDef.targets !== void 0) {
-      for (let i = 0, il = primitiveDef.targets.length; i < il; i++) {
-        geometryKey += ":" + createAttributesKey(primitiveDef.targets[i]);
+      for (let i2 = 0, il = primitiveDef.targets.length; i2 < il; i2++) {
+        geometryKey += ":" + createAttributesKey(primitiveDef.targets[i2]);
       }
     }
     return geometryKey;
@@ -24639,8 +24640,8 @@ void main() {
   function createAttributesKey(attributes) {
     let attributesKey = "";
     const keys = Object.keys(attributes).sort();
-    for (let i = 0, il = keys.length; i < il; i++) {
-      attributesKey += keys[i] + ":" + attributes[keys[i]] + ";";
+    for (let i2 = 0, il = keys.length; i2 < il; i2++) {
+      attributesKey += keys[i2] + ":" + attributes[keys[i2]] + ";";
     }
     return attributesKey;
   }
@@ -24762,8 +24763,8 @@ void main() {
       const meshDefs = this.json.meshes || [];
       for (let skinIndex = 0, skinLength = skinDefs.length; skinIndex < skinLength; skinIndex++) {
         const joints = skinDefs[skinIndex].joints;
-        for (let i = 0, il = joints.length; i < il; i++) {
-          nodeDefs[joints[i]].isBone = true;
+        for (let i2 = 0, il = joints.length; i2 < il; i2++) {
+          nodeDefs[joints[i2]].isBone = true;
         }
       }
       for (let nodeIndex = 0, nodeLength = nodeDefs.length; nodeIndex < nodeLength; nodeIndex++) {
@@ -24794,8 +24795,8 @@ void main() {
         if (mappings != null) {
           this.associations.set(clone2, mappings);
         }
-        for (const [i, child] of original.children.entries()) {
-          updateMappings(child, clone2.children[i]);
+        for (const [i2, child] of original.children.entries()) {
+          updateMappings(child, clone2.children[i2]);
         }
       };
       updateMappings(object, ref);
@@ -24805,8 +24806,8 @@ void main() {
     _invokeOne(func) {
       const extensions = Object.values(this.plugins);
       extensions.push(this);
-      for (let i = 0; i < extensions.length; i++) {
-        const result = func(extensions[i]);
+      for (let i2 = 0; i2 < extensions.length; i2++) {
+        const result = func(extensions[i2]);
         if (result) return result;
       }
       return null;
@@ -24815,8 +24816,8 @@ void main() {
       const extensions = Object.values(this.plugins);
       extensions.unshift(this);
       const pending = [];
-      for (let i = 0; i < extensions.length; i++) {
-        const result = func(extensions[i]);
+      for (let i2 = 0; i2 < extensions.length; i2++) {
+        const result = func(extensions[i2]);
         if (result) pending.push(result);
       }
       return pending;
@@ -24980,12 +24981,12 @@ void main() {
             bufferAttribute = new BufferAttribute(bufferAttribute.array.slice(), bufferAttribute.itemSize, bufferAttribute.normalized);
           }
           bufferAttribute.normalized = false;
-          for (let i = 0, il = sparseIndices.length; i < il; i++) {
-            const index = sparseIndices[i];
-            bufferAttribute.setX(index, sparseValues[i * itemSize]);
-            if (itemSize >= 2) bufferAttribute.setY(index, sparseValues[i * itemSize + 1]);
-            if (itemSize >= 3) bufferAttribute.setZ(index, sparseValues[i * itemSize + 2]);
-            if (itemSize >= 4) bufferAttribute.setW(index, sparseValues[i * itemSize + 3]);
+          for (let i2 = 0, il = sparseIndices.length; i2 < il; i2++) {
+            const index = sparseIndices[i2];
+            bufferAttribute.setX(index, sparseValues[i2 * itemSize]);
+            if (itemSize >= 2) bufferAttribute.setY(index, sparseValues[i2 * itemSize + 1]);
+            if (itemSize >= 3) bufferAttribute.setZ(index, sparseValues[i2 * itemSize + 2]);
+            if (itemSize >= 4) bufferAttribute.setW(index, sparseValues[i2 * itemSize + 3]);
             if (itemSize >= 5) throw new Error("THREE.GLTFLoader: Unsupported itemSize in sparse BufferAttribute.");
           }
           bufferAttribute.normalized = normalized;
@@ -25266,8 +25267,8 @@ void main() {
         });
       }
       const pending = [];
-      for (let i = 0, il = primitives.length; i < il; i++) {
-        const primitive = primitives[i];
+      for (let i2 = 0, il = primitives.length; i2 < il; i2++) {
+        const primitive = primitives[i2];
         const cacheKey = createPrimitiveKey(primitive);
         const cached = cache[cacheKey];
         if (cached) {
@@ -25300,8 +25301,8 @@ void main() {
       const meshDef = json.meshes[meshIndex];
       const primitives = meshDef.primitives;
       const pending = [];
-      for (let i = 0, il = primitives.length; i < il; i++) {
-        const material = primitives[i].material === void 0 ? createDefaultMaterial(this.cache) : this.getDependency("material", primitives[i].material);
+      for (let i2 = 0, il = primitives.length; i2 < il; i2++) {
+        const material = primitives[i2].material === void 0 ? createDefaultMaterial(this.cache) : this.getDependency("material", primitives[i2].material);
         pending.push(material);
       }
       pending.push(parser.loadGeometries(primitives));
@@ -25310,11 +25311,11 @@ void main() {
           const materials = results.slice(0, results.length - 1);
           const geometries = results[results.length - 1];
           const meshes = [];
-          for (let i = 0, il = geometries.length; i < il; i++) {
-            const geometry = geometries[i];
-            const primitive = primitives[i];
+          for (let i2 = 0, il = geometries.length; i2 < il; i2++) {
+            const geometry = geometries[i2];
+            const primitive = primitives[i2];
             let mesh;
-            const material = materials[i];
+            const material = materials[i2];
             if (primitive.mode === WEBGL_CONSTANTS.TRIANGLES || primitive.mode === WEBGL_CONSTANTS.TRIANGLE_STRIP || primitive.mode === WEBGL_CONSTANTS.TRIANGLE_FAN || primitive.mode === void 0) {
               const needsSkinning = meshDef.isSkinnedMesh === true;
               const hasSkinningAttributes = geometry.hasAttribute("skinIndex") && geometry.hasAttribute("skinWeight");
@@ -25345,10 +25346,10 @@ void main() {
             parser.assignFinalMaterial(mesh);
             meshes.push(mesh);
           }
-          for (let i = 0, il = meshes.length; i < il; i++) {
-            parser.associations.set(meshes[i], {
+          for (let i2 = 0, il = meshes.length; i2 < il; i2++) {
+            parser.associations.set(meshes[i2], {
               meshes: meshIndex,
-              primitives: i
+              primitives: i2
             });
           }
           if (meshes.length === 1) {
@@ -25360,8 +25361,8 @@ void main() {
           parser.associations.set(group, {
             meshes: meshIndex
           });
-          for (let i = 0, il = meshes.length; i < il; i++) {
-            group.add(meshes[i]);
+          for (let i2 = 0, il = meshes.length; i2 < il; i2++) {
+            group.add(meshes[i2]);
           }
           return group;
         });
@@ -25387,8 +25388,8 @@ void main() {
     loadSkin(skinIndex) {
       const skinDef = this.json.skins[skinIndex];
       const pending = [];
-      for (let i = 0, il = skinDef.joints.length; i < il; i++) {
-        pending.push(this._loadNodeShallow(skinDef.joints[i]));
+      for (let i2 = 0, il = skinDef.joints.length; i2 < il; i2++) {
+        pending.push(this._loadNodeShallow(skinDef.joints[i2]));
       }
       if (skinDef.inverseBindMatrices !== void 0) {
         pending.push(this.getDependency("accessor", skinDef.inverseBindMatrices));
@@ -25400,17 +25401,17 @@ void main() {
         const jointNodes = results;
         const bones = [];
         const boneInverses = [];
-        for (let i = 0, il = jointNodes.length; i < il; i++) {
-          const jointNode = jointNodes[i];
+        for (let i2 = 0, il = jointNodes.length; i2 < il; i2++) {
+          const jointNode = jointNodes[i2];
           if (jointNode) {
             bones.push(jointNode);
             const mat = new Matrix4();
             if (inverseBindMatrices !== null) {
-              mat.fromArray(inverseBindMatrices.array, i * 16);
+              mat.fromArray(inverseBindMatrices.array, i2 * 16);
             }
             boneInverses.push(mat);
           } else {
-            console.warn('THREE.GLTFLoader: Joint "%s" could not be found.', skinDef.joints[i]);
+            console.warn('THREE.GLTFLoader: Joint "%s" could not be found.', skinDef.joints[i2]);
           }
         }
         return new Skeleton(bones, boneInverses);
@@ -25426,8 +25427,8 @@ void main() {
       const pendingOutputAccessors = [];
       const pendingSamplers = [];
       const pendingTargets = [];
-      for (let i = 0, il = animationDef.channels.length; i < il; i++) {
-        const channel = animationDef.channels[i];
+      for (let i2 = 0, il = animationDef.channels.length; i2 < il; i2++) {
+        const channel = animationDef.channels[i2];
         const sampler = animationDef.samplers[channel.sampler];
         const target = channel.target;
         const name = target.node;
@@ -25447,12 +25448,12 @@ void main() {
         const samplers = dependencies[3];
         const targets = dependencies[4];
         const tracks = [];
-        for (let i = 0, il = nodes.length; i < il; i++) {
-          const node = nodes[i];
-          const inputAccessor = inputAccessors[i];
-          const outputAccessor = outputAccessors[i];
-          const sampler = samplers[i];
-          const target = targets[i];
+        for (let i2 = 0, il = nodes.length; i2 < il; i2++) {
+          const node = nodes[i2];
+          const inputAccessor = inputAccessors[i2];
+          const outputAccessor = outputAccessors[i2];
+          const sampler = samplers[i2];
+          const target = targets[i2];
           if (node === void 0) continue;
           if (node.updateMatrix) {
             node.updateMatrix();
@@ -25477,10 +25478,10 @@ void main() {
       return parser.getDependency("mesh", nodeDef.mesh).then(function (mesh) {
         const node = parser._getNodeRef(parser.meshCache, nodeDef.mesh, mesh);
         if (nodeDef.weights !== void 0) {
-          node.traverse(function (o3) {
-            if (!o3.isMesh) return;
-            for (let i = 0, il = nodeDef.weights.length; i < il; i++) {
-              o3.morphTargetInfluences[i] = nodeDef.weights[i];
+          node.traverse(function (o4) {
+            if (!o4.isMesh) return;
+            for (let i2 = 0, il = nodeDef.weights.length; i2 < il; i2++) {
+              o4.morphTargetInfluences[i2] = nodeDef.weights[i2];
             }
           });
         }
@@ -25494,8 +25495,8 @@ void main() {
       const nodePending = parser._loadNodeShallow(nodeIndex);
       const childPending = [];
       const childrenDef = nodeDef.children || [];
-      for (let i = 0, il = childrenDef.length; i < il; i++) {
-        childPending.push(parser.getDependency("node", childrenDef[i]));
+      for (let i2 = 0, il = childrenDef.length; i2 < il; i2++) {
+        childPending.push(parser.getDependency("node", childrenDef[i2]));
       }
       const skeletonPending = nodeDef.skin === void 0 ? Promise.resolve(null) : parser.getDependency("skin", nodeDef.skin);
       return Promise.all([nodePending, Promise.all(childPending), skeletonPending]).then(function (results) {
@@ -25508,8 +25509,8 @@ void main() {
             mesh.bind(skeleton, _identityMatrix2);
           });
         }
-        for (let i = 0, il = children.length; i < il; i++) {
-          node.add(children[i]);
+        for (let i2 = 0, il = children.length; i2 < il; i2++) {
+          node.add(children[i2]);
         }
         if (node.userData.pivot !== void 0 && children.length > 0) {
           const pivot = node.userData.pivot;
@@ -25562,8 +25563,8 @@ void main() {
           node = new Object3D();
         }
         if (node !== objects[0]) {
-          for (let i = 0, il = objects.length; i < il; i++) {
-            node.add(objects[i]);
+          for (let i2 = 0, il = objects.length; i2 < il; i2++) {
+            node.add(objects[i2]);
           }
         }
         if (nodeDef.name) {
@@ -25608,12 +25609,12 @@ void main() {
       if (sceneDef.extensions) addUnknownExtensionsToUserData(extensions, scene, sceneDef);
       const nodeIds = sceneDef.nodes || [];
       const pending = [];
-      for (let i = 0, il = nodeIds.length; i < il; i++) {
-        pending.push(parser.getDependency("node", nodeIds[i]));
+      for (let i2 = 0, il = nodeIds.length; i2 < il; i2++) {
+        pending.push(parser.getDependency("node", nodeIds[i2]));
       }
       return Promise.all(pending).then(function (nodes) {
-        for (let i = 0, il = nodes.length; i < il; i++) {
-          const node = nodes[i];
+        for (let i2 = 0, il = nodes.length; i2 < il; i2++) {
+          const node = nodes[i2];
           if (node.parent !== null) {
             scene.add(clone(node));
           } else {
@@ -25737,8 +25738,8 @@ void main() {
     if (targets !== void 0) {
       const maxDisplacement = new Vector3();
       const vector = new Vector3();
-      for (let i = 0, il = targets.length; i < il; i++) {
-        const target = targets[i];
+      for (let i2 = 0, il = targets.length; i2 < il; i2++) {
+        const target = targets[i2];
         if (target.POSITION !== void 0) {
           const accessor = parser.json.accessors[target.POSITION];
           const min = accessor.min;
@@ -25820,92 +25821,110 @@ void main() {
     (R2[R2.CALL = 0] = "CALL", R2[R2.RETURN = 1] = "RETURN", R2[R2.RETURN_ERR = 2] = "RETURN_ERR");
   })(R || (R = {}));
   var t3 = class {
-    constructor(s6, t4, r3) {
+    constructor(s7, t5, r3) {
       __publicField(this, "type", R.CALL);
       __publicField(this, "data");
       this.data = {
-        fn: s6,
-        args: t4,
+        fn: s7,
+        args: t5,
         invokeId: r3
       };
     }
   };
   var r2 = class {
-    constructor(s6, t4) {
+    constructor(s7, t5) {
       __publicField(this, "type", R.RETURN_ERR);
       __publicField(this, "data");
       this.data = {
-        invokeId: s6,
-        err: t4
+        invokeId: s7,
+        err: t5
       };
     }
   };
   var a2 = class {
-    constructor(s6, t4) {
+    constructor(s7, t5) {
       __publicField(this, "type", R.RETURN);
       __publicField(this, "data");
       this.data = {
-        invokeId: s6,
-        res: t4
+        invokeId: s7,
+        res: t5
       };
     }
   };
   init_define_process();
-  function s4(s6, o3) {
-    const c2 = [];
-    let a3 = 0;
-    return (s6.subscribe(n4 => __async(null, null, function* () {
-      var _a, _b, _c, _d;
-      switch (n4.type) {
+  function s5(s7, o4) {
+    var _a;
+    const c3 = new Map();
+    let a4;
+    (_a = s7.onClose) == null ? void 0 : _a.call(s7, e4 => {
+      a4 = e4;
+      for (const [, t5] of c3.values()) t5(e4);
+      c3.clear();
+    });
+    let i2 = 0;
+    return (s7.subscribe(n3 => __async(null, null, function* () {
+      var _a2, _b;
+      switch (n3.type) {
         case R.CALL:
           {
-            const {fn: r3, args: c3, invokeId: a4} = n4.data;
+            const {fn: r3, args: c4, invokeId: i3} = n3.data;
             try {
-              const t4 = yield o3[r3](...c3);
-              a4 > 0 && s6.send(new a2(a4, t4));
-            } catch (e5) {
-              a4 > 0 && s6.send(new r2(a4, e5));
+              const t5 = yield o4[r3](...c4);
+              i3 > 0 && !a4 && s7.send(new a2(i3, t5));
+            } catch (e4) {
+              i3 > 0 && !a4 && s7.send(new r2(i3, e4));
             }
             break;
           }
         case R.RETURN:
           {
-            const {invokeId: e5, res: t4} = n4.data;
-            ((_b = (_a = c2[e5]) == null ? void 0 : _a[0]) == null ? void 0 : _b.call(_a, t4), delete c2[e5]);
+            const {invokeId: e4, res: t5} = n3.data;
+            ((_a2 = c3.get(e4)) == null ? void 0 : _a2[0](t5), c3.delete(e4));
             break;
           }
         case R.RETURN_ERR:
           {
-            const {invokeId: e5, err: t4} = n4.data;
-            ((_d = (_c = c2[e5]) == null ? void 0 : _c[1]) == null ? void 0 : _d.call(_c, t4), delete c2[e5]);
+            const {invokeId: e4, err: t5} = n3.data;
+            ((_b = c3.get(e4)) == null ? void 0 : _b[1](t5), c3.delete(e4));
             break;
           }
       }
     })), new Proxy({}, {
-      get(e5, t4, r3) {
-        const o4 = Reflect.get(e5, t4, r3);
-        if (o4) return o4;
-        const i = "string" == typeof t4 && "$" === t4.charAt(0) ? (...e6) => {
-          s6.send(new t3(t4, e6, 0));
-        } : (...e6) => {
-          const r4 = ++a3;
-          return (s6.send(new t3(t4, e6, r4)), new Promise((e7, t5) => {
-            c2[r4] = [e7, t5];
-          }));
+      get(e4, t5, r3) {
+        const o5 = Reflect.get(e4, t5, r3);
+        if (o5) return o5;
+        const f2 = "string" == typeof t5 && "$" === t5.charAt(0) ? (...e5) => {
+          s7.send(new t3(t5, e5, 0));
+        } : (...e5) => {
+          const r4 = ++i2;
+          return new Promise((o6, i3) => {
+            if (a4) i3(a4); else {
+              c3.set(r4, [o6, i3]);
+              try {
+                s7.send(new t3(t5, e5, r4));
+              } catch (e6) {
+                (c3.delete(r4), i3(e6));
+              }
+            }
+          });
         };
-        return (Reflect.set(e5, t4, i, r3), i);
+        return (Reflect.set(e4, t5, f2, r3), f2);
       }
     }));
   }
   init_define_process();
-  function n2(n4) {}
+  function n2(n3) {}
+  init_define_process();
   init_define_process();
   init_define_process();
   init_define_process();
   var O;
-  !(function (O2) {
-    (O2[O2.PROTOCOL_VERSION = 0] = "PROTOCOL_VERSION", O2[O2.PROTOCOL_MIN_VERSION = 0] = "PROTOCOL_MIN_VERSION", O2[O2.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
-  })(O || (O = {}));
+  var E;
+  (!(function (O2) {
+    (O2[O2.PROTOCOL_VERSION = 1] = "PROTOCOL_VERSION", O2[O2.PROTOCOL_MIN_VERSION = 1] = "PROTOCOL_MIN_VERSION", O2[O2.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
+  })(O || (O = {})), (function (O2) {
+    (O2[O2.HELLO = 0] = "HELLO", O2[O2.ABORT = 1] = "ABORT", O2[O2.ENTRY = 2] = "ENTRY");
+  })(E || (E = {})));
   var import_react = __require("react");
   var import_react_ace = __toESM(__require("react-ace"), 1);
   init_define_process();
@@ -26317,9 +26336,9 @@ void main() {
       const dx = x - rect.left;
       const dy = y - rect.top;
       const w = rect.width;
-      const h2 = rect.height;
+      const h = rect.height;
       this._mouse.x = dx / w * 2 - 1;
-      this._mouse.y = -(dy / h2) * 2 + 1;
+      this._mouse.y = -(dy / h) * 2 + 1;
       this._dollyDirection.set(this._mouse.x, this._mouse.y, 1).unproject(this.object).sub(this.object.position).normalize();
     }
     _clampDistance(dist) {
@@ -26517,16 +26536,16 @@ void main() {
     }
     _removePointer(event) {
       delete this._pointerPositions[event.pointerId];
-      for (let i = 0; i < this._pointers.length; i++) {
-        if (this._pointers[i] == event.pointerId) {
-          this._pointers.splice(i, 1);
+      for (let i2 = 0; i2 < this._pointers.length; i2++) {
+        if (this._pointers[i2] == event.pointerId) {
+          this._pointers.splice(i2, 1);
           return;
         }
       }
     }
     _isTrackingPointer(event) {
-      for (let i = 0; i < this._pointers.length; i++) {
-        if (this._pointers[i] == event.pointerId) return true;
+      for (let i2 = 0; i2 < this._pointers.length; i2++) {
+        if (this._pointers[i2] == event.pointerId) return true;
       }
       return false;
     }
@@ -26796,7 +26815,7 @@ ev3_runToRelativePosition(left, 1080, 500)
 ev3_runToRelativePosition(right, 1080, 500)
 `;
   function isStoredCameraView(value) {
-    const isVec3 = v => Array.isArray(v) && v.length === 3 && v.every(n4 => typeof n4 === "number" && Number.isFinite(n4));
+    const isVec3 = v => Array.isArray(v) && v.length === 3 && v.every(n3 => typeof n3 === "number" && Number.isFinite(n3));
     return typeof value === "object" && value !== null && isVec3(value.position) && isVec3(value.target);
   }
   var RobotSimulationTabPlugin = class {
@@ -26831,7 +26850,7 @@ ev3_runToRelativePosition(right, 1080, 500)
       }
       this.__tabService = tabService;
       this.__stateChannel = stateChannel;
-      this.__moduleRpc = s4(controlChannel, this);
+      this.__moduleRpc = s5(controlChannel, this);
       const light = new PointLight(16777215, 1);
       light.position.set(0, 1, 0);
       this.__scene.add(light);
@@ -26893,7 +26912,7 @@ ev3_runToRelativePosition(right, 1080, 500)
       var _a, _b;
       try {
         window.localStorage.setItem(EMBEDDED_EDITOR_CODE_STORAGE_KEY, code);
-      } catch (e5) {}
+      } catch (e4) {}
       this.__setState({
         presetCode: {
           code,
@@ -26971,9 +26990,9 @@ ev3_runToRelativePosition(right, 1080, 500)
       this.__controls.zoomSpeed = 0.6;
       this.__suppressAutoFocus = this.__loadCameraView();
       this.__controls.update();
-      this.__keydownListener = e5 => {
-        if (e5.key === "f" || e5.key === "F") {
-          e5.preventDefault();
+      this.__keydownListener = e4 => {
+        if (e4.key === "f" || e4.key === "F") {
+          e4.preventDefault();
           this.__focusOnEv3();
           this.__saveCameraView();
         }
@@ -27009,7 +27028,7 @@ ev3_runToRelativePosition(right, 1080, 500)
           target: this.__controls.target.toArray()
         };
         window.localStorage.setItem(CAMERA_VIEW_STORAGE_KEY, JSON.stringify(view));
-      } catch (e5) {}
+      } catch (e4) {}
     }
     __loadCameraView() {
       if (!this.__controls) return false;
@@ -27021,7 +27040,7 @@ ev3_runToRelativePosition(right, 1080, 500)
         this.__camera.position.fromArray(parsed.position);
         this.__controls.target.fromArray(parsed.target);
         return true;
-      } catch (e5) {
+      } catch (e4) {
         return false;
       }
     }
@@ -27029,7 +27048,7 @@ ev3_runToRelativePosition(right, 1080, 500)
       try {
         const raw = window.localStorage.getItem(CAMERA_VIEW_STORAGE_KEY);
         return raw !== null && isStoredCameraView(JSON.parse(raw));
-      } catch (e5) {
+      } catch (e4) {
         return false;
       }
     }
@@ -27176,7 +27195,7 @@ ev3_runToRelativePosition(right, 1080, 500)
       var _a;
       try {
         return (_a = window.localStorage.getItem(EMBEDDED_EDITOR_CODE_STORAGE_KEY)) != null ? _a : EMBEDDED_EDITOR_PLACEHOLDER;
-      } catch (e5) {
+      } catch (e4) {
         return EMBEDDED_EDITOR_PLACEHOLDER;
       }
     });
@@ -27187,7 +27206,7 @@ ev3_runToRelativePosition(right, 1080, 500)
       setCode(value);
       try {
         window.localStorage.setItem(EMBEDDED_EDITOR_CODE_STORAGE_KEY, value);
-      } catch (e5) {}
+      } catch (e4) {}
     };
     return (0, import_jsx_runtime.jsxs)("div", {
       style: {

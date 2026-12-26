@@ -50,7 +50,7 @@ export default require => {
   });
   var __decoratorMetadata = (array, target) => __defNormalProp(target, __knownSymbol("metadata"), array[3]);
   var __runInitializers = (array, flags, self, value) => {
-    for (var i = 0, fns = array[flags >> 1], n3 = fns && fns.length; i < n3; i++) flags & 1 ? fns[i].call(self) : value = fns[i].call(self, value);
+    for (var i2 = 0, fns = array[flags >> 1], n3 = fns && fns.length; i2 < n3; i2++) flags & 1 ? fns[i2].call(self) : value = fns[i2].call(self, value);
     return value;
   };
   var __decorateElement = (array, flags, name, decorators, target, extra) => {
@@ -66,7 +66,7 @@ export default require => {
       }
     }, name));
     k ? p2 && k < 4 && __name(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name) : __name(target, name);
-    for (var i = decorators.length - 1; i >= 0; i--) {
+    for (var i2 = decorators.length - 1; i2 >= 0; i2--) {
       ctx = __decoratorContext(k, name, done = {}, array[3], extraInitializers);
       if (k) {
         (ctx.static = s5, ctx.private = p2, access = ctx.access = {
@@ -75,7 +75,7 @@ export default require => {
         if (k ^ 3) access.get = p2 ? x => (k ^ 1 ? __privateGet : __privateMethod)(x, target, k ^ 4 ? extra : desc.get) : x => x[name];
         if (k > 2) access.set = p2 ? (x, y) => __privateSet(x, target, y, k ^ 4 ? extra : desc.set) : (x, y) => x[name] = y;
       }
-      (it = (0, decorators[i])(k ? k < 4 ? p2 ? extra : desc[key] : k > 4 ? void 0 : {
+      (it = (0, decorators[i2])(k ? k < 4 ? p2 ? extra : desc[key] : k > 4 ? void 0 : {
         get: desc.get,
         set: desc.set
       } : target, ctx), done._ = 1);
@@ -194,47 +194,51 @@ export default require => {
     (R2[R2.CALL = 0] = "CALL", R2[R2.RETURN = 1] = "RETURN", R2[R2.RETURN_ERR = 2] = "RETURN_ERR");
   })(R || (R = {}));
   var O;
-  !(function (O2) {
-    (O2[O2.PROTOCOL_VERSION = 0] = "PROTOCOL_VERSION", O2[O2.PROTOCOL_MIN_VERSION = 0] = "PROTOCOL_MIN_VERSION", O2[O2.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
-  })(O || (O = {}));
-  var o2 = class {
-    constructor(t4, o4, s5) {
+  var E;
+  (!(function (O2) {
+    (O2[O2.PROTOCOL_VERSION = 1] = "PROTOCOL_VERSION", O2[O2.PROTOCOL_MIN_VERSION = 1] = "PROTOCOL_MIN_VERSION", O2[O2.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
+  })(O || (O = {})), (function (O2) {
+    (O2[O2.HELLO = 0] = "HELLO", O2[O2.ABORT = 1] = "ABORT", O2[O2.ENTRY = 2] = "ENTRY");
+  })(E || (E = {})));
+  var i = class {
+    constructor(t4, i2, s5) {
       __publicField(this, "exports", []);
       __publicField(this, "exportedNames", []);
+      __publicField(this, "t");
       __publicField(this, "evaluator");
       this.evaluator = s5;
     }
     initialise() {
+      var _a2;
+      return ((_a2 = this.t) != null ? _a2 : this.t = this.i(), this.t);
+    }
+    i() {
       return __async(this, null, function* () {
-        for (const o4 of this.exportedNames) {
-          const s5 = this[o4];
-          if (!s5.signature || "function" != typeof s5 || "string" != typeof o4) throw new s(`'${String(o4)}' is not an exportable method`);
-          const r2 = s5.bind(this);
-          (r2.signature = s5.signature, s5.sync && (r2.sync = s5.sync.bind(this)));
-          const i = yield this.evaluator.closure_make(s5.signature, r2);
+        for (const i2 of this.exportedNames) {
+          const s5 = this[i2];
+          if (!s5.signature || "function" != typeof s5 || "string" != typeof i2) throw new s(`'${String(i2)}' is not an exportable method`);
+          const o4 = s5.bind(this);
+          (o4.signature = s5.signature, s5.sync && (o4.sync = s5.sync.bind(this)));
+          const r2 = yield this.evaluator.closure_make(s5.signature, o4);
           this.exports.push({
-            symbol: o4,
-            value: i,
+            symbol: i2,
+            value: r2,
             signature: s5.signature
           });
         }
       });
     }
   };
-  __publicField(o2, "channelAttach");
-  var E;
-  !(function (E2) {
-    (E2[E2.VOID = 0] = "VOID", E2[E2.BOOLEAN = 1] = "BOOLEAN", E2[E2.NUMBER = 2] = "NUMBER", E2[E2.CONST_STRING = 3] = "CONST_STRING", E2[E2.EMPTY_LIST = 4] = "EMPTY_LIST", E2[E2.PAIR = 5] = "PAIR", E2[E2.ARRAY = 6] = "ARRAY", E2[E2.CLOSURE = 7] = "CLOSURE", E2[E2.OPAQUE = 8] = "OPAQUE", E2[E2.LIST = 9] = "LIST", E2[E2.ANY = 10] = "ANY", E2[E2.INTEGER = 11] = "INTEGER");
-  })(E || (E = {}));
-  var a;
-  !(function (a3) {
-    (a3[a3.HELLO = 0] = "HELLO", a3[a3.ABORT = 1] = "ABORT", a3[a3.ENTRY = 2] = "ENTRY");
-  })(a || (a = {}));
+  __publicField(i, "channelAttach");
+  var E2;
+  !(function (E3) {
+    (E3[E3.VOID = 0] = "VOID", E3[E3.BOOLEAN = 1] = "BOOLEAN", E3[E3.NUMBER = 2] = "NUMBER", E3[E3.CONST_STRING = 3] = "CONST_STRING", E3[E3.EMPTY_LIST = 4] = "EMPTY_LIST", E3[E3.PAIR = 5] = "PAIR", E3[E3.ARRAY = 6] = "ARRAY", E3[E3.CLOSURE = 7] = "CLOSURE", E3[E3.OPAQUE = 8] = "OPAQUE", E3[E3.LIST = 9] = "LIST", E3[E3.ANY = 10] = "ANY", E3[E3.INTEGER = 11] = "INTEGER");
+  })(E2 || (E2 = {}));
   var N;
   !(function (N2) {
     (N2[N2.ONLINE = 0] = "ONLINE", N2[N2.EVAL_READY = 1] = "EVAL_READY", N2[N2.RUNNING = 2] = "RUNNING", N2[N2.WAITING = 3] = "WAITING", N2[N2.BREAKPOINT = 4] = "BREAKPOINT", N2[N2.STOPPED = 5] = "STOPPED", N2[N2.ERROR = 6] = "ERROR");
   })(N || (N = {}));
-  var s3 = class extends o {
+  var s2 = class extends o {
     constructor(r2, o4, s5, e5) {
       super(`${void 0 !== o4 ? `${e5 ? e5 + ":" : ""}${o4}${void 0 !== s5 ? ":" + s5 : ""}: ` : ""}${r2}`);
       __publicField(this, "name", "EvaluatorError");
@@ -246,7 +250,7 @@ export default require => {
       (this.rawMessage = r2, this.line = o4, this.column = s5, this.fileName = e5);
     }
   };
-  var e2 = class extends s3 {
+  var t2 = class extends s2 {
     constructor() {
       super(...arguments);
       __publicField(this, "name", "EvaluatorRuntimeError");
@@ -256,10 +260,10 @@ export default require => {
   function repeat_apply(evaluator, func, n3, x) {
     return __asyncGenerator(this, null, function* () {
       if (!Number.isInteger(n3.value) || n3.value < 0) {
-        throw new e2(`repeat_apply: Expected integer \u2265 0, got ${n3.value}.`);
+        throw new t2(`repeat_apply: Expected integer \u2265 0, got ${n3.value}.`);
       }
       let current = x;
-      for (let i = 0; i < n3.value; i += 1) {
+      for (let i2 = 0; i2 < n3.value; i2 += 1) {
         current = yield* __yieldStar(evaluator.closure_call_unchecked(func, [current]));
       }
       return current;
@@ -268,7 +272,7 @@ export default require => {
   function repeat(evaluator, func, n3) {
     return __asyncGenerator(this, null, function* () {
       if (!Number.isInteger(n3.value) || n3.value < 0) {
-        throw new e2(`repeat: Expected integer \u2265 0, got ${n3.value}.`);
+        throw new t2(`repeat: Expected integer \u2265 0, got ${n3.value}.`);
       }
       function identity(x) {
         return __asyncGenerator(this, null, function* () {
@@ -278,7 +282,7 @@ export default require => {
       function composition(x) {
         return __asyncGenerator(this, null, function* () {
           const recursiveFunc = yield* __yieldStar(repeat(evaluator, func, {
-            type: E.NUMBER,
+            type: E2.NUMBER,
             value: n3.value - 1
           }));
           return yield* __yieldStar(evaluator.closure_call_unchecked(func, [yield* __yieldStar(evaluator.closure_call_unchecked(recursiveFunc, [x]))]));
@@ -286,15 +290,15 @@ export default require => {
       }
       return yield new __await(evaluator.closure_make({
         name: "function",
-        args: [E.ANY],
-        returnType: E.ANY
+        args: [E2.ANY],
+        returnType: E2.ANY
       }, n3.value === 0 ? identity : composition));
     });
   }
   function twice(evaluator, func) {
     return __asyncGenerator(this, null, function* () {
       return yield* __yieldStar(repeat(evaluator, func, {
-        type: E.NUMBER,
+        type: E2.NUMBER,
         value: 2
       }));
     });
@@ -302,13 +306,13 @@ export default require => {
   function thrice(evaluator, func) {
     return __asyncGenerator(this, null, function* () {
       return yield* __yieldStar(repeat(evaluator, func, {
-        type: E.NUMBER,
+        type: E2.NUMBER,
         value: 3
       }));
     });
   }
   var _thrice_dec, _twice_dec, _repeat_apply_dec, _repeat_dec, _a, _init;
-  var RepeatModulePlugin = class extends (_a = o2, _repeat_dec = [n([E.CLOSURE, E.NUMBER], E.CLOSURE)], _repeat_apply_dec = [n([E.CLOSURE, E.NUMBER, E.ANY], E.ANY)], _twice_dec = [n([E.CLOSURE], E.CLOSURE)], _thrice_dec = [n([E.CLOSURE], E.CLOSURE)], _a) {
+  var RepeatModulePlugin = class extends (_a = i, _repeat_dec = [n([E2.CLOSURE, E2.NUMBER], E2.CLOSURE)], _repeat_apply_dec = [n([E2.CLOSURE, E2.NUMBER, E2.ANY], E2.ANY)], _twice_dec = [n([E2.CLOSURE], E2.CLOSURE)], _thrice_dec = [n([E2.CLOSURE], E2.CLOSURE)], _a) {
     constructor(conduit, channels, evaluator) {
       super(conduit, channels, evaluator);
       __runInitializers(_init, 5, this);

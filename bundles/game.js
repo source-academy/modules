@@ -104,7 +104,7 @@ export default require => {
       (this.rawMessage = r2, this.line = o4, this.column = s5, this.fileName = e5);
     }
   };
-  var e = class extends s2 {
+  var t = class extends s2 {
     constructor() {
       super(...arguments);
       __publicField(this, "name", "EvaluatorRuntimeError");
@@ -116,42 +116,46 @@ export default require => {
     (R2[R2.CALL = 0] = "CALL", R2[R2.RETURN = 1] = "RETURN", R2[R2.RETURN_ERR = 2] = "RETURN_ERR");
   })(R || (R = {}));
   var O;
-  !(function (O2) {
-    (O2[O2.PROTOCOL_VERSION = 0] = "PROTOCOL_VERSION", O2[O2.PROTOCOL_MIN_VERSION = 0] = "PROTOCOL_MIN_VERSION", O2[O2.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
-  })(O || (O = {}));
-  var o3 = class {
-    constructor(t4, o4, s5) {
+  var E;
+  (!(function (O2) {
+    (O2[O2.PROTOCOL_VERSION = 1] = "PROTOCOL_VERSION", O2[O2.PROTOCOL_MIN_VERSION = 1] = "PROTOCOL_MIN_VERSION", O2[O2.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
+  })(O || (O = {})), (function (O2) {
+    (O2[O2.HELLO = 0] = "HELLO", O2[O2.ABORT = 1] = "ABORT", O2[O2.ENTRY = 2] = "ENTRY");
+  })(E || (E = {})));
+  var i = class {
+    constructor(t4, i2, s5) {
       __publicField(this, "exports", []);
       __publicField(this, "exportedNames", []);
+      __publicField(this, "t");
       __publicField(this, "evaluator");
       this.evaluator = s5;
     }
     initialise() {
+      var _a;
+      return ((_a = this.t) != null ? _a : this.t = this.i(), this.t);
+    }
+    i() {
       return __async(this, null, function* () {
-        for (const o4 of this.exportedNames) {
-          const s5 = this[o4];
-          if (!s5.signature || "function" != typeof s5 || "string" != typeof o4) throw new s(`'${String(o4)}' is not an exportable method`);
-          const r2 = s5.bind(this);
-          (r2.signature = s5.signature, s5.sync && (r2.sync = s5.sync.bind(this)));
-          const i = yield this.evaluator.closure_make(s5.signature, r2);
+        for (const i2 of this.exportedNames) {
+          const s5 = this[i2];
+          if (!s5.signature || "function" != typeof s5 || "string" != typeof i2) throw new s(`'${String(i2)}' is not an exportable method`);
+          const o4 = s5.bind(this);
+          (o4.signature = s5.signature, s5.sync && (o4.sync = s5.sync.bind(this)));
+          const r2 = yield this.evaluator.closure_make(s5.signature, o4);
           this.exports.push({
-            symbol: o4,
-            value: i,
+            symbol: i2,
+            value: r2,
             signature: s5.signature
           });
         }
       });
     }
   };
-  __publicField(o3, "channelAttach");
-  var E;
-  !(function (E2) {
-    (E2[E2.VOID = 0] = "VOID", E2[E2.BOOLEAN = 1] = "BOOLEAN", E2[E2.NUMBER = 2] = "NUMBER", E2[E2.CONST_STRING = 3] = "CONST_STRING", E2[E2.EMPTY_LIST = 4] = "EMPTY_LIST", E2[E2.PAIR = 5] = "PAIR", E2[E2.ARRAY = 6] = "ARRAY", E2[E2.CLOSURE = 7] = "CLOSURE", E2[E2.OPAQUE = 8] = "OPAQUE", E2[E2.LIST = 9] = "LIST", E2[E2.ANY = 10] = "ANY", E2[E2.INTEGER = 11] = "INTEGER");
-  })(E || (E = {}));
-  var a2;
-  !(function (a3) {
-    (a3[a3.HELLO = 0] = "HELLO", a3[a3.ABORT = 1] = "ABORT", a3[a3.ENTRY = 2] = "ENTRY");
-  })(a2 || (a2 = {}));
+  __publicField(i, "channelAttach");
+  var E2;
+  !(function (E3) {
+    (E3[E3.VOID = 0] = "VOID", E3[E3.BOOLEAN = 1] = "BOOLEAN", E3[E3.NUMBER = 2] = "NUMBER", E3[E3.CONST_STRING = 3] = "CONST_STRING", E3[E3.EMPTY_LIST = 4] = "EMPTY_LIST", E3[E3.PAIR = 5] = "PAIR", E3[E3.ARRAY = 6] = "ARRAY", E3[E3.CLOSURE = 7] = "CLOSURE", E3[E3.OPAQUE = 8] = "OPAQUE", E3[E3.LIST = 9] = "LIST", E3[E3.ANY = 10] = "ANY", E3[E3.INTEGER = 11] = "INTEGER");
+  })(E2 || (E2 = {}));
   var N;
   !(function (N2) {
     (N2[N2.ONLINE = 0] = "ONLINE", N2[N2.EVAL_READY = 1] = "EVAL_READY", N2[N2.RUNNING = 2] = "RUNNING", N2[N2.WAITING = 3] = "WAITING", N2[N2.BREAKPOINT = 4] = "BREAKPOINT", N2[N2.STOPPED = 5] = "STOPPED", N2[N2.ERROR = 6] = "ERROR");
@@ -169,14 +173,14 @@ export default require => {
   var GAME_CHANNEL_ID = "sourceacademy-game-channel";
   function voidValue() {
     return {
-      type: E.VOID,
+      type: E2.VOID,
       value: void 0
     };
   }
-  var GameModulePlugin = class extends o3 {
+  var GameModulePlugin = class extends i {
     constructor(conduit, [channel], evaluator) {
       if (!channel) {
-        throw new e("The game channel is required but was not provided.");
+        throw new t("The game channel is required but was not provided.");
       }
       super(conduit, [channel], evaluator);
       this.id = "game";
@@ -249,7 +253,7 @@ export default require => {
     }
     __pairParts(pair) {
       return __async(this, null, function* () {
-        if (pair.type === E.ARRAY) {
+        if (pair.type === E2.ARRAY) {
           const array = pair;
           return [yield this.evaluator.array_get(array, 0), yield this.evaluator.array_get(array, 1)];
         }
@@ -261,10 +265,10 @@ export default require => {
       return __async(this, null, function* () {
         const value = yield this.evaluator.opaque_get(obj);
         if ((value == null ? void 0 : value.kind) !== "game_object") {
-          throw new e(`${funcName}: expected a game object.`);
+          throw new t(`${funcName}: expected a game object.`);
         }
         if (kinds !== void 0 && !kinds.includes(value.objectKind)) {
-          throw new e(`${funcName}: expected a game object of type ${kinds.join(" or ")}.`);
+          throw new t(`${funcName}: expected a game object of type ${kinds.join(" or ")}.`);
         }
         return value;
       });
@@ -282,7 +286,7 @@ export default require => {
       return __async(this, null, function* () {
         const value = yield this.evaluator.opaque_get(config);
         if ((value == null ? void 0 : value.kind) !== "config") {
-          throw new e(`${funcName}: expected a config.`);
+          throw new t(`${funcName}: expected a config.`);
         }
         return value.value;
       });
@@ -290,14 +294,14 @@ export default require => {
     __toConfigValue(value, funcName) {
       return __async(this, null, function* () {
         switch (value.type) {
-          case E.NUMBER:
-          case E.BOOLEAN:
-          case E.CONST_STRING:
+          case E2.NUMBER:
+          case E2.BOOLEAN:
+          case E2.CONST_STRING:
             return value.value;
-          case E.VOID:
-          case E.EMPTY_LIST:
+          case E2.VOID:
+          case E2.EMPTY_LIST:
             return null;
-          case E.CLOSURE:
+          case E2.CLOSURE:
             {
               const listenerId = this.__nextListenerId++;
               this.__listeners.set(listenerId, value);
@@ -305,13 +309,13 @@ export default require => {
                 $callback: listenerId
               };
             }
-          case E.OPAQUE:
+          case E2.OPAQUE:
             return this.__getConfig(value, funcName);
-          case E.PAIR:
-          case E.ARRAY:
-          case E.INTEGER:
+          case E2.PAIR:
+          case E2.ARRAY:
+          case E2.INTEGER:
           default:
-            throw new e(`${funcName}: a config cannot contain a value of this type.`);
+            throw new t(`${funcName}: a config cannot contain a value of this type.`);
         }
       });
     }
@@ -319,20 +323,20 @@ export default require => {
       return __async(this, null, function* () {
         const elements = [];
         let current = list;
-        while (current.type !== E.EMPTY_LIST) {
-          if (current.type === E.PAIR) {
+        while (current.type !== E2.EMPTY_LIST) {
+          if (current.type === E2.PAIR) {
             const pair = current;
             elements.push(yield this.evaluator.pair_head(pair));
             current = yield this.evaluator.pair_tail(pair);
-          } else if (current.type === E.ARRAY) {
+          } else if (current.type === E2.ARRAY) {
             const array = current;
             const length = yield this.evaluator.array_length(array);
-            for (let i = 0; i < length; i++) {
-              elements.push(yield this.evaluator.array_get(array, i));
+            for (let i2 = 0; i2 < length; i2++) {
+              elements.push(yield this.evaluator.array_get(array, i2));
             }
             break;
           } else {
-            throw new e(`${funcName}: expected a list.`);
+            throw new t(`${funcName}: expected a list.`);
           }
         }
         return elements;
@@ -362,7 +366,7 @@ export default require => {
       return __asyncGenerator(this, null, function* () {
         const scriptName = name.value;
         if (scriptName !== "preload" && scriptName !== "create" && scriptName !== "update") {
-          throw new e(`register_room_script: unknown function ${name.value}.`);
+          throw new t(`register_room_script: unknown function ${name.value}.`);
         }
         this.__scripts.set(scriptName, callback);
         return voidValue();
@@ -371,7 +375,7 @@ export default require => {
     get_screen_width() {
       return __asyncGenerator(this, null, function* () {
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: (yield new __await(this.__init)).screenSize.x
         };
       });
@@ -379,7 +383,7 @@ export default require => {
     get_screen_height() {
       return __asyncGenerator(this, null, function* () {
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: (yield new __await(this.__init)).screenSize.y
         };
       });
@@ -387,7 +391,7 @@ export default require => {
     get_screen_display_width() {
       return __asyncGenerator(this, null, function* () {
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: (yield new __await(this.__init)).screenDisplaySize.x
         };
       });
@@ -395,7 +399,7 @@ export default require => {
     get_screen_display_height() {
       return __asyncGenerator(this, null, function* () {
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: (yield new __await(this.__init)).screenDisplaySize.y
         };
       });
@@ -405,7 +409,7 @@ export default require => {
         const {remotePathPrefix} = yield new __await(this.__init);
         const key = asset_key.value.startsWith("/") ? asset_key.value.slice(1) : asset_key.value;
         return {
-          type: E.CONST_STRING,
+          type: E2.CONST_STRING,
           value: remotePathPrefix + key
         };
       });
@@ -435,7 +439,7 @@ export default require => {
     play_sound(key, config) {
       return __asyncGenerator(this, null, function* () {
         if (!this.__sounds.has(key.value)) {
-          throw new e(`play_sound: ${key.value} is not associated with any sound`);
+          throw new t(`play_sound: ${key.value} is not associated with any sound`);
         }
         this.__emit({
           type: "play_sound",
@@ -448,7 +452,7 @@ export default require => {
     create_image(x, y, asset_key) {
       return __asyncGenerator(this, null, function* () {
         if (!this.__images.has(asset_key.value) && !this.__spritesheets.has(asset_key.value)) {
-          throw new e(`create_image: ${asset_key.value} is not associated with any image`);
+          throw new t(`create_image: ${asset_key.value} is not associated with any image`);
         }
         const [handle, value] = yield new __await(this.__makeObject("image"));
         this.__emit({
@@ -534,12 +538,12 @@ export default require => {
       return __asyncGenerator(this, null, function* () {
         const config = {};
         for (const element of yield new __await(this.__listToArray(lst, "create_config"))) {
-          if (element.type !== E.PAIR && element.type !== E.ARRAY) {
-            throw new e("create_config: config element is not a pair!");
+          if (element.type !== E2.PAIR && element.type !== E2.ARRAY) {
+            throw new t("create_config: config element is not a pair!");
           }
           const [name, value] = yield new __await(this.__pairParts(element));
-          if (name.type !== E.CONST_STRING) {
-            throw new e("create_config: the name of a config element must be a string.");
+          if (name.type !== E2.CONST_STRING) {
+            throw new t("create_config: the name of a config element must be a string.");
           }
           config[name.value] = yield new __await(this.__toConfigValue(value, "create_config"));
         }
@@ -599,8 +603,8 @@ export default require => {
     create_anim_config(anims_key, anim_frames, frame_rate, duration, repeat, yoyo, show_on_start, hide_on_complete) {
       return __asyncGenerator(this, null, function* () {
         const frames = yield new __await(Promise.all((yield new __await(this.__listToArray(anim_frames, "create_anim_config"))).map(frame => __async(this, null, function* () {
-          if (frame.type !== E.OPAQUE) {
-            throw new e("create_anim_config: the frames must be frame configs.");
+          if (frame.type !== E2.OPAQUE) {
+            throw new t("create_anim_config: the frames must be frame configs.");
           }
           return this.__getConfig(frame, "create_anim_config");
         }))));
@@ -628,13 +632,13 @@ export default require => {
     create_anim_spritesheet_frame_configs(key) {
       return __asyncGenerator(this, null, function* () {
         if (!this.__spritesheets.has(key.value)) {
-          throw new e(`create_anim_spritesheet_frame_configs: ${key.value} is not associated with any spritesheet`);
+          throw new t(`create_anim_spritesheet_frame_configs: ${key.value} is not associated with any spritesheet`);
         }
         const marker = yield new __await(this.__makeConfig({
           $spritesheetFrames: key.value
         }));
         return this.evaluator.pair_make(marker, {
-          type: E.EMPTY_LIST,
+          type: E2.EMPTY_LIST,
           value: null
         });
       });
@@ -657,7 +661,7 @@ export default require => {
           config: yield new __await(this.__getConfig(anim_config, "create_anim"))
         });
         return {
-          type: E.BOOLEAN,
+          type: E2.BOOLEAN,
           value: true
         };
       });
@@ -852,7 +856,7 @@ export default require => {
       return __asyncGenerator(this, null, function* () {
         const value = yield new __await(this.evaluator.opaque_get(listener));
         if ((value == null ? void 0 : value.kind) !== "listener") {
-          throw new e("remove_listener: expected a listener.");
+          throw new t("remove_listener: expected a listener.");
         }
         const removed = this.__listeners.delete(value.listenerId);
         this.__emit({
@@ -860,54 +864,54 @@ export default require => {
           listenerId: value.listenerId
         });
         return {
-          type: E.BOOLEAN,
+          type: E2.BOOLEAN,
           value: removed
         };
       });
     }
   };
   GameModulePlugin.channelAttach = [GAME_CHANNEL_ID];
-  attachModuleMethod(GameModulePlugin, "get_screen_width", [], E.NUMBER);
-  attachModuleMethod(GameModulePlugin, "get_screen_height", [], E.NUMBER);
-  attachModuleMethod(GameModulePlugin, "get_screen_display_width", [], E.NUMBER);
-  attachModuleMethod(GameModulePlugin, "get_screen_display_height", [], E.NUMBER);
-  attachModuleMethod(GameModulePlugin, "prepend_remote_url", [E.CONST_STRING], E.CONST_STRING);
-  attachModuleMethod(GameModulePlugin, "load_image", [E.CONST_STRING, E.CONST_STRING], E.VOID);
-  attachModuleMethod(GameModulePlugin, "load_sound", [E.CONST_STRING, E.CONST_STRING], E.VOID);
-  attachModuleMethod(GameModulePlugin, "play_sound", [E.CONST_STRING, E.OPAQUE], E.VOID);
-  attachModuleMethod(GameModulePlugin, "create_image", [E.NUMBER, E.NUMBER, E.CONST_STRING], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "create_text", [E.NUMBER, E.NUMBER, E.CONST_STRING, E.OPAQUE], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "add", [E.OPAQUE], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "destroy_obj", [E.OPAQUE], E.VOID);
-  attachModuleMethod(GameModulePlugin, "set_position", [E.OPAQUE, E.NUMBER, E.NUMBER], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "set_alpha", [E.OPAQUE, E.NUMBER], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "add_listener", [E.OPAQUE, E.CONST_STRING, E.CLOSURE], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "add_keyboard_listener", [E.CONST_STRING, E.CONST_STRING, E.CLOSURE], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "load_spritesheet", [E.CONST_STRING, E.CONST_STRING, E.OPAQUE], E.VOID);
-  attachModuleMethod(GameModulePlugin, "create_config", [E.LIST], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "create_text_config", [E.CONST_STRING, E.CONST_STRING, E.CONST_STRING, E.CONST_STRING, E.NUMBER, E.CONST_STRING], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "create_interactive_config", [E.BOOLEAN, E.BOOLEAN, E.BOOLEAN, E.NUMBER], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "create_sound_config", [E.BOOLEAN, E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER, E.BOOLEAN, E.NUMBER], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "create_tween_config", [E.CONST_STRING, E.NUMBER, E.NUMBER, E.NUMBER, E.CONST_STRING, E.CLOSURE, E.BOOLEAN, E.NUMBER, E.NUMBER, E.CLOSURE], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "create_anim_config", [E.CONST_STRING, E.LIST, E.NUMBER, E.NUMBER, E.NUMBER, E.BOOLEAN, E.BOOLEAN, E.BOOLEAN], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "create_anim_frame_config", [E.CONST_STRING, E.NUMBER, E.BOOLEAN], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "create_anim_spritesheet_frame_configs", [E.CONST_STRING], E.LIST);
-  attachModuleMethod(GameModulePlugin, "create_spritesheet_config", [E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "create_anim", [E.OPAQUE], E.BOOLEAN);
-  attachModuleMethod(GameModulePlugin, "play_anim_on_image", [E.OPAQUE, E.CONST_STRING], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "create_award", [E.NUMBER, E.NUMBER, E.CONST_STRING], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "create_rect", [E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "create_ellipse", [E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "create_container", [E.NUMBER, E.NUMBER], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "add_to_container", [E.OPAQUE, E.OPAQUE], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "set_display_size", [E.OPAQUE, E.NUMBER, E.NUMBER], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "set_origin", [E.OPAQUE, E.NUMBER, E.NUMBER], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "set_scale", [E.OPAQUE, E.NUMBER, E.NUMBER], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "set_rotation", [E.OPAQUE, E.NUMBER], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "set_flip", [E.OPAQUE, E.BOOLEAN, E.BOOLEAN], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "set_interactive", [E.OPAQUE, E.OPAQUE], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "add_tween", [E.OPAQUE, E.OPAQUE], E.OPAQUE);
-  attachModuleMethod(GameModulePlugin, "register_room_script", [E.CONST_STRING, E.CLOSURE], E.VOID);
-  attachModuleMethod(GameModulePlugin, "remove_listener", [E.OPAQUE], E.BOOLEAN);
+  attachModuleMethod(GameModulePlugin, "get_screen_width", [], E2.NUMBER);
+  attachModuleMethod(GameModulePlugin, "get_screen_height", [], E2.NUMBER);
+  attachModuleMethod(GameModulePlugin, "get_screen_display_width", [], E2.NUMBER);
+  attachModuleMethod(GameModulePlugin, "get_screen_display_height", [], E2.NUMBER);
+  attachModuleMethod(GameModulePlugin, "prepend_remote_url", [E2.CONST_STRING], E2.CONST_STRING);
+  attachModuleMethod(GameModulePlugin, "load_image", [E2.CONST_STRING, E2.CONST_STRING], E2.VOID);
+  attachModuleMethod(GameModulePlugin, "load_sound", [E2.CONST_STRING, E2.CONST_STRING], E2.VOID);
+  attachModuleMethod(GameModulePlugin, "play_sound", [E2.CONST_STRING, E2.OPAQUE], E2.VOID);
+  attachModuleMethod(GameModulePlugin, "create_image", [E2.NUMBER, E2.NUMBER, E2.CONST_STRING], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "create_text", [E2.NUMBER, E2.NUMBER, E2.CONST_STRING, E2.OPAQUE], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "add", [E2.OPAQUE], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "destroy_obj", [E2.OPAQUE], E2.VOID);
+  attachModuleMethod(GameModulePlugin, "set_position", [E2.OPAQUE, E2.NUMBER, E2.NUMBER], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "set_alpha", [E2.OPAQUE, E2.NUMBER], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "add_listener", [E2.OPAQUE, E2.CONST_STRING, E2.CLOSURE], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "add_keyboard_listener", [E2.CONST_STRING, E2.CONST_STRING, E2.CLOSURE], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "load_spritesheet", [E2.CONST_STRING, E2.CONST_STRING, E2.OPAQUE], E2.VOID);
+  attachModuleMethod(GameModulePlugin, "create_config", [E2.LIST], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "create_text_config", [E2.CONST_STRING, E2.CONST_STRING, E2.CONST_STRING, E2.CONST_STRING, E2.NUMBER, E2.CONST_STRING], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "create_interactive_config", [E2.BOOLEAN, E2.BOOLEAN, E2.BOOLEAN, E2.NUMBER], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "create_sound_config", [E2.BOOLEAN, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.BOOLEAN, E2.NUMBER], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "create_tween_config", [E2.CONST_STRING, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.CONST_STRING, E2.CLOSURE, E2.BOOLEAN, E2.NUMBER, E2.NUMBER, E2.CLOSURE], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "create_anim_config", [E2.CONST_STRING, E2.LIST, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.BOOLEAN, E2.BOOLEAN, E2.BOOLEAN], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "create_anim_frame_config", [E2.CONST_STRING, E2.NUMBER, E2.BOOLEAN], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "create_anim_spritesheet_frame_configs", [E2.CONST_STRING], E2.LIST);
+  attachModuleMethod(GameModulePlugin, "create_spritesheet_config", [E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "create_anim", [E2.OPAQUE], E2.BOOLEAN);
+  attachModuleMethod(GameModulePlugin, "play_anim_on_image", [E2.OPAQUE, E2.CONST_STRING], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "create_award", [E2.NUMBER, E2.NUMBER, E2.CONST_STRING], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "create_rect", [E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "create_ellipse", [E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "create_container", [E2.NUMBER, E2.NUMBER], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "add_to_container", [E2.OPAQUE, E2.OPAQUE], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "set_display_size", [E2.OPAQUE, E2.NUMBER, E2.NUMBER], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "set_origin", [E2.OPAQUE, E2.NUMBER, E2.NUMBER], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "set_scale", [E2.OPAQUE, E2.NUMBER, E2.NUMBER], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "set_rotation", [E2.OPAQUE, E2.NUMBER], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "set_flip", [E2.OPAQUE, E2.BOOLEAN, E2.BOOLEAN], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "set_interactive", [E2.OPAQUE, E2.OPAQUE], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "add_tween", [E2.OPAQUE, E2.OPAQUE], E2.OPAQUE);
+  attachModuleMethod(GameModulePlugin, "register_room_script", [E2.CONST_STRING, E2.CLOSURE], E2.VOID);
+  attachModuleMethod(GameModulePlugin, "remove_listener", [E2.OPAQUE], E2.BOOLEAN);
   return __toCommonJS(index_exports);
 };

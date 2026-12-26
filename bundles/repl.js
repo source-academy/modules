@@ -18,14 +18,14 @@ export default require => {
     writable: true,
     value
   }) : obj[key] = value;
-  var __spreadValues = (a4, b) => {
-    for (var prop in b || (b = {})) if (__hasOwnProp.call(b, prop)) __defNormalProp(a4, prop, b[prop]);
+  var __spreadValues = (a3, b) => {
+    for (var prop in b || (b = {})) if (__hasOwnProp.call(b, prop)) __defNormalProp(a3, prop, b[prop]);
     if (__getOwnPropSymbols) for (var prop of __getOwnPropSymbols(b)) {
-      if (__propIsEnum.call(b, prop)) __defNormalProp(a4, prop, b[prop]);
+      if (__propIsEnum.call(b, prop)) __defNormalProp(a3, prop, b[prop]);
     }
-    return a4;
+    return a3;
   };
-  var __spreadProps = (a4, b) => __defProps(a4, __getOwnPropDescs(b));
+  var __spreadProps = (a3, b) => __defProps(a3, __getOwnPropDescs(b));
   var __name = (target, value) => __defProp(target, "name", {
     value,
     configurable: true
@@ -62,7 +62,7 @@ export default require => {
   });
   var __decoratorMetadata = (array, target) => __defNormalProp(target, __knownSymbol("metadata"), array[3]);
   var __runInitializers = (array, flags, self, value) => {
-    for (var i = 0, fns = array[flags >> 1], n3 = fns && fns.length; i < n3; i++) flags & 1 ? fns[i].call(self) : value = fns[i].call(self, value);
+    for (var i2 = 0, fns = array[flags >> 1], n3 = fns && fns.length; i2 < n3; i2++) flags & 1 ? fns[i2].call(self) : value = fns[i2].call(self, value);
     return value;
   };
   var __decorateElement = (array, flags, name, decorators, target, extra) => {
@@ -78,16 +78,16 @@ export default require => {
       }
     }, name));
     k ? p2 && k < 4 && __name(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name) : __name(target, name);
-    for (var i = decorators.length - 1; i >= 0; i--) {
+    for (var i2 = decorators.length - 1; i2 >= 0; i2--) {
       ctx = __decoratorContext(k, name, done = {}, array[3], extraInitializers);
       if (k) {
         (ctx.static = s5, ctx.private = p2, access = ctx.access = {
           has: p2 ? x => __privateIn(target, x) : x => (name in x)
         });
         if (k ^ 3) access.get = p2 ? x => (k ^ 1 ? __privateGet : __privateMethod)(x, target, k ^ 4 ? extra : desc.get) : x => x[name];
-        if (k > 2) access.set = p2 ? (x, y2) => __privateSet(x, target, y2, k ^ 4 ? extra : desc.set) : (x, y2) => x[name] = y2;
+        if (k > 2) access.set = p2 ? (x, y) => __privateSet(x, target, y, k ^ 4 ? extra : desc.set) : (x, y) => x[name] = y;
       }
-      (it = (0, decorators[i])(k ? k < 4 ? p2 ? extra : desc[key] : k > 4 ? void 0 : {
+      (it = (0, decorators[i2])(k ? k < 4 ? p2 ? extra : desc[key] : k > 4 ? void 0 : {
         get: desc.get,
         set: desc.set
       } : target, ctx), done._ = 1);
@@ -106,15 +106,15 @@ export default require => {
       var fulfilled = value => {
         try {
           step(generator.next(value));
-        } catch (e7) {
-          reject(e7);
+        } catch (e5) {
+          reject(e5);
         }
       };
       var rejected = value => {
         try {
           step(generator.throw(value));
-        } catch (e7) {
-          reject(e7);
+        } catch (e5) {
+          reject(e5);
         }
       };
       var step = x => x.done ? resolve(x.value) : Promise.resolve(x.value).then(fulfilled, rejected);
@@ -129,15 +129,15 @@ export default require => {
     var resume = (k, v, yes, no) => {
       try {
         var x = generator[k](v), isAwait = (v = x.value) instanceof __await, done = x.done;
-        Promise.resolve(isAwait ? v[0] : v).then(y2 => isAwait ? resume(k === "return" ? k : "next", v[1] ? {
-          done: y2.done,
-          value: y2.value
-        } : y2, yes, no) : yes({
-          value: y2,
+        Promise.resolve(isAwait ? v[0] : v).then(y => isAwait ? resume(k === "return" ? k : "next", v[1] ? {
+          done: y.done,
+          value: y.value
+        } : y, yes, no) : yes({
+          value: y,
           done
-        })).catch(e7 => resume("throw", e7, yes, no));
-      } catch (e7) {
-        no(e7);
+        })).catch(e5 => resume("throw", e5, yes, no));
+      } catch (e5) {
+        no(e5);
       }
     }, method = (k, call, wait, clear) => it[k] = x => (call = new Promise((yes, no, run) => (run = () => resume(k, x, yes, no), q ? q.then(run) : run())), clear = () => q === wait && (q = 0), q = wait = call.then(clear, clear), call), q, it = {};
     return (generator = generator.apply(__this, __arguments), it[__knownSymbol("asyncIterator")] = () => it, method("next"), method("throw"), method("return"), it);
@@ -151,99 +151,99 @@ export default require => {
     (_2.UNKNOWN = "__unknown", _2.INTERNAL = "__internal", _2.EVALUATOR = "__evaluator", _2.EVALUATOR_SYNTAX = "__evaluator_syntax", _2.EVALUATOR_TYPE = "__evaluator_type", _2.EVALUATOR_RUNTIME = "__evaluator_runtime");
   })(_ || (_ = {}));
   var o = class extends Error {
-    constructor(r2) {
-      super(r2);
+    constructor(r4) {
+      super(r4);
       __publicField(this, "name", "ConductorError");
       __publicField(this, "errorType", _.UNKNOWN);
     }
   };
   var s = class extends o {
-    constructor(r2) {
-      super(r2);
+    constructor(r4) {
+      super(r4);
       __publicField(this, "name", "ConductorInternalError");
       __publicField(this, "errorType", _.INTERNAL);
     }
   };
   var s2 = class extends o {
-    constructor(r2, o5, s5, e7) {
-      super(`${void 0 !== o5 ? `${e7 ? e7 + ":" : ""}${o5}${void 0 !== s5 ? ":" + s5 : ""}: ` : ""}${r2}`);
+    constructor(r4, o4, s5, e5) {
+      super(`${void 0 !== o4 ? `${e5 ? e5 + ":" : ""}${o4}${void 0 !== s5 ? ":" + s5 : ""}: ` : ""}${r4}`);
       __publicField(this, "name", "EvaluatorError");
       __publicField(this, "errorType", _.EVALUATOR);
       __publicField(this, "rawMessage");
       __publicField(this, "line");
       __publicField(this, "column");
       __publicField(this, "fileName");
-      (this.rawMessage = r2, this.line = o5, this.column = s5, this.fileName = e7);
+      (this.rawMessage = r4, this.line = o4, this.column = s5, this.fileName = e5);
     }
   };
-  function e(r2) {
-    const t5 = (function (r3) {
+  function e(r4) {
+    const t6 = (function (r5) {
       var _a2;
-      if ("string" == typeof r3) return JSON.stringify(r3);
-      if ("number" == typeof r3 || "boolean" == typeof r3) return String(r3);
-      if (null === r3) return "null";
-      if (void 0 === r3) return "undefined";
-      if ("bigint" == typeof r3) return `${r3}n`;
-      if ("symbol" == typeof r3) return r3.toString();
-      if ("function" == typeof r3) return r3.name ? `function ${r3.name}` : "anonymous function";
+      if ("string" == typeof r5) return JSON.stringify(r5);
+      if ("number" == typeof r5 || "boolean" == typeof r5) return String(r5);
+      if (null === r5) return "null";
+      if (void 0 === r5) return "undefined";
+      if ("bigint" == typeof r5) return `${r5}n`;
+      if ("symbol" == typeof r5) return r5.toString();
+      if ("function" == typeof r5) return r5.name ? `function ${r5.name}` : "anonymous function";
       try {
-        return (_a2 = JSON.stringify(r3)) != null ? _a2 : Object.prototype.toString.call(r3);
-      } catch (e7) {
+        return (_a2 = JSON.stringify(r5)) != null ? _a2 : Object.prototype.toString.call(r5);
+      } catch (e5) {
         try {
-          return String(r3);
-        } catch (e8) {
-          return Object.prototype.toString.call(r3);
+          return String(r5);
+        } catch (e6) {
+          return Object.prototype.toString.call(r5);
         }
       }
-    })(r2);
-    return t5.length > 100 ? `${t5.slice(0, 100)}...` : t5;
+    })(r4);
+    return t6.length > 100 ? `${t6.slice(0, 100)}...` : t6;
   }
   var n = class extends s2 {
-    constructor(r2, t5, n3, o5, u3, a4, i) {
-      super(`${r2}: Expected ${n3}${t5 ? ` for ${t5}` : ""}, got ${e(o5)}.`, u3, a4, i);
+    constructor(r4, t6, n3, o4, u3, a3, i2) {
+      super(`${r4}: Expected ${n3}${t6 ? ` for ${t6}` : ""}, got ${e(o4)}.`, u3, a3, i2);
       __publicField(this, "name", "EvaluatorParameterTypeError");
       __publicField(this, "errorType", _.EVALUATOR_TYPE);
       __publicField(this, "funcName");
       __publicField(this, "paramName");
       __publicField(this, "expected");
       __publicField(this, "actual");
-      (this.funcName = r2, this.paramName = t5, this.expected = n3, this.actual = o5);
+      (this.funcName = r4, this.paramName = t6, this.expected = n3, this.actual = o4);
     }
   };
   var u = class extends n {
-    constructor(r2, t5, e7, n3, o5, u3, a4) {
-      super(e7, n3, (function (r3) {
-        if ("string" == typeof r3) return r3;
-        const {min: t6, max: e8, integer: n4 = true} = r3, o6 = n4 ? "integer" : "number";
-        return void 0 !== t6 && void 0 !== e8 ? `${o6} \u2208 [${t6}, ${e8}]` : void 0 !== t6 ? `${o6} \u2265 ${t6}` : void 0 !== e8 ? `${o6} \u2264 ${e8}` : o6;
-      })(t5), r2, o5, u3, a4);
+    constructor(r4, t6, e5, n3, o4, u3, a3) {
+      super(e5, n3, (function (r5) {
+        if ("string" == typeof r5) return r5;
+        const {min: t7, max: e6, integer: n4 = true} = r5, o5 = n4 ? "integer" : "number";
+        return void 0 !== t7 && void 0 !== e6 ? `${o5} \u2208 [${t7}, ${e6}]` : void 0 !== t7 ? `${o5} \u2265 ${t7}` : void 0 !== e6 ? `${o5} \u2264 ${e6}` : o5;
+      })(t6), r4, o4, u3, a3);
       __publicField(this, "name", "EvaluatorNumberRangeError");
     }
   };
-  var e2 = class extends s2 {
+  var t = class extends s2 {
     constructor() {
       super(...arguments);
       __publicField(this, "name", "EvaluatorRuntimeError");
       __publicField(this, "errorType", _.EVALUATOR_RUNTIME);
     }
   };
-  function p(r2, o5, t5, n3 = true) {
-    return "number" == typeof r2 && !Number.isNaN(r2) && (!(n3 && !Number.isInteger(r2)) && (!(void 0 !== o5 && r2 < o5) && !(void 0 !== t5 && r2 > t5)));
+  function p(r4, o4, t6, n3 = true) {
+    return "number" == typeof r4 && !Number.isNaN(r4) && (!(n3 && !Number.isInteger(r4)) && (!(void 0 !== o4 && r4 < o4) && !(void 0 !== t6 && r4 > t6)));
   }
-  function l(o5, t5, n3, e7, i = true, u3) {
-    if (!p(o5, n3, e7, i)) throw new u(o5, {
+  function l(o4, t6, n3, e5, i2 = true, u3) {
+    if (!p(o4, n3, e5, i2)) throw new u(o4, {
       min: n3,
-      max: e7,
-      integer: i
-    }, t5, u3);
+      max: e5,
+      integer: i2
+    }, t6, u3);
   }
-  function n2(n3, r2) {
-    const t5 = {
+  function n2(n3, r4) {
+    const t6 = {
       args: n3,
-      returnType: r2
+      returnType: r4
     };
-    return function (n4, r3) {
-      n4.signature = t5;
+    return function (n4, r5) {
+      n4.signature = t6;
     };
   }
   var R;
@@ -251,70 +251,74 @@ export default require => {
     (R2[R2.CALL = 0] = "CALL", R2[R2.RETURN = 1] = "RETURN", R2[R2.RETURN_ERR = 2] = "RETURN_ERR");
   })(R || (R = {}));
   var O;
-  !(function (O2) {
-    (O2[O2.PROTOCOL_VERSION = 0] = "PROTOCOL_VERSION", O2[O2.PROTOCOL_MIN_VERSION = 0] = "PROTOCOL_MIN_VERSION", O2[O2.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
-  })(O || (O = {}));
-  var o3 = class {
-    constructor(t5, o5, s5) {
+  var E;
+  (!(function (O2) {
+    (O2[O2.PROTOCOL_VERSION = 1] = "PROTOCOL_VERSION", O2[O2.PROTOCOL_MIN_VERSION = 1] = "PROTOCOL_MIN_VERSION", O2[O2.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
+  })(O || (O = {})), (function (O2) {
+    (O2[O2.HELLO = 0] = "HELLO", O2[O2.ABORT = 1] = "ABORT", O2[O2.ENTRY = 2] = "ENTRY");
+  })(E || (E = {})));
+  var i = class {
+    constructor(t6, i2, s5) {
       __publicField(this, "exports", []);
       __publicField(this, "exportedNames", []);
+      __publicField(this, "t");
       __publicField(this, "evaluator");
       this.evaluator = s5;
     }
     initialise() {
+      var _a2;
+      return ((_a2 = this.t) != null ? _a2 : this.t = this.i(), this.t);
+    }
+    i() {
       return __async(this, null, function* () {
-        for (const o5 of this.exportedNames) {
-          const s5 = this[o5];
-          if (!s5.signature || "function" != typeof s5 || "string" != typeof o5) throw new s(`'${String(o5)}' is not an exportable method`);
-          const r2 = s5.bind(this);
-          (r2.signature = s5.signature, s5.sync && (r2.sync = s5.sync.bind(this)));
-          const i = yield this.evaluator.closure_make(s5.signature, r2);
+        for (const i2 of this.exportedNames) {
+          const s5 = this[i2];
+          if (!s5.signature || "function" != typeof s5 || "string" != typeof i2) throw new s(`'${String(i2)}' is not an exportable method`);
+          const o4 = s5.bind(this);
+          (o4.signature = s5.signature, s5.sync && (o4.sync = s5.sync.bind(this)));
+          const r4 = yield this.evaluator.closure_make(s5.signature, o4);
           this.exports.push({
-            symbol: o5,
-            value: i,
+            symbol: i2,
+            value: r4,
             signature: s5.signature
           });
         }
       });
     }
   };
-  __publicField(o3, "channelAttach");
-  var E;
-  !(function (E2) {
-    (E2[E2.VOID = 0] = "VOID", E2[E2.BOOLEAN = 1] = "BOOLEAN", E2[E2.NUMBER = 2] = "NUMBER", E2[E2.CONST_STRING = 3] = "CONST_STRING", E2[E2.EMPTY_LIST = 4] = "EMPTY_LIST", E2[E2.PAIR = 5] = "PAIR", E2[E2.ARRAY = 6] = "ARRAY", E2[E2.CLOSURE = 7] = "CLOSURE", E2[E2.OPAQUE = 8] = "OPAQUE", E2[E2.LIST = 9] = "LIST", E2[E2.ANY = 10] = "ANY", E2[E2.INTEGER = 11] = "INTEGER");
-  })(E || (E = {}));
-  var a2;
-  !(function (a4) {
-    (a4[a4.HELLO = 0] = "HELLO", a4[a4.ABORT = 1] = "ABORT", a4[a4.ENTRY = 2] = "ENTRY");
-  })(a2 || (a2 = {}));
+  __publicField(i, "channelAttach");
+  var E2;
+  !(function (E3) {
+    (E3[E3.VOID = 0] = "VOID", E3[E3.BOOLEAN = 1] = "BOOLEAN", E3[E3.NUMBER = 2] = "NUMBER", E3[E3.CONST_STRING = 3] = "CONST_STRING", E3[E3.EMPTY_LIST = 4] = "EMPTY_LIST", E3[E3.PAIR = 5] = "PAIR", E3[E3.ARRAY = 6] = "ARRAY", E3[E3.CLOSURE = 7] = "CLOSURE", E3[E3.OPAQUE = 8] = "OPAQUE", E3[E3.LIST = 9] = "LIST", E3[E3.ANY = 10] = "ANY", E3[E3.INTEGER = 11] = "INTEGER");
+  })(E2 || (E2 = {}));
   var N;
   !(function (N2) {
     (N2[N2.ONLINE = 0] = "ONLINE", N2[N2.EVAL_READY = 1] = "EVAL_READY", N2[N2.RUNNING = 2] = "RUNNING", N2[N2.WAITING = 3] = "WAITING", N2[N2.BREAKPOINT = 4] = "BREAKPOINT", N2[N2.STOPPED = 5] = "STOPPED", N2[N2.ERROR = 6] = "ERROR");
   })(N || (N = {}));
-  var e5 = {
-    [E.VOID]: false,
-    [E.BOOLEAN]: false,
-    [E.NUMBER]: false,
-    [E.CONST_STRING]: false,
-    [E.EMPTY_LIST]: true,
-    [E.PAIR]: true,
-    [E.ARRAY]: true,
-    [E.CLOSURE]: true,
-    [E.OPAQUE]: true,
-    [E.LIST]: true,
-    [E.ANY]: false,
-    [E.INTEGER]: false
+  var t4 = {
+    [E2.VOID]: false,
+    [E2.BOOLEAN]: false,
+    [E2.NUMBER]: false,
+    [E2.CONST_STRING]: false,
+    [E2.EMPTY_LIST]: true,
+    [E2.PAIR]: true,
+    [E2.ARRAY]: true,
+    [E2.CLOSURE]: true,
+    [E2.OPAQUE]: true,
+    [E2.LIST]: true,
+    [E2.ANY]: false,
+    [E2.INTEGER]: false
   };
-  function a3(t5) {
+  function a2(t6) {
     return {
-      type: E.CONST_STRING,
-      value: t5
+      type: E2.CONST_STRING,
+      value: t6
     };
   }
-  function y(t5 = void 0) {
+  function f2(t6 = void 0) {
     return {
-      type: E.VOID,
-      value: t5
+      type: E2.VOID,
+      value: t6
     };
   }
   var COLOR_REPL_DISPLAY_DEFAULT = "cyan";
@@ -395,26 +399,26 @@ export default require => {
   function processRichDisplayContent(evaluator, value, func_name, depth = 0) {
     return __async(this, null, function* () {
       if (depth > MAX_STYLE_DEPTH) {
-        throw new e2(`${func_name}: rich text nesting is too deep, or the value is cyclic.`);
+        throw new t(`${func_name}: rich text nesting is too deep, or the value is cyclic.`);
       }
-      if (value.type === E.CONST_STRING) {
+      if (value.type === E2.CONST_STRING) {
         const safeCheckResult = xssStringCheck(value.value);
         if (safeCheckResult !== "safe") {
-          throw new e2(`${func_name}: For safety, the character/word ${safeCheckResult} is not allowed in rich text output. Please remove it or use plain text output mode and try again.`);
+          throw new t(`${func_name}: For safety, the character/word ${safeCheckResult} is not allowed in rich text output. Please remove it or use plain text output mode and try again.`);
         }
         return {
           kind: "text",
           text: decodeHtmlEntities(value.value)
         };
       }
-      if (value.type !== E.PAIR) {
-        throw new n(func_name, void 0, "pair or string", E[value.type]);
+      if (value.type !== E2.PAIR) {
+        throw new n(func_name, void 0, "pair or string", E2[value.type]);
       }
       const pair = value;
       const head = yield evaluator.pair_head(pair);
       const tail = yield evaluator.pair_tail(pair);
-      if (tail.type !== E.CONST_STRING) {
-        throw new e2(`${func_name}: The tail in style pair should always be a string, but got ${E[tail.type]}.`);
+      if (tail.type !== E2.CONST_STRING) {
+        throw new t(`${func_name}: The tail in style pair should always be a string, but got ${E2[tail.type]}.`);
       }
       const config_str = tail.value;
       let apply;
@@ -432,11 +436,11 @@ export default require => {
               break;
             }
           default:
-            throw new e2(`${func_name}: Unknown colour type "${config_str.substring(0, 4)}".`);
+            throw new t(`${func_name}: Unknown colour type "${config_str.substring(0, 4)}".`);
         }
         const colorHex = config_str.substring(4);
         if (!checkColorStringValidity(colorHex)) {
-          throw new e2(`${func_name}: Invalid html colour string "${colorHex}". It should start with # and followed by 6 characters representing a hex number.`);
+          throw new t(`${func_name}: Invalid html colour string "${colorHex}". It should start with # and followed by 6 characters representing a hex number.`);
         }
         apply = span2 => {
           var _a2;
@@ -445,7 +449,7 @@ export default require => {
       } else {
         const namedStyle = namedStyles.get(config_str);
         if (namedStyle === void 0) {
-          throw new e2(`${func_name}: Found undefined style "${config_str}" while processing rich text.`);
+          throw new t(`${func_name}: Found undefined style "${config_str}" while processing rich text.`);
         }
         apply = ("flag" in namedStyle) ? span2 => {
           span2[namedStyle.flag] = true;
@@ -462,7 +466,7 @@ export default require => {
   var MAX_DEPTH = 64;
   var MAX_NODES = 1e4;
   function hasNothingToDisplay(value) {
-    return value.type === E.VOID || value.type === E.EMPTY_LIST;
+    return value.type === E2.VOID || value.type === E2.EMPTY_LIST;
   }
   function stringifyReplValue(evaluator, value) {
     return __async(this, null, function* () {
@@ -476,35 +480,35 @@ export default require => {
       if (depth > MAX_DEPTH || budget.remaining <= 0) return "...";
       budget.remaining -= 1;
       switch (value.type) {
-        case E.VOID:
+        case E2.VOID:
           return "undefined";
-        case E.BOOLEAN:
-        case E.NUMBER:
-        case E.INTEGER:
+        case E2.BOOLEAN:
+        case E2.NUMBER:
+        case E2.INTEGER:
           return String(value.value);
-        case E.CONST_STRING:
+        case E2.CONST_STRING:
           return value.value;
-        case E.EMPTY_LIST:
+        case E2.EMPTY_LIST:
           return "null";
-        case E.PAIR:
+        case E2.PAIR:
           {
             const pair = value;
             const head = yield evaluator.pair_head(pair);
             const tail = yield evaluator.pair_tail(pair);
             return `[${yield stringifyReplValueDepth(evaluator, head, depth + 1, budget)}, ${yield stringifyReplValueDepth(evaluator, tail, depth + 1, budget)}]`;
           }
-        case E.ARRAY:
+        case E2.ARRAY:
           {
             const length = yield evaluator.array_length(value);
             const parts = [];
-            for (let i = 0; i < length; i += 1) {
-              parts.push(yield stringifyReplValueDepth(evaluator, yield evaluator.array_get(value, i), depth + 1, budget));
+            for (let i2 = 0; i2 < length; i2 += 1) {
+              parts.push(yield stringifyReplValueDepth(evaluator, yield evaluator.array_get(value, i2), depth + 1, budget));
             }
             return `[${parts.join(", ")}]`;
           }
-        case E.CLOSURE:
+        case E2.CLOSURE:
           return "<function>";
-        case E.OPAQUE:
+        case E2.OPAQUE:
           return "<value>";
         default:
           return String(value.value);
@@ -512,10 +516,10 @@ export default require => {
     });
   }
   var _default_js_slang_dec, _set_program_text_dec, _set_font_size_dec, _set_background_image_dec, _rich_repl_display_dec, _repl_display_dec, _set_evaluator_dec, _a, _init;
-  var ReplModulePlugin = class extends (_a = o3, _set_evaluator_dec = [n2([E.CLOSURE], E.VOID)], _repl_display_dec = [n2([E.ANY], E.ANY)], _rich_repl_display_dec = [n2([E.ANY], E.ANY)], _set_background_image_dec = [n2([E.CONST_STRING, E.NUMBER], E.VOID)], _set_font_size_dec = [n2([E.NUMBER], E.VOID)], _set_program_text_dec = [n2([E.CONST_STRING], E.VOID)], _default_js_slang_dec = [n2([E.CONST_STRING], E.VOID)], _a) {
+  var ReplModulePlugin = class extends (_a = i, _set_evaluator_dec = [n2([E2.CLOSURE], E2.VOID)], _repl_display_dec = [n2([E2.ANY], E2.ANY)], _rich_repl_display_dec = [n2([E2.ANY], E2.ANY)], _set_background_image_dec = [n2([E2.CONST_STRING, E2.NUMBER], E2.VOID)], _set_font_size_dec = [n2([E2.NUMBER], E2.VOID)], _set_program_text_dec = [n2([E2.CONST_STRING], E2.VOID)], _default_js_slang_dec = [n2([E2.CONST_STRING], E2.VOID)], _a) {
     constructor(conduit, [replChannel], evaluator, tabLoader) {
       if (!replChannel) {
-        throw new e2("Repl channel is required but was not provided.");
+        throw new t("Repl channel is required but was not provided.");
       }
       super(conduit, [replChannel], evaluator);
       __runInitializers(_init, 5, this);
@@ -571,12 +575,12 @@ export default require => {
         } else {
           this.__focusOnConnect = true;
         }
-        return y();
+        return f2();
       });
     }
     repl_display(content) {
       return __asyncGenerator(this, null, function* () {
-        const stringified = content.type === E.CONST_STRING ? content.value : yield new __await(stringifyReplValue(this.evaluator, content));
+        const stringified = content.type === E2.CONST_STRING ? content.value : yield new __await(stringifyReplValue(this.evaluator, content));
         this.__displayOutput({
           content: stringified,
           color: COLOR_REPL_DISPLAY_DEFAULT,
@@ -602,7 +606,7 @@ export default require => {
         this.__editorProps.backgroundImageUrl = img_url.value;
         this.__editorProps.backgroundColorAlpha = background_color_alpha.value;
         this.__displayEditorProps();
-        return y();
+        return f2();
       });
     }
     set_font_size(font_size_px) {
@@ -610,7 +614,7 @@ export default require => {
         l(font_size_px.value, this.set_font_size.name, 0);
         this.__editorProps.fontSize = font_size_px.value;
         this.__displayEditorProps();
-        return y();
+        return f2();
       });
     }
     set_program_text(text) {
@@ -624,12 +628,12 @@ export default require => {
         if (this.__tabRequested) {
           this.__replChannel.send(message);
         }
-        return y();
+        return f2();
       });
     }
     default_js_slang(_program) {
       return __asyncGenerator(this, null, function* () {
-        throw new e2(`${this.default_js_slang.name}: running Repl input directly through the Source interpreter is not supported by this module. Write your own evaluator function and register it with set_evaluator instead.`);
+        throw new t(`${this.default_js_slang.name}: running Repl input directly through the Source interpreter is not supported by this module. Write your own evaluator function and register it with set_evaluator instead.`);
       });
     }
     __loadReplTab() {
@@ -683,14 +687,14 @@ export default require => {
         if (this.__running) return;
         this.__running = true;
         try {
-          const generator = this.evaluator.closure_call_unchecked(this.__evaluator, [a3(code)]);
+          const generator = this.evaluator.closure_call_unchecked(this.__evaluator, [a2(code)]);
           let step = yield generator.next();
           while (!step.done) {
             step = yield generator.next();
           }
           const result = step.value;
           if (!hasNothingToDisplay(result)) {
-            const content = result.type === E.CONST_STRING ? result.value : yield stringifyReplValue(this.evaluator, result);
+            const content = result.type === E2.CONST_STRING ? result.value : yield stringifyReplValue(this.evaluator, result);
             this.__displayOutput({
               content,
               color: COLOR_RUN_CODE_RESULT,

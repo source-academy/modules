@@ -158,8 +158,8 @@ export default require => {
     return t4.length > 100 ? `${t4.slice(0, 100)}...` : t4;
   }
   var n = class extends s2 {
-    constructor(r2, t4, n3, o4, u3, a3, i) {
-      super(`${r2}: Expected ${n3}${t4 ? ` for ${t4}` : ""}, got ${e(o4)}.`, u3, a3, i);
+    constructor(r2, t4, n3, o4, u3, a2, i2) {
+      super(`${r2}: Expected ${n3}${t4 ? ` for ${t4}` : ""}, got ${e(o4)}.`, u3, a2, i2);
       __publicField(this, "name", "EvaluatorParameterTypeError");
       __publicField(this, "errorType", _.EVALUATOR_TYPE);
       __publicField(this, "funcName");
@@ -170,16 +170,16 @@ export default require => {
     }
   };
   var u = class extends n {
-    constructor(r2, t4, e5, n3, o4, u3, a3) {
+    constructor(r2, t4, e5, n3, o4, u3, a2) {
       super(e5, n3, (function (r3) {
         if ("string" == typeof r3) return r3;
         const {min: t5, max: e6, integer: n4 = true} = r3, o5 = n4 ? "integer" : "number";
         return void 0 !== t5 && void 0 !== e6 ? `${o5} \u2208 [${t5}, ${e6}]` : void 0 !== t5 ? `${o5} \u2265 ${t5}` : void 0 !== e6 ? `${o5} \u2264 ${e6}` : o5;
-      })(t4), r2, o4, u3, a3);
+      })(t4), r2, o4, u3, a2);
       __publicField(this, "name", "EvaluatorNumberRangeError");
     }
   };
-  var e2 = class extends s2 {
+  var t = class extends s2 {
     constructor() {
       super(...arguments);
       __publicField(this, "name", "EvaluatorRuntimeError");
@@ -189,11 +189,11 @@ export default require => {
   function p(r2, o4, t4, n3 = true) {
     return "number" == typeof r2 && !Number.isNaN(r2) && (!(n3 && !Number.isInteger(r2)) && (!(void 0 !== o4 && r2 < o4) && !(void 0 !== t4 && r2 > t4)));
   }
-  function l(o4, t4, n3, e5, i = true, u3) {
-    if (!p(o4, n3, e5, i)) throw new u(o4, {
+  function l(o4, t4, n3, e5, i2 = true, u3) {
+    if (!p(o4, n3, e5, i2)) throw new u(o4, {
       min: n3,
       max: e5,
-      integer: i
+      integer: i2
     }, t4, u3);
   }
   var R;
@@ -201,42 +201,46 @@ export default require => {
     (R2[R2.CALL = 0] = "CALL", R2[R2.RETURN = 1] = "RETURN", R2[R2.RETURN_ERR = 2] = "RETURN_ERR");
   })(R || (R = {}));
   var O;
-  !(function (O2) {
-    (O2[O2.PROTOCOL_VERSION = 0] = "PROTOCOL_VERSION", O2[O2.PROTOCOL_MIN_VERSION = 0] = "PROTOCOL_MIN_VERSION", O2[O2.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
-  })(O || (O = {}));
-  var o3 = class {
-    constructor(t4, o4, s5) {
+  var E;
+  (!(function (O2) {
+    (O2[O2.PROTOCOL_VERSION = 1] = "PROTOCOL_VERSION", O2[O2.PROTOCOL_MIN_VERSION = 1] = "PROTOCOL_MIN_VERSION", O2[O2.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
+  })(O || (O = {})), (function (O2) {
+    (O2[O2.HELLO = 0] = "HELLO", O2[O2.ABORT = 1] = "ABORT", O2[O2.ENTRY = 2] = "ENTRY");
+  })(E || (E = {})));
+  var i = class {
+    constructor(t4, i2, s5) {
       __publicField(this, "exports", []);
       __publicField(this, "exportedNames", []);
+      __publicField(this, "t");
       __publicField(this, "evaluator");
       this.evaluator = s5;
     }
     initialise() {
+      var _a;
+      return ((_a = this.t) != null ? _a : this.t = this.i(), this.t);
+    }
+    i() {
       return __async(this, null, function* () {
-        for (const o4 of this.exportedNames) {
-          const s5 = this[o4];
-          if (!s5.signature || "function" != typeof s5 || "string" != typeof o4) throw new s(`'${String(o4)}' is not an exportable method`);
-          const r2 = s5.bind(this);
-          (r2.signature = s5.signature, s5.sync && (r2.sync = s5.sync.bind(this)));
-          const i = yield this.evaluator.closure_make(s5.signature, r2);
+        for (const i2 of this.exportedNames) {
+          const s5 = this[i2];
+          if (!s5.signature || "function" != typeof s5 || "string" != typeof i2) throw new s(`'${String(i2)}' is not an exportable method`);
+          const o4 = s5.bind(this);
+          (o4.signature = s5.signature, s5.sync && (o4.sync = s5.sync.bind(this)));
+          const r2 = yield this.evaluator.closure_make(s5.signature, o4);
           this.exports.push({
-            symbol: o4,
-            value: i,
+            symbol: i2,
+            value: r2,
             signature: s5.signature
           });
         }
       });
     }
   };
-  __publicField(o3, "channelAttach");
-  var E;
-  !(function (E2) {
-    (E2[E2.VOID = 0] = "VOID", E2[E2.BOOLEAN = 1] = "BOOLEAN", E2[E2.NUMBER = 2] = "NUMBER", E2[E2.CONST_STRING = 3] = "CONST_STRING", E2[E2.EMPTY_LIST = 4] = "EMPTY_LIST", E2[E2.PAIR = 5] = "PAIR", E2[E2.ARRAY = 6] = "ARRAY", E2[E2.CLOSURE = 7] = "CLOSURE", E2[E2.OPAQUE = 8] = "OPAQUE", E2[E2.LIST = 9] = "LIST", E2[E2.ANY = 10] = "ANY", E2[E2.INTEGER = 11] = "INTEGER");
-  })(E || (E = {}));
-  var a2;
-  !(function (a3) {
-    (a3[a3.HELLO = 0] = "HELLO", a3[a3.ABORT = 1] = "ABORT", a3[a3.ENTRY = 2] = "ENTRY");
-  })(a2 || (a2 = {}));
+  __publicField(i, "channelAttach");
+  var E2;
+  !(function (E3) {
+    (E3[E3.VOID = 0] = "VOID", E3[E3.BOOLEAN = 1] = "BOOLEAN", E3[E3.NUMBER = 2] = "NUMBER", E3[E3.CONST_STRING = 3] = "CONST_STRING", E3[E3.EMPTY_LIST = 4] = "EMPTY_LIST", E3[E3.PAIR = 5] = "PAIR", E3[E3.ARRAY = 6] = "ARRAY", E3[E3.CLOSURE = 7] = "CLOSURE", E3[E3.OPAQUE = 8] = "OPAQUE", E3[E3.LIST = 9] = "LIST", E3[E3.ANY = 10] = "ANY", E3[E3.INTEGER = 11] = "INTEGER");
+  })(E2 || (E2 = {}));
   var N;
   !(function (N2) {
     (N2[N2.ONLINE = 0] = "ONLINE", N2[N2.EVAL_READY = 1] = "EVAL_READY", N2[N2.RUNNING = 2] = "RUNNING", N2[N2.WAITING = 3] = "WAITING", N2[N2.BREAKPOINT = 4] = "BREAKPOINT", N2[N2.STOPPED = 5] = "STOPPED", N2[N2.ERROR = 6] = "ERROR");
@@ -254,9 +258,9 @@ export default require => {
   var EPSILON = 1e-6;
   var ARRAY_TYPE = typeof Float32Array !== "undefined" ? Float32Array : Array;
   var RANDOM = Math.random;
-  function round(a3) {
-    if (a3 >= 0) return Math.round(a3);
-    return a3 % 0.5 === 0 ? Math.floor(a3) : Math.round(a3);
+  function round(a2) {
+    if (a2 >= 0) return Math.round(a2);
+    return a2 % 0.5 === 0 ? Math.floor(a2) : Math.round(a2);
   }
   var degree = Math.PI / 180;
   var radian = 180 / Math.PI;
@@ -337,43 +341,43 @@ export default require => {
     out[15] = 1;
     return out;
   }
-  function clone(a3) {
+  function clone(a2) {
     var out = new ARRAY_TYPE(16);
-    out[0] = a3[0];
-    out[1] = a3[1];
-    out[2] = a3[2];
-    out[3] = a3[3];
-    out[4] = a3[4];
-    out[5] = a3[5];
-    out[6] = a3[6];
-    out[7] = a3[7];
-    out[8] = a3[8];
-    out[9] = a3[9];
-    out[10] = a3[10];
-    out[11] = a3[11];
-    out[12] = a3[12];
-    out[13] = a3[13];
-    out[14] = a3[14];
-    out[15] = a3[15];
+    out[0] = a2[0];
+    out[1] = a2[1];
+    out[2] = a2[2];
+    out[3] = a2[3];
+    out[4] = a2[4];
+    out[5] = a2[5];
+    out[6] = a2[6];
+    out[7] = a2[7];
+    out[8] = a2[8];
+    out[9] = a2[9];
+    out[10] = a2[10];
+    out[11] = a2[11];
+    out[12] = a2[12];
+    out[13] = a2[13];
+    out[14] = a2[14];
+    out[15] = a2[15];
     return out;
   }
-  function copy(out, a3) {
-    out[0] = a3[0];
-    out[1] = a3[1];
-    out[2] = a3[2];
-    out[3] = a3[3];
-    out[4] = a3[4];
-    out[5] = a3[5];
-    out[6] = a3[6];
-    out[7] = a3[7];
-    out[8] = a3[8];
-    out[9] = a3[9];
-    out[10] = a3[10];
-    out[11] = a3[11];
-    out[12] = a3[12];
-    out[13] = a3[13];
-    out[14] = a3[14];
-    out[15] = a3[15];
+  function copy(out, a2) {
+    out[0] = a2[0];
+    out[1] = a2[1];
+    out[2] = a2[2];
+    out[3] = a2[3];
+    out[4] = a2[4];
+    out[5] = a2[5];
+    out[6] = a2[6];
+    out[7] = a2[7];
+    out[8] = a2[8];
+    out[9] = a2[9];
+    out[10] = a2[10];
+    out[11] = a2[11];
+    out[12] = a2[12];
+    out[13] = a2[13];
+    out[14] = a2[14];
+    out[15] = a2[15];
     return out;
   }
   function fromValues(m00, m01, m02, m03, m10, m11, m12, m13, m20, m21, m22, m23, m30, m31, m32, m33) {
@@ -434,48 +438,48 @@ export default require => {
     out[15] = 1;
     return out;
   }
-  function transpose(out, a3) {
-    if (out === a3) {
-      var a01 = a3[1], a02 = a3[2], a03 = a3[3];
-      var a12 = a3[6], a13 = a3[7];
-      var a23 = a3[11];
-      out[1] = a3[4];
-      out[2] = a3[8];
-      out[3] = a3[12];
+  function transpose(out, a2) {
+    if (out === a2) {
+      var a01 = a2[1], a02 = a2[2], a03 = a2[3];
+      var a12 = a2[6], a13 = a2[7];
+      var a23 = a2[11];
+      out[1] = a2[4];
+      out[2] = a2[8];
+      out[3] = a2[12];
       out[4] = a01;
-      out[6] = a3[9];
-      out[7] = a3[13];
+      out[6] = a2[9];
+      out[7] = a2[13];
       out[8] = a02;
       out[9] = a12;
-      out[11] = a3[14];
+      out[11] = a2[14];
       out[12] = a03;
       out[13] = a13;
       out[14] = a23;
     } else {
-      out[0] = a3[0];
-      out[1] = a3[4];
-      out[2] = a3[8];
-      out[3] = a3[12];
-      out[4] = a3[1];
-      out[5] = a3[5];
-      out[6] = a3[9];
-      out[7] = a3[13];
-      out[8] = a3[2];
-      out[9] = a3[6];
-      out[10] = a3[10];
-      out[11] = a3[14];
-      out[12] = a3[3];
-      out[13] = a3[7];
-      out[14] = a3[11];
-      out[15] = a3[15];
+      out[0] = a2[0];
+      out[1] = a2[4];
+      out[2] = a2[8];
+      out[3] = a2[12];
+      out[4] = a2[1];
+      out[5] = a2[5];
+      out[6] = a2[9];
+      out[7] = a2[13];
+      out[8] = a2[2];
+      out[9] = a2[6];
+      out[10] = a2[10];
+      out[11] = a2[14];
+      out[12] = a2[3];
+      out[13] = a2[7];
+      out[14] = a2[11];
+      out[15] = a2[15];
     }
     return out;
   }
-  function invert(out, a3) {
-    var a00 = a3[0], a01 = a3[1], a02 = a3[2], a03 = a3[3];
-    var a10 = a3[4], a11 = a3[5], a12 = a3[6], a13 = a3[7];
-    var a20 = a3[8], a21 = a3[9], a22 = a3[10], a23 = a3[11];
-    var a30 = a3[12], a31 = a3[13], a32 = a3[14], a33 = a3[15];
+  function invert(out, a2) {
+    var a00 = a2[0], a01 = a2[1], a02 = a2[2], a03 = a2[3];
+    var a10 = a2[4], a11 = a2[5], a12 = a2[6], a13 = a2[7];
+    var a20 = a2[8], a21 = a2[9], a22 = a2[10], a23 = a2[11];
+    var a30 = a2[12], a31 = a2[13], a32 = a2[14], a33 = a2[15];
     var b00 = a00 * a11 - a01 * a10;
     var b01 = a00 * a12 - a02 * a10;
     var b02 = a00 * a13 - a03 * a10;
@@ -511,11 +515,11 @@ export default require => {
     out[15] = (a20 * b03 - a21 * b01 + a22 * b00) * det;
     return out;
   }
-  function adjoint(out, a3) {
-    var a00 = a3[0], a01 = a3[1], a02 = a3[2], a03 = a3[3];
-    var a10 = a3[4], a11 = a3[5], a12 = a3[6], a13 = a3[7];
-    var a20 = a3[8], a21 = a3[9], a22 = a3[10], a23 = a3[11];
-    var a30 = a3[12], a31 = a3[13], a32 = a3[14], a33 = a3[15];
+  function adjoint(out, a2) {
+    var a00 = a2[0], a01 = a2[1], a02 = a2[2], a03 = a2[3];
+    var a10 = a2[4], a11 = a2[5], a12 = a2[6], a13 = a2[7];
+    var a20 = a2[8], a21 = a2[9], a22 = a2[10], a23 = a2[11];
+    var a30 = a2[12], a31 = a2[13], a32 = a2[14], a33 = a2[15];
     var b00 = a00 * a11 - a01 * a10;
     var b01 = a00 * a12 - a02 * a10;
     var b02 = a00 * a13 - a03 * a10;
@@ -546,11 +550,11 @@ export default require => {
     out[15] = a20 * b03 - a21 * b01 + a22 * b00;
     return out;
   }
-  function determinant(a3) {
-    var a00 = a3[0], a01 = a3[1], a02 = a3[2], a03 = a3[3];
-    var a10 = a3[4], a11 = a3[5], a12 = a3[6], a13 = a3[7];
-    var a20 = a3[8], a21 = a3[9], a22 = a3[10], a23 = a3[11];
-    var a30 = a3[12], a31 = a3[13], a32 = a3[14], a33 = a3[15];
+  function determinant(a2) {
+    var a00 = a2[0], a01 = a2[1], a02 = a2[2], a03 = a2[3];
+    var a10 = a2[4], a11 = a2[5], a12 = a2[6], a13 = a2[7];
+    var a20 = a2[8], a21 = a2[9], a22 = a2[10], a23 = a2[11];
+    var a30 = a2[12], a31 = a2[13], a32 = a2[14], a33 = a2[15];
     var b0 = a00 * a11 - a01 * a10;
     var b1 = a00 * a12 - a02 * a10;
     var b2 = a01 * a12 - a02 * a11;
@@ -563,11 +567,11 @@ export default require => {
     var b9 = a30 * b2 - a31 * b1 + a32 * b0;
     return a13 * b6 - a03 * b7 + a33 * b8 - a23 * b9;
   }
-  function multiply(out, a3, b) {
-    var a00 = a3[0], a01 = a3[1], a02 = a3[2], a03 = a3[3];
-    var a10 = a3[4], a11 = a3[5], a12 = a3[6], a13 = a3[7];
-    var a20 = a3[8], a21 = a3[9], a22 = a3[10], a23 = a3[11];
-    var a30 = a3[12], a31 = a3[13], a32 = a3[14], a33 = a3[15];
+  function multiply(out, a2, b) {
+    var a00 = a2[0], a01 = a2[1], a02 = a2[2], a03 = a2[3];
+    var a10 = a2[4], a11 = a2[5], a12 = a2[6], a13 = a2[7];
+    var a20 = a2[8], a21 = a2[9], a22 = a2[10], a23 = a2[11];
+    var a30 = a2[12], a31 = a2[13], a32 = a2[14], a33 = a2[15];
     var b0 = b[0], b1 = b[1], b2 = b[2], b3 = b[3];
     out[0] = b0 * a00 + b1 * a10 + b2 * a20 + b3 * a30;
     out[1] = b0 * a01 + b1 * a11 + b2 * a21 + b3 * a31;
@@ -599,29 +603,29 @@ export default require => {
     out[15] = b0 * a03 + b1 * a13 + b2 * a23 + b3 * a33;
     return out;
   }
-  function translate(out, a3, v) {
+  function translate(out, a2, v) {
     var x = v[0], y = v[1], z = v[2];
     var a00, a01, a02, a03;
     var a10, a11, a12, a13;
     var a20, a21, a22, a23;
-    if (a3 === out) {
-      out[12] = a3[0] * x + a3[4] * y + a3[8] * z + a3[12];
-      out[13] = a3[1] * x + a3[5] * y + a3[9] * z + a3[13];
-      out[14] = a3[2] * x + a3[6] * y + a3[10] * z + a3[14];
-      out[15] = a3[3] * x + a3[7] * y + a3[11] * z + a3[15];
+    if (a2 === out) {
+      out[12] = a2[0] * x + a2[4] * y + a2[8] * z + a2[12];
+      out[13] = a2[1] * x + a2[5] * y + a2[9] * z + a2[13];
+      out[14] = a2[2] * x + a2[6] * y + a2[10] * z + a2[14];
+      out[15] = a2[3] * x + a2[7] * y + a2[11] * z + a2[15];
     } else {
-      a00 = a3[0];
-      a01 = a3[1];
-      a02 = a3[2];
-      a03 = a3[3];
-      a10 = a3[4];
-      a11 = a3[5];
-      a12 = a3[6];
-      a13 = a3[7];
-      a20 = a3[8];
-      a21 = a3[9];
-      a22 = a3[10];
-      a23 = a3[11];
+      a00 = a2[0];
+      a01 = a2[1];
+      a02 = a2[2];
+      a03 = a2[3];
+      a10 = a2[4];
+      a11 = a2[5];
+      a12 = a2[6];
+      a13 = a2[7];
+      a20 = a2[8];
+      a21 = a2[9];
+      a22 = a2[10];
+      a23 = a2[11];
       out[0] = a00;
       out[1] = a01;
       out[2] = a02;
@@ -634,34 +638,34 @@ export default require => {
       out[9] = a21;
       out[10] = a22;
       out[11] = a23;
-      out[12] = a00 * x + a10 * y + a20 * z + a3[12];
-      out[13] = a01 * x + a11 * y + a21 * z + a3[13];
-      out[14] = a02 * x + a12 * y + a22 * z + a3[14];
-      out[15] = a03 * x + a13 * y + a23 * z + a3[15];
+      out[12] = a00 * x + a10 * y + a20 * z + a2[12];
+      out[13] = a01 * x + a11 * y + a21 * z + a2[13];
+      out[14] = a02 * x + a12 * y + a22 * z + a2[14];
+      out[15] = a03 * x + a13 * y + a23 * z + a2[15];
     }
     return out;
   }
-  function scale(out, a3, v) {
+  function scale(out, a2, v) {
     var x = v[0], y = v[1], z = v[2];
-    out[0] = a3[0] * x;
-    out[1] = a3[1] * x;
-    out[2] = a3[2] * x;
-    out[3] = a3[3] * x;
-    out[4] = a3[4] * y;
-    out[5] = a3[5] * y;
-    out[6] = a3[6] * y;
-    out[7] = a3[7] * y;
-    out[8] = a3[8] * z;
-    out[9] = a3[9] * z;
-    out[10] = a3[10] * z;
-    out[11] = a3[11] * z;
-    out[12] = a3[12];
-    out[13] = a3[13];
-    out[14] = a3[14];
-    out[15] = a3[15];
+    out[0] = a2[0] * x;
+    out[1] = a2[1] * x;
+    out[2] = a2[2] * x;
+    out[3] = a2[3] * x;
+    out[4] = a2[4] * y;
+    out[5] = a2[5] * y;
+    out[6] = a2[6] * y;
+    out[7] = a2[7] * y;
+    out[8] = a2[8] * z;
+    out[9] = a2[9] * z;
+    out[10] = a2[10] * z;
+    out[11] = a2[11] * z;
+    out[12] = a2[12];
+    out[13] = a2[13];
+    out[14] = a2[14];
+    out[15] = a2[15];
     return out;
   }
-  function rotate(out, a3, rad, axis) {
+  function rotate(out, a2, rad, axis) {
     var x = axis[0], y = axis[1], z = axis[2];
     var len2 = Math.sqrt(x * x + y * y + z * z);
     var s5, c2, t4;
@@ -681,18 +685,18 @@ export default require => {
     s5 = Math.sin(rad);
     c2 = Math.cos(rad);
     t4 = 1 - c2;
-    a00 = a3[0];
-    a01 = a3[1];
-    a02 = a3[2];
-    a03 = a3[3];
-    a10 = a3[4];
-    a11 = a3[5];
-    a12 = a3[6];
-    a13 = a3[7];
-    a20 = a3[8];
-    a21 = a3[9];
-    a22 = a3[10];
-    a23 = a3[11];
+    a00 = a2[0];
+    a01 = a2[1];
+    a02 = a2[2];
+    a03 = a2[3];
+    a10 = a2[4];
+    a11 = a2[5];
+    a12 = a2[6];
+    a13 = a2[7];
+    a20 = a2[8];
+    a21 = a2[9];
+    a22 = a2[10];
+    a23 = a2[11];
     b00 = x * x * t4 + c2;
     b01 = y * x * t4 + z * s5;
     b02 = z * x * t4 - y * s5;
@@ -714,34 +718,34 @@ export default require => {
     out[9] = a01 * b20 + a11 * b21 + a21 * b22;
     out[10] = a02 * b20 + a12 * b21 + a22 * b22;
     out[11] = a03 * b20 + a13 * b21 + a23 * b22;
-    if (a3 !== out) {
-      out[12] = a3[12];
-      out[13] = a3[13];
-      out[14] = a3[14];
-      out[15] = a3[15];
+    if (a2 !== out) {
+      out[12] = a2[12];
+      out[13] = a2[13];
+      out[14] = a2[14];
+      out[15] = a2[15];
     }
     return out;
   }
-  function rotateX(out, a3, rad) {
+  function rotateX(out, a2, rad) {
     var s5 = Math.sin(rad);
     var c2 = Math.cos(rad);
-    var a10 = a3[4];
-    var a11 = a3[5];
-    var a12 = a3[6];
-    var a13 = a3[7];
-    var a20 = a3[8];
-    var a21 = a3[9];
-    var a22 = a3[10];
-    var a23 = a3[11];
-    if (a3 !== out) {
-      out[0] = a3[0];
-      out[1] = a3[1];
-      out[2] = a3[2];
-      out[3] = a3[3];
-      out[12] = a3[12];
-      out[13] = a3[13];
-      out[14] = a3[14];
-      out[15] = a3[15];
+    var a10 = a2[4];
+    var a11 = a2[5];
+    var a12 = a2[6];
+    var a13 = a2[7];
+    var a20 = a2[8];
+    var a21 = a2[9];
+    var a22 = a2[10];
+    var a23 = a2[11];
+    if (a2 !== out) {
+      out[0] = a2[0];
+      out[1] = a2[1];
+      out[2] = a2[2];
+      out[3] = a2[3];
+      out[12] = a2[12];
+      out[13] = a2[13];
+      out[14] = a2[14];
+      out[15] = a2[15];
     }
     out[4] = a10 * c2 + a20 * s5;
     out[5] = a11 * c2 + a21 * s5;
@@ -753,26 +757,26 @@ export default require => {
     out[11] = a23 * c2 - a13 * s5;
     return out;
   }
-  function rotateY(out, a3, rad) {
+  function rotateY(out, a2, rad) {
     var s5 = Math.sin(rad);
     var c2 = Math.cos(rad);
-    var a00 = a3[0];
-    var a01 = a3[1];
-    var a02 = a3[2];
-    var a03 = a3[3];
-    var a20 = a3[8];
-    var a21 = a3[9];
-    var a22 = a3[10];
-    var a23 = a3[11];
-    if (a3 !== out) {
-      out[4] = a3[4];
-      out[5] = a3[5];
-      out[6] = a3[6];
-      out[7] = a3[7];
-      out[12] = a3[12];
-      out[13] = a3[13];
-      out[14] = a3[14];
-      out[15] = a3[15];
+    var a00 = a2[0];
+    var a01 = a2[1];
+    var a02 = a2[2];
+    var a03 = a2[3];
+    var a20 = a2[8];
+    var a21 = a2[9];
+    var a22 = a2[10];
+    var a23 = a2[11];
+    if (a2 !== out) {
+      out[4] = a2[4];
+      out[5] = a2[5];
+      out[6] = a2[6];
+      out[7] = a2[7];
+      out[12] = a2[12];
+      out[13] = a2[13];
+      out[14] = a2[14];
+      out[15] = a2[15];
     }
     out[0] = a00 * c2 - a20 * s5;
     out[1] = a01 * c2 - a21 * s5;
@@ -784,26 +788,26 @@ export default require => {
     out[11] = a03 * s5 + a23 * c2;
     return out;
   }
-  function rotateZ(out, a3, rad) {
+  function rotateZ(out, a2, rad) {
     var s5 = Math.sin(rad);
     var c2 = Math.cos(rad);
-    var a00 = a3[0];
-    var a01 = a3[1];
-    var a02 = a3[2];
-    var a03 = a3[3];
-    var a10 = a3[4];
-    var a11 = a3[5];
-    var a12 = a3[6];
-    var a13 = a3[7];
-    if (a3 !== out) {
-      out[8] = a3[8];
-      out[9] = a3[9];
-      out[10] = a3[10];
-      out[11] = a3[11];
-      out[12] = a3[12];
-      out[13] = a3[13];
-      out[14] = a3[14];
-      out[15] = a3[15];
+    var a00 = a2[0];
+    var a01 = a2[1];
+    var a02 = a2[2];
+    var a03 = a2[3];
+    var a10 = a2[4];
+    var a11 = a2[5];
+    var a12 = a2[6];
+    var a13 = a2[7];
+    if (a2 !== out) {
+      out[8] = a2[8];
+      out[9] = a2[9];
+      out[10] = a2[10];
+      out[11] = a2[11];
+      out[12] = a2[12];
+      out[13] = a2[13];
+      out[14] = a2[14];
+      out[15] = a2[15];
     }
     out[0] = a00 * c2 + a10 * s5;
     out[1] = a01 * c2 + a11 * s5;
@@ -980,9 +984,9 @@ export default require => {
     out[15] = 1;
     return out;
   }
-  function fromQuat2(out, a3) {
+  function fromQuat2(out, a2) {
     var translation = new ARRAY_TYPE(3);
-    var bx = -a3[0], by = -a3[1], bz = -a3[2], bw = a3[3], ax = a3[4], ay = a3[5], az = a3[6], aw = a3[7];
+    var bx = -a2[0], by = -a2[1], bz = -a2[2], bw = a2[3], ax = a2[4], ay = a2[5], az = a2[6], aw = a2[7];
     var magnitude = bx * bx + by * by + bz * bz + bw * bw;
     if (magnitude > 0) {
       translation[0] = (ax * bw + aw * bx + ay * bz - az * by) * 2 / magnitude;
@@ -993,7 +997,7 @@ export default require => {
       translation[1] = (ay * bw + aw * by + az * bx - ax * bz) * 2;
       translation[2] = (az * bw + aw * bz + ax * by - ay * bx) * 2;
     }
-    fromRotationTranslation(out, a3, translation);
+    fromRotationTranslation(out, a2, translation);
     return out;
   }
   function getTranslation(out, mat) {
@@ -1480,101 +1484,101 @@ export default require => {
     out[15] = 1;
     return out;
   }
-  function str(a3) {
-    return "mat4(" + a3[0] + ", " + a3[1] + ", " + a3[2] + ", " + a3[3] + ", " + a3[4] + ", " + a3[5] + ", " + a3[6] + ", " + a3[7] + ", " + a3[8] + ", " + a3[9] + ", " + a3[10] + ", " + a3[11] + ", " + a3[12] + ", " + a3[13] + ", " + a3[14] + ", " + a3[15] + ")";
+  function str(a2) {
+    return "mat4(" + a2[0] + ", " + a2[1] + ", " + a2[2] + ", " + a2[3] + ", " + a2[4] + ", " + a2[5] + ", " + a2[6] + ", " + a2[7] + ", " + a2[8] + ", " + a2[9] + ", " + a2[10] + ", " + a2[11] + ", " + a2[12] + ", " + a2[13] + ", " + a2[14] + ", " + a2[15] + ")";
   }
-  function frob(a3) {
-    return Math.sqrt(a3[0] * a3[0] + a3[1] * a3[1] + a3[2] * a3[2] + a3[3] * a3[3] + a3[4] * a3[4] + a3[5] * a3[5] + a3[6] * a3[6] + a3[7] * a3[7] + a3[8] * a3[8] + a3[9] * a3[9] + a3[10] * a3[10] + a3[11] * a3[11] + a3[12] * a3[12] + a3[13] * a3[13] + a3[14] * a3[14] + a3[15] * a3[15]);
+  function frob(a2) {
+    return Math.sqrt(a2[0] * a2[0] + a2[1] * a2[1] + a2[2] * a2[2] + a2[3] * a2[3] + a2[4] * a2[4] + a2[5] * a2[5] + a2[6] * a2[6] + a2[7] * a2[7] + a2[8] * a2[8] + a2[9] * a2[9] + a2[10] * a2[10] + a2[11] * a2[11] + a2[12] * a2[12] + a2[13] * a2[13] + a2[14] * a2[14] + a2[15] * a2[15]);
   }
-  function add(out, a3, b) {
-    out[0] = a3[0] + b[0];
-    out[1] = a3[1] + b[1];
-    out[2] = a3[2] + b[2];
-    out[3] = a3[3] + b[3];
-    out[4] = a3[4] + b[4];
-    out[5] = a3[5] + b[5];
-    out[6] = a3[6] + b[6];
-    out[7] = a3[7] + b[7];
-    out[8] = a3[8] + b[8];
-    out[9] = a3[9] + b[9];
-    out[10] = a3[10] + b[10];
-    out[11] = a3[11] + b[11];
-    out[12] = a3[12] + b[12];
-    out[13] = a3[13] + b[13];
-    out[14] = a3[14] + b[14];
-    out[15] = a3[15] + b[15];
+  function add(out, a2, b) {
+    out[0] = a2[0] + b[0];
+    out[1] = a2[1] + b[1];
+    out[2] = a2[2] + b[2];
+    out[3] = a2[3] + b[3];
+    out[4] = a2[4] + b[4];
+    out[5] = a2[5] + b[5];
+    out[6] = a2[6] + b[6];
+    out[7] = a2[7] + b[7];
+    out[8] = a2[8] + b[8];
+    out[9] = a2[9] + b[9];
+    out[10] = a2[10] + b[10];
+    out[11] = a2[11] + b[11];
+    out[12] = a2[12] + b[12];
+    out[13] = a2[13] + b[13];
+    out[14] = a2[14] + b[14];
+    out[15] = a2[15] + b[15];
     return out;
   }
-  function subtract(out, a3, b) {
-    out[0] = a3[0] - b[0];
-    out[1] = a3[1] - b[1];
-    out[2] = a3[2] - b[2];
-    out[3] = a3[3] - b[3];
-    out[4] = a3[4] - b[4];
-    out[5] = a3[5] - b[5];
-    out[6] = a3[6] - b[6];
-    out[7] = a3[7] - b[7];
-    out[8] = a3[8] - b[8];
-    out[9] = a3[9] - b[9];
-    out[10] = a3[10] - b[10];
-    out[11] = a3[11] - b[11];
-    out[12] = a3[12] - b[12];
-    out[13] = a3[13] - b[13];
-    out[14] = a3[14] - b[14];
-    out[15] = a3[15] - b[15];
+  function subtract(out, a2, b) {
+    out[0] = a2[0] - b[0];
+    out[1] = a2[1] - b[1];
+    out[2] = a2[2] - b[2];
+    out[3] = a2[3] - b[3];
+    out[4] = a2[4] - b[4];
+    out[5] = a2[5] - b[5];
+    out[6] = a2[6] - b[6];
+    out[7] = a2[7] - b[7];
+    out[8] = a2[8] - b[8];
+    out[9] = a2[9] - b[9];
+    out[10] = a2[10] - b[10];
+    out[11] = a2[11] - b[11];
+    out[12] = a2[12] - b[12];
+    out[13] = a2[13] - b[13];
+    out[14] = a2[14] - b[14];
+    out[15] = a2[15] - b[15];
     return out;
   }
-  function multiplyScalar(out, a3, b) {
-    out[0] = a3[0] * b;
-    out[1] = a3[1] * b;
-    out[2] = a3[2] * b;
-    out[3] = a3[3] * b;
-    out[4] = a3[4] * b;
-    out[5] = a3[5] * b;
-    out[6] = a3[6] * b;
-    out[7] = a3[7] * b;
-    out[8] = a3[8] * b;
-    out[9] = a3[9] * b;
-    out[10] = a3[10] * b;
-    out[11] = a3[11] * b;
-    out[12] = a3[12] * b;
-    out[13] = a3[13] * b;
-    out[14] = a3[14] * b;
-    out[15] = a3[15] * b;
+  function multiplyScalar(out, a2, b) {
+    out[0] = a2[0] * b;
+    out[1] = a2[1] * b;
+    out[2] = a2[2] * b;
+    out[3] = a2[3] * b;
+    out[4] = a2[4] * b;
+    out[5] = a2[5] * b;
+    out[6] = a2[6] * b;
+    out[7] = a2[7] * b;
+    out[8] = a2[8] * b;
+    out[9] = a2[9] * b;
+    out[10] = a2[10] * b;
+    out[11] = a2[11] * b;
+    out[12] = a2[12] * b;
+    out[13] = a2[13] * b;
+    out[14] = a2[14] * b;
+    out[15] = a2[15] * b;
     return out;
   }
-  function multiplyScalarAndAdd(out, a3, b, scale4) {
-    out[0] = a3[0] + b[0] * scale4;
-    out[1] = a3[1] + b[1] * scale4;
-    out[2] = a3[2] + b[2] * scale4;
-    out[3] = a3[3] + b[3] * scale4;
-    out[4] = a3[4] + b[4] * scale4;
-    out[5] = a3[5] + b[5] * scale4;
-    out[6] = a3[6] + b[6] * scale4;
-    out[7] = a3[7] + b[7] * scale4;
-    out[8] = a3[8] + b[8] * scale4;
-    out[9] = a3[9] + b[9] * scale4;
-    out[10] = a3[10] + b[10] * scale4;
-    out[11] = a3[11] + b[11] * scale4;
-    out[12] = a3[12] + b[12] * scale4;
-    out[13] = a3[13] + b[13] * scale4;
-    out[14] = a3[14] + b[14] * scale4;
-    out[15] = a3[15] + b[15] * scale4;
+  function multiplyScalarAndAdd(out, a2, b, scale4) {
+    out[0] = a2[0] + b[0] * scale4;
+    out[1] = a2[1] + b[1] * scale4;
+    out[2] = a2[2] + b[2] * scale4;
+    out[3] = a2[3] + b[3] * scale4;
+    out[4] = a2[4] + b[4] * scale4;
+    out[5] = a2[5] + b[5] * scale4;
+    out[6] = a2[6] + b[6] * scale4;
+    out[7] = a2[7] + b[7] * scale4;
+    out[8] = a2[8] + b[8] * scale4;
+    out[9] = a2[9] + b[9] * scale4;
+    out[10] = a2[10] + b[10] * scale4;
+    out[11] = a2[11] + b[11] * scale4;
+    out[12] = a2[12] + b[12] * scale4;
+    out[13] = a2[13] + b[13] * scale4;
+    out[14] = a2[14] + b[14] * scale4;
+    out[15] = a2[15] + b[15] * scale4;
     return out;
   }
-  function exactEquals(a3, b) {
-    return a3[0] === b[0] && a3[1] === b[1] && a3[2] === b[2] && a3[3] === b[3] && a3[4] === b[4] && a3[5] === b[5] && a3[6] === b[6] && a3[7] === b[7] && a3[8] === b[8] && a3[9] === b[9] && a3[10] === b[10] && a3[11] === b[11] && a3[12] === b[12] && a3[13] === b[13] && a3[14] === b[14] && a3[15] === b[15];
+  function exactEquals(a2, b) {
+    return a2[0] === b[0] && a2[1] === b[1] && a2[2] === b[2] && a2[3] === b[3] && a2[4] === b[4] && a2[5] === b[5] && a2[6] === b[6] && a2[7] === b[7] && a2[8] === b[8] && a2[9] === b[9] && a2[10] === b[10] && a2[11] === b[11] && a2[12] === b[12] && a2[13] === b[13] && a2[14] === b[14] && a2[15] === b[15];
   }
-  function equals(a3, b) {
-    var a0 = a3[0], a1 = a3[1], a22 = a3[2], a32 = a3[3];
-    var a4 = a3[4], a5 = a3[5], a6 = a3[6], a7 = a3[7];
-    var a8 = a3[8], a9 = a3[9], a10 = a3[10], a11 = a3[11];
-    var a12 = a3[12], a13 = a3[13], a14 = a3[14], a15 = a3[15];
+  function equals(a2, b) {
+    var a0 = a2[0], a1 = a2[1], a22 = a2[2], a3 = a2[3];
+    var a4 = a2[4], a5 = a2[5], a6 = a2[6], a7 = a2[7];
+    var a8 = a2[8], a9 = a2[9], a10 = a2[10], a11 = a2[11];
+    var a12 = a2[12], a13 = a2[13], a14 = a2[14], a15 = a2[15];
     var b0 = b[0], b1 = b[1], b2 = b[2], b3 = b[3];
     var b4 = b[4], b5 = b[5], b6 = b[6], b7 = b[7];
     var b8 = b[8], b9 = b[9], b10 = b[10], b11 = b[11];
     var b12 = b[12], b13 = b[13], b14 = b[14], b15 = b[15];
-    return Math.abs(a0 - b0) <= EPSILON * Math.max(1, Math.abs(a0), Math.abs(b0)) && Math.abs(a1 - b1) <= EPSILON * Math.max(1, Math.abs(a1), Math.abs(b1)) && Math.abs(a22 - b2) <= EPSILON * Math.max(1, Math.abs(a22), Math.abs(b2)) && Math.abs(a32 - b3) <= EPSILON * Math.max(1, Math.abs(a32), Math.abs(b3)) && Math.abs(a4 - b4) <= EPSILON * Math.max(1, Math.abs(a4), Math.abs(b4)) && Math.abs(a5 - b5) <= EPSILON * Math.max(1, Math.abs(a5), Math.abs(b5)) && Math.abs(a6 - b6) <= EPSILON * Math.max(1, Math.abs(a6), Math.abs(b6)) && Math.abs(a7 - b7) <= EPSILON * Math.max(1, Math.abs(a7), Math.abs(b7)) && Math.abs(a8 - b8) <= EPSILON * Math.max(1, Math.abs(a8), Math.abs(b8)) && Math.abs(a9 - b9) <= EPSILON * Math.max(1, Math.abs(a9), Math.abs(b9)) && Math.abs(a10 - b10) <= EPSILON * Math.max(1, Math.abs(a10), Math.abs(b10)) && Math.abs(a11 - b11) <= EPSILON * Math.max(1, Math.abs(a11), Math.abs(b11)) && Math.abs(a12 - b12) <= EPSILON * Math.max(1, Math.abs(a12), Math.abs(b12)) && Math.abs(a13 - b13) <= EPSILON * Math.max(1, Math.abs(a13), Math.abs(b13)) && Math.abs(a14 - b14) <= EPSILON * Math.max(1, Math.abs(a14), Math.abs(b14)) && Math.abs(a15 - b15) <= EPSILON * Math.max(1, Math.abs(a15), Math.abs(b15));
+    return Math.abs(a0 - b0) <= EPSILON * Math.max(1, Math.abs(a0), Math.abs(b0)) && Math.abs(a1 - b1) <= EPSILON * Math.max(1, Math.abs(a1), Math.abs(b1)) && Math.abs(a22 - b2) <= EPSILON * Math.max(1, Math.abs(a22), Math.abs(b2)) && Math.abs(a3 - b3) <= EPSILON * Math.max(1, Math.abs(a3), Math.abs(b3)) && Math.abs(a4 - b4) <= EPSILON * Math.max(1, Math.abs(a4), Math.abs(b4)) && Math.abs(a5 - b5) <= EPSILON * Math.max(1, Math.abs(a5), Math.abs(b5)) && Math.abs(a6 - b6) <= EPSILON * Math.max(1, Math.abs(a6), Math.abs(b6)) && Math.abs(a7 - b7) <= EPSILON * Math.max(1, Math.abs(a7), Math.abs(b7)) && Math.abs(a8 - b8) <= EPSILON * Math.max(1, Math.abs(a8), Math.abs(b8)) && Math.abs(a9 - b9) <= EPSILON * Math.max(1, Math.abs(a9), Math.abs(b9)) && Math.abs(a10 - b10) <= EPSILON * Math.max(1, Math.abs(a10), Math.abs(b10)) && Math.abs(a11 - b11) <= EPSILON * Math.max(1, Math.abs(a11), Math.abs(b11)) && Math.abs(a12 - b12) <= EPSILON * Math.max(1, Math.abs(a12), Math.abs(b12)) && Math.abs(a13 - b13) <= EPSILON * Math.max(1, Math.abs(a13), Math.abs(b13)) && Math.abs(a14 - b14) <= EPSILON * Math.max(1, Math.abs(a14), Math.abs(b14)) && Math.abs(a15 - b15) <= EPSILON * Math.max(1, Math.abs(a15), Math.abs(b15));
   }
   var mul = multiply;
   var sub = subtract;
@@ -1639,17 +1643,17 @@ export default require => {
     }
     return out;
   }
-  function clone2(a3) {
+  function clone2(a2) {
     var out = new ARRAY_TYPE(3);
-    out[0] = a3[0];
-    out[1] = a3[1];
-    out[2] = a3[2];
+    out[0] = a2[0];
+    out[1] = a2[1];
+    out[2] = a2[2];
     return out;
   }
-  function length(a3) {
-    var x = a3[0];
-    var y = a3[1];
-    var z = a3[2];
+  function length(a2) {
+    var x = a2[0];
+    var y = a2[1];
+    var z = a2[2];
     return Math.sqrt(x * x + y * y + z * z);
   }
   function fromValues2(x, y, z) {
@@ -1659,10 +1663,10 @@ export default require => {
     out[2] = z;
     return out;
   }
-  function copy2(out, a3) {
-    out[0] = a3[0];
-    out[1] = a3[1];
-    out[2] = a3[2];
+  function copy2(out, a2) {
+    out[0] = a2[0];
+    out[1] = a2[1];
+    out[2] = a2[2];
     return out;
   }
   function set2(out, x, y, z) {
@@ -1671,157 +1675,157 @@ export default require => {
     out[2] = z;
     return out;
   }
-  function add2(out, a3, b) {
-    out[0] = a3[0] + b[0];
-    out[1] = a3[1] + b[1];
-    out[2] = a3[2] + b[2];
+  function add2(out, a2, b) {
+    out[0] = a2[0] + b[0];
+    out[1] = a2[1] + b[1];
+    out[2] = a2[2] + b[2];
     return out;
   }
-  function subtract2(out, a3, b) {
-    out[0] = a3[0] - b[0];
-    out[1] = a3[1] - b[1];
-    out[2] = a3[2] - b[2];
+  function subtract2(out, a2, b) {
+    out[0] = a2[0] - b[0];
+    out[1] = a2[1] - b[1];
+    out[2] = a2[2] - b[2];
     return out;
   }
-  function multiply2(out, a3, b) {
-    out[0] = a3[0] * b[0];
-    out[1] = a3[1] * b[1];
-    out[2] = a3[2] * b[2];
+  function multiply2(out, a2, b) {
+    out[0] = a2[0] * b[0];
+    out[1] = a2[1] * b[1];
+    out[2] = a2[2] * b[2];
     return out;
   }
-  function divide(out, a3, b) {
-    out[0] = a3[0] / b[0];
-    out[1] = a3[1] / b[1];
-    out[2] = a3[2] / b[2];
+  function divide(out, a2, b) {
+    out[0] = a2[0] / b[0];
+    out[1] = a2[1] / b[1];
+    out[2] = a2[2] / b[2];
     return out;
   }
-  function ceil(out, a3) {
-    out[0] = Math.ceil(a3[0]);
-    out[1] = Math.ceil(a3[1]);
-    out[2] = Math.ceil(a3[2]);
+  function ceil(out, a2) {
+    out[0] = Math.ceil(a2[0]);
+    out[1] = Math.ceil(a2[1]);
+    out[2] = Math.ceil(a2[2]);
     return out;
   }
-  function floor(out, a3) {
-    out[0] = Math.floor(a3[0]);
-    out[1] = Math.floor(a3[1]);
-    out[2] = Math.floor(a3[2]);
+  function floor(out, a2) {
+    out[0] = Math.floor(a2[0]);
+    out[1] = Math.floor(a2[1]);
+    out[2] = Math.floor(a2[2]);
     return out;
   }
-  function min(out, a3, b) {
-    out[0] = Math.min(a3[0], b[0]);
-    out[1] = Math.min(a3[1], b[1]);
-    out[2] = Math.min(a3[2], b[2]);
+  function min(out, a2, b) {
+    out[0] = Math.min(a2[0], b[0]);
+    out[1] = Math.min(a2[1], b[1]);
+    out[2] = Math.min(a2[2], b[2]);
     return out;
   }
-  function max(out, a3, b) {
-    out[0] = Math.max(a3[0], b[0]);
-    out[1] = Math.max(a3[1], b[1]);
-    out[2] = Math.max(a3[2], b[2]);
+  function max(out, a2, b) {
+    out[0] = Math.max(a2[0], b[0]);
+    out[1] = Math.max(a2[1], b[1]);
+    out[2] = Math.max(a2[2], b[2]);
     return out;
   }
-  function round2(out, a3) {
-    out[0] = round(a3[0]);
-    out[1] = round(a3[1]);
-    out[2] = round(a3[2]);
+  function round2(out, a2) {
+    out[0] = round(a2[0]);
+    out[1] = round(a2[1]);
+    out[2] = round(a2[2]);
     return out;
   }
-  function scale2(out, a3, b) {
-    out[0] = a3[0] * b;
-    out[1] = a3[1] * b;
-    out[2] = a3[2] * b;
+  function scale2(out, a2, b) {
+    out[0] = a2[0] * b;
+    out[1] = a2[1] * b;
+    out[2] = a2[2] * b;
     return out;
   }
-  function scaleAndAdd(out, a3, b, scale4) {
-    out[0] = a3[0] + b[0] * scale4;
-    out[1] = a3[1] + b[1] * scale4;
-    out[2] = a3[2] + b[2] * scale4;
+  function scaleAndAdd(out, a2, b, scale4) {
+    out[0] = a2[0] + b[0] * scale4;
+    out[1] = a2[1] + b[1] * scale4;
+    out[2] = a2[2] + b[2] * scale4;
     return out;
   }
-  function distance(a3, b) {
-    var x = b[0] - a3[0];
-    var y = b[1] - a3[1];
-    var z = b[2] - a3[2];
+  function distance(a2, b) {
+    var x = b[0] - a2[0];
+    var y = b[1] - a2[1];
+    var z = b[2] - a2[2];
     return Math.sqrt(x * x + y * y + z * z);
   }
-  function squaredDistance(a3, b) {
-    var x = b[0] - a3[0];
-    var y = b[1] - a3[1];
-    var z = b[2] - a3[2];
+  function squaredDistance(a2, b) {
+    var x = b[0] - a2[0];
+    var y = b[1] - a2[1];
+    var z = b[2] - a2[2];
     return x * x + y * y + z * z;
   }
-  function squaredLength(a3) {
-    var x = a3[0];
-    var y = a3[1];
-    var z = a3[2];
+  function squaredLength(a2) {
+    var x = a2[0];
+    var y = a2[1];
+    var z = a2[2];
     return x * x + y * y + z * z;
   }
-  function negate(out, a3) {
-    out[0] = -a3[0];
-    out[1] = -a3[1];
-    out[2] = -a3[2];
+  function negate(out, a2) {
+    out[0] = -a2[0];
+    out[1] = -a2[1];
+    out[2] = -a2[2];
     return out;
   }
-  function inverse(out, a3) {
-    out[0] = 1 / a3[0];
-    out[1] = 1 / a3[1];
-    out[2] = 1 / a3[2];
+  function inverse(out, a2) {
+    out[0] = 1 / a2[0];
+    out[1] = 1 / a2[1];
+    out[2] = 1 / a2[2];
     return out;
   }
-  function normalize(out, a3) {
-    var x = a3[0];
-    var y = a3[1];
-    var z = a3[2];
+  function normalize(out, a2) {
+    var x = a2[0];
+    var y = a2[1];
+    var z = a2[2];
     var len2 = x * x + y * y + z * z;
     if (len2 > 0) {
       len2 = 1 / Math.sqrt(len2);
     }
-    out[0] = a3[0] * len2;
-    out[1] = a3[1] * len2;
-    out[2] = a3[2] * len2;
+    out[0] = a2[0] * len2;
+    out[1] = a2[1] * len2;
+    out[2] = a2[2] * len2;
     return out;
   }
-  function dot(a3, b) {
-    return a3[0] * b[0] + a3[1] * b[1] + a3[2] * b[2];
+  function dot(a2, b) {
+    return a2[0] * b[0] + a2[1] * b[1] + a2[2] * b[2];
   }
-  function cross(out, a3, b) {
-    var ax = a3[0], ay = a3[1], az = a3[2];
+  function cross(out, a2, b) {
+    var ax = a2[0], ay = a2[1], az = a2[2];
     var bx = b[0], by = b[1], bz = b[2];
     out[0] = ay * bz - az * by;
     out[1] = az * bx - ax * bz;
     out[2] = ax * by - ay * bx;
     return out;
   }
-  function lerp(out, a3, b, t4) {
-    var ax = a3[0];
-    var ay = a3[1];
-    var az = a3[2];
+  function lerp(out, a2, b, t4) {
+    var ax = a2[0];
+    var ay = a2[1];
+    var az = a2[2];
     out[0] = ax + t4 * (b[0] - ax);
     out[1] = ay + t4 * (b[1] - ay);
     out[2] = az + t4 * (b[2] - az);
     return out;
   }
-  function slerp(out, a3, b, t4) {
-    var angle2 = Math.acos(Math.min(Math.max(dot(a3, b), -1), 1));
+  function slerp(out, a2, b, t4) {
+    var angle2 = Math.acos(Math.min(Math.max(dot(a2, b), -1), 1));
     var sinTotal = Math.sin(angle2);
     var ratioA = Math.sin((1 - t4) * angle2) / sinTotal;
     var ratioB = Math.sin(t4 * angle2) / sinTotal;
-    out[0] = ratioA * a3[0] + ratioB * b[0];
-    out[1] = ratioA * a3[1] + ratioB * b[1];
-    out[2] = ratioA * a3[2] + ratioB * b[2];
+    out[0] = ratioA * a2[0] + ratioB * b[0];
+    out[1] = ratioA * a2[1] + ratioB * b[1];
+    out[2] = ratioA * a2[2] + ratioB * b[2];
     return out;
   }
-  function hermite(out, a3, b, c2, d2, t4) {
+  function hermite(out, a2, b, c2, d2, t4) {
     var factorTimes2 = t4 * t4;
     var factor1 = factorTimes2 * (2 * t4 - 3) + 1;
     var factor2 = factorTimes2 * (t4 - 2) + t4;
     var factor3 = factorTimes2 * (t4 - 1);
     var factor4 = factorTimes2 * (3 - 2 * t4);
-    out[0] = a3[0] * factor1 + b[0] * factor2 + c2[0] * factor3 + d2[0] * factor4;
-    out[1] = a3[1] * factor1 + b[1] * factor2 + c2[1] * factor3 + d2[1] * factor4;
-    out[2] = a3[2] * factor1 + b[2] * factor2 + c2[2] * factor3 + d2[2] * factor4;
+    out[0] = a2[0] * factor1 + b[0] * factor2 + c2[0] * factor3 + d2[0] * factor4;
+    out[1] = a2[1] * factor1 + b[1] * factor2 + c2[1] * factor3 + d2[1] * factor4;
+    out[2] = a2[2] * factor1 + b[2] * factor2 + c2[2] * factor3 + d2[2] * factor4;
     return out;
   }
-  function bezier(out, a3, b, c2, d2, t4) {
+  function bezier(out, a2, b, c2, d2, t4) {
     var inverseFactor = 1 - t4;
     var inverseFactorTimesTwo = inverseFactor * inverseFactor;
     var factorTimes2 = t4 * t4;
@@ -1829,9 +1833,9 @@ export default require => {
     var factor2 = 3 * t4 * inverseFactorTimesTwo;
     var factor3 = 3 * factorTimes2 * inverseFactor;
     var factor4 = factorTimes2 * t4;
-    out[0] = a3[0] * factor1 + b[0] * factor2 + c2[0] * factor3 + d2[0] * factor4;
-    out[1] = a3[1] * factor1 + b[1] * factor2 + c2[1] * factor3 + d2[1] * factor4;
-    out[2] = a3[2] * factor1 + b[2] * factor2 + c2[2] * factor3 + d2[2] * factor4;
+    out[0] = a2[0] * factor1 + b[0] * factor2 + c2[0] * factor3 + d2[0] * factor4;
+    out[1] = a2[1] * factor1 + b[1] * factor2 + c2[1] * factor3 + d2[1] * factor4;
+    out[2] = a2[2] * factor1 + b[2] * factor2 + c2[2] * factor3 + d2[2] * factor4;
     return out;
   }
   function random(out, scale4) {
@@ -1844,8 +1848,8 @@ export default require => {
     out[2] = z * scale4;
     return out;
   }
-  function transformMat4(out, a3, m2) {
-    var x = a3[0], y = a3[1], z = a3[2];
+  function transformMat4(out, a2, m2) {
+    var x = a2[0], y = a2[1], z = a2[2];
     var w = m2[3] * x + m2[7] * y + m2[11] * z + m2[15];
     w = w || 1;
     out[0] = (m2[0] * x + m2[4] * y + m2[8] * z + m2[12]) / w;
@@ -1853,16 +1857,16 @@ export default require => {
     out[2] = (m2[2] * x + m2[6] * y + m2[10] * z + m2[14]) / w;
     return out;
   }
-  function transformMat3(out, a3, m2) {
-    var x = a3[0], y = a3[1], z = a3[2];
+  function transformMat3(out, a2, m2) {
+    var x = a2[0], y = a2[1], z = a2[2];
     out[0] = x * m2[0] + y * m2[3] + z * m2[6];
     out[1] = x * m2[1] + y * m2[4] + z * m2[7];
     out[2] = x * m2[2] + y * m2[5] + z * m2[8];
     return out;
   }
-  function transformQuat(out, a3, q) {
+  function transformQuat(out, a2, q) {
     var qx = q[0], qy = q[1], qz = q[2], qw = q[3];
-    var vx = a3[0], vy = a3[1], vz = a3[2];
+    var vx = a2[0], vy = a2[1], vz = a2[2];
     var tx = qy * vz - qz * vy;
     var ty = qz * vx - qx * vz;
     var tz = qx * vy - qy * vx;
@@ -1874,11 +1878,11 @@ export default require => {
     out[2] = vz + qw * tz + qx * ty - qy * tx;
     return out;
   }
-  function rotateX2(out, a3, b, rad) {
+  function rotateX2(out, a2, b, rad) {
     var p2 = [], r2 = [];
-    p2[0] = a3[0] - b[0];
-    p2[1] = a3[1] - b[1];
-    p2[2] = a3[2] - b[2];
+    p2[0] = a2[0] - b[0];
+    p2[1] = a2[1] - b[1];
+    p2[2] = a2[2] - b[2];
     r2[0] = p2[0];
     r2[1] = p2[1] * Math.cos(rad) - p2[2] * Math.sin(rad);
     r2[2] = p2[1] * Math.sin(rad) + p2[2] * Math.cos(rad);
@@ -1887,11 +1891,11 @@ export default require => {
     out[2] = r2[2] + b[2];
     return out;
   }
-  function rotateY2(out, a3, b, rad) {
+  function rotateY2(out, a2, b, rad) {
     var p2 = [], r2 = [];
-    p2[0] = a3[0] - b[0];
-    p2[1] = a3[1] - b[1];
-    p2[2] = a3[2] - b[2];
+    p2[0] = a2[0] - b[0];
+    p2[1] = a2[1] - b[1];
+    p2[2] = a2[2] - b[2];
     r2[0] = p2[2] * Math.sin(rad) + p2[0] * Math.cos(rad);
     r2[1] = p2[1];
     r2[2] = p2[2] * Math.cos(rad) - p2[0] * Math.sin(rad);
@@ -1900,11 +1904,11 @@ export default require => {
     out[2] = r2[2] + b[2];
     return out;
   }
-  function rotateZ2(out, a3, b, rad) {
+  function rotateZ2(out, a2, b, rad) {
     var p2 = [], r2 = [];
-    p2[0] = a3[0] - b[0];
-    p2[1] = a3[1] - b[1];
-    p2[2] = a3[2] - b[2];
+    p2[0] = a2[0] - b[0];
+    p2[1] = a2[1] - b[1];
+    p2[2] = a2[2] - b[2];
     r2[0] = p2[0] * Math.cos(rad) - p2[1] * Math.sin(rad);
     r2[1] = p2[0] * Math.sin(rad) + p2[1] * Math.cos(rad);
     r2[2] = p2[2];
@@ -1913,8 +1917,8 @@ export default require => {
     out[2] = r2[2] + b[2];
     return out;
   }
-  function angle(a3, b) {
-    var ax = a3[0], ay = a3[1], az = a3[2], bx = b[0], by = b[1], bz = b[2], mag = Math.sqrt((ax * ax + ay * ay + az * az) * (bx * bx + by * by + bz * bz)), cosine = mag && dot(a3, b) / mag;
+  function angle(a2, b) {
+    var ax = a2[0], ay = a2[1], az = a2[2], bx = b[0], by = b[1], bz = b[2], mag = Math.sqrt((ax * ax + ay * ay + az * az) * (bx * bx + by * by + bz * bz)), cosine = mag && dot(a2, b) / mag;
     return Math.acos(Math.min(Math.max(cosine, -1), 1));
   }
   function zero(out) {
@@ -1923,14 +1927,14 @@ export default require => {
     out[2] = 0;
     return out;
   }
-  function str2(a3) {
-    return "vec3(" + a3[0] + ", " + a3[1] + ", " + a3[2] + ")";
+  function str2(a2) {
+    return "vec3(" + a2[0] + ", " + a2[1] + ", " + a2[2] + ")";
   }
-  function exactEquals2(a3, b) {
-    return a3[0] === b[0] && a3[1] === b[1] && a3[2] === b[2];
+  function exactEquals2(a2, b) {
+    return a2[0] === b[0] && a2[1] === b[1] && a2[2] === b[2];
   }
-  function equals2(a3, b) {
-    var a0 = a3[0], a1 = a3[1], a22 = a3[2];
+  function equals2(a2, b) {
+    var a0 = a2[0], a1 = a2[1], a22 = a2[2];
     var b0 = b[0], b1 = b[1], b2 = b[2];
     return Math.abs(a0 - b0) <= EPSILON * Math.max(1, Math.abs(a0), Math.abs(b0)) && Math.abs(a1 - b1) <= EPSILON * Math.max(1, Math.abs(a1), Math.abs(b1)) && Math.abs(a22 - b2) <= EPSILON * Math.max(1, Math.abs(a22), Math.abs(b2));
   }
@@ -1943,8 +1947,8 @@ export default require => {
   var sqrLen = squaredLength;
   var forEach = (function () {
     var vec = create2();
-    return function (a3, stride, offset, count, fn, arg) {
-      var i, l2;
+    return function (a2, stride, offset, count, fn, arg) {
+      var i2, l2;
       if (!stride) {
         stride = 3;
       }
@@ -1952,20 +1956,20 @@ export default require => {
         offset = 0;
       }
       if (count) {
-        l2 = Math.min(count * stride + offset, a3.length);
+        l2 = Math.min(count * stride + offset, a2.length);
       } else {
-        l2 = a3.length;
+        l2 = a2.length;
       }
-      for (i = offset; i < l2; i += stride) {
-        vec[0] = a3[i];
-        vec[1] = a3[i + 1];
-        vec[2] = a3[i + 2];
+      for (i2 = offset; i2 < l2; i2 += stride) {
+        vec[0] = a2[i2];
+        vec[1] = a2[i2 + 1];
+        vec[2] = a2[i2 + 2];
         fn(vec, vec, arg);
-        a3[i] = vec[0];
-        a3[i + 1] = vec[1];
-        a3[i + 2] = vec[2];
+        a2[i2] = vec[0];
+        a2[i2 + 1] = vec[1];
+        a2[i2 + 2] = vec[2];
       }
-      return a3;
+      return a2;
     };
   })();
   var vsS = `
@@ -1990,7 +1994,7 @@ void main() {
   function loadShader(gl, type, source) {
     const shader = gl.createShader(type);
     if (!shader) {
-      throw new e2("WebGLShader not available.");
+      throw new t("WebGLShader not available.");
     }
     gl.shaderSource(shader, source);
     gl.compileShader(shader);
@@ -2001,7 +2005,7 @@ void main() {
     const fragmentShader = loadShader(gl, gl.FRAGMENT_SHADER, fsSource);
     const shaderProgram = gl.createProgram();
     if (!shaderProgram) {
-      throw new e2("Unable to initialize the shader program.");
+      throw new t("Unable to initialize the shader program.");
     }
     gl.attachShader(shaderProgram, vertexShader);
     gl.attachShader(shaderProgram, fragmentShader);
@@ -2029,7 +2033,7 @@ void main() {
       this.init = canvas => {
         this.renderingContext = canvas.getContext("webgl");
         if (!this.renderingContext) {
-          throw new e2("Rendering context cannot be null.");
+          throw new t("Rendering context cannot be null.");
         }
         const cubeBuffer = this.renderingContext.createBuffer();
         this.renderingContext.bindBuffer(this.renderingContext.ARRAY_BUFFER, cubeBuffer);
@@ -2092,7 +2096,7 @@ void main() {
           gl.bindBuffer(gl.ARRAY_BUFFER, this.buffersInfo.cubeBuffer);
           gl.vertexAttribPointer(this.programs.attribLocations.vertexPosition, 3, gl.FLOAT, false, 0, 0);
           const colors = [];
-          for (let i = 0; i < 16; i += 1) {
+          for (let i2 = 0; i2 < 16; i2 += 1) {
             colors.push(0.6, 0.6, 0.6, 1);
           }
           const colorBuffer = gl.createBuffer();
@@ -2143,13 +2147,13 @@ void main() {
       let max_y = -Infinity;
       let min_z = Infinity;
       let max_z = -Infinity;
-      for (let i = 0; i <= numPoints; i += 1) {
+      for (let i2 = 0; i2 <= numPoints; i2 += 1) {
         const point = yield new __await(evaluator.opaque_get(yield* __yieldStar(evaluator.closure_call(func, [{
-          type: E.NUMBER,
-          value: i / numPoints
-        }], E.OPAQUE))));
+          type: E2.NUMBER,
+          value: i2 / numPoints
+        }], E2.OPAQUE))));
         if (!(point instanceof Point)) {
-          throw new e2(`Expected curve to return a point, got '${JSON.stringify(point)}' at t=${i / numPoints}`);
+          throw new t(`Expected curve to return a point, got '${JSON.stringify(point)}' at t=${i2 / numPoints}`);
         }
         const x = point.x * 2 - 1;
         const y = point.y * 2 - 1;
@@ -2196,26 +2200,26 @@ void main() {
         let scale4 = Math.max(max_x - min_x, max_y - min_y, max_z - min_z);
         scale4 = scale4 === 0 ? 1 : scale4;
         if (space === "3D") {
-          for (let i = 0; i < curvePosArray.length; i += 1) {
-            if (i % 3 === 0) {
-              curvePosArray[i] -= center[0];
-              curvePosArray[i] /= scale4 / 2;
-            } else if (i % 3 === 1) {
-              curvePosArray[i] -= center[1];
-              curvePosArray[i] /= scale4 / 2;
+          for (let i2 = 0; i2 < curvePosArray.length; i2 += 1) {
+            if (i2 % 3 === 0) {
+              curvePosArray[i2] -= center[0];
+              curvePosArray[i2] /= scale4 / 2;
+            } else if (i2 % 3 === 1) {
+              curvePosArray[i2] -= center[1];
+              curvePosArray[i2] /= scale4 / 2;
             } else {
-              curvePosArray[i] -= center[2];
-              curvePosArray[i] /= scale4 / 2;
+              curvePosArray[i2] -= center[2];
+              curvePosArray[i2] /= scale4 / 2;
             }
           }
         } else {
-          for (let i = 0; i < curvePosArray.length; i += 1) {
-            if (i % 2 === 0) {
-              curvePosArray[i] -= center[0];
-              curvePosArray[i] /= scale4 / 2;
+          for (let i2 = 0; i2 < curvePosArray.length; i2 += 1) {
+            if (i2 % 2 === 0) {
+              curvePosArray[i2] -= center[0];
+              curvePosArray[i2] /= scale4 / 2;
             } else {
-              curvePosArray[i] -= center[1];
-              curvePosArray[i] /= scale4 / 2;
+              curvePosArray[i2] -= center[1];
+              curvePosArray[i2] /= scale4 / 2;
             }
           }
         }
@@ -2225,26 +2229,26 @@ void main() {
         const y_scale = max_y === min_y ? 1 : max_y - min_y;
         const z_scale = max_z === min_z ? 1 : max_z - min_z;
         if (space === "3D") {
-          for (let i = 0; i < curvePosArray.length; i += 1) {
-            if (i % 3 === 0) {
-              curvePosArray[i] -= center[0];
-              curvePosArray[i] /= x_scale / 2;
-            } else if (i % 3 === 1) {
-              curvePosArray[i] -= center[1];
-              curvePosArray[i] /= y_scale / 2;
+          for (let i2 = 0; i2 < curvePosArray.length; i2 += 1) {
+            if (i2 % 3 === 0) {
+              curvePosArray[i2] -= center[0];
+              curvePosArray[i2] /= x_scale / 2;
+            } else if (i2 % 3 === 1) {
+              curvePosArray[i2] -= center[1];
+              curvePosArray[i2] /= y_scale / 2;
             } else {
-              curvePosArray[i] -= center[2];
-              curvePosArray[i] /= z_scale / 2;
+              curvePosArray[i2] -= center[2];
+              curvePosArray[i2] /= z_scale / 2;
             }
           }
         } else {
-          for (let i = 0; i < curvePosArray.length; i += 1) {
-            if (i % 2 === 0) {
-              curvePosArray[i] -= center[0];
-              curvePosArray[i] /= x_scale / 2;
+          for (let i2 = 0; i2 < curvePosArray.length; i2 += 1) {
+            if (i2 % 2 === 0) {
+              curvePosArray[i2] -= center[0];
+              curvePosArray[i2] /= x_scale / 2;
             } else {
-              curvePosArray[i] -= center[1];
-              curvePosArray[i] /= y_scale / 2;
+              curvePosArray[i2] -= center[1];
+              curvePosArray[i2] /= y_scale / 2;
             }
           }
         }
@@ -2303,14 +2307,14 @@ void main() {
   function getRenderFunctionCreator(scaleMode, drawMode, space, isFullView, name) {
     function renderFuncCreator(evaluator, numPoints) {
       if (numPoints <= 0 || numPoints > 65535 || !Number.isInteger(numPoints)) {
-        throw new e2(`${name}: The number of points must be a positive integer less than or equal to 65535. Got: ${numPoints}`);
+        throw new t(`${name}: The number of points must be a positive integer less than or equal to 65535. Got: ${numPoints}`);
       }
       function renderFunc(curve) {
         return __asyncGenerator(this, null, function* () {
           try {
             yield new __await(evaluator.closure_arity_assert(curve, 1));
           } catch (e5) {
-            throw new e2("The provided curve is not a valid Curve function. A Curve function must take exactly one parameter (a number t between 0 and 1) and return a Point or 3D Point depending on whether it is a 2D or 3D curve.");
+            throw new t("The provided curve is not a valid Curve function. A Curve function must take exactly one parameter (a number t between 0 and 1) and return a Point or 3D Point depending on whether it is a 2D or 3D curve.");
           }
           const curveDrawn = yield* __yieldStar(generateCurve(evaluator, scaleMode, drawMode, numPoints, curve, space, isFullView));
           return curveDrawn;
@@ -2365,16 +2369,16 @@ void main() {
     static animate_curve(evaluator, duration, fps, drawer, func) {
       return __asyncGenerator(this, null, function* () {
         if (drawer.is3D) {
-          throw new e2(`${animate_curve.name} cannot be used with 3D draw function!`);
+          throw new t(`${animate_curve.name} cannot be used with 3D draw function!`);
         }
         const frameCount = getFrameCount(duration, fps, _CurveAnimators.animate_curve.name);
         const frames = [];
-        for (let i = 0; i < frameCount; i++) {
-          const t4 = i / frameCount;
+        for (let i2 = 0; i2 < frameCount; i2++) {
+          const t4 = i2 / frameCount;
           frames.push(yield* __yieldStar(drawer(yield* __yieldStar(evaluator.closure_call(func, [{
-            type: E.NUMBER,
+            type: E2.NUMBER,
             value: t4
-          }], E.CLOSURE)))));
+          }], E2.CLOSURE)))));
         }
         const anim = new AnimatedCurve(duration, fps, frames, false);
         return anim;
@@ -2383,16 +2387,16 @@ void main() {
     static animate_3D_curve(evaluator, duration, fps, drawer, func) {
       return __asyncGenerator(this, null, function* () {
         if (!drawer.is3D) {
-          throw new e2(`${animate_3D_curve.name} cannot be used with 2D draw function!`);
+          throw new t(`${animate_3D_curve.name} cannot be used with 2D draw function!`);
         }
         const frameCount = getFrameCount(duration, fps, _CurveAnimators.animate_3D_curve.name);
         const frames = [];
-        for (let i = 0; i < frameCount; i++) {
-          const t4 = i / frameCount;
+        for (let i2 = 0; i2 < frameCount; i2++) {
+          const t4 = i2 / frameCount;
           frames.push(yield* __yieldStar(drawer(yield* __yieldStar(evaluator.closure_call(func, [{
-            type: E.NUMBER,
+            type: E2.NUMBER,
             value: t4
-          }], E.CLOSURE)))));
+          }], E2.CLOSURE)))));
         }
         const anim = new AnimatedCurve(duration, fps, frames, true);
         return anim;
@@ -2403,10 +2407,10 @@ void main() {
   var animate_3D_curve = CurveAnimators.animate_3D_curve;
   function hueToRgb(hue) {
     const h = (hue % 1 + 1) % 1;
-    const i = Math.floor(h * 6);
-    const f2 = h * 6 - i;
+    const i2 = Math.floor(h * 6);
+    const f2 = h * 6 - i2;
     const q = 1 - f2;
-    switch (i) {
+    switch (i2) {
       case 0:
         return [255, Math.floor(f2 * 255), 0];
       case 1:
@@ -2433,16 +2437,16 @@ void main() {
   function defineCurveTransformer(evaluator, f2) {
     return __async(this, null, function* () {
       return yield evaluator.closure_make({
-        args: [E.CLOSURE],
-        returnType: E.CLOSURE
+        args: [E2.CLOSURE],
+        returnType: E2.CLOSURE
       }, function (curve) {
         return __asyncGenerator(this, null, function* () {
           return yield new __await(evaluator.closure_make({
-            args: [E.NUMBER],
-            returnType: E.OPAQUE
+            args: [E2.NUMBER],
+            returnType: E2.OPAQUE
           }, function (t4) {
             return __asyncGenerator(this, null, function* () {
-              const pointId = yield* __yieldStar(evaluator.closure_call(curve, [t4], E.OPAQUE));
+              const pointId = yield* __yieldStar(evaluator.closure_call(curve, [t4], E2.OPAQUE));
               const point = yield new __await(evaluator.opaque_get(pointId));
               return yield new __await(evaluator.opaque_make(yield* __yieldStar(f2(point, t4.value))));
             });
@@ -2473,32 +2477,32 @@ void main() {
     static connect_ends(evaluator, curve1, curve2) {
       return __asyncGenerator(this, null, function* () {
         const startPointOfCurve2Id = yield* __yieldStar(evaluator.closure_call(curve2, [{
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: 0
-        }], E.OPAQUE));
+        }], E2.OPAQUE));
         const endPointOfCurve1Id = yield* __yieldStar(evaluator.closure_call(curve1, [{
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: 1
-        }], E.OPAQUE));
+        }], E2.OPAQUE));
         const startPointOfCurve2 = yield new __await(evaluator.opaque_get(startPointOfCurve2Id));
         const endPointOfCurve1 = yield new __await(evaluator.opaque_get(endPointOfCurve1Id));
-        return yield* __yieldStar(connect_rigidly(evaluator, curve1, yield* __yieldStar(evaluator.closure_call(yield* __yieldStar(translate2(evaluator, x_of(endPointOfCurve1) - x_of(startPointOfCurve2), y_of(endPointOfCurve1) - y_of(startPointOfCurve2), z_of(endPointOfCurve1) - z_of(startPointOfCurve2))), [curve2], E.CLOSURE))));
+        return yield* __yieldStar(connect_rigidly(evaluator, curve1, yield* __yieldStar(evaluator.closure_call(yield* __yieldStar(translate2(evaluator, x_of(endPointOfCurve1) - x_of(startPointOfCurve2), y_of(endPointOfCurve1) - y_of(startPointOfCurve2), z_of(endPointOfCurve1) - z_of(startPointOfCurve2))), [curve2], E2.CLOSURE))));
       });
     }
     static connect_rigidly(evaluator, curve1, curve2) {
       return __asyncGenerator(this, null, function* () {
         return yield new __await(evaluator.closure_make({
-          args: [E.NUMBER],
-          returnType: E.OPAQUE
+          args: [E2.NUMBER],
+          returnType: E2.OPAQUE
         }, function (t4) {
           return __asyncGenerator(this, null, function* () {
             return t4.value < 1 / 2 ? yield* __yieldStar(evaluator.closure_call(curve1, [{
-              type: E.NUMBER,
+              type: E2.NUMBER,
               value: 2 * t4.value
-            }], E.OPAQUE)) : yield* __yieldStar(evaluator.closure_call(curve2, [{
-              type: E.NUMBER,
+            }], E2.OPAQUE)) : yield* __yieldStar(evaluator.closure_call(curve2, [{
+              type: E2.NUMBER,
               value: 2 * t4.value - 1
-            }], E.OPAQUE));
+            }], E2.OPAQUE));
           });
         }));
       });
@@ -2506,16 +2510,16 @@ void main() {
     static translate(evaluator, x0, y0, z0) {
       return __asyncGenerator(this, null, function* () {
         return yield new __await(evaluator.closure_make({
-          args: [E.CLOSURE],
-          returnType: E.CLOSURE
+          args: [E2.CLOSURE],
+          returnType: E2.CLOSURE
         }, function (curve) {
           return __asyncGenerator(this, null, function* () {
             return yield new __await(evaluator.closure_make({
-              args: [E.NUMBER],
-              returnType: E.OPAQUE
+              args: [E2.NUMBER],
+              returnType: E2.OPAQUE
             }, function (t4) {
               return __asyncGenerator(this, null, function* () {
-                const ctId = yield* __yieldStar(evaluator.closure_call(curve, [t4], E.OPAQUE));
+                const ctId = yield* __yieldStar(evaluator.closure_call(curve, [t4], E2.OPAQUE));
                 const ct = yield new __await(evaluator.opaque_get(ctId));
                 throwIfNotPoint(ct, translate2.name);
                 return yield new __await(evaluator.opaque_make(new Point(x0 + ct.x, y0 + ct.y, z0 + ct.z, [ct.color[0], ct.color[1], ct.color[2], 1])));
@@ -2540,14 +2544,14 @@ void main() {
     static invert(evaluator, original) {
       return __asyncGenerator(this, null, function* () {
         return yield new __await(evaluator.closure_make({
-          args: [E.NUMBER],
-          returnType: E.OPAQUE
+          args: [E2.NUMBER],
+          returnType: E2.OPAQUE
         }, function (t4) {
           return __asyncGenerator(this, null, function* () {
             return yield* __yieldStar(evaluator.closure_call(original, [{
-              type: E.NUMBER,
+              type: E2.NUMBER,
               value: 1 - t4.value
-            }], E.OPAQUE));
+            }], E2.OPAQUE));
           });
         }));
       });
@@ -2555,33 +2559,33 @@ void main() {
     static put_in_standard_position(evaluator, curve) {
       return __asyncGenerator(this, null, function* () {
         const start_point_id = yield* __yieldStar(evaluator.closure_call(curve, [{
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: 0
-        }], E.OPAQUE));
+        }], E2.OPAQUE));
         const start_point = yield new __await(evaluator.opaque_get(start_point_id));
-        const curve_started_at_origin = yield* __yieldStar(evaluator.closure_call(yield* __yieldStar(translate2(evaluator, -x_of(start_point), -y_of(start_point), 0)), [curve], E.CLOSURE));
+        const curve_started_at_origin = yield* __yieldStar(evaluator.closure_call(yield* __yieldStar(translate2(evaluator, -x_of(start_point), -y_of(start_point), 0)), [curve], E2.CLOSURE));
         const new_end_point_id = yield* __yieldStar(evaluator.closure_call(curve_started_at_origin, [{
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: 1
-        }], E.OPAQUE));
+        }], E2.OPAQUE));
         const new_end_point = yield new __await(evaluator.opaque_get(new_end_point_id));
         const theta = Math.atan2(y_of(new_end_point), x_of(new_end_point));
-        const curve_ended_at_x_axis = yield* __yieldStar(evaluator.closure_call(yield* __yieldStar(rotate_around_origin_3D(evaluator, 0, 0, -theta)), [curve_started_at_origin], E.CLOSURE));
+        const curve_ended_at_x_axis = yield* __yieldStar(evaluator.closure_call(yield* __yieldStar(rotate_around_origin_3D(evaluator, 0, 0, -theta)), [curve_started_at_origin], E2.CLOSURE));
         const end_point_id = yield* __yieldStar(evaluator.closure_call(curve_ended_at_x_axis, [{
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: 1
-        }], E.OPAQUE));
+        }], E2.OPAQUE));
         const end_point_on_x_axis = x_of(yield new __await(evaluator.opaque_get(end_point_id)));
         if (end_point_on_x_axis === 0 || !Number.isFinite(end_point_on_x_axis)) {
-          throw new e2(`${_CurveFunctions.put_in_standard_position.name}: Cannot normalize a curve with a zero or non-finite endpoint distance.`);
+          throw new t(`${_CurveFunctions.put_in_standard_position.name}: Cannot normalize a curve with a zero or non-finite endpoint distance.`);
         }
-        return yield* __yieldStar(evaluator.closure_call(yield* __yieldStar(scale_proportional(evaluator, 1 / end_point_on_x_axis)), [curve_ended_at_x_axis], E.CLOSURE));
+        return yield* __yieldStar(evaluator.closure_call(yield* __yieldStar(scale_proportional(evaluator, 1 / end_point_on_x_axis)), [curve_ended_at_x_axis], E2.CLOSURE));
       });
     }
-    static rotate_around_origin_3D(evaluator, a3, b, c2) {
+    static rotate_around_origin_3D(evaluator, a2, b, c2) {
       return __asyncGenerator(this, null, function* () {
-        const cthx = Math.cos(a3);
-        const sthx = Math.sin(a3);
+        const cthx = Math.cos(a2);
+        const sthx = Math.sin(a2);
         const cthy = Math.cos(b);
         const sthy = Math.sin(b);
         const cthz = Math.cos(c2);
@@ -2594,10 +2598,10 @@ void main() {
             let xf = 0;
             let yf = 0;
             let zf = 0;
-            for (let i = 0; i < 3; i += 1) {
-              xf += mat[0][i] * coord[i];
-              yf += mat[1][i] * coord[i];
-              zf += mat[2][i] * coord[i];
+            for (let i2 = 0; i2 < 3; i2 += 1) {
+              xf += mat[0][i2] * coord[i2];
+              yf += mat[1][i2] * coord[i2];
+              zf += mat[2][i2] * coord[i2];
             }
             const newPoint = new Point(xf, yf, zf, [ct.color[0], ct.color[1], ct.color[2], 1]);
             return newPoint;
@@ -2605,10 +2609,10 @@ void main() {
         });
       });
     }
-    static rotate_around_origin(evaluator, a3) {
+    static rotate_around_origin(evaluator, a2) {
       return __asyncGenerator(this, null, function* () {
-        const cth = Math.cos(a3);
-        const sth = Math.sin(a3);
+        const cth = Math.cos(a2);
+        const sth = Math.sin(a2);
         return defineCurveTransformer(evaluator, function (ct) {
           return __asyncGenerator(this, null, function* () {
             throwIfNotPoint(ct, rotate_around_origin.name);
@@ -2635,13 +2639,13 @@ void main() {
     static compose(evaluator, transformers) {
       return __asyncGenerator(this, null, function* () {
         return yield new __await(evaluator.closure_make({
-          args: [E.CLOSURE],
-          returnType: E.CLOSURE
+          args: [E2.CLOSURE],
+          returnType: E2.CLOSURE
         }, function (curve) {
           return __asyncGenerator(this, null, function* () {
             let transformedCurve = curve;
             for (const transformer of transformers) {
-              transformedCurve = yield* __yieldStar(evaluator.closure_call(transformer, [transformedCurve], E.CLOSURE));
+              transformedCurve = yield* __yieldStar(evaluator.closure_call(transformer, [transformedCurve], E2.CLOSURE));
             }
             return transformedCurve;
           });
@@ -2675,8 +2679,8 @@ void main() {
     static unit_line_at(evaluator, y) {
       return __asyncGenerator(this, null, function* () {
         return yield new __await(evaluator.closure_make({
-          args: [E.NUMBER],
-          returnType: E.OPAQUE
+          args: [E2.NUMBER],
+          returnType: E2.OPAQUE
         }, function (t4) {
           return __asyncGenerator(this, null, function* () {
             return yield new __await(evaluator.opaque_make(make_point(t4.value, y.value)));
@@ -2727,10 +2731,10 @@ void main() {
   var unit_line_at = CurveFunctions.unit_line_at;
   var arc = CurveFunctions.arc;
   var CURVE_CHANNEL_ID = "sourceacademy-curve-channel";
-  var CurveModulePlugin = class extends o3 {
+  var CurveModulePlugin = class extends i {
     constructor(conduit, [curveChannel], evaluator, tabLoader) {
       if (!curveChannel) {
-        throw new e2("Curve channel is required but was not provided.");
+        throw new t("Curve channel is required but was not provided.");
       }
       super(conduit, [curveChannel], evaluator);
       this.id = "curve";
@@ -2770,8 +2774,8 @@ void main() {
       return __async(this, null, function* () {
         const pluginThis = this;
         const closure = yield this.evaluator.closure_make({
-          args: [E.CLOSURE],
-          returnType: E.OPAQUE
+          args: [E2.CLOSURE],
+          returnType: E2.OPAQUE
         }, function (curve) {
           return __asyncGenerator(this, null, function* () {
             const curveDrawn = yield* __yieldStar(renderFunction(curve));
@@ -2789,7 +2793,7 @@ void main() {
     __getRenderFunction(drawer) {
       const renderFunction = this.__renderFunctions.get(drawer.value);
       if (renderFunction === void 0) {
-        throw new e2("Expected a render function created by the curve module.");
+        throw new t("Expected a render function created by the curve module.");
       }
       return renderFunction;
     }
@@ -2843,14 +2847,14 @@ void main() {
         return yield* __yieldStar(put_in_standard_position(this.evaluator, curve));
       });
     }
-    rotate_around_origin_3D(a3, b, c2) {
+    rotate_around_origin_3D(a2, b, c2) {
       return __asyncGenerator(this, null, function* () {
-        return yield* __yieldStar(rotate_around_origin_3D(this.evaluator, a3.value, b.value, c2.value));
+        return yield* __yieldStar(rotate_around_origin_3D(this.evaluator, a2.value, b.value, c2.value));
       });
     }
-    rotate_around_origin(a3) {
+    rotate_around_origin(a2) {
       return __asyncGenerator(this, null, function* () {
-        return yield* __yieldStar(rotate_around_origin(this.evaluator, a3.value));
+        return yield* __yieldStar(rotate_around_origin(this.evaluator, a2.value));
       });
     }
     scale(x, y, z) {
@@ -2867,7 +2871,7 @@ void main() {
       return __asyncGenerator(this, null, function* () {
         const point = yield new __await(this.evaluator.opaque_get(pt));
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: x_of(point)
         };
       });
@@ -2876,7 +2880,7 @@ void main() {
       return __asyncGenerator(this, null, function* () {
         const point = yield new __await(this.evaluator.opaque_get(pt));
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: y_of(point)
         };
       });
@@ -2885,7 +2889,7 @@ void main() {
       return __asyncGenerator(this, null, function* () {
         const point = yield new __await(this.evaluator.opaque_get(pt));
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: z_of(point)
         };
       });
@@ -2894,7 +2898,7 @@ void main() {
       return __asyncGenerator(this, null, function* () {
         const point = yield new __await(this.evaluator.opaque_get(pt));
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: r_of(point)
         };
       });
@@ -2903,7 +2907,7 @@ void main() {
       return __asyncGenerator(this, null, function* () {
         const point = yield new __await(this.evaluator.opaque_get(pt));
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: g_of(point)
         };
       });
@@ -2912,7 +2916,7 @@ void main() {
       return __asyncGenerator(this, null, function* () {
         const point = yield new __await(this.evaluator.opaque_get(pt));
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: b_of(point)
         };
       });
@@ -3025,43 +3029,43 @@ void main() {
     }
   };
   CurveModulePlugin.channelAttach = [CURVE_CHANNEL_ID];
-  attachModuleMethod(CurveModulePlugin, "make_point", [E.NUMBER, E.NUMBER], E.OPAQUE);
-  attachModuleMethod(CurveModulePlugin, "make_3D_point", [E.NUMBER, E.NUMBER, E.NUMBER], E.OPAQUE);
-  attachModuleMethod(CurveModulePlugin, "make_color_point", [E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER], E.OPAQUE);
-  attachModuleMethod(CurveModulePlugin, "make_3D_color_point", [E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER], E.OPAQUE);
-  attachModuleMethod(CurveModulePlugin, "connect_ends", [E.CLOSURE, E.CLOSURE], E.CLOSURE);
-  attachModuleMethod(CurveModulePlugin, "connect_rigidly", [E.CLOSURE, E.CLOSURE], E.CLOSURE);
-  attachModuleMethod(CurveModulePlugin, "translate", [E.NUMBER, E.NUMBER, E.NUMBER], E.CLOSURE);
-  attachModuleMethod(CurveModulePlugin, "rainbow", [E.NUMBER, E.NUMBER], E.CLOSURE);
-  attachModuleMethod(CurveModulePlugin, "invert", [E.CLOSURE], E.CLOSURE);
-  attachModuleMethod(CurveModulePlugin, "put_in_standard_position", [E.CLOSURE], E.CLOSURE);
-  attachModuleMethod(CurveModulePlugin, "rotate_around_origin_3D", [E.NUMBER, E.NUMBER, E.NUMBER], E.CLOSURE);
-  attachModuleMethod(CurveModulePlugin, "rotate_around_origin", [E.NUMBER], E.CLOSURE);
-  attachModuleMethod(CurveModulePlugin, "scale", [E.NUMBER, E.NUMBER, E.NUMBER], E.CLOSURE);
-  attachModuleMethod(CurveModulePlugin, "scale_proportional", [E.NUMBER], E.CLOSURE);
-  attachModuleMethod(CurveModulePlugin, "x_of", [E.OPAQUE], E.NUMBER);
-  attachModuleMethod(CurveModulePlugin, "y_of", [E.OPAQUE], E.NUMBER);
-  attachModuleMethod(CurveModulePlugin, "z_of", [E.OPAQUE], E.NUMBER);
-  attachModuleMethod(CurveModulePlugin, "r_of", [E.OPAQUE], E.NUMBER);
-  attachModuleMethod(CurveModulePlugin, "g_of", [E.OPAQUE], E.NUMBER);
-  attachModuleMethod(CurveModulePlugin, "b_of", [E.OPAQUE], E.NUMBER);
-  attachModuleMethod(CurveModulePlugin, "unit_circle", [E.NUMBER], E.OPAQUE);
-  attachModuleMethod(CurveModulePlugin, "unit_line", [E.NUMBER], E.OPAQUE);
-  attachModuleMethod(CurveModulePlugin, "unit_line_at", [E.NUMBER], E.CLOSURE);
-  attachModuleMethod(CurveModulePlugin, "arc", [E.NUMBER], E.OPAQUE);
-  attachModuleMethod(CurveModulePlugin, "draw_connected", [E.NUMBER], E.CLOSURE);
-  attachModuleMethod(CurveModulePlugin, "draw_connected_full_view", [E.NUMBER], E.CLOSURE);
-  attachModuleMethod(CurveModulePlugin, "draw_connected_full_view_proportional", [E.NUMBER], E.CLOSURE);
-  attachModuleMethod(CurveModulePlugin, "draw_points", [E.NUMBER], E.CLOSURE);
-  attachModuleMethod(CurveModulePlugin, "draw_points_full_view", [E.NUMBER], E.CLOSURE);
-  attachModuleMethod(CurveModulePlugin, "draw_points_full_view_proportional", [E.NUMBER], E.CLOSURE);
-  attachModuleMethod(CurveModulePlugin, "draw_3D_connected", [E.NUMBER], E.CLOSURE);
-  attachModuleMethod(CurveModulePlugin, "draw_3D_connected_full_view", [E.NUMBER], E.CLOSURE);
-  attachModuleMethod(CurveModulePlugin, "draw_3D_connected_full_view_proportional", [E.NUMBER], E.CLOSURE);
-  attachModuleMethod(CurveModulePlugin, "draw_3D_points", [E.NUMBER], E.CLOSURE);
-  attachModuleMethod(CurveModulePlugin, "draw_3D_points_full_view", [E.NUMBER], E.CLOSURE);
-  attachModuleMethod(CurveModulePlugin, "draw_3D_points_full_view_proportional", [E.NUMBER], E.CLOSURE);
-  attachModuleMethod(CurveModulePlugin, "animate_curve", [E.NUMBER, E.NUMBER, E.CLOSURE, E.CLOSURE], E.OPAQUE);
-  attachModuleMethod(CurveModulePlugin, "animate_3D_curve", [E.NUMBER, E.NUMBER, E.CLOSURE, E.CLOSURE], E.OPAQUE);
+  attachModuleMethod(CurveModulePlugin, "make_point", [E2.NUMBER, E2.NUMBER], E2.OPAQUE);
+  attachModuleMethod(CurveModulePlugin, "make_3D_point", [E2.NUMBER, E2.NUMBER, E2.NUMBER], E2.OPAQUE);
+  attachModuleMethod(CurveModulePlugin, "make_color_point", [E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER], E2.OPAQUE);
+  attachModuleMethod(CurveModulePlugin, "make_3D_color_point", [E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER], E2.OPAQUE);
+  attachModuleMethod(CurveModulePlugin, "connect_ends", [E2.CLOSURE, E2.CLOSURE], E2.CLOSURE);
+  attachModuleMethod(CurveModulePlugin, "connect_rigidly", [E2.CLOSURE, E2.CLOSURE], E2.CLOSURE);
+  attachModuleMethod(CurveModulePlugin, "translate", [E2.NUMBER, E2.NUMBER, E2.NUMBER], E2.CLOSURE);
+  attachModuleMethod(CurveModulePlugin, "rainbow", [E2.NUMBER, E2.NUMBER], E2.CLOSURE);
+  attachModuleMethod(CurveModulePlugin, "invert", [E2.CLOSURE], E2.CLOSURE);
+  attachModuleMethod(CurveModulePlugin, "put_in_standard_position", [E2.CLOSURE], E2.CLOSURE);
+  attachModuleMethod(CurveModulePlugin, "rotate_around_origin_3D", [E2.NUMBER, E2.NUMBER, E2.NUMBER], E2.CLOSURE);
+  attachModuleMethod(CurveModulePlugin, "rotate_around_origin", [E2.NUMBER], E2.CLOSURE);
+  attachModuleMethod(CurveModulePlugin, "scale", [E2.NUMBER, E2.NUMBER, E2.NUMBER], E2.CLOSURE);
+  attachModuleMethod(CurveModulePlugin, "scale_proportional", [E2.NUMBER], E2.CLOSURE);
+  attachModuleMethod(CurveModulePlugin, "x_of", [E2.OPAQUE], E2.NUMBER);
+  attachModuleMethod(CurveModulePlugin, "y_of", [E2.OPAQUE], E2.NUMBER);
+  attachModuleMethod(CurveModulePlugin, "z_of", [E2.OPAQUE], E2.NUMBER);
+  attachModuleMethod(CurveModulePlugin, "r_of", [E2.OPAQUE], E2.NUMBER);
+  attachModuleMethod(CurveModulePlugin, "g_of", [E2.OPAQUE], E2.NUMBER);
+  attachModuleMethod(CurveModulePlugin, "b_of", [E2.OPAQUE], E2.NUMBER);
+  attachModuleMethod(CurveModulePlugin, "unit_circle", [E2.NUMBER], E2.OPAQUE);
+  attachModuleMethod(CurveModulePlugin, "unit_line", [E2.NUMBER], E2.OPAQUE);
+  attachModuleMethod(CurveModulePlugin, "unit_line_at", [E2.NUMBER], E2.CLOSURE);
+  attachModuleMethod(CurveModulePlugin, "arc", [E2.NUMBER], E2.OPAQUE);
+  attachModuleMethod(CurveModulePlugin, "draw_connected", [E2.NUMBER], E2.CLOSURE);
+  attachModuleMethod(CurveModulePlugin, "draw_connected_full_view", [E2.NUMBER], E2.CLOSURE);
+  attachModuleMethod(CurveModulePlugin, "draw_connected_full_view_proportional", [E2.NUMBER], E2.CLOSURE);
+  attachModuleMethod(CurveModulePlugin, "draw_points", [E2.NUMBER], E2.CLOSURE);
+  attachModuleMethod(CurveModulePlugin, "draw_points_full_view", [E2.NUMBER], E2.CLOSURE);
+  attachModuleMethod(CurveModulePlugin, "draw_points_full_view_proportional", [E2.NUMBER], E2.CLOSURE);
+  attachModuleMethod(CurveModulePlugin, "draw_3D_connected", [E2.NUMBER], E2.CLOSURE);
+  attachModuleMethod(CurveModulePlugin, "draw_3D_connected_full_view", [E2.NUMBER], E2.CLOSURE);
+  attachModuleMethod(CurveModulePlugin, "draw_3D_connected_full_view_proportional", [E2.NUMBER], E2.CLOSURE);
+  attachModuleMethod(CurveModulePlugin, "draw_3D_points", [E2.NUMBER], E2.CLOSURE);
+  attachModuleMethod(CurveModulePlugin, "draw_3D_points_full_view", [E2.NUMBER], E2.CLOSURE);
+  attachModuleMethod(CurveModulePlugin, "draw_3D_points_full_view_proportional", [E2.NUMBER], E2.CLOSURE);
+  attachModuleMethod(CurveModulePlugin, "animate_curve", [E2.NUMBER, E2.NUMBER, E2.CLOSURE, E2.CLOSURE], E2.OPAQUE);
+  attachModuleMethod(CurveModulePlugin, "animate_3D_curve", [E2.NUMBER, E2.NUMBER, E2.CLOSURE, E2.CLOSURE], E2.OPAQUE);
   return __toCommonJS(index_exports);
 };

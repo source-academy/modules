@@ -63,7 +63,7 @@ export default require => {
   });
   var __decoratorMetadata = (array, target) => __defNormalProp(target, __knownSymbol("metadata"), array[3]);
   var __runInitializers = (array, flags, self2, value) => {
-    for (var i = 0, fns = array[flags >> 1], n5 = fns && fns.length; i < n5; i++) flags & 1 ? fns[i].call(self2) : value = fns[i].call(self2, value);
+    for (var i3 = 0, fns = array[flags >> 1], n4 = fns && fns.length; i3 < n4; i3++) flags & 1 ? fns[i3].call(self2) : value = fns[i3].call(self2, value);
     return value;
   };
   var __decorateElement = (array, flags, name, decorators, target, extra) => {
@@ -79,7 +79,7 @@ export default require => {
       }
     }, name));
     k ? p2 && k < 4 && __name(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name) : __name(target, name);
-    for (var i = decorators.length - 1; i >= 0; i--) {
+    for (var i3 = decorators.length - 1; i3 >= 0; i3--) {
       ctx = __decoratorContext(k, name, done = {}, array[3], extraInitializers);
       if (k) {
         (ctx.static = s7, ctx.private = p2, access = ctx.access = {
@@ -88,7 +88,7 @@ export default require => {
         if (k ^ 3) access.get = p2 ? x => (k ^ 1 ? __privateGet : __privateMethod)(x, target, k ^ 4 ? extra : desc.get) : x => x[name];
         if (k > 2) access.set = p2 ? (x, y) => __privateSet(x, target, y, k ^ 4 ? extra : desc.set) : (x, y) => x[name] = y;
       }
-      (it = (0, decorators[i])(k ? k < 4 ? p2 ? extra : desc[key] : k > 4 ? void 0 : {
+      (it = (0, decorators[i3])(k ? k < 4 ? p2 ? extra : desc[key] : k > 4 ? void 0 : {
         get: desc.get,
         set: desc.set
       } : target, ctx), done._ = 1);
@@ -107,15 +107,15 @@ export default require => {
       var fulfilled = value => {
         try {
           step(generator.next(value));
-        } catch (e6) {
-          reject(e6);
+        } catch (e5) {
+          reject(e5);
         }
       };
       var rejected = value => {
         try {
           step(generator.throw(value));
-        } catch (e6) {
-          reject(e6);
+        } catch (e5) {
+          reject(e5);
         }
       };
       var step = x => x.done ? resolve(x.value) : Promise.resolve(x.value).then(fulfilled, rejected);
@@ -136,9 +136,9 @@ export default require => {
         } : y, yes, no) : yes({
           value: y,
           done
-        })).catch(e6 => resume("throw", e6, yes, no));
-      } catch (e6) {
-        no(e6);
+        })).catch(e5 => resume("throw", e5, yes, no));
+      } catch (e5) {
+        no(e5);
       }
     }, method = (k, call, wait, clear) => it[k] = x => (call = new Promise((yes, no, run) => (run = () => resume(k, x, yes, no), q ? q.then(run) : run())), clear = () => q === wait && (q = 0), q = wait = call.then(clear, clear), call), q, it = {};
     return (generator = generator.apply(__this, __arguments), it[__knownSymbol("asyncIterator")] = () => it, method("next"), method("throw"), method("return"), it);
@@ -177,8 +177,8 @@ export default require => {
     default: () => SoundModulePlugin
   });
   var _;
-  !(function (_2) {
-    (_2.UNKNOWN = "__unknown", _2.INTERNAL = "__internal", _2.EVALUATOR = "__evaluator", _2.EVALUATOR_SYNTAX = "__evaluator_syntax", _2.EVALUATOR_TYPE = "__evaluator_type", _2.EVALUATOR_RUNTIME = "__evaluator_runtime");
+  !(function (_3) {
+    (_3.UNKNOWN = "__unknown", _3.INTERNAL = "__internal", _3.EVALUATOR = "__evaluator", _3.EVALUATOR_SYNTAX = "__evaluator_syntax", _3.EVALUATOR_TYPE = "__evaluator_type", _3.EVALUATOR_RUNTIME = "__evaluator_runtime");
   })(_ || (_ = {}));
   var o = class extends Error {
     constructor(r3) {
@@ -195,15 +195,15 @@ export default require => {
     }
   };
   var s2 = class extends o {
-    constructor(r3, o4, s7, e6) {
-      super(`${void 0 !== o4 ? `${e6 ? e6 + ":" : ""}${o4}${void 0 !== s7 ? ":" + s7 : ""}: ` : ""}${r3}`);
+    constructor(r3, o4, s7, e5) {
+      super(`${void 0 !== o4 ? `${e5 ? e5 + ":" : ""}${o4}${void 0 !== s7 ? ":" + s7 : ""}: ` : ""}${r3}`);
       __publicField(this, "name", "EvaluatorError");
       __publicField(this, "errorType", _.EVALUATOR);
       __publicField(this, "rawMessage");
       __publicField(this, "line");
       __publicField(this, "column");
       __publicField(this, "fileName");
-      (this.rawMessage = r3, this.line = o4, this.column = s7, this.fileName = e6);
+      (this.rawMessage = r3, this.line = o4, this.column = s7, this.fileName = e5);
     }
   };
   function e(r3) {
@@ -218,10 +218,10 @@ export default require => {
       if ("function" == typeof r4) return r4.name ? `function ${r4.name}` : "anonymous function";
       try {
         return (_a2 = JSON.stringify(r4)) != null ? _a2 : Object.prototype.toString.call(r4);
-      } catch (e6) {
+      } catch (e5) {
         try {
           return String(r4);
-        } catch (e7) {
+        } catch (e6) {
           return Object.prototype.toString.call(r4);
         }
       }
@@ -229,43 +229,43 @@ export default require => {
     return t5.length > 100 ? `${t5.slice(0, 100)}...` : t5;
   }
   var n = class extends s2 {
-    constructor(r3, t5, n5, o4, u3, a4, i) {
-      super(`${r3}: Expected ${n5}${t5 ? ` for ${t5}` : ""}, got ${e(o4)}.`, u3, a4, i);
+    constructor(r3, t5, n4, o4, u4, a4, i3) {
+      super(`${r3}: Expected ${n4}${t5 ? ` for ${t5}` : ""}, got ${e(o4)}.`, u4, a4, i3);
       __publicField(this, "name", "EvaluatorParameterTypeError");
       __publicField(this, "errorType", _.EVALUATOR_TYPE);
       __publicField(this, "funcName");
       __publicField(this, "paramName");
       __publicField(this, "expected");
       __publicField(this, "actual");
-      (this.funcName = r3, this.paramName = t5, this.expected = n5, this.actual = o4);
+      (this.funcName = r3, this.paramName = t5, this.expected = n4, this.actual = o4);
     }
   };
   var u = class extends n {
-    constructor(r3, t5, e6, n5, o4, u3, a4) {
-      super(e6, n5, (function (r4) {
+    constructor(r3, t5, e5, n4, o4, u4, a4) {
+      super(e5, n4, (function (r4) {
         if ("string" == typeof r4) return r4;
-        const {min: t6, max: e7, integer: n6 = true} = r4, o5 = n6 ? "integer" : "number";
-        return void 0 !== t6 && void 0 !== e7 ? `${o5} \u2208 [${t6}, ${e7}]` : void 0 !== t6 ? `${o5} \u2265 ${t6}` : void 0 !== e7 ? `${o5} \u2264 ${e7}` : o5;
-      })(t5), r3, o4, u3, a4);
+        const {min: t6, max: e6, integer: n5 = true} = r4, o5 = n5 ? "integer" : "number";
+        return void 0 !== t6 && void 0 !== e6 ? `${o5} \u2208 [${t6}, ${e6}]` : void 0 !== t6 ? `${o5} \u2265 ${t6}` : void 0 !== e6 ? `${o5} \u2264 ${e6}` : o5;
+      })(t5), r3, o4, u4, a4);
       __publicField(this, "name", "EvaluatorNumberRangeError");
     }
   };
-  var e2 = class extends s2 {
+  var t = class extends s2 {
     constructor() {
       super(...arguments);
       __publicField(this, "name", "EvaluatorRuntimeError");
       __publicField(this, "errorType", _.EVALUATOR_RUNTIME);
     }
   };
-  function p(r3, o4, t5, n5 = true) {
-    return "number" == typeof r3 && !Number.isNaN(r3) && (!(n5 && !Number.isInteger(r3)) && (!(void 0 !== o4 && r3 < o4) && !(void 0 !== t5 && r3 > t5)));
+  function p(r3, o4, t5, n4 = true) {
+    return "number" == typeof r3 && !Number.isNaN(r3) && (!(n4 && !Number.isInteger(r3)) && (!(void 0 !== o4 && r3 < o4) && !(void 0 !== t5 && r3 > t5)));
   }
-  function l(o4, t5, n5, e6, i = true, u3) {
-    if (!p(o4, n5, e6, i)) throw new u(o4, {
-      min: n5,
-      max: e6,
-      integer: i
-    }, t5, u3);
+  function l(o4, t5, n4, e5, i3 = true, u4) {
+    if (!p(o4, n4, e5, i3)) throw new u(o4, {
+      min: n4,
+      max: e5,
+      integer: i3
+    }, t5, u4);
   }
   var R;
   !(function (R2) {
@@ -302,98 +302,116 @@ export default require => {
       };
     }
   };
-  function s4(s7, o4) {
-    const c2 = [];
-    let a4 = 0;
-    return (s7.subscribe(n5 => __async(null, null, function* () {
-      var _a2, _b, _c, _d;
-      switch (n5.type) {
+  function s5(s7, o4) {
+    var _a2;
+    const c3 = new Map();
+    let a4;
+    (_a2 = s7.onClose) == null ? void 0 : _a2.call(s7, e5 => {
+      a4 = e5;
+      for (const [, t5] of c3.values()) t5(e5);
+      c3.clear();
+    });
+    let i3 = 0;
+    return (s7.subscribe(n4 => __async(null, null, function* () {
+      var _a3, _b;
+      switch (n4.type) {
         case R.CALL:
           {
-            const {fn: r3, args: c3, invokeId: a5} = n5.data;
+            const {fn: r3, args: c4, invokeId: i4} = n4.data;
             try {
-              const t5 = yield o4[r3](...c3);
-              a5 > 0 && s7.send(new a2(a5, t5));
-            } catch (e6) {
-              a5 > 0 && s7.send(new r2(a5, e6));
+              const t5 = yield o4[r3](...c4);
+              i4 > 0 && !a4 && s7.send(new a2(i4, t5));
+            } catch (e5) {
+              i4 > 0 && !a4 && s7.send(new r2(i4, e5));
             }
             break;
           }
         case R.RETURN:
           {
-            const {invokeId: e6, res: t5} = n5.data;
-            ((_b = (_a2 = c2[e6]) == null ? void 0 : _a2[0]) == null ? void 0 : _b.call(_a2, t5), delete c2[e6]);
+            const {invokeId: e5, res: t5} = n4.data;
+            ((_a3 = c3.get(e5)) == null ? void 0 : _a3[0](t5), c3.delete(e5));
             break;
           }
         case R.RETURN_ERR:
           {
-            const {invokeId: e6, err: t5} = n5.data;
-            ((_d = (_c = c2[e6]) == null ? void 0 : _c[1]) == null ? void 0 : _d.call(_c, t5), delete c2[e6]);
+            const {invokeId: e5, err: t5} = n4.data;
+            ((_b = c3.get(e5)) == null ? void 0 : _b[1](t5), c3.delete(e5));
             break;
           }
       }
     })), new Proxy({}, {
-      get(e6, t5, r3) {
-        const o5 = Reflect.get(e6, t5, r3);
+      get(e5, t5, r3) {
+        const o5 = Reflect.get(e5, t5, r3);
         if (o5) return o5;
-        const i = "string" == typeof t5 && "$" === t5.charAt(0) ? (...e7) => {
-          s7.send(new t3(t5, e7, 0));
-        } : (...e7) => {
-          const r4 = ++a4;
-          return (s7.send(new t3(t5, e7, r4)), new Promise((e8, t6) => {
-            c2[r4] = [e8, t6];
-          }));
+        const f2 = "string" == typeof t5 && "$" === t5.charAt(0) ? (...e6) => {
+          s7.send(new t3(t5, e6, 0));
+        } : (...e6) => {
+          const r4 = ++i3;
+          return new Promise((o6, i4) => {
+            if (a4) i4(a4); else {
+              c3.set(r4, [o6, i4]);
+              try {
+                s7.send(new t3(t5, e6, r4));
+              } catch (e7) {
+                (c3.delete(r4), i4(e7));
+              }
+            }
+          });
         };
-        return (Reflect.set(e6, t5, i, r3), i);
+        return (Reflect.set(e5, t5, f2, r3), f2);
       }
     }));
   }
   var O;
-  !(function (O2) {
-    (O2[O2.PROTOCOL_VERSION = 0] = "PROTOCOL_VERSION", O2[O2.PROTOCOL_MIN_VERSION = 0] = "PROTOCOL_MIN_VERSION", O2[O2.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
-  })(O || (O = {}));
-  function n4(n5, r3) {
+  var E;
+  (!(function (O2) {
+    (O2[O2.PROTOCOL_VERSION = 1] = "PROTOCOL_VERSION", O2[O2.PROTOCOL_MIN_VERSION = 1] = "PROTOCOL_MIN_VERSION", O2[O2.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
+  })(O || (O = {})), (function (O2) {
+    (O2[O2.HELLO = 0] = "HELLO", O2[O2.ABORT = 1] = "ABORT", O2[O2.ENTRY = 2] = "ENTRY");
+  })(E || (E = {})));
+  function n3(n4, r3) {
     const t5 = {
-      args: n5,
+      args: n4,
       returnType: r3
     };
-    return function (n6, r4) {
-      n6.signature = t5;
+    return function (n5, r4) {
+      n5.signature = t5;
     };
   }
-  var o3 = class {
-    constructor(t5, o4, s7) {
+  var i2 = class {
+    constructor(t5, i3, s7) {
       __publicField(this, "exports", []);
       __publicField(this, "exportedNames", []);
+      __publicField(this, "t");
       __publicField(this, "evaluator");
       this.evaluator = s7;
     }
     initialise() {
+      var _a2;
+      return ((_a2 = this.t) != null ? _a2 : this.t = this.i(), this.t);
+    }
+    i() {
       return __async(this, null, function* () {
-        for (const o4 of this.exportedNames) {
-          const s7 = this[o4];
-          if (!s7.signature || "function" != typeof s7 || "string" != typeof o4) throw new s(`'${String(o4)}' is not an exportable method`);
-          const r3 = s7.bind(this);
-          (r3.signature = s7.signature, s7.sync && (r3.sync = s7.sync.bind(this)));
-          const i = yield this.evaluator.closure_make(s7.signature, r3);
+        for (const i3 of this.exportedNames) {
+          const s7 = this[i3];
+          if (!s7.signature || "function" != typeof s7 || "string" != typeof i3) throw new s(`'${String(i3)}' is not an exportable method`);
+          const o4 = s7.bind(this);
+          (o4.signature = s7.signature, s7.sync && (o4.sync = s7.sync.bind(this)));
+          const r3 = yield this.evaluator.closure_make(s7.signature, o4);
           this.exports.push({
-            symbol: o4,
-            value: i,
+            symbol: i3,
+            value: r3,
             signature: s7.signature
           });
         }
       });
     }
   };
-  __publicField(o3, "channelAttach");
-  var E;
-  !(function (E2) {
-    (E2[E2.VOID = 0] = "VOID", E2[E2.BOOLEAN = 1] = "BOOLEAN", E2[E2.NUMBER = 2] = "NUMBER", E2[E2.CONST_STRING = 3] = "CONST_STRING", E2[E2.EMPTY_LIST = 4] = "EMPTY_LIST", E2[E2.PAIR = 5] = "PAIR", E2[E2.ARRAY = 6] = "ARRAY", E2[E2.CLOSURE = 7] = "CLOSURE", E2[E2.OPAQUE = 8] = "OPAQUE", E2[E2.LIST = 9] = "LIST", E2[E2.ANY = 10] = "ANY", E2[E2.INTEGER = 11] = "INTEGER");
-  })(E || (E = {}));
-  var a3;
-  !(function (a4) {
-    (a4[a4.HELLO = 0] = "HELLO", a4[a4.ABORT = 1] = "ABORT", a4[a4.ENTRY = 2] = "ENTRY");
-  })(a3 || (a3 = {}));
+  __publicField(i2, "channelAttach");
+  var E2;
+  !(function (E3) {
+    (E3[E3.VOID = 0] = "VOID", E3[E3.BOOLEAN = 1] = "BOOLEAN", E3[E3.NUMBER = 2] = "NUMBER", E3[E3.CONST_STRING = 3] = "CONST_STRING", E3[E3.EMPTY_LIST = 4] = "EMPTY_LIST", E3[E3.PAIR = 5] = "PAIR", E3[E3.ARRAY = 6] = "ARRAY", E3[E3.CLOSURE = 7] = "CLOSURE", E3[E3.OPAQUE = 8] = "OPAQUE", E3[E3.LIST = 9] = "LIST", E3[E3.ANY = 10] = "ANY", E3[E3.INTEGER = 11] = "INTEGER");
+  })(E2 || (E2 = {}));
   var N;
   !(function (N2) {
     (N2[N2.ONLINE = 0] = "ONLINE", N2[N2.EVAL_READY = 1] = "EVAL_READY", N2[N2.RUNNING = 2] = "RUNNING", N2[N2.WAITING = 3] = "WAITING", N2[N2.BREAKPOINT = 4] = "BREAKPOINT", N2[N2.STOPPED = 5] = "STOPPED", N2[N2.ERROR = 6] = "ERROR");
@@ -496,7 +514,7 @@ export default require => {
   }
   function io() {
     if (!soundIO) {
-      throw new e2("Sound I/O bridge is not initialised");
+      throw new t("Sound I/O bridge is not initialised");
     }
     return soundIO;
   }
@@ -522,7 +540,7 @@ export default require => {
       throw new n(func_name, "duration", "number", duration);
     }
     if (!Number.isFinite(duration) || duration < 0) {
-      throw new e2(`${func_name}: Sound duration must be a finite number greater than or equal to 0`);
+      throw new t(`${func_name}: Sound duration must be a finite number greater than or equal to 0`);
     }
   }
   function validateWave(func_name, wave, lr) {
@@ -537,18 +555,18 @@ export default require => {
         throw new n(func_name, name, "number", ratio);
       }
       if (ratio < 0 || ratio > 1) {
-        throw new e2(`${func_name}: ${name} must be between 0 and 1, got ${ratio}`);
+        throw new t(`${func_name}: ${name} must be between 0 and 1, got ${ratio}`);
       }
     }
     if (typeof sustain_level !== "number" || !Number.isFinite(sustain_level)) {
       throw new n(func_name, "sustain_level", "number", sustain_level);
     }
     if (sustain_level < 0 || sustain_level > 1) {
-      throw new e2(`${func_name}: sustain_level must be between 0 and 1, got ${sustain_level}`);
+      throw new t(`${func_name}: sustain_level must be between 0 and 1, got ${sustain_level}`);
     }
     const total = attack_ratio + decay_ratio + release_ratio;
     if (total > 1) {
-      throw new e2(`${func_name}: attack_ratio + decay_ratio + release_ratio must not exceed 1, got ${total}`);
+      throw new t(`${func_name}: attack_ratio + decay_ratio + release_ratio must not exceed 1, got ${total}`);
     }
   }
   function syncWave(fn) {
@@ -613,9 +631,9 @@ export default require => {
       const channel = new Float32Array(length);
       let prev_value = 0;
       const sync = wave.sync;
-      for (let i = 0; i < length; i += 1) {
-        const temp = smoothSample(sync ? sync(i / FS) : yield* __yieldStar(wave(i / FS)), prev_value);
-        channel[i] = temp;
+      for (let i3 = 0; i3 < length; i3 += 1) {
+        const temp = smoothSample(sync ? sync(i3 / FS) : yield* __yieldStar(wave(i3 / FS)), prev_value);
+        channel[i3] = temp;
         prev_value = temp;
       }
       return channel;
@@ -629,8 +647,8 @@ export default require => {
     const buffer = new ArrayBuffer(44 + dataSize);
     const view = new DataView(buffer);
     function writeString(offset2, value) {
-      for (let i = 0; i < value.length; i += 1) {
-        view.setUint8(offset2 + i, value.charCodeAt(i));
+      for (let i3 = 0; i3 < value.length; i3 += 1) {
+        view.setUint8(offset2 + i3, value.charCodeAt(i3));
       }
     }
     function writeSample(offset2, value) {
@@ -651,16 +669,16 @@ export default require => {
     writeString(36, "data");
     view.setUint32(40, dataSize, true);
     let offset = 44;
-    for (let i = 0; i < left.length; i += 1) {
-      writeSample(offset, left[i]);
-      writeSample(offset + 2, right[i]);
+    for (let i3 = 0; i3 < left.length; i3 += 1) {
+      writeSample(offset, left[i3]);
+      writeSample(offset + 2, right[i3]);
       offset += blockAlign;
     }
     const bytes = new Uint8Array(buffer);
     let binary = "";
     const chunkSize = 32768;
-    for (let i = 0; i < bytes.length; i += chunkSize) {
-      binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+    for (let i3 = 0; i3 < bytes.length; i3 += chunkSize) {
+      binary += String.fromCharCode(...bytes.subarray(i3, i3 + chunkSize));
     }
     return `data:audio/wav;base64,${btoa(binary)}`;
   }
@@ -718,20 +736,20 @@ export default require => {
   }
   function assertMicPermission(func_name) {
     if (globalVars.micPermissionGranted === null) {
-      throw new e2(`${func_name}: Call init_record(); to obtain permission to use microphone`);
+      throw new t(`${func_name}: Call init_record(); to obtain permission to use microphone`);
     }
     if (globalVars.micPermissionGranted === false) {
-      throw new e2(`${func_name}: Permission has been denied.
+      throw new t(`${func_name}: Permission has been denied.
 Re-start browser and call init_record();
 to obtain permission to use microphone.`);
     }
   }
   function reserveRecording(func_name) {
     if (globalVars.activePlayCount > 0) {
-      throw new e2(`${func_name}: Cannot record while another sound is playing!`);
+      throw new t(`${func_name}: Cannot record while another sound is playing!`);
     }
     if (globalVars.recordingInProgress) {
-      throw new e2(`${func_name}: Cannot record while another recording is in progress!`);
+      throw new t(`${func_name}: Cannot record while another recording is in progress!`);
     }
     assertMicPermission(func_name);
     globalVars.recordingInProgress = true;
@@ -798,7 +816,7 @@ to obtain permission to use microphone.`);
       throw new n(func_name, "sound", "a Sound", sound);
     }
     if (sound.duration < 0) {
-      throw new e2(`${func_name}: duration of sound is negative`);
+      throw new t(`${func_name}: duration of sound is negative`);
     }
   }
   function play_waves(left_wave, right_wave, duration) {
@@ -873,8 +891,8 @@ to obtain permission to use microphone.`);
   function square_wave(freq) {
     function fourier_expansion_square(t5) {
       let answer = 0;
-      for (let i = 1; i <= fourier_expansion_level; i += 1) {
-        answer += Math.sin(2 * Math.PI * (2 * i - 1) * freq * t5) / (2 * i - 1);
+      for (let i3 = 1; i3 <= fourier_expansion_level; i3 += 1) {
+        answer += Math.sin(2 * Math.PI * (2 * i3 - 1) * freq * t5) / (2 * i3 - 1);
       }
       return answer;
     }
@@ -887,8 +905,8 @@ to obtain permission to use microphone.`);
   function triangle_wave(freq) {
     function fourier_expansion_triangle(t5) {
       let answer = 0;
-      for (let i = 0; i < fourier_expansion_level; i += 1) {
-        answer += __pow(-1, i) * Math.sin((2 * i + 1) * t5 * freq * Math.PI * 2) / __pow(2 * i + 1, 2);
+      for (let i3 = 0; i3 < fourier_expansion_level; i3 += 1) {
+        answer += __pow(-1, i3) * Math.sin((2 * i3 + 1) * t5 * freq * Math.PI * 2) / __pow(2 * i3 + 1, 2);
       }
       return answer;
     }
@@ -901,8 +919,8 @@ to obtain permission to use microphone.`);
   function sawtooth_wave(freq) {
     function fourier_expansion_sawtooth(t5) {
       let answer = 0;
-      for (let i = 1; i <= fourier_expansion_level; i += 1) {
-        answer += Math.sin(2 * Math.PI * i * freq * t5) / i;
+      for (let i3 = 1; i3 <= fourier_expansion_level; i3 += 1) {
+        answer += Math.sin(2 * Math.PI * i3 * freq * t5) / i3;
       }
       return answer;
     }
@@ -918,11 +936,11 @@ to obtain permission to use microphone.`);
       const syncs = waves.map(w => w.sync);
       return syncWave(t5 => {
         let remaining = t5;
-        for (let i = 0; i < sounds.length; i += 1) {
-          if (remaining < sounds[i].duration) {
-            return syncs[i](remaining);
+        for (let i3 = 0; i3 < sounds.length; i3 += 1) {
+          if (remaining < sounds[i3].duration) {
+            return syncs[i3](remaining);
           }
-          remaining -= sounds[i].duration;
+          remaining -= sounds[i3].duration;
         }
         return 0;
       });
@@ -930,11 +948,11 @@ to obtain permission to use microphone.`);
     return function (t5) {
       return __asyncGenerator(this, null, function* () {
         let remaining = t5;
-        for (let i = 0; i < sounds.length; i += 1) {
-          if (remaining < sounds[i].duration) {
-            return yield* __yieldStar(waves[i](remaining));
+        for (let i3 = 0; i3 < sounds.length; i3 += 1) {
+          if (remaining < sounds[i3].duration) {
+            return yield* __yieldStar(waves[i3](remaining));
           }
-          remaining -= sounds[i].duration;
+          remaining -= sounds[i3].duration;
         }
         return 0;
       });
@@ -956,9 +974,9 @@ to obtain permission to use microphone.`);
       const syncs = waves.map(w => w.sync);
       return syncWave(t5 => {
         let sum = 0;
-        for (let i = 0; i < sounds.length; i += 1) {
-          if (t5 <= sounds[i].duration) {
-            sum += syncs[i](t5);
+        for (let i3 = 0; i3 < sounds.length; i3 += 1) {
+          if (t5 <= sounds[i3].duration) {
+            sum += syncs[i3](t5);
           }
         }
         return sum / count;
@@ -967,9 +985,9 @@ to obtain permission to use microphone.`);
     return function (t5) {
       return __asyncGenerator(this, null, function* () {
         let sum = 0;
-        for (let i = 0; i < sounds.length; i += 1) {
-          if (t5 <= sounds[i].duration) {
-            sum += yield* __yieldStar(waves[i](t5));
+        for (let i3 = 0; i3 < sounds.length; i3 += 1) {
+          if (t5 <= sounds[i3].duration) {
+            sum += yield* __yieldStar(waves[i3](t5));
           }
         }
         return sum / count;
@@ -1024,7 +1042,7 @@ to obtain permission to use microphone.`);
     return adsrTransformer(attack_ratio, decay_ratio, sustain_level, release_ratio);
   }
   function stacking_adsr(waveform, base_frequency, duration, envelopes) {
-    const harmonics = envelopes.map((envelope, i) => envelope(waveform(base_frequency * (i + 1), duration)));
+    const harmonics = envelopes.map((envelope, i3) => envelope(waveform(base_frequency * (i3 + 1), duration)));
     return simultaneously(harmonics);
   }
   function phaseModWave(modulatorWave, freq, amount) {
@@ -1096,13 +1114,13 @@ to obtain permission to use microphone.`);
       let prevLeft = 0;
       let prevRight = 0;
       const sync = wave.sync;
-      for (let i = 0; i < length; i += 1) {
-        const t5 = i / FS;
+      for (let i3 = 0; i3 < length; i3 += 1) {
+        const t5 = i3 / FS;
         const sample = sync ? sync(t5) : yield* __yieldStar(wave(t5));
         const leftSample = smoothSample(leftGain * sample, prevLeft);
         const rightSample = smoothSample(rightGain * sample, prevRight);
-        left[i] = leftSample;
-        right[i] = rightSample;
+        left[i3] = leftSample;
+        right[i3] = rightSample;
         prevLeft = leftSample;
         prevRight = rightSample;
       }
@@ -1170,14 +1188,14 @@ to obtain permission to use microphone.`);
       let prevRight = 0;
       const amountSync = amountWave.sync;
       const waveSync = wave.sync;
-      for (let i = 0; i < length; i += 1) {
-        const t5 = i / FS;
+      for (let i3 = 0; i3 < length; i3 += 1) {
+        const t5 = i3 / FS;
         const amount = amountSync ? amountSync(t5) : yield* __yieldStar(amountWave(t5));
         const sample = waveSync ? waveSync(t5) : yield* __yieldStar(wave(t5));
         const leftSample = smoothSample((1 - amount) / 2 * sample, prevLeft);
         const rightSample = smoothSample((1 + amount) / 2 * sample, prevRight);
-        left[i] = leftSample;
-        right[i] = rightSample;
+        left[i3] = leftSample;
+        right[i3] = rightSample;
         prevLeft = leftSample;
         prevRight = rightSample;
       }
@@ -1218,11 +1236,11 @@ to obtain permission to use microphone.`);
     const wave = function (t5) {
       return __asyncGenerator(this, null, function* () {
         const result = yield* __yieldStar(evaluator.closure_call_unchecked(closure, [{
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: t5
         }]));
-        if (result.type !== E.NUMBER) {
-          throw new e2(`Expected a wave to return a number, got ${E[result.type]}`);
+        if (result.type !== E2.NUMBER) {
+          throw new t(`Expected a wave to return a number, got ${E2[result.type]}`);
         }
         return result.value;
       });
@@ -1231,29 +1249,29 @@ to obtain permission to use microphone.`);
     let probe;
     try {
       probe = syncCall == null ? void 0 : syncCall(closure, [{
-        type: E.NUMBER,
+        type: E2.NUMBER,
         value: 0
       }]);
-    } catch (e6) {
+    } catch (e5) {
       probe = void 0;
     }
     if (probe !== void 0) {
-      if (probe.type !== E.NUMBER) {
-        throw new e2(`Expected a wave to return a number, got ${E[probe.type]}`);
+      if (probe.type !== E2.NUMBER) {
+        throw new t(`Expected a wave to return a number, got ${E2[probe.type]}`);
       }
       const probedSample = [0, probe.value];
       Object.assign(wave, {
         sync: t5 => {
           if (t5 === probedSample[0]) return probedSample[1];
           const result = syncCall(closure, [{
-            type: E.NUMBER,
+            type: E2.NUMBER,
             value: t5
           }]);
           if (result === void 0) {
-            throw new e2("Expected a wave to consistently return a number");
+            throw new t("Expected a wave to consistently return a number");
           }
-          if (result.type !== E.NUMBER) {
-            throw new e2(`Expected a wave to return a number, got ${E[result.type]}`);
+          if (result.type !== E2.NUMBER) {
+            throw new t(`Expected a wave to return a number, got ${E2[result.type]}`);
           }
           return result.value;
         }
@@ -1273,7 +1291,7 @@ to obtain permission to use microphone.`);
     function conductorWave(t5) {
       return __asyncGenerator(this, null, function* () {
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: yield* __yieldStar(wave(t5.value))
         };
       });
@@ -1282,14 +1300,14 @@ to obtain permission to use microphone.`);
       const sync = wave.sync;
       Object.assign(conductorWave, {
         sync: t5 => ({
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: sync(t5.value)
         })
       });
     }
     const closurePromise = evaluator.closure_make({
-      returnType: E.NUMBER,
-      args: [E.NUMBER]
+      returnType: E2.NUMBER,
+      args: [E2.NUMBER]
     }, conductorWave);
     encoded.set(wave, closurePromise);
     return closurePromise;
@@ -1301,7 +1319,7 @@ to obtain permission to use microphone.`);
       rememberSoundSampler(evaluator, sound, leftClosure, rightClosure);
       const wavesPair = yield evaluator.pair_make(leftClosure, rightClosure);
       const outer = yield evaluator.pair_make(wavesPair, {
-        type: E.NUMBER,
+        type: E2.NUMBER,
         value: sound.duration
       });
       rememberSoundRecord(evaluator, outer.value, {
@@ -1313,21 +1331,21 @@ to obtain permission to use microphone.`);
     });
   }
   function isPairLike(value) {
-    return value.type === E.PAIR || value.type === E.ARRAY;
+    return value.type === E2.PAIR || value.type === E2.ARRAY;
   }
   function readListElements(evaluator, value) {
     return __async(this, null, function* () {
-      if (value.type === E.ARRAY) {
+      if (value.type === E2.ARRAY) {
         const length = yield evaluator.array_length(value);
         const elements2 = [];
-        for (let i = 0; i < length; i += 1) {
-          elements2.push(yield evaluator.array_get(value, i));
+        for (let i3 = 0; i3 < length; i3 += 1) {
+          elements2.push(yield evaluator.array_get(value, i3));
         }
         return elements2;
       }
       const elements = [];
       let current = value;
-      while (current.type === E.PAIR) {
+      while (current.type === E2.PAIR) {
         elements.push(yield evaluator.pair_head(current));
         current = yield evaluator.pair_tail(current);
       }
@@ -1338,17 +1356,17 @@ to obtain permission to use microphone.`);
     return __async(this, null, function* () {
       const invalidMessage = "Expected a Sound (a pair of (pair of left/right waves) and duration)";
       if (!value || !isPairLike(value)) {
-        throw new e2(invalidMessage);
+        throw new t(invalidMessage);
       }
       const wavesTv = yield evaluator.pair_head(value);
       const durationTv = yield evaluator.pair_tail(value);
-      if (!isPairLike(wavesTv) || durationTv.type !== E.NUMBER) {
-        throw new e2(invalidMessage);
+      if (!isPairLike(wavesTv) || durationTv.type !== E2.NUMBER) {
+        throw new t(invalidMessage);
       }
       const leftTv = yield evaluator.pair_head(wavesTv);
       const rightTv = yield evaluator.pair_tail(wavesTv);
-      if (leftTv.type !== E.CLOSURE || rightTv.type !== E.CLOSURE) {
-        throw new e2(invalidMessage);
+      if (leftTv.type !== E2.CLOSURE || rightTv.type !== E2.CLOSURE) {
+        throw new t(invalidMessage);
       }
       const leftWave = closureToWave(evaluator, leftTv);
       const rightWave = leftTv.value === rightTv.value ? leftWave : closureToWave(evaluator, rightTv);
@@ -1372,8 +1390,8 @@ to obtain permission to use microphone.`);
   function transformerToConductor(evaluator, transformer) {
     return __async(this, null, function* () {
       return evaluator.closure_make({
-        returnType: E.PAIR,
-        args: [E.PAIR]
+        returnType: E2.PAIR,
+        args: [E2.PAIR]
       }, function (soundTv) {
         return __asyncGenerator(this, null, function* () {
           const sound = yield new __await(conductorToSound(evaluator, soundTv));
@@ -1385,7 +1403,7 @@ to obtain permission to use microphone.`);
   function soundPromiseToConductor(evaluator, promise) {
     return __async(this, null, function* () {
       return evaluator.closure_make({
-        returnType: E.PAIR,
+        returnType: E2.PAIR,
         args: []
       }, function () {
         return __asyncGenerator(this, null, function* () {
@@ -1395,7 +1413,7 @@ to obtain permission to use microphone.`);
     });
   }
   var _violin_dec, _trombone_dec, _piano_dec, _cello_dec, _bell_dec, _pan_mod_dec, _pan_dec, _squash_dec, _phase_mod_dec, _stacking_adsr_dec, _adsr_dec, _simultaneously_dec, _consecutively_dec, _sawtooth_sound_dec, _sawtooth_wave_dec, _triangle_sound_dec, _triangle_wave_dec, _square_sound_dec, _square_wave_dec, _sine_sound_dec, _sine_wave_dec, _silence_sound_dec, _silence_wave_dec, _noise_sound_dec, _noise_wave_dec, _stop_dec, _play_in_tab_dec, _play_dec, _play_waves_dec, _play_wave_dec, _record_for_dec, _record_dec, _init_record_dec, _is_sound_dec, _get_duration_dec, _get_right_wave_dec, _get_left_wave_dec, _get_wave_dec, _make_stereo_sound_dec, _make_sound_dec, _a, _init;
-  var _SoundModulePlugin = class _SoundModulePlugin extends (_a = o3, _make_sound_dec = [n4([E.CLOSURE, E.NUMBER], E.PAIR)], _make_stereo_sound_dec = [n4([E.CLOSURE, E.CLOSURE, E.NUMBER], E.PAIR)], _get_wave_dec = [n4([E.PAIR], E.CLOSURE)], _get_left_wave_dec = [n4([E.PAIR], E.CLOSURE)], _get_right_wave_dec = [n4([E.PAIR], E.CLOSURE)], _get_duration_dec = [n4([E.PAIR], E.NUMBER)], _is_sound_dec = [n4([E.ANY], E.BOOLEAN)], _init_record_dec = [n4([], E.CONST_STRING)], _record_dec = [n4([E.NUMBER], E.CLOSURE)], _record_for_dec = [n4([E.NUMBER, E.NUMBER], E.CLOSURE)], _play_wave_dec = [n4([E.CLOSURE, E.NUMBER], E.PAIR)], _play_waves_dec = [n4([E.CLOSURE, E.CLOSURE, E.NUMBER], E.PAIR)], _play_dec = [n4([E.PAIR], E.PAIR)], _play_in_tab_dec = [n4([E.PAIR], E.PAIR)], _stop_dec = [n4([], E.VOID)], _noise_wave_dec = [n4([], E.CLOSURE)], _noise_sound_dec = [n4([E.NUMBER], E.PAIR)], _silence_wave_dec = [n4([], E.CLOSURE)], _silence_sound_dec = [n4([E.NUMBER], E.PAIR)], _sine_wave_dec = [n4([E.NUMBER], E.CLOSURE)], _sine_sound_dec = [n4([E.NUMBER, E.NUMBER], E.PAIR)], _square_wave_dec = [n4([E.NUMBER], E.CLOSURE)], _square_sound_dec = [n4([E.NUMBER, E.NUMBER], E.PAIR)], _triangle_wave_dec = [n4([E.NUMBER], E.CLOSURE)], _triangle_sound_dec = [n4([E.NUMBER, E.NUMBER], E.PAIR)], _sawtooth_wave_dec = [n4([E.NUMBER], E.CLOSURE)], _sawtooth_sound_dec = [n4([E.NUMBER, E.NUMBER], E.PAIR)], _consecutively_dec = [n4([E.LIST], E.PAIR)], _simultaneously_dec = [n4([E.LIST], E.PAIR)], _adsr_dec = [n4([E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER], E.CLOSURE)], _stacking_adsr_dec = [n4([E.CLOSURE, E.NUMBER, E.NUMBER, E.LIST], E.PAIR)], _phase_mod_dec = [n4([E.NUMBER, E.NUMBER, E.NUMBER], E.CLOSURE)], _squash_dec = [n4([E.PAIR], E.PAIR)], _pan_dec = [n4([E.NUMBER], E.CLOSURE)], _pan_mod_dec = [n4([E.PAIR], E.CLOSURE)], _bell_dec = [n4([E.NUMBER, E.NUMBER], E.PAIR)], _cello_dec = [n4([E.NUMBER, E.NUMBER], E.PAIR)], _piano_dec = [n4([E.NUMBER, E.NUMBER], E.PAIR)], _trombone_dec = [n4([E.NUMBER, E.NUMBER], E.PAIR)], _violin_dec = [n4([E.NUMBER, E.NUMBER], E.PAIR)], _a) {
+  var _SoundModulePlugin = class _SoundModulePlugin extends (_a = i2, _make_sound_dec = [n3([E2.CLOSURE, E2.NUMBER], E2.PAIR)], _make_stereo_sound_dec = [n3([E2.CLOSURE, E2.CLOSURE, E2.NUMBER], E2.PAIR)], _get_wave_dec = [n3([E2.PAIR], E2.CLOSURE)], _get_left_wave_dec = [n3([E2.PAIR], E2.CLOSURE)], _get_right_wave_dec = [n3([E2.PAIR], E2.CLOSURE)], _get_duration_dec = [n3([E2.PAIR], E2.NUMBER)], _is_sound_dec = [n3([E2.ANY], E2.BOOLEAN)], _init_record_dec = [n3([], E2.CONST_STRING)], _record_dec = [n3([E2.NUMBER], E2.CLOSURE)], _record_for_dec = [n3([E2.NUMBER, E2.NUMBER], E2.CLOSURE)], _play_wave_dec = [n3([E2.CLOSURE, E2.NUMBER], E2.PAIR)], _play_waves_dec = [n3([E2.CLOSURE, E2.CLOSURE, E2.NUMBER], E2.PAIR)], _play_dec = [n3([E2.PAIR], E2.PAIR)], _play_in_tab_dec = [n3([E2.PAIR], E2.PAIR)], _stop_dec = [n3([], E2.VOID)], _noise_wave_dec = [n3([], E2.CLOSURE)], _noise_sound_dec = [n3([E2.NUMBER], E2.PAIR)], _silence_wave_dec = [n3([], E2.CLOSURE)], _silence_sound_dec = [n3([E2.NUMBER], E2.PAIR)], _sine_wave_dec = [n3([E2.NUMBER], E2.CLOSURE)], _sine_sound_dec = [n3([E2.NUMBER, E2.NUMBER], E2.PAIR)], _square_wave_dec = [n3([E2.NUMBER], E2.CLOSURE)], _square_sound_dec = [n3([E2.NUMBER, E2.NUMBER], E2.PAIR)], _triangle_wave_dec = [n3([E2.NUMBER], E2.CLOSURE)], _triangle_sound_dec = [n3([E2.NUMBER, E2.NUMBER], E2.PAIR)], _sawtooth_wave_dec = [n3([E2.NUMBER], E2.CLOSURE)], _sawtooth_sound_dec = [n3([E2.NUMBER, E2.NUMBER], E2.PAIR)], _consecutively_dec = [n3([E2.LIST], E2.PAIR)], _simultaneously_dec = [n3([E2.LIST], E2.PAIR)], _adsr_dec = [n3([E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER], E2.CLOSURE)], _stacking_adsr_dec = [n3([E2.CLOSURE, E2.NUMBER, E2.NUMBER, E2.LIST], E2.PAIR)], _phase_mod_dec = [n3([E2.NUMBER, E2.NUMBER, E2.NUMBER], E2.CLOSURE)], _squash_dec = [n3([E2.PAIR], E2.PAIR)], _pan_dec = [n3([E2.NUMBER], E2.CLOSURE)], _pan_mod_dec = [n3([E2.PAIR], E2.CLOSURE)], _bell_dec = [n3([E2.NUMBER, E2.NUMBER], E2.PAIR)], _cello_dec = [n3([E2.NUMBER, E2.NUMBER], E2.PAIR)], _piano_dec = [n3([E2.NUMBER, E2.NUMBER], E2.PAIR)], _trombone_dec = [n3([E2.NUMBER, E2.NUMBER], E2.PAIR)], _violin_dec = [n3([E2.NUMBER, E2.NUMBER], E2.PAIR)], _a) {
     constructor(conduit, [soundChannel], evaluator, tabLoader) {
       if (!soundChannel) {
         throw new Error("Sound channel is required but was not provided.");
@@ -1407,7 +1425,7 @@ to obtain permission to use microphone.`);
       this.__tabLoader = void 0;
       this.__tabLoaded = false;
       this.__tabLoader = tabLoader;
-      setSoundIO(s4(soundChannel, {}));
+      setSoundIO(s5(soundChannel, {}));
     }
     __ensureTabLoaded() {
       if (this.__tabLoaded || this.__tabLoader === void 0) return;
@@ -1450,7 +1468,7 @@ to obtain permission to use microphone.`);
       return __asyncGenerator(this, null, function* () {
         const internal = yield new __await(conductorToSound(this.evaluator, sound));
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: get_duration(internal)
         };
       });
@@ -1459,19 +1477,19 @@ to obtain permission to use microphone.`);
       return __asyncGenerator(this, null, function* () {
         if (!value || !isPairLike(value)) {
           return {
-            type: E.BOOLEAN,
+            type: E2.BOOLEAN,
             value: false
           };
         }
         try {
           const internal = yield new __await(conductorToSound(this.evaluator, value));
           return {
-            type: E.BOOLEAN,
+            type: E2.BOOLEAN,
             value: is_sound(internal)
           };
-        } catch (e6) {
+        } catch (e5) {
           return {
-            type: E.BOOLEAN,
+            type: E2.BOOLEAN,
             value: false
           };
         }
@@ -1481,7 +1499,7 @@ to obtain permission to use microphone.`);
       return __asyncGenerator(this, null, function* () {
         this.__ensureTabLoaded();
         return {
-          type: E.CONST_STRING,
+          type: E2.CONST_STRING,
           value: yield new __await(init_record())
         };
       });
@@ -1492,7 +1510,7 @@ to obtain permission to use microphone.`);
         const evaluator = this.evaluator;
         const stopFn = record(buffer.value);
         return evaluator.closure_make({
-          returnType: E.CLOSURE,
+          returnType: E2.CLOSURE,
           args: []
         }, function () {
           return __asyncGenerator(this, null, function* () {
@@ -1544,7 +1562,7 @@ to obtain permission to use microphone.`);
         this.__ensureTabLoaded();
         stop();
         return {
-          type: E.VOID,
+          type: E2.VOID,
           value: void 0
         };
       });
@@ -1633,23 +1651,23 @@ to obtain permission to use microphone.`);
         const envelopeElements = yield new __await(readListElements(evaluator, envelopes));
         const envelopeClosures = [];
         for (const envelope of envelopeElements) {
-          if (envelope.type !== E.CLOSURE) {
+          if (envelope.type !== E2.CLOSURE) {
             throw new n("stacking_adsr", "envelopes", "a list of functions", envelope.value);
           }
           envelopeClosures.push(envelope);
         }
         const harmonics = [];
-        for (let i = 0; i < envelopeClosures.length; i += 1) {
+        for (let i3 = 0; i3 < envelopeClosures.length; i3 += 1) {
           const harmonicTv = yield* __yieldStar(evaluator.closure_call_unchecked(waveform, [{
-            type: E.NUMBER,
-            value: base_frequency.value * (i + 1)
+            type: E2.NUMBER,
+            value: base_frequency.value * (i3 + 1)
           }, {
-            type: E.NUMBER,
+            type: E2.NUMBER,
             value: duration.value
           }]));
           const harmonic = yield new __await(conductorToSound(evaluator, harmonicTv));
           const harmonicSoundTv = yield new __await(soundToConductor(evaluator, harmonic));
-          const shapedTv = yield* __yieldStar(evaluator.closure_call_unchecked(envelopeClosures[i], [harmonicSoundTv]));
+          const shapedTv = yield* __yieldStar(evaluator.closure_call_unchecked(envelopeClosures[i3], [harmonicSoundTv]));
           harmonics.push(yield new __await(conductorToSound(evaluator, shapedTv)));
         }
         return soundToConductor(evaluator, simultaneously(harmonics));
@@ -1773,7 +1791,7 @@ to obtain permission to use microphone.`);
       if (!isPairLike(sound)) return void 0;
       const record2 = lookupSoundRecord(this.evaluator, sound.value);
       return record2 ? {
-        type: E.NUMBER,
+        type: E2.NUMBER,
         value: record2.duration
       } : void 0;
     }

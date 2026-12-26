@@ -32,8 +32,8 @@ export default require => {
     if (err) throw err[0];
     try {
       return (fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res);
-    } catch (e7) {
-      throw (err = [e7], e7);
+    } catch (e6) {
+      throw (err = [e6], e6);
     }
   };
   var __commonJS = (cb, mod) => function __require() {
@@ -41,8 +41,8 @@ export default require => {
       return (mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = {
         exports: {}
       }).exports, mod), mod.exports);
-    } catch (e7) {
-      throw (mod = 0, e7);
+    } catch (e6) {
+      throw (mod = 0, e6);
     }
   };
   var __export = (target, all) => {
@@ -77,15 +77,15 @@ export default require => {
       var fulfilled = value => {
         try {
           step(generator.next(value));
-        } catch (e7) {
-          reject(e7);
+        } catch (e6) {
+          reject(e6);
         }
       };
       var rejected = value => {
         try {
           step(generator.throw(value));
-        } catch (e7) {
-          reject(e7);
+        } catch (e6) {
+          reject(e6);
         }
       };
       var step = x2 => x2.done ? resolve(x2.value) : Promise.resolve(x2.value).then(fulfilled, rejected);
@@ -106,9 +106,9 @@ export default require => {
         } : y2, yes, no) : yes({
           value: y2,
           done
-        })).catch(e7 => resume("throw", e7, yes, no));
-      } catch (e7) {
-        no(e7);
+        })).catch(e6 => resume("throw", e6, yes, no));
+      } catch (e6) {
+        no(e6);
       }
     }, method = (k2, call, wait, clear) => it[k2] = x2 => (call = new Promise((yes, no, run) => (run = () => resume(k2, x2, yes, no), q2 ? q2.then(run) : run())), clear = () => q2 === wait && (q2 = 0), q2 = wait = call.then(clear, clear), call), q2, it = {};
     return (generator = generator.apply(__this, __arguments), it[__knownSymbol("asyncIterator")] = () => it, method("next"), method("throw"), method("return"), it);
@@ -153,8 +153,8 @@ export default require => {
       "use strict";
       init_define_process();
       var _$1;
-      !(function (_4) {
-        (_4.UNKNOWN = "__unknown", _4.INTERNAL = "__internal", _4.EVALUATOR = "__evaluator", _4.EVALUATOR_SYNTAX = "__evaluator_syntax", _4.EVALUATOR_TYPE = "__evaluator_type", _4.EVALUATOR_RUNTIME = "__evaluator_runtime");
+      !(function (_5) {
+        (_5.UNKNOWN = "__unknown", _5.INTERNAL = "__internal", _5.EVALUATOR = "__evaluator", _5.EVALUATOR_SYNTAX = "__evaluator_syntax", _5.EVALUATOR_TYPE = "__evaluator_type", _5.EVALUATOR_RUNTIME = "__evaluator_runtime");
       })(_$1 || (_$1 = {}));
       var Stack = class {
         constructor() {
@@ -482,8 +482,8 @@ export default require => {
       }
       function createErrorIndicator(snippet, errorPos) {
         let indicator = "";
-        for (let i3 = 0; i3 < snippet.length; i3++) {
-          indicator += i3 === errorPos ? "^" : "~";
+        for (let i5 = 0; i5 < snippet.length; i5++) {
+          indicator += i5 === errorPos ? "^" : "~";
         }
         return indicator;
       }
@@ -605,8 +605,8 @@ Check the function definition of '${this.functionName}' and make sure to provide
           } else {
             this.missingParamCnt = params.length - args.length;
             const missingNames = [];
-            for (let i3 = args.length; i3 < params.length; i3++) {
-              const param = params[i3].name;
+            for (let i5 = args.length; i5 < params.length; i5++) {
+              const param = params[i5].name;
               missingNames.push("'" + param + "'");
             }
             this.missingParamName = this.joinWithCommasAndAnd(missingNames);
@@ -985,7 +985,7 @@ If you see this error, please report it to the administrators.`;
           }
           try {
             return _PyComplexNumber.fromString(value);
-          } catch (e8) {
+          } catch (e7) {
             handleRuntimeError(context, new ValueError(source2, node, context, "complex"));
           }
         }
@@ -1010,20 +1010,20 @@ If you see this error, please report it to the administrators.`;
         divBy(other) {
           const a6 = this.real;
           const b2 = this.imag;
-          const c3 = other.real;
+          const c4 = other.real;
           const d3 = other.imag;
-          const absC = Math.abs(c3);
+          const absC = Math.abs(c4);
           const absD = Math.abs(d3);
           let real;
           let imag;
           if (absD < absC) {
-            const ratio = d3 / c3;
-            const denom = c3 + d3 * ratio;
+            const ratio = d3 / c4;
+            const denom = c4 + d3 * ratio;
             real = (a6 + b2 * ratio) / denom;
             imag = (b2 - a6 * ratio) / denom;
           } else {
-            const ratio = c3 / d3;
-            const denom = d3 + c3 * ratio;
+            const ratio = c4 / d3;
+            const denom = d3 + c4 * ratio;
             real = (a6 * ratio + b2) / denom;
             imag = (b2 * ratio - a6) / denom;
           }
@@ -1046,9 +1046,9 @@ If you see this error, please report it to the administrators.`;
           const realExpPart = A2 * logR - B2 * theta;
           const imagExpPart = B2 * logR + A2 * theta;
           const expOfReal = Math.exp(realExpPart);
-          const c3 = expOfReal * Math.cos(imagExpPart);
+          const c4 = expOfReal * Math.cos(imagExpPart);
           const d3 = expOfReal * Math.sin(imagExpPart);
-          return new _PyComplexNumber(c3, d3);
+          return new _PyComplexNumber(c4, d3);
         }
         toString() {
           if (this.real === 0) {
@@ -1882,7 +1882,7 @@ If you see this error, please report it to the administrators.`;
           if (!curNode || typeof curNode !== "object") return;
           const kind = curNode.kind;
           if (kind === "Global") {
-            curNode.names.forEach(n7 => globals.add(n7.lexeme));
+            curNode.names.forEach(n6 => globals.add(n6.lexeme));
             return;
           }
           if (kind === "FunctionDef" || kind === "Lambda") return;
@@ -1890,8 +1890,8 @@ If you see this error, please report it to the administrators.`;
             if (Object.prototype.hasOwnProperty.call(curNode, key)) {
               const child = curNode[key];
               if (Array.isArray(child)) {
-                child.forEach(c3 => {
-                  if (c3 !== void 0 && c3 !== null && typeof c3 === "object") visitor(c3);
+                child.forEach(c4 => {
+                  if (c4 !== void 0 && c4 !== null && typeof c4 === "object") visitor(c4);
                 });
               } else if (child !== void 0 && child !== null && typeof child === "object" && child.kind !== void 0) {
                 visitor(child);
@@ -1908,7 +1908,7 @@ If you see this error, please report it to the administrators.`;
           if (!curNode || typeof curNode !== "object") return;
           const kind = curNode.kind;
           if (kind === "NonLocal") {
-            curNode.names.forEach(n7 => nonlocals.add(n7.lexeme));
+            curNode.names.forEach(n6 => nonlocals.add(n6.lexeme));
             return;
           }
           if (kind === "FunctionDef" || kind === "Lambda") return;
@@ -1916,8 +1916,8 @@ If you see this error, please report it to the administrators.`;
             if (Object.prototype.hasOwnProperty.call(curNode, key)) {
               const child = curNode[key];
               if (Array.isArray(child)) {
-                child.forEach(c3 => {
-                  if (c3 !== void 0 && c3 !== null && typeof c3 === "object") visitor(c3);
+                child.forEach(c4 => {
+                  if (c4 !== void 0 && c4 !== null && typeof c4 === "object") visitor(c4);
                 });
               } else if (child !== void 0 && child !== null && typeof child === "object" && child.kind !== void 0) {
                 visitor(child);
@@ -2209,15 +2209,15 @@ If you see this error, please report it to the administrators.`;
       function getDefaultExportFromCjs(x2) {
         return x2 && x2.__esModule && Object.prototype.hasOwnProperty.call(x2, "default") ? x2["default"] : x2;
       }
-      function getAugmentedNamespace(n7) {
-        if (Object.prototype.hasOwnProperty.call(n7, "__esModule")) return n7;
-        var f3 = n7.default;
+      function getAugmentedNamespace(n6) {
+        if (Object.prototype.hasOwnProperty.call(n6, "__esModule")) return n6;
+        var f3 = n6.default;
         if (typeof f3 == "function") {
           var a6 = function a7() {
             var isInstance = false;
             try {
               isInstance = this instanceof a7;
-            } catch (e8) {}
+            } catch (e7) {}
             if (isInstance) {
               return Reflect.construct(f3, arguments, this.constructor);
             }
@@ -2228,12 +2228,12 @@ If you see this error, please report it to the administrators.`;
         Object.defineProperty(a6, "__esModule", {
           value: true
         });
-        Object.keys(n7).forEach(function (k2) {
-          var d3 = Object.getOwnPropertyDescriptor(n7, k2);
+        Object.keys(n6).forEach(function (k2) {
+          var d3 = Object.getOwnPropertyDescriptor(n6, k2);
           Object.defineProperty(a6, k2, d3.get ? d3 : {
             enumerable: true,
             get: function () {
-              return n7[k2];
+              return n6[k2];
             }
           });
         });
@@ -2321,8 +2321,8 @@ If you see this error, please report it to the administrators.`;
                   state.finish();
                   if (state.data !== Parser.fail) {
                     var wantedBy = state.wantedBy;
-                    for (var i3 = wantedBy.length; i3--; ) {
-                      var left = wantedBy[i3];
+                    for (var i5 = wantedBy.length; i5--; ) {
+                      var left = wantedBy[i5];
                       this.complete(left, state);
                     }
                     if (state.reference === this.index) {
@@ -2340,8 +2340,8 @@ If you see this error, please report it to the administrators.`;
                     wants[exp2].push(state);
                     if (completed.hasOwnProperty(exp2)) {
                       var nulls = completed[exp2];
-                      for (var i3 = 0; i3 < nulls.length; i3++) {
-                        var right = nulls[i3];
+                      for (var i5 = 0; i5 < nulls.length; i5++) {
+                        var right = nulls[i5];
                         this.complete(state, right);
                       }
                     }
@@ -2354,8 +2354,8 @@ If you see this error, please report it to the administrators.`;
             };
             Column.prototype.predict = function (exp2) {
               var rules = this.grammar.byName[exp2] || [];
-              for (var i3 = 0; i3 < rules.length; i3++) {
-                var r4 = rules[i3];
+              for (var i5 = 0; i5 < rules.length; i5++) {
+                var r4 = rules[i5];
                 var wantedBy = this.wants[exp2];
                 var s8 = new State(r4, 0, this.index, wantedBy);
                 this.states.push(s8);
@@ -2425,16 +2425,16 @@ If you see this error, please report it to the administrators.`;
                 var col = this.index - this.lastLineBreak;
                 var lastLineDigits = String(this.line).length;
                 message += " at line " + this.line + " col " + col + ":\n\n";
-                message += lines.map(function (line, i3) {
-                  return pad(this.line - lines.length + i3 + 1, lastLineDigits) + " " + line;
+                message += lines.map(function (line, i5) {
+                  return pad(this.line - lines.length + i5 + 1, lastLineDigits) + " " + line;
                 }, this).join("\n");
                 message += "\n" + pad("", lastLineDigits + col) + "^\n";
                 return message;
               } else {
                 return message + " at index " + (this.index - 1);
               }
-              function pad(n7, length) {
-                var s8 = String(n7);
+              function pad(n6, length) {
+                var s8 = String(n6);
                 return Array(length - s8.length + 1).join(" ") + s8;
               }
             };
@@ -2473,20 +2473,20 @@ If you see this error, please report it to the administrators.`;
                   if (!token) {
                     break;
                   }
-                } catch (e8) {
+                } catch (e7) {
                   var nextColumn = new Column(this.grammar, this.current + 1);
                   this.table.push(nextColumn);
-                  var err = new Error(this.reportLexerError(e8));
+                  var err = new Error(this.reportLexerError(e7));
                   err.offset = this.current;
-                  err.token = e8.token;
+                  err.token = e7.token;
                   throw err;
                 }
                 var column = this.table[this.current];
                 if (!this.options.keepHistory) {
                   delete this.table[this.current - 1];
                 }
-                var n7 = this.current + 1;
-                var nextColumn = new Column(this.grammar, n7);
+                var n6 = this.current + 1;
+                var nextColumn = new Column(this.grammar, n6);
                 this.table.push(nextColumn);
                 var literal = token.text !== void 0 ? token.text : token.value;
                 var value = lexer.constructor === StreamLexer ? token.value : token;
@@ -2499,7 +2499,7 @@ If you see this error, please report it to the administrators.`;
                       data: value,
                       token,
                       isToken: true,
-                      reference: n7 - 1
+                      reference: n6 - 1
                     });
                     nextColumn.states.push(next);
                   }
@@ -2631,8 +2631,8 @@ If you see this error, please report it to the administrators.`;
                   considerations.push(t7);
                 }
               });
-              return considerations.map(function (c3) {
-                return c3.data;
+              return considerations.map(function (c4) {
+                return c4.data;
               });
             };
             function getSymbolLongDisplay(symbol) {
@@ -2770,8 +2770,8 @@ If you see this error, please report it to the administrators.`;
             function objectToRules(object) {
               var keys = Object.getOwnPropertyNames(object);
               var result = [];
-              for (var i3 = 0; i3 < keys.length; i3++) {
-                var key = keys[i3];
+              for (var i5 = 0; i5 < keys.length; i5++) {
+                var key = keys[i5];
                 var thing = object[key];
                 var rules = [].concat(thing);
                 if (key === "include") {
@@ -2798,8 +2798,8 @@ If you see this error, please report it to the administrators.`;
             }
             function arrayToRules(array) {
               var result = [];
-              for (var i3 = 0; i3 < array.length; i3++) {
-                var obj = array[i3];
+              for (var i5 = 0; i5 < array.length; i5++) {
+                var obj = array[i5];
                 if (obj.include) {
                   var include = [].concat(obj.include);
                   for (var j2 = 0; j2 < include.length; j2++) {
@@ -2866,13 +2866,13 @@ If you see this error, please report it to the administrators.`;
               var unicodeFlag = null;
               var groups = [];
               var parts = [];
-              for (var i3 = 0; i3 < rules.length; i3++) {
-                if (rules[i3].fallback) {
+              for (var i5 = 0; i5 < rules.length; i5++) {
+                if (rules[i5].fallback) {
                   fastAllowed = false;
                 }
               }
-              for (var i3 = 0; i3 < rules.length; i3++) {
-                var options = rules[i3];
+              for (var i5 = 0; i5 < rules.length; i5++) {
+                var options = rules[i5];
                 if (options.include) {
                   throw new Error("Inheritance is not allowed in stateless lexers");
                 }
@@ -2964,12 +2964,12 @@ If you see this error, please report it to the administrators.`;
               var keys = Object.getOwnPropertyNames(states);
               if (!start) start = keys[0];
               var ruleMap = Object.create(null);
-              for (var i3 = 0; i3 < keys.length; i3++) {
-                var key = keys[i3];
+              for (var i5 = 0; i5 < keys.length; i5++) {
+                var key = keys[i5];
                 ruleMap[key] = toRules(states[key]).concat(all);
               }
-              for (var i3 = 0; i3 < keys.length; i3++) {
-                var key = keys[i3];
+              for (var i5 = 0; i5 < keys.length; i5++) {
+                var key = keys[i5];
                 var rules = ruleMap[key];
                 var included = Object.create(null);
                 for (var j2 = 0; j2 < rules.length; j2++) {
@@ -2993,12 +2993,12 @@ If you see this error, please report it to the administrators.`;
                 }
               }
               var map = Object.create(null);
-              for (var i3 = 0; i3 < keys.length; i3++) {
-                var key = keys[i3];
+              for (var i5 = 0; i5 < keys.length; i5++) {
+                var key = keys[i5];
                 map[key] = compileRules(ruleMap[key], true);
               }
-              for (var i3 = 0; i3 < keys.length; i3++) {
-                var name2 = keys[i3];
+              for (var i5 = 0; i5 < keys.length; i5++) {
+                var name2 = keys[i5];
                 var state = map[name2];
                 var groups = state.groups;
                 for (var j2 = 0; j2 < groups.length; j2++) {
@@ -3015,8 +3015,8 @@ If you see this error, please report it to the administrators.`;
               var isMap2 = typeof Map !== "undefined";
               var reverseMap = isMap2 ? new Map() : Object.create(null);
               var types = Object.getOwnPropertyNames(map);
-              for (var i3 = 0; i3 < types.length; i3++) {
-                var tokenType = types[i3];
+              for (var i5 = 0; i5 < types.length; i5++) {
+                var tokenType = types[i5];
                 var item = map[tokenType];
                 var keywordList = Array.isArray(item) ? item : [item];
                 keywordList.forEach(function (keyword) {
@@ -3091,9 +3091,9 @@ If you see this error, please report it to the administrators.`;
             };
             Lexer2.prototype._getGroup = function (match) {
               var groupCount = this.groups.length;
-              for (var i3 = 0; i3 < groupCount; i3++) {
-                if (match[i3 + 1] !== void 0) {
-                  return this.groups[i3];
+              for (var i5 = 0; i5 < groupCount; i5++) {
+                if (match[i5 + 1] !== void 0) {
+                  return this.groups[i5];
                 }
               }
               throw new Error("Cannot find token type for matched text");
@@ -3209,9 +3209,9 @@ If you see this error, please report it to the administrators.`;
               var errorLines = [];
               errorLines.push(message + " at line " + token.line + " col " + token.col + ":");
               errorLines.push("");
-              for (var i3 = 0; i3 < displayedLines.length; i3++) {
-                var line = displayedLines[i3];
-                var lineNo = firstDisplayedLine + i3;
+              for (var i5 = 0; i5 < displayedLines.length; i5++) {
+                var line = displayedLines[i5];
+                var lineNo = firstDisplayedLine + i5;
                 errorLines.push(pad(String(lineNo), lastLineDigits) + "  " + line);
                 if (lineNo === token.line) {
                   errorLines.push(pad("", lastLineDigits + token.col + 1) + "^");
@@ -3371,7 +3371,7 @@ If you see this error, please report it to the administrators.`;
         const out = [];
         const indentStack = [""];
         let enclosureDepth = 0;
-        let i3 = 0;
+        let i5 = 0;
         {
           let j2 = 0;
           while (j2 < raw.length && (raw[j2].type === "comment" || raw[j2].type === "newline")) j2++;
@@ -3379,59 +3379,59 @@ If you see this error, please report it to the administrators.`;
             throw new UnexpectedIndentError(raw[j2].line, raw[j2].col);
           }
         }
-        while (i3 < raw.length) {
-          const tok2 = raw[i3];
+        while (i5 < raw.length) {
+          const tok2 = raw[i5];
           if (tok2.type === "ws" || tok2.type === "comment") {
-            i3++;
+            i5++;
             continue;
           }
           if (tok2.type === "continuation") {
-            i3++;
+            i5++;
             continue;
           }
           if (OPENERS.has(tok2.text)) {
             enclosureDepth++;
             out.push(tok2);
-            i3++;
+            i5++;
             continue;
           }
           if (CLOSERS.has(tok2.text)) {
             enclosureDepth--;
             out.push(tok2);
-            i3++;
+            i5++;
             continue;
           }
           if (tok2.type === "newline" && enclosureDepth > 0) {
-            i3++;
+            i5++;
             continue;
           }
           if (tok2.type === "newline") {
             out.push(tok2);
-            i3++;
+            i5++;
             let indent = "";
-            while (i3 < raw.length) {
-              const next = raw[i3];
+            while (i5 < raw.length) {
+              const next = raw[i5];
               if (next.type === "ws") {
                 indent = next.text;
-                i3++;
+                i5++;
                 continue;
               }
               if (next.type === "comment") {
-                i3++;
-                if (i3 < raw.length && raw[i3].type === "newline") {
-                  i3++;
+                i5++;
+                if (i5 < raw.length && raw[i5].type === "newline") {
+                  i5++;
                 }
                 indent = "";
                 continue;
               }
               if (next.type === "newline") {
-                i3++;
+                i5++;
                 indent = "";
                 continue;
               }
               break;
             }
-            if (i3 >= raw.length) {
+            if (i5 >= raw.length) {
               const ref = raw[raw.length - 1];
               while (indentStack.length > 1) {
                 indentStack.pop();
@@ -3442,20 +3442,20 @@ If you see this error, please report it to the administrators.`;
             const currentIndent = indentStack[indentStack.length - 1];
             if (indent === currentIndent) ; else if (indent.startsWith(currentIndent) && indent.length > currentIndent.length) {
               indentStack.push(indent);
-              out.push(syntheticToken("indent", raw[i3]));
+              out.push(syntheticToken("indent", raw[i5]));
             } else {
               while (indentStack.length > 1 && indentStack[indentStack.length - 1] !== indent) {
                 indentStack.pop();
-                out.push(syntheticToken("dedent", raw[i3]));
+                out.push(syntheticToken("dedent", raw[i5]));
               }
               if (indentStack[indentStack.length - 1] !== indent) {
-                throw new InconsistentDedentError(raw[i3].line, raw[i3].col);
+                throw new InconsistentDedentError(raw[i5].line, raw[i5].col);
               }
             }
             continue;
           }
           out.push(tok2);
-          i3++;
+          i5++;
         }
         if (indentStack.length > 1) {
           const ref = raw.length > 0 ? raw[raw.length - 1] : {
@@ -3610,7 +3610,7 @@ If you see this error, please report it to the administrators.`;
       function stripQuotes(s8) {
         let inner;
         if (s8.startsWith('"""') || s8.startsWith("'''")) inner = s8.slice(3, -3); else if (s8.startsWith('"') || s8.startsWith("'")) inner = s8.slice(1, -1); else return s8;
-        return inner.replace(/\\(["'\\\/bfnrtav0]|x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|.)/g, (_4, ch) => {
+        return inner.replace(/\\(["'\\\/bfnrtav0]|x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|.)/g, (_5, ch) => {
           switch (ch[0]) {
             case "n":
               return "\n";
@@ -3800,8 +3800,8 @@ If you see this error, please report it to the administrators.`;
         }, "dotted_name$ebnf$1"],
         postprocess: ([first, rest]) => {
           const tok2 = toAstToken(first);
-          for (const [, n7] of rest) {
-            const right = toAstToken(n7);
+          for (const [, n6] of rest) {
+            const right = toAstToken(n6);
             tok2.lexeme = tok2.lexeme + "." + right.lexeme;
           }
           return tok2;
@@ -3947,8 +3947,8 @@ If you see this error, please report it to the administrators.`;
         }, {
           literal: "="
         }, "expression"],
-        postprocess: ([n7, , v2]) => {
-          const tok2 = toAstToken(n7);
+        postprocess: ([n6, , v2]) => {
+          const tok2 = toAstToken(n6);
           return new StmtNS.Assign(tok2, v2.endToken, new ExprNS.Variable(tok2, tok2, tok2), v2);
         }
       }, {
@@ -3960,8 +3960,8 @@ If you see this error, please report it to the administrators.`;
         }, "expression", {
           literal: "="
         }, "expression"],
-        postprocess: ([n7, , ann, , v2]) => {
-          const tok2 = toAstToken(n7);
+        postprocess: ([n6, , ann, , v2]) => {
+          const tok2 = toAstToken(n6);
           return new StmtNS.AnnAssign(tok2, v2.endToken, new ExprNS.Variable(tok2, tok2, tok2), v2, ann);
         }
       }, {
@@ -3971,8 +3971,8 @@ If you see this error, please report it to the administrators.`;
         }, {
           literal: ":"
         }, "expression"],
-        postprocess: ([n7, , ann]) => {
-          const nameTok = toAstToken(n7);
+        postprocess: ([n6, , ann]) => {
+          const nameTok = toAstToken(n6);
           const dummyVal = new ExprNS.None(ann.endToken, ann.endToken);
           return new StmtNS.AnnAssign(nameTok, ann.endToken, new ExprNS.Variable(nameTok, nameTok, nameTok), dummyVal, ann);
         }
@@ -4049,11 +4049,11 @@ If you see this error, please report it to the administrators.`;
         symbols: [{
           literal: "assert"
         }, "expression"],
-        postprocess: ([kw, e8]) => new StmtNS.Assert(toAstToken(kw), e8.endToken, e8)
+        postprocess: ([kw, e7]) => new StmtNS.Assert(toAstToken(kw), e7.endToken, e7)
       }, {
         name: "statementExpr",
         symbols: ["expression"],
-        postprocess: ([e8]) => new StmtNS.SimpleExpr(e8.startToken, e8.endToken, e8)
+        postprocess: ([e7]) => new StmtNS.SimpleExpr(e7.startToken, e7.endToken, e7)
       }, {
         name: "statementWhile",
         symbols: [{
@@ -4124,8 +4124,8 @@ If you see this error, please report it to the administrators.`;
         }, "block", "if_statement$ebnf$1", "if_statement$ebnf$2"],
         postprocess: ([kw, test, , body, elifs, elseBlock]) => {
           let else_ = elseBlock ? elseBlock[2] : null;
-          for (let i3 = elifs.length - 1; i3 >= 0; i3--) {
-            const [ekw, etest, , ebody] = elifs[i3];
+          for (let i5 = elifs.length - 1; i5 >= 0; i5--) {
+            const [ekw, etest, , ebody] = elifs[i5];
             const endTok2 = else_ && else_.length > 0 ? else_[else_.length - 1].endToken : ebody[ebody.length - 1].endToken;
             else_ = [new StmtNS.If(toAstToken(ekw), endTok2, etest, ebody, else_)];
           }
@@ -4540,7 +4540,7 @@ If you see this error, please report it to the administrators.`;
         }, "expression", {
           literal: ")"
         }],
-        postprocess: ([, e8]) => new ExprNS.Grouping(e8.startToken, e8.endToken, e8)
+        postprocess: ([, e7]) => new ExprNS.Grouping(e7.startToken, e7.endToken, e7)
       }, {
         name: "atom",
         symbols: [{
@@ -5068,18 +5068,18 @@ If you see this error, please report it to the administrators.`;
       };
       var peq = new Uint32Array(65536);
       var myers_32 = (a6, b2) => {
-        const n7 = a6.length;
+        const n6 = a6.length;
         const m3 = b2.length;
-        const lst = 1 << n7 - 1;
+        const lst = 1 << n6 - 1;
         let pv = -1;
         let mv = 0;
-        let sc = n7;
-        let i3 = n7;
-        while (i3--) {
-          peq[a6.charCodeAt(i3)] |= 1 << i3;
+        let sc = n6;
+        let i5 = n6;
+        while (i5--) {
+          peq[a6.charCodeAt(i5)] |= 1 << i5;
         }
-        for (i3 = 0; i3 < m3; i3++) {
-          let eq = peq[b2.charCodeAt(i3)];
+        for (i5 = 0; i5 < m3; i5++) {
+          let eq = peq[b2.charCodeAt(i5)];
           const xv = eq | mv;
           eq |= (eq & pv) + pv ^ pv;
           mv |= ~(eq | pv);
@@ -5094,22 +5094,22 @@ If you see this error, please report it to the administrators.`;
           pv = pv << 1 | ~(xv | mv);
           mv &= xv;
         }
-        i3 = n7;
-        while (i3--) {
-          peq[a6.charCodeAt(i3)] = 0;
+        i5 = n6;
+        while (i5--) {
+          peq[a6.charCodeAt(i5)] = 0;
         }
         return sc;
       };
       var myers_x = (b2, a6) => {
-        const n7 = a6.length;
+        const n6 = a6.length;
         const m3 = b2.length;
         const mhc = [];
         const phc = [];
-        const hsize = Math.ceil(n7 / 32);
+        const hsize = Math.ceil(n6 / 32);
         const vsize = Math.ceil(m3 / 32);
-        for (let i3 = 0; i3 < hsize; i3++) {
-          phc[i3] = -1;
-          mhc[i3] = 0;
+        for (let i5 = 0; i5 < hsize; i5++) {
+          phc[i5] = -1;
+          mhc[i5] = 0;
         }
         let j2 = 0;
         for (; j2 < vsize - 1; j2++) {
@@ -5120,19 +5120,19 @@ If you see this error, please report it to the administrators.`;
           for (let k2 = start2; k2 < vlen2; k2++) {
             peq[b2.charCodeAt(k2)] |= 1 << k2;
           }
-          for (let i3 = 0; i3 < n7; i3++) {
-            const eq = peq[a6.charCodeAt(i3)];
-            const pb = phc[i3 / 32 | 0] >>> i3 & 1;
-            const mb = mhc[i3 / 32 | 0] >>> i3 & 1;
+          for (let i5 = 0; i5 < n6; i5++) {
+            const eq = peq[a6.charCodeAt(i5)];
+            const pb = phc[i5 / 32 | 0] >>> i5 & 1;
+            const mb = mhc[i5 / 32 | 0] >>> i5 & 1;
             const xv = eq | mv2;
             const xh = ((eq | mb) & pv2) + pv2 ^ pv2 | eq | mb;
             let ph = mv2 | ~(xh | pv2);
             let mh = pv2 & xh;
             if (ph >>> 31 ^ pb) {
-              phc[i3 / 32 | 0] ^= 1 << i3;
+              phc[i5 / 32 | 0] ^= 1 << i5;
             }
             if (mh >>> 31 ^ mb) {
-              mhc[i3 / 32 | 0] ^= 1 << i3;
+              mhc[i5 / 32 | 0] ^= 1 << i5;
             }
             ph = ph << 1 | pb;
             mh = mh << 1 | mb;
@@ -5151,10 +5151,10 @@ If you see this error, please report it to the administrators.`;
           peq[b2.charCodeAt(k2)] |= 1 << k2;
         }
         let score = m3;
-        for (let i3 = 0; i3 < n7; i3++) {
-          const eq = peq[a6.charCodeAt(i3)];
-          const pb = phc[i3 / 32 | 0] >>> i3 & 1;
-          const mb = mhc[i3 / 32 | 0] >>> i3 & 1;
+        for (let i5 = 0; i5 < n6; i5++) {
+          const eq = peq[a6.charCodeAt(i5)];
+          const pb = phc[i5 / 32 | 0] >>> i5 & 1;
+          const mb = mhc[i5 / 32 | 0] >>> i5 & 1;
           const xv = eq | mv;
           const xh = ((eq | mb) & pv) + pv ^ pv | eq | mb;
           let ph = mv | ~(xh | pv);
@@ -5162,10 +5162,10 @@ If you see this error, please report it to the administrators.`;
           score += ph >>> m3 - 1 & 1;
           score -= mh >>> m3 - 1 & 1;
           if (ph >>> 31 ^ pb) {
-            phc[i3 / 32 | 0] ^= 1 << i3;
+            phc[i5 / 32 | 0] ^= 1 << i5;
           }
           if (mh >>> 31 ^ mb) {
-            mhc[i3 / 32 | 0] ^= 1 << i3;
+            mhc[i5 / 32 | 0] ^= 1 << i5;
           }
           ph = ph << 1 | pb;
           mh = mh << 1 | mb;
@@ -5194,11 +5194,11 @@ If you see this error, please report it to the administrators.`;
       var closest = (str, arr) => {
         let min_distance = Infinity;
         let min_index = 0;
-        for (let i3 = 0; i3 < arr.length; i3++) {
-          const dist = distance(str, arr[i3]);
+        for (let i5 = 0; i5 < arr.length; i5++) {
+          const dist = distance(str, arr[i5]);
           if (dist < min_distance) {
             min_distance = dist;
-            min_index = i3;
+            min_index = i5;
           }
         }
         return arr[min_index];
@@ -5232,18 +5232,18 @@ If you see this error, please report it to the administrators.`;
                   var str1Len = str1.length, str2Len = str2.length;
                   if (str1Len === 0) return str2Len;
                   if (str2Len === 0) return str1Len;
-                  var curCol, nextCol, i3, j2, tmp;
-                  for (i3 = 0; i3 < str2Len; ++i3) {
-                    prevRow[i3] = i3;
-                    str2Char[i3] = str2.charCodeAt(i3);
+                  var curCol, nextCol, i5, j2, tmp;
+                  for (i5 = 0; i5 < str2Len; ++i5) {
+                    prevRow[i5] = i5;
+                    str2Char[i5] = str2.charCodeAt(i5);
                   }
                   prevRow[str2Len] = str2Len;
                   var strCmp;
-                  for (i3 = 0; i3 < str1Len; ++i3) {
-                    nextCol = i3 + 1;
+                  for (i5 = 0; i5 < str1Len; ++i5) {
+                    nextCol = i5 + 1;
                     for (j2 = 0; j2 < str2Len; ++j2) {
                       curCol = nextCol;
-                      strCmp = 0 === collator.compare(str1.charAt(i3), String.fromCharCode(str2Char[j2]));
+                      strCmp = 0 === collator.compare(str1.charAt(i5), String.fromCharCode(str2Char[j2]));
                       nextCol = prevRow[j2] + (strCmp ? 0 : 1);
                       tmp = curCol + 1;
                       if (nextCol > tmp) {
@@ -5412,12 +5412,12 @@ If you see this error, please report it to the administrators.`;
           var _a;
           try {
             for (const v2 of this.validators) v2.validate(node, (_a = this.environment) != null ? _a : void 0);
-          } catch (e8) {
-            if (e8 instanceof Error) {
-              this.errors.push(e8);
+          } catch (e7) {
+            if (e7 instanceof Error) {
+              this.errors.push(e7);
               return;
             }
-            throw e8;
+            throw e7;
           }
         }
         resolve(stmt) {
@@ -5557,7 +5557,7 @@ If you see this error, please report it to the administrators.`;
           const scan = stmts2 => {
             for (const stmt of stmts2) {
               if (stmt instanceof StmtNS.Global) {
-                stmt.names.forEach(n7 => globals.add(n7.lexeme));
+                stmt.names.forEach(n6 => globals.add(n6.lexeme));
               } else if (stmt instanceof StmtNS.If) {
                 scan(stmt.body);
                 if (Array.isArray(stmt.elseBlock)) {
@@ -5580,7 +5580,7 @@ If you see this error, please report it to the administrators.`;
           const scan = stmts2 => {
             for (const stmt of stmts2) {
               if (stmt instanceof StmtNS.NonLocal) {
-                stmt.names.forEach(n7 => nonlocals.add(n7.lexeme));
+                stmt.names.forEach(n6 => nonlocals.add(n6.lexeme));
               } else if (stmt instanceof StmtNS.If) {
                 scan(stmt.body);
                 if (Array.isArray(stmt.elseBlock)) {
@@ -5624,9 +5624,9 @@ If you see this error, please report it to the administrators.`;
           const scan = stmts2 => {
             for (const stmt of stmts2) {
               if (kind === "Global" && stmt instanceof StmtNS.Global) {
-                stmt.names.forEach(n7 => result.set(n7.lexeme, n7));
+                stmt.names.forEach(n6 => result.set(n6.lexeme, n6));
               } else if (kind === "NonLocal" && stmt instanceof StmtNS.NonLocal) {
-                stmt.names.forEach(n7 => result.set(n7.lexeme, n7));
+                stmt.names.forEach(n6 => result.set(n6.lexeme, n6));
               } else if (stmt instanceof StmtNS.If) {
                 scan(stmt.body);
                 if (Array.isArray(stmt.elseBlock)) {
@@ -5761,8 +5761,8 @@ If you see this error, please report it to the administrators.`;
           return false;
         }
         hasEnclosingFunctionBinding(name2, startIndex) {
-          for (let i3 = startIndex; i3 >= 0; i3--) {
-            const fn = this.functionDefStack[i3];
+          for (let i5 = startIndex; i5 >= 0; i5--) {
+            const fn = this.functionDefStack[i5];
             if (fn.parameters.some(p3 => p3.lexeme === name2)) {
               return true;
             }
@@ -5823,15 +5823,15 @@ If you see this error, please report it to the administrators.`;
           this.referencedNames.add(expr.name.lexeme);
           try {
             (_a = this.environment) == null ? void 0 : _a.lookupNameCurrentEnvWithError(expr.name);
-          } catch (e8) {
-            if (e8 instanceof Error) {
+          } catch (e7) {
+            if (e7 instanceof Error) {
               if (this.nameHasStaticBinding(expr.name.lexeme)) {
                 return;
               }
-              this.errors.push(e8);
+              this.errors.push(e7);
               return;
             }
-            throw e8;
+            throw e7;
           }
         }
         visitLambdaExpr(expr) {
@@ -5987,10 +5987,10 @@ If you see this error, please report it to the administrators.`;
         test,
         body
       });
-      var E3;
-      !(function (E4) {
-        (E4[E4.VOID = 0] = "VOID", E4[E4.BOOLEAN = 1] = "BOOLEAN", E4[E4.NUMBER = 2] = "NUMBER", E4[E4.CONST_STRING = 3] = "CONST_STRING", E4[E4.EMPTY_LIST = 4] = "EMPTY_LIST", E4[E4.PAIR = 5] = "PAIR", E4[E4.ARRAY = 6] = "ARRAY", E4[E4.CLOSURE = 7] = "CLOSURE", E4[E4.OPAQUE = 8] = "OPAQUE", E4[E4.LIST = 9] = "LIST", E4[E4.ANY = 10] = "ANY", E4[E4.INTEGER = 11] = "INTEGER");
-      })(E3 || (E3 = {}));
+      var E4;
+      !(function (E5) {
+        (E5[E5.VOID = 0] = "VOID", E5[E5.BOOLEAN = 1] = "BOOLEAN", E5[E5.NUMBER = 2] = "NUMBER", E5[E5.CONST_STRING = 3] = "CONST_STRING", E5[E5.EMPTY_LIST = 4] = "EMPTY_LIST", E5[E5.PAIR = 5] = "PAIR", E5[E5.ARRAY = 6] = "ARRAY", E5[E5.CLOSURE = 7] = "CLOSURE", E5[E5.OPAQUE = 8] = "OPAQUE", E5[E5.LIST = 9] = "LIST", E5[E5.ANY = 10] = "ANY", E5[E5.INTEGER = 11] = "INTEGER");
+      })(E4 || (E4 = {}));
       var a5;
       !(function (a6) {
         (a6[a6.HELLO = 0] = "HELLO", a6[a6.ABORT = 1] = "ABORT", a6[a6.ENTRY = 2] = "ENTRY");
@@ -6003,80 +6003,80 @@ If you see this error, please report it to the administrators.`;
       !(function (N4) {
         (N4[N4.ONLINE = 0] = "ONLINE", N4[N4.EVAL_READY = 1] = "EVAL_READY", N4[N4.RUNNING = 2] = "RUNNING", N4[N4.WAITING = 3] = "WAITING", N4[N4.BREAKPOINT = 4] = "BREAKPOINT", N4[N4.STOPPED = 5] = "STOPPED", N4[N4.ERROR = 6] = "ERROR");
       })(N3 || (N3 = {}));
-      function e7(e8, t7, n7, o6) {
-        return new (n7 || (n7 = Promise))(function (_4, u5) {
-          function i3(e9) {
+      function e6(e7, t7, n6, o6) {
+        return new (n6 || (n6 = Promise))(function (_5, u6) {
+          function i5(e8) {
             try {
-              s8(o6.next(e9));
-            } catch (e10) {
-              u5(e10);
+              s8(o6.next(e8));
+            } catch (e9) {
+              u6(e9);
             }
           }
-          function r4(e9) {
+          function r4(e8) {
             try {
-              s8(o6.throw(e9));
-            } catch (e10) {
-              u5(e10);
+              s8(o6.throw(e8));
+            } catch (e9) {
+              u6(e9);
             }
           }
-          function s8(e9) {
+          function s8(e8) {
             var t8;
-            e9.done ? _4(e9.value) : (t8 = e9.value, t8 instanceof n7 ? t8 : new n7(function (e10) {
-              e10(t8);
-            })).then(i3, r4);
+            e8.done ? _5(e8.value) : (t8 = e8.value, t8 instanceof n6 ? t8 : new n6(function (e9) {
+              e9(t8);
+            })).then(i5, r4);
           }
-          s8((o6 = o6.apply(e8, [])).next());
+          s8((o6 = o6.apply(e7, [])).next());
         });
       }
       var t6;
-      var n6;
+      var n5;
       var o5;
-      var _3;
-      var u4;
-      ((n6 = t6 || (t6 = {})).REQUEST_MODULE = "request_module", n6.MODULE_RESPONSE = "module_response", n6.MODULE_ERROR = "module_error", (function (e8) {
-        (e8[e8.CALL = 0] = "CALL", e8[e8.RETURN = 1] = "RETURN", e8[e8.RETURN_ERR = 2] = "RETURN_ERR");
-      })(o5 || (o5 = {})), (function (e8) {
-        (e8.UNKNOWN = "__unknown", e8.INTERNAL = "__internal", e8.EVALUATOR = "__evaluator", e8.EVALUATOR_SYNTAX = "__evaluator_syntax", e8.EVALUATOR_TYPE = "__evaluator_type", e8.EVALUATOR_RUNTIME = "__evaluator_runtime");
-      })(_3 || (_3 = {})), (function (e8) {
-        (e8[e8.PROTOCOL_VERSION = 0] = "PROTOCOL_VERSION", e8[e8.PROTOCOL_MIN_VERSION = 0] = "PROTOCOL_MIN_VERSION", e8[e8.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
-      })(u4 || (u4 = {})));
-      var i2 = class _i {
-        constructor(e8, [t7], n7, o6) {
-          (this.id = "__runner_module_loader", this.__loadedPlugins = new Map(), this.__moduleRequestChannel = t7, this.__conductor = n7, this.__evaluator = o6, _i.instance = this);
+      var _4;
+      var u5;
+      ((n5 = t6 || (t6 = {})).REQUEST_MODULE = "request_module", n5.MODULE_RESPONSE = "module_response", n5.MODULE_ERROR = "module_error", (function (e7) {
+        (e7[e7.CALL = 0] = "CALL", e7[e7.RETURN = 1] = "RETURN", e7[e7.RETURN_ERR = 2] = "RETURN_ERR");
+      })(o5 || (o5 = {})), (function (e7) {
+        (e7.UNKNOWN = "__unknown", e7.INTERNAL = "__internal", e7.EVALUATOR = "__evaluator", e7.EVALUATOR_SYNTAX = "__evaluator_syntax", e7.EVALUATOR_TYPE = "__evaluator_type", e7.EVALUATOR_RUNTIME = "__evaluator_runtime");
+      })(_4 || (_4 = {})), (function (e7) {
+        (e7[e7.PROTOCOL_VERSION = 0] = "PROTOCOL_VERSION", e7[e7.PROTOCOL_MIN_VERSION = 0] = "PROTOCOL_MIN_VERSION", e7[e7.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
+      })(u5 || (u5 = {})));
+      var i4 = class _i {
+        constructor(e7, [t7], n6, o6) {
+          (this.id = "__runner_module_loader", this.__loadedPlugins = new Map(), this.__moduleRequestChannel = t7, this.__conductor = n6, this.__evaluator = o6, _i.instance = this);
         }
-        requestModule(n7) {
-          return e7(this, void 0, void 0, function* () {
-            return (this.__loadedPlugins.has(n7) || this.__loadedPlugins.set(n7, new Promise((o6, _4) => {
-              const u5 = i3 => e7(this, void 0, void 0, function* () {
+        requestModule(n6) {
+          return e6(this, void 0, void 0, function* () {
+            return (this.__loadedPlugins.has(n6) || this.__loadedPlugins.set(n6, new Promise((o6, _5) => {
+              const u6 = i5 => e6(this, void 0, void 0, function* () {
                 try {
-                  if (i3.moduleName !== n7) return;
-                  if ((this.__moduleRequestChannel.unsubscribe(u5), i3.type === t6.MODULE_RESPONSE)) {
-                    const e8 = yield import(i3.moduleURL).then(e9 => e9.default(() => {}).default), t7 = this.__conductor.registerPlugin(e8, this.__evaluator, {
-                      tabs: i3.tabs,
-                      loadTab: e9 => {
-                        if (!i3.tabs.includes(e9)) throw new Error(`Tab ${e9} not found in module ${n7}`);
-                        this.__conductor.hostLoadPlugin(e9);
+                  if (i5.moduleName !== n6) return;
+                  if ((this.__moduleRequestChannel.unsubscribe(u6), i5.type === t6.MODULE_RESPONSE)) {
+                    const e7 = yield import(i5.moduleURL).then(e8 => e8.default(() => {}).default), t7 = this.__conductor.registerPlugin(e7, this.__evaluator, {
+                      tabs: i5.tabs,
+                      loadTab: e8 => {
+                        if (!i5.tabs.includes(e8)) throw new Error(`Tab ${e8} not found in module ${n6}`);
+                        this.__conductor.hostLoadPlugin(e8);
                       }
                     });
                     (yield t7.initialise(), o6(t7));
-                  } else if (i3.type === t6.MODULE_ERROR) throw Error(i3.error);
-                } catch (e8) {
-                  (this.__loadedPlugins.delete(n7), _4(e8));
+                  } else if (i5.type === t6.MODULE_ERROR) throw Error(i5.error);
+                } catch (e7) {
+                  (this.__loadedPlugins.delete(n6), _5(e7));
                 }
               });
-              (this.__moduleRequestChannel.subscribe(u5), this.__moduleRequestChannel.send({
+              (this.__moduleRequestChannel.subscribe(u6), this.__moduleRequestChannel.send({
                 type: t6.REQUEST_MODULE,
-                moduleName: n7
+                moduleName: n6
               }));
-            })), this.__loadedPlugins.get(n7));
+            })), this.__loadedPlugins.get(n6));
           });
         }
       };
-      (i2.channelAttach = ["module_config"], i2.instance = null);
+      (i4.channelAttach = ["module_config"], i4.instance = null);
       function __decorate(decorators, target, key, desc) {
-        var c3 = arguments.length, r4 = c3 < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d3;
-        if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r4 = Reflect.decorate(decorators, target, key, desc); else for (var i3 = decorators.length - 1; i3 >= 0; i3--) if (d3 = decorators[i3]) r4 = (c3 < 3 ? d3(r4) : c3 > 3 ? d3(target, key, r4) : d3(target, key)) || r4;
-        return (c3 > 3 && r4 && Object.defineProperty(target, key, r4), r4);
+        var c4 = arguments.length, r4 = c4 < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d3;
+        if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r4 = Reflect.decorate(decorators, target, key, desc); else for (var i5 = decorators.length - 1; i5 >= 0; i5--) if (d3 = decorators[i5]) r4 = (c4 < 3 ? d3(r4) : c4 > 3 ? d3(target, key, r4) : d3(target, key)) || r4;
+        return (c4 > 3 && r4 && Object.defineProperty(target, key, r4), r4);
       }
       var linkedListPrelude = `
 
@@ -6379,14 +6379,14 @@ def _filter(pred, xs, acc):
           const converted = elems.map(convert);
           let length = prefix.length + suffix.length + Math.max(0, converted.length - 1) * 2;
           let isCircular = false;
-          for (let i3 = 0; i3 < converted.length; i3++) {
-            length += converted[i3][0].length;
-            isCircular || (isCircular = converted[i3][1]);
+          for (let i5 = 0; i5 < converted.length; i5++) {
+            length += converted[i5][0].length;
+            isCircular || (isCircular = converted[i5][1]);
           }
           ancestors.delete(v2);
           const result = {
             type: "arraylike",
-            elems: converted.map(c3 => c3[0]),
+            elems: converted.map(c4 => c4[0]),
             prefix,
             suffix,
             length
@@ -6608,9 +6608,9 @@ def _filter(pred, xs, acc):
             if (dag2.elems.length > 0) {
               print(dag2.elems[0], total);
             }
-            for (let i3 = 1; i3 < dag2.elems.length; i3++) {
+            for (let i5 = 1; i5 < dag2.elems.length; i5++) {
               total.push(", ");
-              print(dag2.elems[i3], total);
+              print(dag2.elems[i5], total);
             }
             total.push(dag2.suffix);
           }
@@ -6642,10 +6642,10 @@ def _filter(pred, xs, acc):
             const indentedLineSepFirst = lineSep + (" ").repeat(tree2.prefixFirst.length);
             const indentedLineSepRest = lineSep + tree2.prefixRest;
             print(tree2.block[0], indentedLineSepFirst);
-            for (let i3 = 1; i3 < tree2.block.length; i3++) {
+            for (let i5 = 1; i5 < tree2.block.length; i5++) {
               total += tree2.suffixRest;
               total += indentedLineSepRest;
-              print(tree2.block[i3], indentedLineSepRest);
+              print(tree2.block[i5], indentedLineSepRest);
             }
             total += tree2.suffixLast;
           }
@@ -6879,12 +6879,12 @@ def _filter(pred, xs, acc):
         return __async(this, null, function* () {
           yield Promise.all(moduleNames.map(moduleName => __async(null, null, function* () {
             try {
-              if (!i2.instance) {
+              if (!i4.instance) {
                 throw new Error("ModuleLoaderRunnerPlugin is not initialized");
               }
-              const pluginObj = yield i2.instance.requestModule(moduleName);
+              const pluginObj = yield i4.instance.requestModule(moduleName);
               context.nativeStorage.loadedModules[moduleName] = Object.fromEntries((pluginObj == null ? void 0 : pluginObj.exports.map(t7 => [t7.symbol, t7])) || []);
-            } catch (e8) {
+            } catch (e7) {
               handleRuntimeError(context, new ModuleNotFoundError(moduleName));
             }
           })));
@@ -6907,46 +6907,46 @@ def _filter(pred, xs, acc):
           switch (value.type) {
             case "number":
               return {
-                type: E3.NUMBER,
+                type: E4.NUMBER,
                 value: value.value
               };
             case "bool":
               return {
-                type: E3.BOOLEAN,
+                type: E4.BOOLEAN,
                 value: value.value
               };
             case "string":
               return {
-                type: E3.CONST_STRING,
+                type: E4.CONST_STRING,
                 value: value.value
               };
             case "none":
               return {
-                type: E3.EMPTY_LIST,
+                type: E4.EMPTY_LIST,
                 value: null
               };
             case "list":
               {
                 const flatElements = isProperList(value) ? flattenProperList(value) : value.value;
                 const elements = yield Promise.all(flatElements.map(el => pythonToModule(context, code, command, el)));
-                const array = yield context.evaluator.array_make(E3.ANY, elements.length, {
-                  type: E3.VOID,
+                const array = yield context.evaluator.array_make(E4.ANY, elements.length, {
+                  type: E4.VOID,
                   value: void 0
                 });
-                for (let i3 = 0; i3 < elements.length; i3++) {
-                  yield context.evaluator.array_set(array, i3, elements[i3]);
+                for (let i5 = 0; i5 < elements.length; i5++) {
+                  yield context.evaluator.array_set(array, i5, elements[i5]);
                 }
                 return array;
               }
             case "opaque":
               return {
-                type: E3.OPAQUE,
+                type: E4.OPAQUE,
                 value: value.value
               };
             case "builtin":
               if (("id" in value.func) && typeof value.func.id === "number" && value.func.id !== null) {
                 return {
-                  type: E3.CLOSURE,
+                  type: E4.CLOSURE,
                   value: value.func.id
                 };
               }
@@ -6955,7 +6955,7 @@ def _filter(pred, xs, acc):
                   const result = yield new __await(value.func(yield new __await(Promise.all(args.map(arg => moduleToPython(context, code, command, arg)))), code, command, context));
                   if (result === void 0) {
                     return {
-                      type: E3.VOID,
+                      type: E4.VOID,
                       value: void 0
                     };
                   }
@@ -6966,12 +6966,12 @@ def _filter(pred, xs, acc):
                 });
               }
               return context.evaluator.closure_make({
-                returnType: E3.ANY,
-                args: Array(value.minArgs).fill(E3.ANY)
+                returnType: E4.ANY,
+                args: Array(value.minArgs).fill(E4.ANY)
               }, builtinFunc, void 0, true);
             case "bigint":
               return {
-                type: E3.NUMBER,
+                type: E4.NUMBER,
                 value: Number(value.value)
               };
             case "closure":
@@ -6989,8 +6989,8 @@ def _filter(pred, xs, acc):
               }
               const arity = (value.closure.node.parameters.findIndex(p3 => p3.isStarred) + 1 || value.closure.node.parameters.length + 1) - 1;
               return context.evaluator.closure_make({
-                returnType: E3.ANY,
-                args: Array(arity).fill(E3.ANY)
+                returnType: E4.ANY,
+                args: Array(arity).fill(E4.ANY)
               }, closureFunc, void 0, value.closure.node.parameters.some(p3 => p3.isStarred));
             case "complex":
             case "multi_lambda":
@@ -7002,13 +7002,13 @@ def _filter(pred, xs, acc):
       }
       function readCompoundElements(evaluator, value) {
         return __async(this, null, function* () {
-          if (value.type === E3.PAIR) {
+          if (value.type === E4.PAIR) {
             return [yield evaluator.pair_head(value), yield evaluator.pair_tail(value)];
           }
           const length = yield evaluator.array_length(value);
           return Promise.all(Array.from({
             length
-          }, (_4, i3) => evaluator.array_get(value, i3)));
+          }, (_5, i5) => evaluator.array_get(value, i5)));
         });
       }
       function moduleToPython(context, code, command, value) {
@@ -7017,38 +7017,38 @@ def _filter(pred, xs, acc):
             throw new Error("Context is not properly initialized with evaluator");
           }
           switch (value.type) {
-            case E3.NUMBER:
+            case E4.NUMBER:
               return {
                 type: "number",
                 value: value.value
               };
-            case E3.INTEGER:
+            case E4.INTEGER:
               return {
                 type: "number",
                 value: Number(value.value)
               };
-            case E3.BOOLEAN:
+            case E4.BOOLEAN:
               return {
                 type: "bool",
                 value: value.value
               };
-            case E3.CONST_STRING:
+            case E4.CONST_STRING:
               return {
                 type: "string",
                 value: value.value
               };
-            case E3.VOID:
-            case E3.EMPTY_LIST:
+            case E4.VOID:
+            case E4.EMPTY_LIST:
               return {
                 type: "none"
               };
-            case E3.OPAQUE:
+            case E4.OPAQUE:
               return {
                 type: "opaque",
                 value: value.value
               };
-            case E3.ARRAY:
-            case E3.PAIR:
+            case E4.ARRAY:
+            case E4.PAIR:
               {
                 const elements = yield readCompoundElements(context.evaluator, value);
                 return {
@@ -7056,10 +7056,10 @@ def _filter(pred, xs, acc):
                   value: yield Promise.all(elements.map(el => moduleToPython(context, code, command, el)))
                 };
               }
-            case E3.CLOSURE:
+            case E4.CLOSURE:
               function builtinGenerator(args, code2, command2, context2) {
                 return __asyncGenerator(this, null, function* () {
-                  const result = yield* __yieldStar(context2.evaluator.closure_call(value, yield new __await(Promise.all(args.map(arg => pythonToModule(context2, code2, command2, arg)))), E3.ANY));
+                  const result = yield* __yieldStar(context2.evaluator.closure_call(value, yield new __await(Promise.all(args.map(arg => pythonToModule(context2, code2, command2, arg)))), E4.ANY));
                   return result;
                 });
               }
@@ -7158,7 +7158,7 @@ def _filter(pred, xs, acc):
           return true;
         }
         if (left.type == "list" && right.type == "list") {
-          return left.value.length === right.value.length && left.value.every((element, i3) => structuralEquals(code, command, context, operator, element, right.value[i3], restrictChapter12));
+          return left.value.length === right.value.length && left.value.every((element, i5) => structuralEquals(code, command, context, operator, element, right.value[i5], restrictChapter12));
         }
         if (("value" in left) && ("value" in right)) {
           return left.value === right.value;
@@ -7263,7 +7263,7 @@ def _filter(pred, xs, acc):
           }
           const count = Number(other.value);
           const repeated = [];
-          for (let i3 = 0; i3 < count; i3++) {
+          for (let i5 = 0; i5 < count; i5++) {
             for (const val of list2.value) {
               repeated.push(val);
             }
@@ -7542,7 +7542,7 @@ def _filter(pred, xs, acc):
             throw new Error("Context is not properly initialized with evaluator and conductor");
           }
           for (const nodes of importNodeMap.values()) {
-            const offending = nodes.find(n7 => n7.node.level > 0);
+            const offending = nodes.find(n6 => n6.node.level > 0);
             if (offending !== void 0) {
               handleRuntimeError(context, new RelativeImportNotSupportedError(offending.node));
             }
@@ -7736,13 +7736,13 @@ def _filter(pred, xs, acc):
           control.push(assignNode.value);
         },
         Call: function (_code, callNode, context, control, _stash, _isPrelude) {
-          const spreadIndices = callNode.args.reduce((acc, arg, i3) => {
-            if (arg instanceof ExprNS.Starred) acc.push(i3);
+          const spreadIndices = callNode.args.reduce((acc, arg, i5) => {
+            if (arg instanceof ExprNS.Starred) acc.push(i5);
             return acc;
           }, []);
           control.push(appInstr(callNode.args.length, callNode, spreadIndices));
-          for (let i3 = callNode.args.length - 1; i3 >= 0; i3--) {
-            const arg = callNode.args[i3];
+          for (let i5 = callNode.args.length - 1; i5 >= 0; i5--) {
+            const arg = callNode.args[i5];
             control.push(arg instanceof ExprNS.Starred ? arg.value : arg);
           }
           control.push(callNode.callee);
@@ -7824,8 +7824,8 @@ def _filter(pred, xs, acc):
         },
         List: function (_code, command, _context, control, _stash, _isPrelude) {
           control.push(listInstr(command.elements.length, command));
-          for (let i3 = command.elements.length - 1; i3 >= 0; i3--) {
-            control.push(command.elements[i3]);
+          for (let i5 = command.elements.length - 1; i5 >= 0; i5--) {
+            control.push(command.elements[i5]);
           }
         },
         Subscript: function (_code, subscriptNode, _context, control, _stash, _isPrelude) {
@@ -7926,7 +7926,7 @@ def _filter(pred, xs, acc):
         },
         [InstrType.LIST]: function (_code, instr, _context, _control, stash, _isPrelude) {
           const elements = [];
-          for (let i3 = 0; i3 < instr.numOfElements; i3++) {
+          for (let i5 = 0; i5 < instr.numOfElements; i5++) {
             const element = stash.pop();
             if (element) {
               elements.unshift(element);
@@ -8006,15 +8006,15 @@ def _filter(pred, xs, acc):
             }
             const numOfArgs = instr.numOfArgs;
             const rawArgs = [];
-            for (let i3 = 0; i3 < numOfArgs; i3++) {
+            for (let i5 = 0; i5 < numOfArgs; i5++) {
               const arg = stash.pop();
               if (arg) {
                 rawArgs.unshift(arg);
               }
             }
             const spreadSet = new Set(instr.spreadIndices);
-            const args = spreadSet.size === 0 ? rawArgs : rawArgs.flatMap((val, i3) => {
-              if (!spreadSet.has(i3)) return val;
+            const args = spreadSet.size === 0 ? rawArgs : rawArgs.flatMap((val, i5) => {
+              if (!spreadSet.has(i5)) return val;
               if ((val == null ? void 0 : val.type) === "list") {
                 return val.value;
               }
@@ -8163,7 +8163,7 @@ def _filter(pred, xs, acc):
             return v2.message;
           case "list":
             {
-              const items = v2.value.slice(0, 4).map(i3 => formatValue(i3));
+              const items = v2.value.slice(0, 4).map(i5 => formatValue(i5));
               const suffix = v2.value.length > 4 ? ", ..." : "";
               return `[${items.join(", ")}${suffix}]`;
             }
@@ -8400,9 +8400,9 @@ def _filter(pred, xs, acc):
             const body = item.body !== void 0 && item.body !== null && ("body" in item.body) && jsNodeType === "StatementSequence" ? item.body.body : item.body;
             const bodyArray = Array.isArray(body) ? body : [body];
             nodeMeta.bodyLength = bodyArray.length;
-            nodeMeta.bodyNodeTypes = bodyArray.map(n7 => {
+            nodeMeta.bodyNodeTypes = bodyArray.map(n6 => {
               var _a2;
-              return (_a2 = PY_TO_JS_NODE_TYPE[n7.kind]) != null ? _a2 : "Identifier";
+              return (_a2 = PY_TO_JS_NODE_TYPE[n6.kind]) != null ? _a2 : "Identifier";
             });
           }
           const tag2 = item.kind === "SimpleExpr" ? "expressionStatement" : void 0;
@@ -8439,7 +8439,7 @@ def _filter(pred, xs, acc):
             visit(item.env);
           }
         }
-        const callStackIds = new Set(environments.map(e8 => e8.id));
+        const callStackIds = new Set(environments.map(e7 => e7.id));
         const visibleParentId = env => {
           let cur = env.tail;
           while (cur) {
@@ -8473,11 +8473,11 @@ def _filter(pred, xs, acc):
           const stream2 = generateCSEMachineStateStream(code, context, control, stash, stepLimit, 1024, variant, false);
           try {
             for (var iter = __forAwait(stream2), more, temp, error2; more = !(temp = yield iter.next()).done; more = false) {
-              const {stash: s8, control: c3, steps} = temp.value;
+              const {stash: s8, control: c4, steps} = temp.value;
               if (maxSnapshots === 0) continue;
               if (snapshots.length >= maxSnapshots) break;
               const activeEnv = context.runtime.environments[0];
-              const rawControlStack = c3.getStack();
+              const rawControlStack = c4.getStack();
               const controlItems = rawControlStack.slice().reverse().map(item => serializeControlItem(item, code));
               const stashItems = s8.getStack().slice().reverse().map(sv => serializeValue(sv, activeEnv.id));
               const environments = serializeEnvChain(context.runtime.environments, s8.getStack(), rawControlStack, activeEnv);
@@ -8634,9 +8634,9 @@ def _filter(pred, xs, acc):
         static max(args, source2, command, context) {
           if (args.every(isNumeric) || args.every(arg => arg.type === "string")) {
             let maxIndex = 0;
-            for (let i3 = 1; i3 < args.length; i3++) {
-              if (args[i3].value > args[maxIndex].value) {
-                maxIndex = i3;
+            for (let i5 = 1; i5 < args.length; i5++) {
+              if (args[i5].value > args[maxIndex].value) {
+                maxIndex = i5;
               }
             }
             return args[maxIndex];
@@ -8654,9 +8654,9 @@ def _filter(pred, xs, acc):
         static min(args, source2, command, context) {
           if (args.every(isNumeric) || args.every(arg => arg.type === "string")) {
             let minIndex = 0;
-            for (let i3 = 1; i3 < args.length; i3++) {
-              if (args[i3].value < args[minIndex].value) {
-                minIndex = i3;
+            for (let i5 = 1; i5 < args.length; i5++) {
+              if (args[i5].value < args[minIndex].value) {
+                minIndex = i5;
               }
             }
             return args[minIndex];
@@ -8898,12 +8898,12 @@ def _filter(pred, xs, acc):
         builtins: miscBuiltins
       };
       function _extends() {
-        return (_extends = Object.assign ? Object.assign.bind() : function (n7) {
-          for (var e8 = 1; e8 < arguments.length; e8++) {
-            var t7 = arguments[e8];
-            for (var r4 in t7) ({}).hasOwnProperty.call(t7, r4) && (n7[r4] = t7[r4]);
+        return (_extends = Object.assign ? Object.assign.bind() : function (n6) {
+          for (var e7 = 1; e7 < arguments.length; e7++) {
+            var t7 = arguments[e7];
+            for (var r4 in t7) ({}).hasOwnProperty.call(t7, r4) && (n6[r4] = t7[r4]);
           }
-          return n7;
+          return n6;
         }, _extends.apply(null, arguments));
       }
       var DEFAULT_CONFIG = {
@@ -9016,9 +9016,9 @@ def _filter(pred, xs, acc):
       function mapIterator(it, callback) {
         return {
           next: () => {
-            var n7 = it.next();
-            return n7.done ? n7 : {
-              value: callback(n7.value),
+            var n6 = it.next();
+            return n6.done ? n6 : {
+              value: callback(n6.value),
               done: false
             };
           }
@@ -9200,7 +9200,7 @@ def _filter(pred, xs, acc):
         return clone3;
       }
       function deepStrictEqual(a6, b2) {
-        var prop, i3, len;
+        var prop, i5, len;
         if (Array.isArray(a6)) {
           if (!Array.isArray(b2)) {
             return false;
@@ -9208,8 +9208,8 @@ def _filter(pred, xs, acc):
           if (a6.length !== b2.length) {
             return false;
           }
-          for ((i3 = 0, len = a6.length); i3 < len; i3++) {
-            if (!deepStrictEqual(a6[i3], b2[i3])) {
+          for ((i5 = 0, len = a6.length); i5 < len; i5++) {
+            if (!deepStrictEqual(a6[i5], b2[i5])) {
               return false;
             }
           }
@@ -9240,8 +9240,8 @@ def _filter(pred, xs, acc):
       }
       function pickShallow(object, properties) {
         var copy = {};
-        for (var i3 = 0; i3 < properties.length; i3++) {
-          var key = properties[i3];
+        for (var i5 = 0; i5 < properties.length; i5++) {
+          var key = properties[i5];
           var value = object[key];
           if (value !== void 0) {
             copy[key] = value;
@@ -9353,27 +9353,27 @@ def _filter(pred, xs, acc):
           let beforeSpec = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : "any";
           const beforeIndex = beforeSpec ? findType(beforeSpec).index : typeList.length;
           const newTypes = [];
-          for (let i3 = 0; i3 < types.length; ++i3) {
-            if (!types[i3] || typeof types[i3].name !== "string" || typeof types[i3].test !== "function") {
+          for (let i5 = 0; i5 < types.length; ++i5) {
+            if (!types[i5] || typeof types[i5].name !== "string" || typeof types[i5].test !== "function") {
               throw new TypeError("Object with properties {name: string, test: function} expected");
             }
-            const typeName = types[i3].name;
+            const typeName = types[i5].name;
             if (typeMap.has(typeName)) {
               throw new TypeError('Duplicate type name "' + typeName + '"');
             }
             newTypes.push(typeName);
             typeMap.set(typeName, {
               name: typeName,
-              test: types[i3].test,
-              isAny: types[i3].isAny,
-              index: beforeIndex + i3,
+              test: types[i5].test,
+              isAny: types[i5].isAny,
+              index: beforeIndex + i5,
               conversionsTo: []
             });
           }
           const affectedTypes = typeList.slice(beforeIndex);
           typeList = typeList.slice(0, beforeIndex).concat(newTypes).concat(affectedTypes);
-          for (let i3 = beforeIndex + newTypes.length; i3 < typeList.length; ++i3) {
-            typeMap.get(typeList[i3]).index = i3;
+          for (let i5 = beforeIndex + newTypes.length; i5 < typeList.length; ++i5) {
+            typeMap.get(typeList[i5]).index = i5;
           }
         }
         function clear() {
@@ -9429,12 +9429,12 @@ def _filter(pred, xs, acc):
           } else {
             remainingSignatures = fn._typedFunctionData.signatures;
           }
-          for (let i3 = 0; i3 < nParams; ++i3) {
-            const want = params[i3];
+          for (let i5 = 0; i5 < nParams; ++i5) {
+            const want = params[i5];
             const filteredSignatures = [];
             let possibility;
             for (possibility of remainingSignatures) {
-              const have = getParamAtIndex(possibility.params, i3);
+              const have = getParamAtIndex(possibility.params, i5);
               if (!have || want.restParam && !have.restParam) {
                 continue;
               }
@@ -9469,10 +9469,10 @@ def _filter(pred, xs, acc):
           if (conversions.length === 0) {
             throw new Error("There are no conversions to " + typeName + " defined.");
           }
-          for (let i3 = 0; i3 < conversions.length; i3++) {
-            const fromType = findType(conversions[i3].from);
+          for (let i5 = 0; i5 < conversions.length; i5++) {
+            const fromType = findType(conversions[i5].from);
             if (fromType.test(value)) {
-              return conversions[i3].convert(value);
+              return conversions[i5].convert(value);
             }
           }
           throw new Error("Cannot convert " + value + " to " + typeName);
@@ -9550,10 +9550,10 @@ def _filter(pred, xs, acc):
             return params;
           }
           const rawParams = signature.split(",");
-          for (let i3 = 0; i3 < rawParams.length; ++i3) {
-            const parsedParam = parseParam(rawParams[i3].trim());
-            if (parsedParam.restParam && i3 !== rawParams.length - 1) {
-              throw new SyntaxError('Unexpected rest parameter "' + rawParams[i3] + '": only allowed for the last parameter');
+          for (let i5 = 0; i5 < rawParams.length; ++i5) {
+            const parsedParam = parseParam(rawParams[i5].trim());
+            if (parsedParam.restParam && i5 !== rawParams.length - 1) {
+              throw new SyntaxError('Unexpected rest parameter "' + rawParams[i5] + '": only allowed for the last parameter');
             }
             if (parsedParam.types.length === 0) {
               return null;
@@ -9582,8 +9582,8 @@ def _filter(pred, xs, acc):
               return findType(type.name).test;
             });
             return function or(x2) {
-              for (let i3 = 0; i3 < tests.length; i3++) {
-                if (tests[i3](x2)) {
+              for (let i5 = 0; i5 < tests.length; i5++) {
+                if (tests[i5](x2)) {
                   return true;
                 }
               }
@@ -9598,16 +9598,16 @@ def _filter(pred, xs, acc):
             const varIndex = tests.length;
             const lastTest = compileTest(last(params));
             const testRestParam = function (args) {
-              for (let i3 = varIndex; i3 < args.length; i3++) {
-                if (!lastTest(args[i3])) {
+              for (let i5 = varIndex; i5 < args.length; i5++) {
+                if (!lastTest(args[i5])) {
                   return false;
                 }
               }
               return true;
             };
             return function testArgs(args) {
-              for (let i3 = 0; i3 < tests.length; i3++) {
-                if (!tests[i3](args[i3])) {
+              for (let i5 = 0; i5 < tests.length; i5++) {
+                if (!tests[i5](args[i5])) {
                   return false;
                 }
               }
@@ -9632,8 +9632,8 @@ def _filter(pred, xs, acc):
             } else {
               tests = params.map(compileTest);
               return function testArgs(args) {
-                for (let i3 = 0; i3 < tests.length; i3++) {
-                  if (!tests[i3](args[i3])) {
+                for (let i5 = 0; i5 < tests.length; i5++) {
+                  if (!tests[i5](args[i5])) {
                     return false;
                   }
                 }
@@ -9724,8 +9724,8 @@ def _filter(pred, xs, acc):
             return err;
           }
           const argTypes = [];
-          for (let i3 = 0; i3 < args.length; ++i3) {
-            argTypes.push(findTypeNames(args[i3]).join("|"));
+          for (let i5 = 0; i5 < args.length; ++i5) {
+            argTypes.push(findTypeNames(args[i5]).join("|"));
           }
           err = new TypeError('Arguments of type "' + argTypes.join(", ") + '" do not match any of the defined signatures of function ' + _name + ".");
           err.data = {
@@ -9736,16 +9736,16 @@ def _filter(pred, xs, acc):
         }
         function getLowestTypeIndex(param) {
           let min2 = typeList.length + 1;
-          for (let i3 = 0; i3 < param.types.length; i3++) {
-            min2 = Math.min(min2, param.types[i3].typeIndex);
+          for (let i5 = 0; i5 < param.types.length; i5++) {
+            min2 = Math.min(min2, param.types[i5].typeIndex);
           }
           return min2;
         }
         function getLowestConversionIndex(param) {
           let min2 = nConversions + 1;
-          for (let i3 = 0; i3 < param.types.length; i3++) {
-            if (!isExactType(param.types[i3])) {
-              min2 = Math.min(min2, param.types[i3].conversionIndex);
+          for (let i5 = 0; i5 < param.types.length; i5++) {
+            if (!isExactType(param.types[i5])) {
+              min2 = Math.min(min2, param.types[i5].conversionIndex);
             }
           }
           return min2;
@@ -9843,20 +9843,20 @@ def _filter(pred, xs, acc):
           }
           const comparisons = [];
           let tc = 0;
-          for (let i3 = 0; i3 < pars1.length; ++i3) {
-            const thisComparison = compareParams(pars1[i3], pars2[i3]);
+          for (let i5 = 0; i5 < pars1.length; ++i5) {
+            const thisComparison = compareParams(pars1[i5], pars2[i5]);
             comparisons.push(thisComparison);
             tc += thisComparison;
           }
           if (tc !== 0) {
             return (tc < 0 ? -10 : 10) + tc;
           }
-          let c3;
+          let c4;
           let bonus = 9;
           const decrement = bonus / (comparisons.length + 1);
-          for (c3 of comparisons) {
-            if (c3 !== 0) {
-              return (c3 < 0 ? -bonus : bonus) + c3;
+          for (c4 of comparisons) {
+            if (c4 !== 0) {
+              return (c4 < 0 ? -bonus : bonus) + c4;
             }
             bonus -= decrement;
           }
@@ -9870,8 +9870,8 @@ def _filter(pred, xs, acc):
           if (typeNames.length === 1) return types[0].conversionsTo;
           const knownTypes = new Set(typeNames);
           const convertibleTypes = new Set();
-          for (let i3 = 0; i3 < types.length; ++i3) {
-            for (const match of types[i3].conversionsTo) {
+          for (let i5 = 0; i5 < types.length; ++i5) {
+            for (const match of types[i5].conversionsTo) {
               if (!knownTypes.has(match.from)) convertibleTypes.add(match.from);
             }
           }
@@ -9879,8 +9879,8 @@ def _filter(pred, xs, acc):
           for (const typeName of convertibleTypes) {
             let bestIndex = nConversions + 1;
             let bestConversion = null;
-            for (let i3 = 0; i3 < types.length; ++i3) {
-              for (const match of types[i3].conversionsTo) {
+            for (let i5 = 0; i5 < types.length; ++i5) {
+              for (const match of types[i5].conversionsTo) {
                 if (match.from === typeName && match.index < bestIndex) {
                   bestIndex = match.index;
                   bestConversion = match;
@@ -9901,8 +9901,8 @@ def _filter(pred, xs, acc):
             fnConvert = function convertArgs() {
               const args = [];
               const last2 = restParam ? arguments.length - 1 : arguments.length;
-              for (let i3 = 0; i3 < last2; i3++) {
-                args[i3] = compiledConversions[i3](arguments[i3]);
+              for (let i5 = 0; i5 < last2; i5++) {
+                args[i5] = compiledConversions[i5](arguments[i5]);
               }
               if (restParam) {
                 args[last2] = arguments[last2].map(compiledConversions[last2]);
@@ -9966,9 +9966,9 @@ def _filter(pred, xs, acc):
               break;
             default:
               convertor = function convertArg(arg) {
-                for (let i3 = 0; i3 < conversions.length; i3++) {
-                  if (tests[i3](arg)) {
-                    return conversions[i3](arg);
+                for (let i5 = 0; i5 < conversions.length; i5++) {
+                  if (tests[i5](arg)) {
+                    return conversions[i5](arg);
                   }
                 }
                 return arg;
@@ -10018,9 +10018,9 @@ def _filter(pred, xs, acc):
         }
         function conflicting(params1, params2) {
           const ii = Math.max(params1.length, params2.length);
-          for (let i3 = 0; i3 < ii; i3++) {
-            const typeSet1 = getTypeSetAtIndex(params1, i3);
-            const typeSet2 = getTypeSetAtIndex(params2, i3);
+          for (let i5 = 0; i5 < ii; i5++) {
+            const typeSet1 = getTypeSetAtIndex(params1, i5);
+            const typeSet2 = getTypeSetAtIndex(params2, i5);
             let overlap = false;
             let name2;
             for (name2 of typeSet2) {
@@ -10073,20 +10073,20 @@ def _filter(pred, xs, acc):
           while (leftUnresolved) {
             leftUnresolved = false;
             let nothingResolved = true;
-            for (let i3 = 0; i3 < resolvedFunctions.length; ++i3) {
-              if (isResolved[i3]) continue;
-              const fn = resolvedFunctions[i3];
+            for (let i5 = 0; i5 < resolvedFunctions.length; ++i5) {
+              if (isResolved[i5]) continue;
+              const fn = resolvedFunctions[i5];
               if (isReferToSelf(fn)) {
-                resolvedFunctions[i3] = fn.referToSelf.callback(self2);
-                resolvedFunctions[i3].referToSelf = fn.referToSelf;
-                isResolved[i3] = true;
+                resolvedFunctions[i5] = fn.referToSelf.callback(self2);
+                resolvedFunctions[i5].referToSelf = fn.referToSelf;
+                isResolved[i5] = true;
                 nothingResolved = false;
               } else if (isReferTo(fn)) {
                 const resolvedReferences = collectResolutions(fn.referTo.references, resolvedFunctions, signatureMap);
                 if (resolvedReferences) {
-                  resolvedFunctions[i3] = fn.referTo.callback.apply(this, resolvedReferences);
-                  resolvedFunctions[i3].referTo = fn.referTo;
-                  isResolved[i3] = true;
+                  resolvedFunctions[i5] = fn.referTo.callback.apply(this, resolvedReferences);
+                  resolvedFunctions[i5].referTo = fn.referTo;
+                  isResolved[i5] = true;
                   nothingResolved = false;
                 } else {
                   leftUnresolved = true;
@@ -10173,8 +10173,8 @@ def _filter(pred, xs, acc):
           const ok4 = signatures[4] && signatures[4].params.length <= 2 && !hasRestParam(signatures[4].params);
           const ok5 = signatures[5] && signatures[5].params.length <= 2 && !hasRestParam(signatures[5].params);
           const allOk = ok0 && ok1 && ok2 && ok3 && ok4 && ok5;
-          for (let i3 = 0; i3 < signatures.length; ++i3) {
-            signatures[i3].test = compileTests(signatures[i3].params);
+          for (let i5 = 0; i5 < signatures.length; ++i5) {
+            signatures[i5].test = compileTests(signatures[i5].params);
           }
           const test00 = ok0 ? compileTest(signatures[0].params[0]) : notOk;
           const test10 = ok1 ? compileTest(signatures[1].params[0]) : notOk;
@@ -10188,8 +10188,8 @@ def _filter(pred, xs, acc):
           const test31 = ok3 ? compileTest(signatures[3].params[1]) : notOk;
           const test41 = ok4 ? compileTest(signatures[4].params[1]) : notOk;
           const test51 = ok5 ? compileTest(signatures[5].params[1]) : notOk;
-          for (let i3 = 0; i3 < signatures.length; ++i3) {
-            signatures[i3].implementation = compileArgsPreprocessing(signatures[i3].params, signatures[i3].fn);
+          for (let i5 = 0; i5 < signatures.length; ++i5) {
+            signatures[i5].implementation = compileArgsPreprocessing(signatures[i5].params, signatures[i5].fn);
           }
           const fn0 = ok0 ? signatures[0].implementation : undef;
           const fn1 = ok1 ? signatures[1].implementation : undef;
@@ -10208,9 +10208,9 @@ def _filter(pred, xs, acc):
           const tests = signatures.map(s9 => s9.test);
           const fns = signatures.map(s9 => s9.implementation);
           const generic = function generic2() {
-            for (let i3 = iStart; i3 < iEnd; i3++) {
-              if (tests[i3](arguments)) {
-                return fns[i3].apply(this, arguments);
+            for (let i5 = iStart; i5 < iEnd; i5++) {
+              if (tests[i5](arguments)) {
+                return fns[i5].apply(this, arguments);
               }
             }
             return typed2.onMismatch(name2, arguments, signatures);
@@ -10261,9 +10261,9 @@ def _filter(pred, xs, acc):
           return Array.prototype.slice.call(arr, start, end);
         }
         function findInArray(arr, test) {
-          for (let i3 = 0; i3 < arr.length; i3++) {
-            if (test(arr[i3])) {
-              return arr[i3];
+          for (let i5 = 0; i5 < arr.length; i5++) {
+            if (test(arr[i5])) {
+              return arr[i5];
             }
           }
           return void 0;
@@ -10351,8 +10351,8 @@ def _filter(pred, xs, acc):
           const start = named ? 1 : 0;
           let name2 = named ? maybeName : "";
           const allSignatures = {};
-          for (let i3 = start; i3 < arguments.length; ++i3) {
-            const item = arguments[i3];
+          for (let i5 = start; i5 < arguments.length; ++i5) {
+            const item = arguments[i5];
             let theseSignatures = {};
             let thisName;
             if (typeof item === "function") {
@@ -10369,9 +10369,9 @@ def _filter(pred, xs, acc):
               }
             }
             if (Object.keys(theseSignatures).length === 0) {
-              const err = new TypeError("Argument to 'typed' at index " + i3 + " is not a (typed) function, nor an object with signatures as keys and functions as values.");
+              const err = new TypeError("Argument to 'typed' at index " + i5 + " is not a (typed) function, nor an object with signatures as keys and functions as values.");
               err.data = {
-                index: i3,
+                index: i5,
                 argument: item
               };
               throw err;
@@ -10445,7 +10445,7 @@ def _filter(pred, xs, acc):
         typed2.removeConversion = function (conversion) {
           _validateConversion(conversion);
           const to = findType(conversion.to);
-          const existingConversion = findInArray(to.conversionsTo, c3 => c3.from === conversion.from);
+          const existingConversion = findInArray(to.conversionsTo, c4 => c4.from === conversion.from);
           if (!existingConversion) {
             throw new Error("Attempt to remove nonexistent conversion from " + conversion.from + " to " + conversion.to);
           }
@@ -10460,9 +10460,9 @@ def _filter(pred, xs, acc):
             throw new TypeError(NOT_TYPED_FUNCTION);
           }
           const sigs = tf._typedFunctionData.signatures;
-          for (let i3 = 0; i3 < sigs.length; ++i3) {
-            if (sigs[i3].test(argList)) {
-              return sigs[i3];
+          for (let i5 = 0; i5 < sigs.length; ++i5) {
+            if (sigs[i5].test(argList)) {
+              return sigs[i5];
             }
           }
           return null;
@@ -10512,7 +10512,7 @@ def _filter(pred, xs, acc):
           return 0;
         }
       });
-      function formatNumberToBase(n7, base, size2) {
+      function formatNumberToBase(n6, base, size2) {
         var prefixes = {
           2: "0b",
           8: "0o",
@@ -10527,23 +10527,23 @@ def _filter(pred, xs, acc):
           if (!isInteger(size2)) {
             throw new Error("size must be an integer");
           }
-          if (n7 > __pow(2, size2 - 1) - 1 || n7 < -__pow(2, size2 - 1)) {
+          if (n6 > __pow(2, size2 - 1) - 1 || n6 < -__pow(2, size2 - 1)) {
             throw new Error(("Value must be in range [-2^").concat(size2 - 1, ", 2^").concat(size2 - 1, "-1]"));
           }
-          if (!isInteger(n7)) {
+          if (!isInteger(n6)) {
             throw new Error("Value must be an integer");
           }
-          if (n7 < 0) {
-            n7 = n7 + __pow(2, size2);
+          if (n6 < 0) {
+            n6 = n6 + __pow(2, size2);
           }
           suffix = ("i").concat(size2);
         }
         var sign2 = "";
-        if (n7 < 0) {
-          n7 = -n7;
+        if (n6 < 0) {
+          n6 = -n6;
           sign2 = "-";
         }
-        return ("").concat(sign2).concat(prefix).concat(n7.toString(base)).concat(suffix);
+        return ("").concat(sign2).concat(prefix).concat(n6.toString(base)).concat(suffix);
       }
       function format$2(value, options) {
         if (typeof options === "function") {
@@ -10573,8 +10573,8 @@ def _filter(pred, xs, acc):
           case "auto":
             return toPrecision(value, precision, options).replace(/((\.\d*?)(0+))($|e)/, function () {
               var digits2 = arguments[2];
-              var e8 = arguments[4];
-              return digits2 !== "." ? digits2 + e8 : e8;
+              var e7 = arguments[4];
+              return digits2 !== "." ? digits2 + e7 : e7;
             });
           default:
             throw new Error('Unknown notation "' + notation + '". Choose "auto", "exponential", "fixed", "bin", "oct", or "hex.');
@@ -10645,28 +10645,28 @@ def _filter(pred, xs, acc):
         }
         var split = splitNumber(value);
         var rounded = roundDigits(split, precision);
-        var e8 = rounded.exponent;
-        var c3 = rounded.coefficients;
-        var newExp = e8 % 3 === 0 ? e8 : e8 < 0 ? e8 - 3 - e8 % 3 : e8 - e8 % 3;
+        var e7 = rounded.exponent;
+        var c4 = rounded.coefficients;
+        var newExp = e7 % 3 === 0 ? e7 : e7 < 0 ? e7 - 3 - e7 % 3 : e7 - e7 % 3;
         if (isNumber(precision)) {
-          while (precision > c3.length || e8 - newExp + 1 > c3.length) {
-            c3.push(0);
+          while (precision > c4.length || e7 - newExp + 1 > c4.length) {
+            c4.push(0);
           }
         } else {
-          var missingZeros = Math.abs(e8 - newExp) - (c3.length - 1);
-          for (var i3 = 0; i3 < missingZeros; i3++) {
-            c3.push(0);
+          var missingZeros = Math.abs(e7 - newExp) - (c4.length - 1);
+          for (var i5 = 0; i5 < missingZeros; i5++) {
+            c4.push(0);
           }
         }
-        var expDiff = Math.abs(e8 - newExp);
+        var expDiff = Math.abs(e7 - newExp);
         var decimalIdx = 1;
         while (expDiff > 0) {
           decimalIdx++;
           expDiff--;
         }
-        var decimals = c3.slice(decimalIdx).join("");
+        var decimals = c4.slice(decimalIdx).join("");
         var decimalVal = isNumber(precision) && decimals.length || decimals.match(/[1-9]/) ? "." + decimals : "";
-        var str = c3.slice(0, decimalIdx).join("") + decimalVal + "e" + (e8 >= 0 ? "+" : "") + newExp.toString();
+        var str = c4.slice(0, decimalIdx).join("") + decimalVal + "e" + (e7 >= 0 ? "+" : "") + newExp.toString();
         return rounded.sign + str;
       }
       function toFixed$1(value, precision) {
@@ -10675,20 +10675,20 @@ def _filter(pred, xs, acc):
         }
         var splitValue = splitNumber(value);
         var rounded = typeof precision === "number" ? roundDigits(splitValue, splitValue.exponent + 1 + precision) : splitValue;
-        var c3 = rounded.coefficients;
+        var c4 = rounded.coefficients;
         var p3 = rounded.exponent + 1;
         var pp = p3 + (precision || 0);
-        if (c3.length < pp) {
-          c3 = c3.concat(zeros(pp - c3.length));
+        if (c4.length < pp) {
+          c4 = c4.concat(zeros(pp - c4.length));
         }
         if (p3 < 0) {
-          c3 = zeros(-p3 + 1).concat(c3);
+          c4 = zeros(-p3 + 1).concat(c4);
           p3 = 1;
         }
-        if (p3 < c3.length) {
-          c3.splice(p3, 0, p3 === 0 ? "0." : ".");
+        if (p3 < c4.length) {
+          c4.splice(p3, 0, p3 === 0 ? "0." : ".");
         }
-        return rounded.sign + c3.join("");
+        return rounded.sign + c4.join("");
       }
       function toExponential$1(value, precision) {
         if (isNaN(value) || !Number.isFinite(Number(value))) {
@@ -10696,13 +10696,13 @@ def _filter(pred, xs, acc):
         }
         var split = splitNumber(value);
         var rounded = precision ? roundDigits(split, precision) : split;
-        var c3 = rounded.coefficients;
-        var e8 = rounded.exponent;
-        if (c3.length < precision) {
-          c3 = c3.concat(zeros(precision - c3.length));
+        var c4 = rounded.coefficients;
+        var e7 = rounded.exponent;
+        if (c4.length < precision) {
+          c4 = c4.concat(zeros(precision - c4.length));
         }
-        var first = c3.shift();
-        return rounded.sign + first + (c3.length > 0 ? "." + c3.join("") : "") + "e" + (e8 >= 0 ? "+" : "") + e8;
+        var first = c4.shift();
+        return rounded.sign + first + (c4.length > 0 ? "." + c4.join("") : "") + "e" + (e7 >= 0 ? "+" : "") + e7;
       }
       function toPrecision(value, precision, options) {
         if (isNaN(value) || !Number.isFinite(value)) {
@@ -10715,18 +10715,18 @@ def _filter(pred, xs, acc):
         if (rounded.exponent < lowerExp || rounded.exponent >= upperExp) {
           return toExponential$1(value, precision);
         } else {
-          var c3 = rounded.coefficients;
-          var e8 = rounded.exponent;
-          if (c3.length < precision) {
-            c3 = c3.concat(zeros(precision - c3.length));
+          var c4 = rounded.coefficients;
+          var e7 = rounded.exponent;
+          if (c4.length < precision) {
+            c4 = c4.concat(zeros(precision - c4.length));
           }
-          c3 = c3.concat(zeros(e8 - c3.length + 1 + (c3.length < precision ? precision - c3.length : 0)));
-          c3 = zeros(-e8).concat(c3);
-          var dot2 = e8 > 0 ? e8 : 0;
-          if (dot2 < c3.length - 1) {
-            c3.splice(dot2 + 1, 0, ".");
+          c4 = c4.concat(zeros(e7 - c4.length + 1 + (c4.length < precision ? precision - c4.length : 0)));
+          c4 = zeros(-e7).concat(c4);
+          var dot2 = e7 > 0 ? e7 : 0;
+          if (dot2 < c4.length - 1) {
+            c4.splice(dot2 + 1, 0, ".");
           }
-          return rounded.sign + c3.join("");
+          return rounded.sign + c4.join("");
         }
       }
       function roundDigits(split, precision) {
@@ -10735,26 +10735,26 @@ def _filter(pred, xs, acc):
           coefficients: split.coefficients,
           exponent: split.exponent
         };
-        var c3 = rounded.coefficients;
+        var c4 = rounded.coefficients;
         while (precision <= 0) {
-          c3.unshift(0);
+          c4.unshift(0);
           rounded.exponent++;
           precision++;
         }
-        if (c3.length > precision) {
-          var removed = c3.splice(precision, c3.length - precision);
+        if (c4.length > precision) {
+          var removed = c4.splice(precision, c4.length - precision);
           if (removed[0] >= 5) {
-            var i3 = precision - 1;
-            c3[i3]++;
-            while (c3[i3] === 10) {
-              c3.pop();
-              if (i3 === 0) {
-                c3.unshift(0);
+            var i5 = precision - 1;
+            c4[i5]++;
+            while (c4[i5] === 10) {
+              c4.pop();
+              if (i5 === 0) {
+                c4.unshift(0);
                 rounded.exponent++;
-                i3++;
+                i5++;
               }
-              i3--;
-              c3[i3]++;
+              i5--;
+              c4[i5]++;
             }
           }
         }
@@ -10762,7 +10762,7 @@ def _filter(pred, xs, acc):
       }
       function zeros(length) {
         var arr = [];
-        for (var i3 = 0; i3 < length; i3++) {
+        for (var i5 = 0; i5 < length; i5++) {
           arr.push(0);
         }
         return arr;
@@ -11035,11 +11035,11 @@ def _filter(pred, xs, acc):
           from: "string",
           to: "number",
           convert: function convert(x2) {
-            var n7 = Number(x2);
-            if (isNaN(n7)) {
+            var n6 = Number(x2);
+            if (isNaN(n6)) {
               throw new Error('Cannot convert "' + x2 + '" to a number');
             }
-            return n7;
+            return n6;
           }
         }, {
           from: "string",
@@ -11229,7 +11229,7 @@ def _filter(pred, xs, acc):
         return k2 < 0 ? min2 : x2.cmp(max2) > 0 ? max2 : new Ctor(x2);
       };
       P$3.comparedTo = P$3.cmp = function (y2) {
-        var i3, j2, xdL, ydL, x2 = this, xd = x2.d, yd = (y2 = new x2.constructor(y2)).d, xs = x2.s, ys = y2.s;
+        var i5, j2, xdL, ydL, x2 = this, xd = x2.d, yd = (y2 = new x2.constructor(y2)).d, xs = x2.s, ys = y2.s;
         if (!xd || !yd) {
           return !xs || !ys ? NaN : xs !== ys ? xs : xd === yd ? 0 : !xd ^ xs < 0 ? 1 : -1;
         }
@@ -11238,8 +11238,8 @@ def _filter(pred, xs, acc):
         if (x2.e !== y2.e) return x2.e > y2.e ^ xs < 0 ? 1 : -1;
         xdL = xd.length;
         ydL = yd.length;
-        for ((i3 = 0, j2 = xdL < ydL ? xdL : ydL); i3 < j2; ++i3) {
-          if (xd[i3] !== yd[i3]) return xd[i3] > yd[i3] ^ xs < 0 ? 1 : -1;
+        for ((i5 = 0, j2 = xdL < ydL ? xdL : ydL); i5 < j2; ++i5) {
+          if (xd[i5] !== yd[i5]) return xd[i5] > yd[i5] ^ xs < 0 ? 1 : -1;
         }
         return xdL === ydL ? 0 : xdL > ydL ^ xs < 0 ? 1 : -1;
       };
@@ -11257,38 +11257,38 @@ def _filter(pred, xs, acc):
         return finalise(quadrant == 2 || quadrant == 3 ? x2.neg() : x2, pr, rm, true);
       };
       P$3.cubeRoot = P$3.cbrt = function () {
-        var e8, m3, n7, r4, rep, s8, sd, t7, t32, t3plusx, x2 = this, Ctor = x2.constructor;
+        var e7, m3, n6, r4, rep, s8, sd, t7, t32, t3plusx, x2 = this, Ctor = x2.constructor;
         if (!x2.isFinite() || x2.isZero()) return new Ctor(x2);
         external = false;
         s8 = x2.s * mathpow(x2.s * x2, 1 / 3);
         if (!s8 || Math.abs(s8) == 1 / 0) {
-          n7 = digitsToString(x2.d);
-          e8 = x2.e;
-          if (s8 = (e8 - n7.length + 1) % 3) n7 += s8 == 1 || s8 == -2 ? "0" : "00";
-          s8 = mathpow(n7, 1 / 3);
-          e8 = mathfloor((e8 + 1) / 3) - (e8 % 3 == (e8 < 0 ? -1 : 2));
+          n6 = digitsToString(x2.d);
+          e7 = x2.e;
+          if (s8 = (e7 - n6.length + 1) % 3) n6 += s8 == 1 || s8 == -2 ? "0" : "00";
+          s8 = mathpow(n6, 1 / 3);
+          e7 = mathfloor((e7 + 1) / 3) - (e7 % 3 == (e7 < 0 ? -1 : 2));
           if (s8 == 1 / 0) {
-            n7 = "5e" + e8;
+            n6 = "5e" + e7;
           } else {
-            n7 = s8.toExponential();
-            n7 = n7.slice(0, n7.indexOf("e") + 1) + e8;
+            n6 = s8.toExponential();
+            n6 = n6.slice(0, n6.indexOf("e") + 1) + e7;
           }
-          r4 = new Ctor(n7);
+          r4 = new Ctor(n6);
           r4.s = x2.s;
         } else {
           r4 = new Ctor(s8.toString());
         }
-        sd = (e8 = Ctor.precision) + 3;
+        sd = (e7 = Ctor.precision) + 3;
         for (; ; ) {
           t7 = r4;
           t32 = t7.times(t7).times(t7);
           t3plusx = t32.plus(x2);
           r4 = divide(t3plusx.plus(x2).times(t7), t3plusx.plus(t32), sd + 2, 1);
-          if (digitsToString(t7.d).slice(0, sd) === (n7 = digitsToString(r4.d)).slice(0, sd)) {
-            n7 = n7.slice(sd - 3, sd + 1);
-            if (n7 == "9999" || !rep && n7 == "4999") {
+          if (digitsToString(t7.d).slice(0, sd) === (n6 = digitsToString(r4.d)).slice(0, sd)) {
+            n6 = n6.slice(sd - 3, sd + 1);
+            if (n6 == "9999" || !rep && n6 == "4999") {
               if (!rep) {
-                finalise(t7, e8 + 1, 0);
+                finalise(t7, e7 + 1, 0);
                 if (t7.times(t7).times(t7).eq(x2)) {
                   r4 = t7;
                   break;
@@ -11297,8 +11297,8 @@ def _filter(pred, xs, acc):
               sd += 4;
               rep = 1;
             } else {
-              if (!+n7 || !+n7.slice(1) && n7.charAt(0) == "5") {
-                finalise(r4, e8 + 1, 1);
+              if (!+n6 || !+n6.slice(1) && n6.charAt(0) == "5") {
+                finalise(r4, e7 + 1, 1);
                 m3 = !r4.times(r4).times(r4).eq(x2);
               }
               break;
@@ -11306,18 +11306,18 @@ def _filter(pred, xs, acc):
           }
         }
         external = true;
-        return finalise(r4, e8, Ctor.rounding, m3);
+        return finalise(r4, e7, Ctor.rounding, m3);
       };
       P$3.decimalPlaces = P$3.dp = function () {
-        var w2, d3 = this.d, n7 = NaN;
+        var w2, d3 = this.d, n6 = NaN;
         if (d3) {
           w2 = d3.length - 1;
-          n7 = (w2 - mathfloor(this.e / LOG_BASE)) * LOG_BASE;
+          n6 = (w2 - mathfloor(this.e / LOG_BASE)) * LOG_BASE;
           w2 = d3[w2];
-          if (w2) for (; w2 % 10 == 0; w2 /= 10) n7--;
-          if (n7 < 0) n7 = 0;
+          if (w2) for (; w2 % 10 == 0; w2 /= 10) n6--;
+          if (n6 < 0) n6 = 0;
         }
-        return n7;
+        return n6;
       };
       P$3.dividedBy = P$3.div = function (y2) {
         return divide(this, new this.constructor(y2));
@@ -11340,7 +11340,7 @@ def _filter(pred, xs, acc):
         return k2 == 1 || k2 === 0;
       };
       P$3.hyperbolicCosine = P$3.cosh = function () {
-        var k2, n7, pr, rm, len, x2 = this, Ctor = x2.constructor, one = new Ctor(1);
+        var k2, n6, pr, rm, len, x2 = this, Ctor = x2.constructor, one = new Ctor(1);
         if (!x2.isFinite()) return new Ctor(x2.s ? 1 / 0 : NaN);
         if (x2.isZero()) return one;
         pr = Ctor.precision;
@@ -11350,14 +11350,14 @@ def _filter(pred, xs, acc):
         len = x2.d.length;
         if (len < 32) {
           k2 = Math.ceil(len / 3);
-          n7 = (1 / tinyPow(4, k2)).toString();
+          n6 = (1 / tinyPow(4, k2)).toString();
         } else {
           k2 = 16;
-          n7 = "2.3283064365386962890625e-10";
+          n6 = "2.3283064365386962890625e-10";
         }
-        x2 = taylorSeries(Ctor, 1, x2.times(n7), new Ctor(1), true);
-        var cosh2_x, i3 = k2, d8 = new Ctor(8);
-        for (; i3--; ) {
+        x2 = taylorSeries(Ctor, 1, x2.times(n6), new Ctor(1), true);
+        var cosh2_x, i5 = k2, d8 = new Ctor(8);
+        for (; i5--; ) {
           cosh2_x = x2.times(x2);
           x2 = one.minus(cosh2_x.times(d8.minus(cosh2_x.times(d8))));
         }
@@ -11479,7 +11479,7 @@ def _filter(pred, xs, acc):
         return x2.times(2);
       };
       P$3.inverseTangent = P$3.atan = function () {
-        var i3, j2, k2, n7, px, t7, r4, wpr, x2, x3 = this, Ctor = x3.constructor, pr = Ctor.precision, rm = Ctor.rounding;
+        var i5, j2, k2, n6, px, t7, r4, wpr, x2, x3 = this, Ctor = x3.constructor, pr = Ctor.precision, rm = Ctor.rounding;
         if (!x3.isFinite()) {
           if (!x3.s) return new Ctor(NaN);
           if (pr + 4 <= PI_PRECISION) {
@@ -11497,19 +11497,19 @@ def _filter(pred, xs, acc):
         Ctor.precision = wpr = pr + 10;
         Ctor.rounding = 1;
         k2 = Math.min(28, wpr / LOG_BASE + 2 | 0);
-        for (i3 = k2; i3; --i3) x3 = x3.div(x3.times(x3).plus(1).sqrt().plus(1));
+        for (i5 = k2; i5; --i5) x3 = x3.div(x3.times(x3).plus(1).sqrt().plus(1));
         external = false;
         j2 = Math.ceil(wpr / LOG_BASE);
-        n7 = 1;
+        n6 = 1;
         x2 = x3.times(x3);
         r4 = new Ctor(x3);
         px = x3;
-        for (; i3 !== -1; ) {
+        for (; i5 !== -1; ) {
           px = px.times(x2);
-          t7 = r4.minus(px.div(n7 += 2));
+          t7 = r4.minus(px.div(n6 += 2));
           px = px.times(x2);
-          r4 = t7.plus(px.div(n7 += 2));
-          if (r4.d[j2] !== void 0) for (i3 = j2; r4.d[i3] === t7.d[i3] && i3--; ) ;
+          r4 = t7.plus(px.div(n6 += 2));
+          if (r4.d[j2] !== void 0) for (i5 = j2; r4.d[i5] === t7.d[i5] && i5--; ) ;
         }
         if (k2) r4 = r4.times(2 << k2 - 1);
         external = true;
@@ -11585,7 +11585,7 @@ def _filter(pred, xs, acc):
         return finalise(r4, pr, rm);
       };
       P$3.minus = P$3.sub = function (y2) {
-        var d3, e8, i3, j2, k2, len, pr, rm, xd, xe, xLTy, yd, x2 = this, Ctor = x2.constructor;
+        var d3, e7, i5, j2, k2, len, pr, rm, xd, xe, xLTy, yd, x2 = this, Ctor = x2.constructor;
         y2 = new Ctor(y2);
         if (!x2.d || !y2.d) {
           if (!x2.s || !y2.s) y2 = new Ctor(NaN); else if (x2.d) y2.s = -y2.s; else y2 = new Ctor(y2.d || x2.s !== y2.s ? x2 : NaN);
@@ -11603,10 +11603,10 @@ def _filter(pred, xs, acc):
           if (yd[0]) y2.s = -y2.s; else if (xd[0]) y2 = new Ctor(x2); else return new Ctor(rm === 3 ? -0 : 0);
           return external ? finalise(y2, pr, rm) : y2;
         }
-        e8 = mathfloor(y2.e / LOG_BASE);
+        e7 = mathfloor(y2.e / LOG_BASE);
         xe = mathfloor(x2.e / LOG_BASE);
         xd = xd.slice();
-        k2 = xe - e8;
+        k2 = xe - e7;
         if (k2) {
           xLTy = k2 < 0;
           if (xLTy) {
@@ -11615,25 +11615,25 @@ def _filter(pred, xs, acc):
             len = yd.length;
           } else {
             d3 = yd;
-            e8 = xe;
+            e7 = xe;
             len = xd.length;
           }
-          i3 = Math.max(Math.ceil(pr / LOG_BASE), len) + 2;
-          if (k2 > i3) {
-            k2 = i3;
+          i5 = Math.max(Math.ceil(pr / LOG_BASE), len) + 2;
+          if (k2 > i5) {
+            k2 = i5;
             d3.length = 1;
           }
           d3.reverse();
-          for (i3 = k2; i3--; ) d3.push(0);
+          for (i5 = k2; i5--; ) d3.push(0);
           d3.reverse();
         } else {
-          i3 = xd.length;
+          i5 = xd.length;
           len = yd.length;
-          xLTy = i3 < len;
-          if (xLTy) len = i3;
-          for (i3 = 0; i3 < len; i3++) {
-            if (xd[i3] != yd[i3]) {
-              xLTy = xd[i3] < yd[i3];
+          xLTy = i5 < len;
+          if (xLTy) len = i5;
+          for (i5 = 0; i5 < len; i5++) {
+            if (xd[i5] != yd[i5]) {
+              xLTy = xd[i5] < yd[i5];
               break;
             }
           }
@@ -11646,20 +11646,20 @@ def _filter(pred, xs, acc):
           y2.s = -y2.s;
         }
         len = xd.length;
-        for (i3 = yd.length - len; i3 > 0; --i3) xd[len++] = 0;
-        for (i3 = yd.length; i3 > k2; ) {
-          if (xd[--i3] < yd[i3]) {
-            for (j2 = i3; j2 && xd[--j2] === 0; ) xd[j2] = BASE - 1;
+        for (i5 = yd.length - len; i5 > 0; --i5) xd[len++] = 0;
+        for (i5 = yd.length; i5 > k2; ) {
+          if (xd[--i5] < yd[i5]) {
+            for (j2 = i5; j2 && xd[--j2] === 0; ) xd[j2] = BASE - 1;
             --xd[j2];
-            xd[i3] += BASE;
+            xd[i5] += BASE;
           }
-          xd[i3] -= yd[i3];
+          xd[i5] -= yd[i5];
         }
         for (; xd[--len] === 0; ) xd.pop();
-        for (; xd[0] === 0; xd.shift()) --e8;
+        for (; xd[0] === 0; xd.shift()) --e7;
         if (!xd[0]) return new Ctor(rm === 3 ? -0 : 0);
         y2.d = xd;
-        y2.e = getBase10Exponent(xd, e8);
+        y2.e = getBase10Exponent(xd, e7);
         return external ? finalise(y2, pr, rm) : y2;
       };
       P$3.modulo = P$3.mod = function (y2) {
@@ -11692,7 +11692,7 @@ def _filter(pred, xs, acc):
         return finalise(x2);
       };
       P$3.plus = P$3.add = function (y2) {
-        var carry, d3, e8, i3, k2, len, pr, rm, xd, yd, x2 = this, Ctor = x2.constructor;
+        var carry, d3, e7, i5, k2, len, pr, rm, xd, yd, x2 = this, Ctor = x2.constructor;
         y2 = new Ctor(y2);
         if (!x2.d || !y2.d) {
           if (!x2.s || !y2.s) y2 = new Ctor(NaN); else if (!x2.d) y2 = new Ctor(y2.d || x2.s === y2.s ? x2 : NaN);
@@ -11711,48 +11711,48 @@ def _filter(pred, xs, acc):
           return external ? finalise(y2, pr, rm) : y2;
         }
         k2 = mathfloor(x2.e / LOG_BASE);
-        e8 = mathfloor(y2.e / LOG_BASE);
+        e7 = mathfloor(y2.e / LOG_BASE);
         xd = xd.slice();
-        i3 = k2 - e8;
-        if (i3) {
-          if (i3 < 0) {
+        i5 = k2 - e7;
+        if (i5) {
+          if (i5 < 0) {
             d3 = xd;
-            i3 = -i3;
+            i5 = -i5;
             len = yd.length;
           } else {
             d3 = yd;
-            e8 = k2;
+            e7 = k2;
             len = xd.length;
           }
           k2 = Math.ceil(pr / LOG_BASE);
           len = k2 > len ? k2 + 1 : len + 1;
-          if (i3 > len) {
-            i3 = len;
+          if (i5 > len) {
+            i5 = len;
             d3.length = 1;
           }
           d3.reverse();
-          for (; i3--; ) d3.push(0);
+          for (; i5--; ) d3.push(0);
           d3.reverse();
         }
         len = xd.length;
-        i3 = yd.length;
-        if (len - i3 < 0) {
-          i3 = len;
+        i5 = yd.length;
+        if (len - i5 < 0) {
+          i5 = len;
           d3 = yd;
           yd = xd;
           xd = d3;
         }
-        for (carry = 0; i3; ) {
-          carry = (xd[--i3] = xd[i3] + yd[i3] + carry) / BASE | 0;
-          xd[i3] %= BASE;
+        for (carry = 0; i5; ) {
+          carry = (xd[--i5] = xd[i5] + yd[i5] + carry) / BASE | 0;
+          xd[i5] %= BASE;
         }
         if (carry) {
           xd.unshift(carry);
-          ++e8;
+          ++e7;
         }
         for (len = xd.length; xd[--len] == 0; ) xd.pop();
         y2.d = xd;
-        y2.e = getBase10Exponent(xd, e8);
+        y2.e = getBase10Exponent(xd, e7);
         return external ? finalise(y2, pr, rm) : y2;
       };
       P$3.precision = P$3.sd = function (z2) {
@@ -11784,36 +11784,36 @@ def _filter(pred, xs, acc):
         return finalise(quadrant > 2 ? x2.neg() : x2, pr, rm, true);
       };
       P$3.squareRoot = P$3.sqrt = function () {
-        var m3, n7, sd, r4, rep, t7, x2 = this, d3 = x2.d, e8 = x2.e, s8 = x2.s, Ctor = x2.constructor;
+        var m3, n6, sd, r4, rep, t7, x2 = this, d3 = x2.d, e7 = x2.e, s8 = x2.s, Ctor = x2.constructor;
         if (s8 !== 1 || !d3 || !d3[0]) {
           return new Ctor(!s8 || s8 < 0 && (!d3 || d3[0]) ? NaN : d3 ? x2 : 1 / 0);
         }
         external = false;
         s8 = Math.sqrt(+x2);
         if (s8 == 0 || s8 == 1 / 0) {
-          n7 = digitsToString(d3);
-          if ((n7.length + e8) % 2 == 0) n7 += "0";
-          s8 = Math.sqrt(n7);
-          e8 = mathfloor((e8 + 1) / 2) - (e8 < 0 || e8 % 2);
+          n6 = digitsToString(d3);
+          if ((n6.length + e7) % 2 == 0) n6 += "0";
+          s8 = Math.sqrt(n6);
+          e7 = mathfloor((e7 + 1) / 2) - (e7 < 0 || e7 % 2);
           if (s8 == 1 / 0) {
-            n7 = "5e" + e8;
+            n6 = "5e" + e7;
           } else {
-            n7 = s8.toExponential();
-            n7 = n7.slice(0, n7.indexOf("e") + 1) + e8;
+            n6 = s8.toExponential();
+            n6 = n6.slice(0, n6.indexOf("e") + 1) + e7;
           }
-          r4 = new Ctor(n7);
+          r4 = new Ctor(n6);
         } else {
           r4 = new Ctor(s8.toString());
         }
-        sd = (e8 = Ctor.precision) + 3;
+        sd = (e7 = Ctor.precision) + 3;
         for (; ; ) {
           t7 = r4;
           r4 = t7.plus(divide(x2, t7, sd + 2, 1)).times(0.5);
-          if (digitsToString(t7.d).slice(0, sd) === (n7 = digitsToString(r4.d)).slice(0, sd)) {
-            n7 = n7.slice(sd - 3, sd + 1);
-            if (n7 == "9999" || !rep && n7 == "4999") {
+          if (digitsToString(t7.d).slice(0, sd) === (n6 = digitsToString(r4.d)).slice(0, sd)) {
+            n6 = n6.slice(sd - 3, sd + 1);
+            if (n6 == "9999" || !rep && n6 == "4999") {
               if (!rep) {
-                finalise(t7, e8 + 1, 0);
+                finalise(t7, e7 + 1, 0);
                 if (t7.times(t7).eq(x2)) {
                   r4 = t7;
                   break;
@@ -11822,8 +11822,8 @@ def _filter(pred, xs, acc):
               sd += 4;
               rep = 1;
             } else {
-              if (!+n7 || !+n7.slice(1) && n7.charAt(0) == "5") {
-                finalise(r4, e8 + 1, 1);
+              if (!+n6 || !+n6.slice(1) && n6.charAt(0) == "5") {
+                finalise(r4, e7 + 1, 1);
                 m3 = !r4.times(r4).eq(x2);
               }
               break;
@@ -11831,7 +11831,7 @@ def _filter(pred, xs, acc):
           }
         }
         external = true;
-        return finalise(r4, e8, Ctor.rounding, m3);
+        return finalise(r4, e7, Ctor.rounding, m3);
       };
       P$3.tangent = P$3.tan = function () {
         var pr, rm, x2 = this, Ctor = x2.constructor;
@@ -11849,12 +11849,12 @@ def _filter(pred, xs, acc):
         return finalise(quadrant == 2 || quadrant == 4 ? x2.neg() : x2, pr, rm, true);
       };
       P$3.times = P$3.mul = function (y2) {
-        var carry, e8, i3, k2, r4, rL, t7, xdL, ydL, x2 = this, Ctor = x2.constructor, xd = x2.d, yd = (y2 = new Ctor(y2)).d;
+        var carry, e7, i5, k2, r4, rL, t7, xdL, ydL, x2 = this, Ctor = x2.constructor, xd = x2.d, yd = (y2 = new Ctor(y2)).d;
         y2.s *= x2.s;
         if (!xd || !xd[0] || !yd || !yd[0]) {
           return new Ctor(!y2.s || xd && !xd[0] && !yd || yd && !yd[0] && !xd ? NaN : !xd || !yd ? y2.s / 0 : y2.s * 0);
         }
-        e8 = mathfloor(x2.e / LOG_BASE) + mathfloor(y2.e / LOG_BASE);
+        e7 = mathfloor(x2.e / LOG_BASE) + mathfloor(y2.e / LOG_BASE);
         xdL = xd.length;
         ydL = yd.length;
         if (xdL < ydL) {
@@ -11867,20 +11867,20 @@ def _filter(pred, xs, acc):
         }
         r4 = [];
         rL = xdL + ydL;
-        for (i3 = rL; i3--; ) r4.push(0);
-        for (i3 = ydL; --i3 >= 0; ) {
+        for (i5 = rL; i5--; ) r4.push(0);
+        for (i5 = ydL; --i5 >= 0; ) {
           carry = 0;
-          for (k2 = xdL + i3; k2 > i3; ) {
-            t7 = r4[k2] + yd[i3] * xd[k2 - i3 - 1] + carry;
+          for (k2 = xdL + i5; k2 > i5; ) {
+            t7 = r4[k2] + yd[i5] * xd[k2 - i5 - 1] + carry;
             r4[k2--] = t7 % BASE | 0;
             carry = t7 / BASE | 0;
           }
           r4[k2] = (r4[k2] + carry) % BASE | 0;
         }
         for (; !r4[--rL]; ) r4.pop();
-        if (carry) ++e8; else r4.shift();
+        if (carry) ++e7; else r4.shift();
         y2.d = r4;
-        y2.e = getBase10Exponent(r4, e8);
+        y2.e = getBase10Exponent(r4, e7);
         return external ? finalise(y2, Ctor.precision, Ctor.rounding) : y2;
       };
       P$3.toBinary = function (sd, rm) {
@@ -11919,27 +11919,27 @@ def _filter(pred, xs, acc):
         return x2.isNeg() && !x2.isZero() ? "-" + str : str;
       };
       P$3.toFraction = function (maxD) {
-        var d3, d0, d1, d22, e8, k2, n7, n0, n12, pr, q2, r4, x2 = this, xd = x2.d, Ctor = x2.constructor;
+        var d3, d0, d1, d22, e7, k2, n6, n0, n12, pr, q2, r4, x2 = this, xd = x2.d, Ctor = x2.constructor;
         if (!xd) return new Ctor(x2);
         n12 = d0 = new Ctor(1);
         d1 = n0 = new Ctor(0);
         d3 = new Ctor(d1);
-        e8 = d3.e = getPrecision(xd) - x2.e - 1;
-        k2 = e8 % LOG_BASE;
+        e7 = d3.e = getPrecision(xd) - x2.e - 1;
+        k2 = e7 % LOG_BASE;
         d3.d[0] = mathpow(10, k2 < 0 ? LOG_BASE + k2 : k2);
         if (maxD == null) {
-          maxD = e8 > 0 ? d3 : n12;
+          maxD = e7 > 0 ? d3 : n12;
         } else {
-          n7 = new Ctor(maxD);
-          if (!n7.isInt() || n7.lt(n12)) throw Error(invalidArgument + n7);
-          maxD = n7.gt(d3) ? e8 > 0 ? d3 : n12 : n7;
+          n6 = new Ctor(maxD);
+          if (!n6.isInt() || n6.lt(n12)) throw Error(invalidArgument + n6);
+          maxD = n6.gt(d3) ? e7 > 0 ? d3 : n12 : n6;
         }
         external = false;
-        n7 = new Ctor(digitsToString(xd));
+        n6 = new Ctor(digitsToString(xd));
         pr = Ctor.precision;
-        Ctor.precision = e8 = xd.length * LOG_BASE * 2;
+        Ctor.precision = e7 = xd.length * LOG_BASE * 2;
         for (; ; ) {
-          q2 = divide(n7, d3, 0, 1, 1);
+          q2 = divide(n6, d3, 0, 1, 1);
           d22 = d0.plus(q2.times(d1));
           if (d22.cmp(maxD) == 1) break;
           d0 = d1;
@@ -11948,14 +11948,14 @@ def _filter(pred, xs, acc):
           n12 = n0.plus(q2.times(d22));
           n0 = d22;
           d22 = d3;
-          d3 = n7.minus(q2.times(d22));
-          n7 = d22;
+          d3 = n6.minus(q2.times(d22));
+          n6 = d22;
         }
         d22 = divide(maxD.minus(d0), d1, 0, 1, 1);
         n0 = n0.plus(d22.times(n12));
         d0 = d0.plus(d22.times(d1));
         n0.s = n12.s = x2.s;
-        r4 = divide(n12, d1, e8, 1).minus(x2).abs().cmp(divide(n0, d0, e8, 1).minus(x2).abs()) < 1 ? [n12, d1] : [n0, d0];
+        r4 = divide(n12, d1, e7, 1).minus(x2).abs().cmp(divide(n0, d0, e7, 1).minus(x2).abs()) < 1 ? [n12, d1] : [n0, d0];
         Ctor.precision = pr;
         external = true;
         return r4;
@@ -12001,39 +12001,39 @@ def _filter(pred, xs, acc):
         return toStringBinary(this, 8, sd, rm);
       };
       P$3.toPower = P$3.pow = function (y2) {
-        var e8, k2, pr, r4, rm, s8, x2 = this, Ctor = x2.constructor, yn = +(y2 = new Ctor(y2));
+        var e7, k2, pr, r4, rm, s8, x2 = this, Ctor = x2.constructor, yn = +(y2 = new Ctor(y2));
         if (!x2.d || !y2.d || !x2.d[0] || !y2.d[0]) return new Ctor(mathpow(+x2, yn));
         x2 = new Ctor(x2);
         if (x2.eq(1)) return x2;
         pr = Ctor.precision;
         rm = Ctor.rounding;
         if (y2.eq(1)) return finalise(x2, pr, rm);
-        e8 = mathfloor(y2.e / LOG_BASE);
-        if (e8 >= y2.d.length - 1 && (k2 = yn < 0 ? -yn : yn) <= MAX_SAFE_INTEGER) {
+        e7 = mathfloor(y2.e / LOG_BASE);
+        if (e7 >= y2.d.length - 1 && (k2 = yn < 0 ? -yn : yn) <= MAX_SAFE_INTEGER) {
           r4 = intPow(Ctor, x2, k2, pr);
           return y2.s < 0 ? new Ctor(1).div(r4) : finalise(r4, pr, rm);
         }
         s8 = x2.s;
         if (s8 < 0) {
-          if (e8 < y2.d.length - 1) return new Ctor(NaN);
-          if ((y2.d[e8] & 1) == 0) s8 = 1;
+          if (e7 < y2.d.length - 1) return new Ctor(NaN);
+          if ((y2.d[e7] & 1) == 0) s8 = 1;
           if (x2.e == 0 && x2.d[0] == 1 && x2.d.length == 1) {
             x2.s = s8;
             return x2;
           }
         }
         k2 = mathpow(+x2, yn);
-        e8 = k2 == 0 || !isFinite(k2) ? mathfloor(yn * (Math.log("0." + digitsToString(x2.d)) / Math.LN10 + x2.e + 1)) : new Ctor(k2 + "").e;
-        if (e8 > Ctor.maxE + 1 || e8 < Ctor.minE - 1) return new Ctor(e8 > 0 ? s8 / 0 : 0);
+        e7 = k2 == 0 || !isFinite(k2) ? mathfloor(yn * (Math.log("0." + digitsToString(x2.d)) / Math.LN10 + x2.e + 1)) : new Ctor(k2 + "").e;
+        if (e7 > Ctor.maxE + 1 || e7 < Ctor.minE - 1) return new Ctor(e7 > 0 ? s8 / 0 : 0);
         external = false;
         Ctor.rounding = x2.s = 1;
-        k2 = Math.min(12, (e8 + "").length);
+        k2 = Math.min(12, (e7 + "").length);
         r4 = naturalExponential(y2.times(naturalLogarithm(x2, pr + k2)), pr);
         if (r4.d) {
           r4 = finalise(r4, pr + 5, 1);
           if (checkRoundingDigits(r4.d, pr, rm)) {
-            e8 = pr + 10;
-            r4 = finalise(naturalExponential(y2.times(naturalLogarithm(x2, e8 + k2)), e8), e8 + 5, 1);
+            e7 = pr + 10;
+            r4 = finalise(naturalExponential(y2.times(naturalLogarithm(x2, e7 + k2)), e7), e7 + 5, 1);
             if (+digitsToString(r4.d).slice(pr + 1, pr + 15) + 1 == 1e14) {
               r4 = finalise(r4, pr + 1, 0);
             }
@@ -12079,16 +12079,16 @@ def _filter(pred, xs, acc):
         return x2.isNeg() ? "-" + str : str;
       };
       function digitsToString(d3) {
-        var i3, k2, ws, indexOfLastWord = d3.length - 1, str = "", w2 = d3[0];
+        var i5, k2, ws, indexOfLastWord = d3.length - 1, str = "", w2 = d3[0];
         if (indexOfLastWord > 0) {
           str += w2;
-          for (i3 = 1; i3 < indexOfLastWord; i3++) {
-            ws = d3[i3] + "";
+          for (i5 = 1; i5 < indexOfLastWord; i5++) {
+            ws = d3[i5] + "";
             k2 = LOG_BASE - ws.length;
             if (k2) str += getZeroString(k2);
             str += ws;
           }
-          w2 = d3[i3];
+          w2 = d3[i5];
           ws = w2 + "";
           k2 = LOG_BASE - ws.length;
           if (k2) str += getZeroString(k2);
@@ -12098,45 +12098,45 @@ def _filter(pred, xs, acc):
         for (; w2 % 10 === 0; ) w2 /= 10;
         return str + w2;
       }
-      function checkInt32(i3, min2, max2) {
-        if (i3 !== ~~i3 || i3 < min2 || i3 > max2) {
-          throw Error(invalidArgument + i3);
+      function checkInt32(i5, min2, max2) {
+        if (i5 !== ~~i5 || i5 < min2 || i5 > max2) {
+          throw Error(invalidArgument + i5);
         }
       }
-      function checkRoundingDigits(d3, i3, rm, repeating) {
+      function checkRoundingDigits(d3, i5, rm, repeating) {
         var di, k2, r4, rd;
-        for (k2 = d3[0]; k2 >= 10; k2 /= 10) --i3;
-        if (--i3 < 0) {
-          i3 += LOG_BASE;
+        for (k2 = d3[0]; k2 >= 10; k2 /= 10) --i5;
+        if (--i5 < 0) {
+          i5 += LOG_BASE;
           di = 0;
         } else {
-          di = Math.ceil((i3 + 1) / LOG_BASE);
-          i3 %= LOG_BASE;
+          di = Math.ceil((i5 + 1) / LOG_BASE);
+          i5 %= LOG_BASE;
         }
-        k2 = mathpow(10, LOG_BASE - i3);
+        k2 = mathpow(10, LOG_BASE - i5);
         rd = d3[di] % k2 | 0;
         if (repeating == null) {
-          if (i3 < 3) {
-            if (i3 == 0) rd = rd / 100 | 0; else if (i3 == 1) rd = rd / 10 | 0;
+          if (i5 < 3) {
+            if (i5 == 0) rd = rd / 100 | 0; else if (i5 == 1) rd = rd / 10 | 0;
             r4 = rm < 4 && rd == 99999 || rm > 3 && rd == 49999 || rd == 5e4 || rd == 0;
           } else {
-            r4 = (rm < 4 && rd + 1 == k2 || rm > 3 && rd + 1 == k2 / 2) && (d3[di + 1] / k2 / 100 | 0) == mathpow(10, i3 - 2) - 1 || (rd == k2 / 2 || rd == 0) && (d3[di + 1] / k2 / 100 | 0) == 0;
+            r4 = (rm < 4 && rd + 1 == k2 || rm > 3 && rd + 1 == k2 / 2) && (d3[di + 1] / k2 / 100 | 0) == mathpow(10, i5 - 2) - 1 || (rd == k2 / 2 || rd == 0) && (d3[di + 1] / k2 / 100 | 0) == 0;
           }
         } else {
-          if (i3 < 4) {
-            if (i3 == 0) rd = rd / 1e3 | 0; else if (i3 == 1) rd = rd / 100 | 0; else if (i3 == 2) rd = rd / 10 | 0;
+          if (i5 < 4) {
+            if (i5 == 0) rd = rd / 1e3 | 0; else if (i5 == 1) rd = rd / 100 | 0; else if (i5 == 2) rd = rd / 10 | 0;
             r4 = (repeating || rm < 4) && rd == 9999 || !repeating && rm > 3 && rd == 4999;
           } else {
-            r4 = ((repeating || rm < 4) && rd + 1 == k2 || !repeating && rm > 3 && rd + 1 == k2 / 2) && (d3[di + 1] / k2 / 1e3 | 0) == mathpow(10, i3 - 3) - 1;
+            r4 = ((repeating || rm < 4) && rd + 1 == k2 || !repeating && rm > 3 && rd + 1 == k2 / 2) && (d3[di + 1] / k2 / 1e3 | 0) == mathpow(10, i5 - 3) - 1;
           }
         }
         return r4;
       }
       function convertBase(str, baseIn, baseOut) {
-        var j2, arr = [0], arrL, i3 = 0, strL = str.length;
-        for (; i3 < strL; ) {
+        var j2, arr = [0], arrL, i5 = 0, strL = str.length;
+        for (; i5 < strL; ) {
           for (arrL = arr.length; arrL--; ) arr[arrL] *= baseIn;
-          arr[0] += NUMERALS.indexOf(str.charAt(i3++));
+          arr[0] += NUMERALS.indexOf(str.charAt(i5++));
           for (j2 = 0; j2 < arr.length; j2++) {
             if (arr[j2] > baseOut - 1) {
               if (arr[j2 + 1] === void 0) arr[j2 + 1] = 0;
@@ -12160,7 +12160,7 @@ def _filter(pred, xs, acc):
         }
         Ctor.precision += k2;
         x2 = taylorSeries(Ctor, 1, x2.times(y2), new Ctor(1));
-        for (var i3 = k2; i3--; ) {
+        for (var i5 = k2; i5--; ) {
           var cos2x = x2.times(x2);
           x2 = cos2x.times(cos2x).minus(cos2x).times(8).plus(1);
         }
@@ -12169,23 +12169,23 @@ def _filter(pred, xs, acc):
       }
       var divide = (function () {
         function multiplyInteger(x2, k2, base) {
-          var temp, carry = 0, i3 = x2.length;
-          for (x2 = x2.slice(); i3--; ) {
-            temp = x2[i3] * k2 + carry;
-            x2[i3] = temp % base | 0;
+          var temp, carry = 0, i5 = x2.length;
+          for (x2 = x2.slice(); i5--; ) {
+            temp = x2[i5] * k2 + carry;
+            x2[i5] = temp % base | 0;
             carry = temp / base | 0;
           }
           if (carry) x2.unshift(carry);
           return x2;
         }
         function compare(a6, b2, aL, bL) {
-          var i3, r4;
+          var i5, r4;
           if (aL != bL) {
             r4 = aL > bL ? 1 : -1;
           } else {
-            for (i3 = r4 = 0; i3 < aL; i3++) {
-              if (a6[i3] != b2[i3]) {
-                r4 = a6[i3] > b2[i3] ? 1 : -1;
+            for (i5 = r4 = 0; i5 < aL; i5++) {
+              if (a6[i5] != b2[i5]) {
+                r4 = a6[i5] > b2[i5] ? 1 : -1;
                 break;
               }
             }
@@ -12193,33 +12193,33 @@ def _filter(pred, xs, acc):
           return r4;
         }
         function subtract(a6, b2, aL, base) {
-          var i3 = 0;
+          var i5 = 0;
           for (; aL--; ) {
-            a6[aL] -= i3;
-            i3 = a6[aL] < b2[aL] ? 1 : 0;
-            a6[aL] = i3 * base + a6[aL] - b2[aL];
+            a6[aL] -= i5;
+            i5 = a6[aL] < b2[aL] ? 1 : 0;
+            a6[aL] = i5 * base + a6[aL] - b2[aL];
           }
           for (; !a6[0] && a6.length > 1; ) a6.shift();
         }
         return function (x2, y2, pr, rm, dp, base) {
-          var cmp, e8, i3, k2, logBase, more, prod, prodL, q2, qd, rem, remL, rem0, sd, t7, xi, xL, yd0, yL, yz, Ctor = x2.constructor, sign2 = x2.s == y2.s ? 1 : -1, xd = x2.d, yd = y2.d;
+          var cmp, e7, i5, k2, logBase, more, prod, prodL, q2, qd, rem, remL, rem0, sd, t7, xi, xL, yd0, yL, yz, Ctor = x2.constructor, sign2 = x2.s == y2.s ? 1 : -1, xd = x2.d, yd = y2.d;
           if (!xd || !xd[0] || !yd || !yd[0]) {
             return new Ctor(!x2.s || !y2.s || (xd ? yd && xd[0] == yd[0] : !yd) ? NaN : xd && xd[0] == 0 || !yd ? sign2 * 0 : sign2 / 0);
           }
           if (base) {
             logBase = 1;
-            e8 = x2.e - y2.e;
+            e7 = x2.e - y2.e;
           } else {
             base = BASE;
             logBase = LOG_BASE;
-            e8 = mathfloor(x2.e / logBase) - mathfloor(y2.e / logBase);
+            e7 = mathfloor(x2.e / logBase) - mathfloor(y2.e / logBase);
           }
           yL = yd.length;
           xL = xd.length;
           q2 = new Ctor(sign2);
           qd = q2.d = [];
-          for (i3 = 0; yd[i3] == (xd[i3] || 0); i3++) ;
-          if (yd[i3] > (xd[i3] || 0)) e8--;
+          for (i5 = 0; yd[i5] == (xd[i5] || 0); i5++) ;
+          if (yd[i5] > (xd[i5] || 0)) e7--;
           if (pr == null) {
             sd = pr = Ctor.precision;
             rm = Ctor.rounding;
@@ -12233,17 +12233,17 @@ def _filter(pred, xs, acc):
             more = true;
           } else {
             sd = sd / logBase + 2 | 0;
-            i3 = 0;
+            i5 = 0;
             if (yL == 1) {
               k2 = 0;
               yd = yd[0];
               sd++;
-              for (; (i3 < xL || k2) && sd--; i3++) {
-                t7 = k2 * base + (xd[i3] || 0);
-                qd[i3] = t7 / yd | 0;
+              for (; (i5 < xL || k2) && sd--; i5++) {
+                t7 = k2 * base + (xd[i5] || 0);
+                qd[i5] = t7 / yd | 0;
                 k2 = t7 % yd | 0;
               }
-              more = k2 || i3 < xL;
+              more = k2 || i5 < xL;
             } else {
               k2 = base / (yd[0] + 1) | 0;
               if (k2 > 1) {
@@ -12297,7 +12297,7 @@ def _filter(pred, xs, acc):
                   k2++;
                   rem = [0];
                 }
-                qd[i3++] = k2;
+                qd[i5++] = k2;
                 if (cmp && rem[0]) {
                   rem[remL++] = xd[xi] || 0;
                 } else {
@@ -12310,51 +12310,51 @@ def _filter(pred, xs, acc):
             if (!qd[0]) qd.shift();
           }
           if (logBase == 1) {
-            q2.e = e8;
+            q2.e = e7;
             inexact = more;
           } else {
-            for ((i3 = 1, k2 = qd[0]); k2 >= 10; k2 /= 10) i3++;
-            q2.e = i3 + e8 * logBase - 1;
+            for ((i5 = 1, k2 = qd[0]); k2 >= 10; k2 /= 10) i5++;
+            q2.e = i5 + e7 * logBase - 1;
             finalise(q2, dp ? pr + q2.e + 1 : pr, rm, more);
           }
           return q2;
         };
       })();
       function finalise(x2, sd, rm, isTruncated) {
-        var digits2, i3, j2, k2, rd, roundUp, w2, xd, xdi, Ctor = x2.constructor;
+        var digits2, i5, j2, k2, rd, roundUp, w2, xd, xdi, Ctor = x2.constructor;
         out: if (sd != null) {
           xd = x2.d;
           if (!xd) return x2;
           for ((digits2 = 1, k2 = xd[0]); k2 >= 10; k2 /= 10) digits2++;
-          i3 = sd - digits2;
-          if (i3 < 0) {
-            i3 += LOG_BASE;
+          i5 = sd - digits2;
+          if (i5 < 0) {
+            i5 += LOG_BASE;
             j2 = sd;
             w2 = xd[xdi = 0];
             rd = w2 / mathpow(10, digits2 - j2 - 1) % 10 | 0;
           } else {
-            xdi = Math.ceil((i3 + 1) / LOG_BASE);
+            xdi = Math.ceil((i5 + 1) / LOG_BASE);
             k2 = xd.length;
             if (xdi >= k2) {
               if (isTruncated) {
                 for (; k2++ <= xdi; ) xd.push(0);
                 w2 = rd = 0;
                 digits2 = 1;
-                i3 %= LOG_BASE;
-                j2 = i3 - LOG_BASE + 1;
+                i5 %= LOG_BASE;
+                j2 = i5 - LOG_BASE + 1;
               } else {
                 break out;
               }
             } else {
               w2 = k2 = xd[xdi];
               for (digits2 = 1; k2 >= 10; k2 /= 10) digits2++;
-              i3 %= LOG_BASE;
-              j2 = i3 - LOG_BASE + digits2;
+              i5 %= LOG_BASE;
+              j2 = i5 - LOG_BASE + digits2;
               rd = j2 < 0 ? 0 : w2 / mathpow(10, digits2 - j2 - 1) % 10 | 0;
             }
           }
           isTruncated = isTruncated || sd < 0 || xd[xdi + 1] !== void 0 || (j2 < 0 ? w2 : w2 % mathpow(10, digits2 - j2 - 1));
-          roundUp = rm < 4 ? (rd || isTruncated) && (rm == 0 || rm == (x2.s < 0 ? 3 : 2)) : rd > 5 || rd == 5 && (rm == 4 || isTruncated || rm == 6 && (i3 > 0 ? j2 > 0 ? w2 / mathpow(10, digits2 - j2) : 0 : xd[xdi - 1]) % 10 & 1 || rm == (x2.s < 0 ? 8 : 7));
+          roundUp = rm < 4 ? (rd || isTruncated) && (rm == 0 || rm == (x2.s < 0 ? 3 : 2)) : rd > 5 || rd == 5 && (rm == 4 || isTruncated || rm == 6 && (i5 > 0 ? j2 > 0 ? w2 / mathpow(10, digits2 - j2) : 0 : xd[xdi - 1]) % 10 & 1 || rm == (x2.s < 0 ? 8 : 7));
           if (sd < 1 || !xd[0]) {
             xd.length = 0;
             if (roundUp) {
@@ -12366,22 +12366,22 @@ def _filter(pred, xs, acc):
             }
             return x2;
           }
-          if (i3 == 0) {
+          if (i5 == 0) {
             xd.length = xdi;
             k2 = 1;
             xdi--;
           } else {
             xd.length = xdi + 1;
-            k2 = mathpow(10, LOG_BASE - i3);
+            k2 = mathpow(10, LOG_BASE - i5);
             xd[xdi] = j2 > 0 ? (w2 / mathpow(10, digits2 - j2) % mathpow(10, j2) | 0) * k2 : 0;
           }
           if (roundUp) {
             for (; ; ) {
               if (xdi == 0) {
-                for ((i3 = 1, j2 = xd[0]); j2 >= 10; j2 /= 10) i3++;
+                for ((i5 = 1, j2 = xd[0]); j2 >= 10; j2 /= 10) i5++;
                 j2 = xd[0] += k2;
                 for (k2 = 1; j2 >= 10; j2 /= 10) k2++;
-                if (i3 != k2) {
+                if (i5 != k2) {
                   x2.e++;
                   if (xd[0] == BASE) xd[0] = 1;
                 }
@@ -12394,7 +12394,7 @@ def _filter(pred, xs, acc):
               }
             }
           }
-          for (i3 = xd.length; xd[--i3] === 0; ) xd.pop();
+          for (i5 = xd.length; xd[--i5] === 0; ) xd.pop();
         }
         if (external) {
           if (x2.e > Ctor.maxE) {
@@ -12409,7 +12409,7 @@ def _filter(pred, xs, acc):
       }
       function finiteToString(x2, isExp, sd) {
         if (!x2.isFinite()) return nonFiniteToString(x2);
-        var k2, e8 = x2.e, str = digitsToString(x2.d), len = str.length;
+        var k2, e7 = x2.e, str = digitsToString(x2.d), len = str.length;
         if (isExp) {
           if (sd && (k2 = sd - len) > 0) {
             str = str.charAt(0) + "." + str.slice(1) + getZeroString(k2);
@@ -12417,25 +12417,25 @@ def _filter(pred, xs, acc):
             str = str.charAt(0) + "." + str.slice(1);
           }
           str = str + (x2.e < 0 ? "e" : "e+") + x2.e;
-        } else if (e8 < 0) {
-          str = "0." + getZeroString(-e8 - 1) + str;
+        } else if (e7 < 0) {
+          str = "0." + getZeroString(-e7 - 1) + str;
           if (sd && (k2 = sd - len) > 0) str += getZeroString(k2);
-        } else if (e8 >= len) {
-          str += getZeroString(e8 + 1 - len);
-          if (sd && (k2 = sd - e8 - 1) > 0) str = str + "." + getZeroString(k2);
+        } else if (e7 >= len) {
+          str += getZeroString(e7 + 1 - len);
+          if (sd && (k2 = sd - e7 - 1) > 0) str = str + "." + getZeroString(k2);
         } else {
-          if ((k2 = e8 + 1) < len) str = str.slice(0, k2) + "." + str.slice(k2);
+          if ((k2 = e7 + 1) < len) str = str.slice(0, k2) + "." + str.slice(k2);
           if (sd && (k2 = sd - len) > 0) {
-            if (e8 + 1 === len) str += ".";
+            if (e7 + 1 === len) str += ".";
             str += getZeroString(k2);
           }
         }
         return str;
       }
-      function getBase10Exponent(digits2, e8) {
+      function getBase10Exponent(digits2, e7) {
         var w2 = digits2[0];
-        for (e8 *= LOG_BASE; w2 >= 10; w2 /= 10) e8++;
-        return e8;
+        for (e7 *= LOG_BASE; w2 >= 10; w2 /= 10) e7++;
+        return e7;
       }
       function getLn10(Ctor, sd, pr) {
         if (sd > LN10_PRECISION) {
@@ -12463,18 +12463,18 @@ def _filter(pred, xs, acc):
         for (; k2--; ) zs += "0";
         return zs;
       }
-      function intPow(Ctor, x2, n7, pr) {
+      function intPow(Ctor, x2, n6, pr) {
         var isTruncated, r4 = new Ctor(1), k2 = Math.ceil(pr / LOG_BASE + 4);
         external = false;
         for (; ; ) {
-          if (n7 % 2) {
+          if (n6 % 2) {
             r4 = r4.times(x2);
             if (truncate(r4.d, k2)) isTruncated = true;
           }
-          n7 = mathfloor(n7 / 2);
-          if (n7 === 0) {
-            n7 = r4.d.length - 1;
-            if (isTruncated && r4.d[n7] === 0) ++r4.d[n7];
+          n6 = mathfloor(n6 / 2);
+          if (n6 === 0) {
+            n6 = r4.d.length - 1;
+            if (isTruncated && r4.d[n6] === 0) ++r4.d[n6];
             break;
           }
           x2 = x2.times(x2);
@@ -12483,26 +12483,26 @@ def _filter(pred, xs, acc):
         external = true;
         return r4;
       }
-      function isOdd(n7) {
-        return n7.d[n7.d.length - 1] & 1;
+      function isOdd(n6) {
+        return n6.d[n6.d.length - 1] & 1;
       }
-      function maxOrMin(Ctor, args, n7) {
-        var k2, y2, x2 = new Ctor(args[0]), i3 = 0;
-        for (; ++i3 < args.length; ) {
-          y2 = new Ctor(args[i3]);
+      function maxOrMin(Ctor, args, n6) {
+        var k2, y2, x2 = new Ctor(args[0]), i5 = 0;
+        for (; ++i5 < args.length; ) {
+          y2 = new Ctor(args[i5]);
           if (!y2.s) {
             x2 = y2;
             break;
           }
           k2 = x2.cmp(y2);
-          if (k2 === n7 || k2 === 0 && x2.s === n7) {
+          if (k2 === n6 || k2 === 0 && x2.s === n6) {
             x2 = y2;
           }
         }
         return x2;
       }
       function naturalExponential(x2, sd) {
-        var denominator, guard, j2, pow2, sum2, t7, wpr, rep = 0, i3 = 0, k2 = 0, Ctor = x2.constructor, rm = Ctor.rounding, pr = Ctor.precision;
+        var denominator, guard, j2, pow2, sum2, t7, wpr, rep = 0, i5 = 0, k2 = 0, Ctor = x2.constructor, rm = Ctor.rounding, pr = Ctor.precision;
         if (!x2.d || !x2.d[0] || x2.e > 17) {
           return new Ctor(x2.d ? !x2.d[0] ? 1 : x2.s < 0 ? 0 : 1 / 0 : x2.s ? x2.s < 0 ? 0 : x2 : 0 / 0);
         }
@@ -12523,7 +12523,7 @@ def _filter(pred, xs, acc):
         Ctor.precision = wpr;
         for (; ; ) {
           pow2 = finalise(pow2.times(x2), wpr, 1);
-          denominator = denominator.times(++i3);
+          denominator = denominator.times(++i5);
           t7 = sum2.plus(divide(pow2, denominator, wpr, 1));
           if (digitsToString(t7.d).slice(0, wpr) === digitsToString(sum2.d).slice(0, wpr)) {
             j2 = k2;
@@ -12532,7 +12532,7 @@ def _filter(pred, xs, acc):
               if (rep < 3 && checkRoundingDigits(sum2.d, wpr - guard, rm, rep)) {
                 Ctor.precision = wpr += 10;
                 denominator = pow2 = t7 = new Ctor(1);
-                i3 = 0;
+                i5 = 0;
                 rep++;
               } else {
                 return finalise(sum2, Ctor.precision = pr, rm, external = true);
@@ -12546,7 +12546,7 @@ def _filter(pred, xs, acc):
         }
       }
       function naturalLogarithm(y2, sd) {
-        var c3, c0, denominator, e8, numerator, rep, sum2, t7, wpr, x1, x2, n7 = 1, guard = 10, x3 = y2, xd = x3.d, Ctor = x3.constructor, rm = Ctor.rounding, pr = Ctor.precision;
+        var c4, c0, denominator, e7, numerator, rep, sum2, t7, wpr, x1, x2, n6 = 1, guard = 10, x3 = y2, xd = x3.d, Ctor = x3.constructor, rm = Ctor.rounding, pr = Ctor.precision;
         if (x3.s < 0 || !xd || !xd[0] || !x3.e && xd[0] == 1 && xd.length == 1) {
           return new Ctor(xd && !xd[0] ? -1 / 0 : x3.s != 1 ? NaN : xd ? 0 : x3);
         }
@@ -12557,25 +12557,25 @@ def _filter(pred, xs, acc):
           wpr = sd;
         }
         Ctor.precision = wpr += guard;
-        c3 = digitsToString(xd);
-        c0 = c3.charAt(0);
-        if (Math.abs(e8 = x3.e) < 15e14) {
-          while (c0 < 7 && c0 != 1 || c0 == 1 && c3.charAt(1) > 3) {
+        c4 = digitsToString(xd);
+        c0 = c4.charAt(0);
+        if (Math.abs(e7 = x3.e) < 15e14) {
+          while (c0 < 7 && c0 != 1 || c0 == 1 && c4.charAt(1) > 3) {
             x3 = x3.times(y2);
-            c3 = digitsToString(x3.d);
-            c0 = c3.charAt(0);
-            n7++;
+            c4 = digitsToString(x3.d);
+            c0 = c4.charAt(0);
+            n6++;
           }
-          e8 = x3.e;
+          e7 = x3.e;
           if (c0 > 1) {
-            x3 = new Ctor("0." + c3);
-            e8++;
+            x3 = new Ctor("0." + c4);
+            e7++;
           } else {
-            x3 = new Ctor(c0 + "." + c3.slice(1));
+            x3 = new Ctor(c0 + "." + c4.slice(1));
           }
         } else {
-          t7 = getLn10(Ctor, wpr + 2, pr).times(e8 + "");
-          x3 = naturalLogarithm(new Ctor(c0 + "." + c3.slice(1)), wpr - guard).plus(t7);
+          t7 = getLn10(Ctor, wpr + 2, pr).times(e7 + "");
+          x3 = naturalLogarithm(new Ctor(c0 + "." + c4.slice(1)), wpr - guard).plus(t7);
           Ctor.precision = pr;
           return sd == null ? finalise(x3, pr, rm, external = true) : x3;
         }
@@ -12588,8 +12588,8 @@ def _filter(pred, xs, acc):
           t7 = sum2.plus(divide(numerator, new Ctor(denominator), wpr, 1));
           if (digitsToString(t7.d).slice(0, wpr) === digitsToString(sum2.d).slice(0, wpr)) {
             sum2 = sum2.times(2);
-            if (e8 !== 0) sum2 = sum2.plus(getLn10(Ctor, wpr + 2, pr).times(e8 + ""));
-            sum2 = divide(sum2, new Ctor(n7), wpr, 1);
+            if (e7 !== 0) sum2 = sum2.plus(getLn10(Ctor, wpr + 2, pr).times(e7 + ""));
+            sum2 = divide(sum2, new Ctor(n6), wpr, 1);
             if (sd == null) {
               if (checkRoundingDigits(sum2.d, wpr - guard, rm, rep)) {
                 Ctor.precision = wpr += guard;
@@ -12612,33 +12612,33 @@ def _filter(pred, xs, acc):
         return String(x2.s * x2.s / 0);
       }
       function parseDecimal(x2, str) {
-        var e8, i3, len;
-        if ((e8 = str.indexOf(".")) > -1) str = str.replace(".", "");
-        if ((i3 = str.search(/e/i)) > 0) {
-          if (e8 < 0) e8 = i3;
-          e8 += +str.slice(i3 + 1);
-          str = str.substring(0, i3);
-        } else if (e8 < 0) {
-          e8 = str.length;
+        var e7, i5, len;
+        if ((e7 = str.indexOf(".")) > -1) str = str.replace(".", "");
+        if ((i5 = str.search(/e/i)) > 0) {
+          if (e7 < 0) e7 = i5;
+          e7 += +str.slice(i5 + 1);
+          str = str.substring(0, i5);
+        } else if (e7 < 0) {
+          e7 = str.length;
         }
-        for (i3 = 0; str.charCodeAt(i3) === 48; i3++) ;
+        for (i5 = 0; str.charCodeAt(i5) === 48; i5++) ;
         for (len = str.length; str.charCodeAt(len - 1) === 48; --len) ;
-        str = str.slice(i3, len);
+        str = str.slice(i5, len);
         if (str) {
-          len -= i3;
-          x2.e = e8 = e8 - i3 - 1;
+          len -= i5;
+          x2.e = e7 = e7 - i5 - 1;
           x2.d = [];
-          i3 = (e8 + 1) % LOG_BASE;
-          if (e8 < 0) i3 += LOG_BASE;
-          if (i3 < len) {
-            if (i3) x2.d.push(+str.slice(0, i3));
-            for (len -= LOG_BASE; i3 < len; ) x2.d.push(+str.slice(i3, i3 += LOG_BASE));
-            str = str.slice(i3);
-            i3 = LOG_BASE - str.length;
+          i5 = (e7 + 1) % LOG_BASE;
+          if (e7 < 0) i5 += LOG_BASE;
+          if (i5 < len) {
+            if (i5) x2.d.push(+str.slice(0, i5));
+            for (len -= LOG_BASE; i5 < len; ) x2.d.push(+str.slice(i5, i5 += LOG_BASE));
+            str = str.slice(i5);
+            i5 = LOG_BASE - str.length;
           } else {
-            i3 -= len;
+            i5 -= len;
           }
-          for (; i3--; ) str += "0";
+          for (; i5--; ) str += "0";
           x2.d.push(+str);
           if (external) {
             if (x2.e > x2.constructor.maxE) {
@@ -12656,7 +12656,7 @@ def _filter(pred, xs, acc):
         return x2;
       }
       function parseOther(x2, str) {
-        var base, Ctor, divisor, i3, isFloat, len, p3, xd, xe;
+        var base, Ctor, divisor, i5, isFloat, len, p3, xd, xe;
         if (str.indexOf("_") > -1) {
           str = str.replace(/(\d)_(?=\d)/g, "$1");
           if (isDecimal.test(str)) return parseDecimal(x2, str);
@@ -12676,26 +12676,26 @@ def _filter(pred, xs, acc):
         } else {
           throw Error(invalidArgument + str);
         }
-        i3 = str.search(/p/i);
-        if (i3 > 0) {
-          p3 = +str.slice(i3 + 1);
-          str = str.substring(2, i3);
+        i5 = str.search(/p/i);
+        if (i5 > 0) {
+          p3 = +str.slice(i5 + 1);
+          str = str.substring(2, i5);
         } else {
           str = str.slice(2);
         }
-        i3 = str.indexOf(".");
-        isFloat = i3 >= 0;
+        i5 = str.indexOf(".");
+        isFloat = i5 >= 0;
         Ctor = x2.constructor;
         if (isFloat) {
           str = str.replace(".", "");
           len = str.length;
-          i3 = len - i3;
-          divisor = intPow(Ctor, new Ctor(base), i3, i3 * 2);
+          i5 = len - i5;
+          divisor = intPow(Ctor, new Ctor(base), i5, i5 * 2);
         }
         xd = convertBase(str, base, BASE);
         xe = xd.length - 1;
-        for (i3 = xe; xd[i3] === 0; --i3) xd.pop();
-        if (i3 < 0) return new Ctor(x2.s * 0);
+        for (i5 = xe; xd[i5] === 0; --i5) xd.pop();
+        if (i5 < 0) return new Ctor(x2.s * 0);
         x2.e = getBase10Exponent(xd, xe);
         x2.d = xd;
         external = false;
@@ -12720,22 +12720,22 @@ def _filter(pred, xs, acc):
         }
         return x2;
       }
-      function taylorSeries(Ctor, n7, x2, y2, isHyperbolic) {
-        var j2, t7, u5, x22, pr = Ctor.precision, k2 = Math.ceil(pr / LOG_BASE);
+      function taylorSeries(Ctor, n6, x2, y2, isHyperbolic) {
+        var j2, t7, u6, x22, pr = Ctor.precision, k2 = Math.ceil(pr / LOG_BASE);
         external = false;
         x22 = x2.times(x2);
-        u5 = new Ctor(y2);
+        u6 = new Ctor(y2);
         for (; ; ) {
-          t7 = divide(u5.times(x22), new Ctor(n7++ * n7++), pr, 1);
-          u5 = isHyperbolic ? y2.plus(t7) : y2.minus(t7);
-          y2 = divide(t7.times(x22), new Ctor(n7++ * n7++), pr, 1);
-          t7 = u5.plus(y2);
+          t7 = divide(u6.times(x22), new Ctor(n6++ * n6++), pr, 1);
+          u6 = isHyperbolic ? y2.plus(t7) : y2.minus(t7);
+          y2 = divide(t7.times(x22), new Ctor(n6++ * n6++), pr, 1);
+          t7 = u6.plus(y2);
           if (t7.d[k2] !== void 0) {
-            for (j2 = k2; t7.d[j2] === u5.d[j2] && j2--; ) ;
+            for (j2 = k2; t7.d[j2] === u6.d[j2] && j2--; ) ;
             if (j2 == -1) break;
           }
-          j2 = u5;
-          u5 = y2;
+          j2 = u6;
+          u6 = y2;
           y2 = t7;
           t7 = j2;
         }
@@ -12743,10 +12743,10 @@ def _filter(pred, xs, acc):
         t7.d.length = k2 + 1;
         return t7;
       }
-      function tinyPow(b2, e8) {
-        var n7 = b2;
-        while (--e8) n7 *= b2;
-        return n7;
+      function tinyPow(b2, e7) {
+        var n6 = b2;
+        while (--e7) n6 *= b2;
+        return n6;
       }
       function toLessThanHalfPi(Ctor, x2) {
         var t7, isNeg = x2.s < 0, pi = getPi(Ctor, Ctor.precision, 1), halfPi = pi.times(0.5);
@@ -12769,7 +12769,7 @@ def _filter(pred, xs, acc):
         return x2.minus(pi).abs();
       }
       function toStringBinary(x2, baseOut, sd, rm) {
-        var base, e8, i3, k2, len, roundUp, str, xd, y2, Ctor = x2.constructor, isExp = sd !== void 0;
+        var base, e7, i5, k2, len, roundUp, str, xd, y2, Ctor = x2.constructor, isExp = sd !== void 0;
         if (isExp) {
           checkInt32(sd, 1, MAX_DIGITS);
           if (rm === void 0) rm = Ctor.rounding; else checkInt32(rm, 0, 8);
@@ -12781,7 +12781,7 @@ def _filter(pred, xs, acc):
           str = nonFiniteToString(x2);
         } else {
           str = finiteToString(x2);
-          i3 = str.indexOf(".");
+          i5 = str.indexOf(".");
           if (isExp) {
             base = 2;
             if (baseOut == 16) {
@@ -12792,64 +12792,64 @@ def _filter(pred, xs, acc):
           } else {
             base = baseOut;
           }
-          if (i3 >= 0) {
+          if (i5 >= 0) {
             str = str.replace(".", "");
             y2 = new Ctor(1);
-            y2.e = str.length - i3;
+            y2.e = str.length - i5;
             y2.d = convertBase(finiteToString(y2), 10, base);
             y2.e = y2.d.length;
           }
           xd = convertBase(str, 10, base);
-          e8 = len = xd.length;
+          e7 = len = xd.length;
           for (; xd[--len] == 0; ) xd.pop();
           if (!xd[0]) {
             str = isExp ? "0p+0" : "0";
           } else {
-            if (i3 < 0) {
-              e8--;
+            if (i5 < 0) {
+              e7--;
             } else {
               x2 = new Ctor(x2);
               x2.d = xd;
-              x2.e = e8;
+              x2.e = e7;
               x2 = divide(x2, y2, sd, rm, 0, base);
               xd = x2.d;
-              e8 = x2.e;
+              e7 = x2.e;
               roundUp = inexact;
             }
-            i3 = xd[sd];
+            i5 = xd[sd];
             k2 = base / 2;
             roundUp = roundUp || xd[sd + 1] !== void 0;
-            roundUp = rm < 4 ? (i3 !== void 0 || roundUp) && (rm === 0 || rm === (x2.s < 0 ? 3 : 2)) : i3 > k2 || i3 === k2 && (rm === 4 || roundUp || rm === 6 && xd[sd - 1] & 1 || rm === (x2.s < 0 ? 8 : 7));
+            roundUp = rm < 4 ? (i5 !== void 0 || roundUp) && (rm === 0 || rm === (x2.s < 0 ? 3 : 2)) : i5 > k2 || i5 === k2 && (rm === 4 || roundUp || rm === 6 && xd[sd - 1] & 1 || rm === (x2.s < 0 ? 8 : 7));
             xd.length = sd;
             if (roundUp) {
               for (; ++xd[--sd] > base - 1; ) {
                 xd[sd] = 0;
                 if (!sd) {
-                  ++e8;
+                  ++e7;
                   xd.unshift(1);
                 }
               }
             }
             for (len = xd.length; !xd[len - 1]; --len) ;
-            for ((i3 = 0, str = ""); i3 < len; i3++) str += NUMERALS.charAt(xd[i3]);
+            for ((i5 = 0, str = ""); i5 < len; i5++) str += NUMERALS.charAt(xd[i5]);
             if (isExp) {
               if (len > 1) {
                 if (baseOut == 16 || baseOut == 8) {
-                  i3 = baseOut == 16 ? 4 : 3;
-                  for (--len; len % i3; len++) str += "0";
+                  i5 = baseOut == 16 ? 4 : 3;
+                  for (--len; len % i5; len++) str += "0";
                   xd = convertBase(str, base, baseOut);
                   for (len = xd.length; !xd[len - 1]; --len) ;
-                  for ((i3 = 1, str = "1."); i3 < len; i3++) str += NUMERALS.charAt(xd[i3]);
+                  for ((i5 = 1, str = "1."); i5 < len; i5++) str += NUMERALS.charAt(xd[i5]);
                 } else {
                   str = str.charAt(0) + "." + str.slice(1);
                 }
               }
-              str = str + (e8 < 0 ? "p" : "p+") + e8;
-            } else if (e8 < 0) {
-              for (; ++e8; ) str = "0" + str;
+              str = str + (e7 < 0 ? "p" : "p+") + e7;
+            } else if (e7 < 0) {
+              for (; ++e7; ) str = "0" + str;
               str = "0." + str;
             } else {
-              if (++e8 > len) for (e8 -= len; e8--; ) str += "0"; else if (e8 < len) str = str.slice(0, e8) + "." + str.slice(e8);
+              if (++e7 > len) for (e7 -= len; e7--; ) str += "0"; else if (e7 < len) str = str.slice(0, e7) + "." + str.slice(e7);
             }
           }
           str = (baseOut == 16 ? "0x" : baseOut == 2 ? "0b" : baseOut == 8 ? "0o" : "") + str;
@@ -12925,11 +12925,11 @@ def _filter(pred, xs, acc):
       }
       function config(obj) {
         if (!obj || typeof obj !== "object") throw Error(decimalError + "Object expected");
-        var i3, p3, v2, useDefaults = obj.defaults === true, ps = ["precision", 1, MAX_DIGITS, "rounding", 0, 8, "toExpNeg", -EXP_LIMIT, 0, "toExpPos", 0, EXP_LIMIT, "maxE", 0, EXP_LIMIT, "minE", -EXP_LIMIT, 0, "modulo", 0, 9];
-        for (i3 = 0; i3 < ps.length; i3 += 3) {
-          if ((p3 = ps[i3], useDefaults)) this[p3] = DEFAULTS[p3];
+        var i5, p3, v2, useDefaults = obj.defaults === true, ps = ["precision", 1, MAX_DIGITS, "rounding", 0, 8, "toExpNeg", -EXP_LIMIT, 0, "toExpPos", 0, EXP_LIMIT, "maxE", 0, EXP_LIMIT, "minE", -EXP_LIMIT, 0, "modulo", 0, 9];
+        for (i5 = 0; i5 < ps.length; i5 += 3) {
+          if ((p3 = ps[i5], useDefaults)) this[p3] = DEFAULTS[p3];
           if ((v2 = obj[p3]) !== void 0) {
-            if (mathfloor(v2) === v2 && v2 >= ps[i3 + 1] && v2 <= ps[i3 + 2]) this[p3] = v2; else throw Error(invalidArgument + p3 + ": " + v2);
+            if (mathfloor(v2) === v2 && v2 >= ps[i5 + 1] && v2 <= ps[i5 + 2]) this[p3] = v2; else throw Error(invalidArgument + p3 + ": " + v2);
           }
         }
         if ((p3 = "crypto", useDefaults)) this[p3] = DEFAULTS[p3];
@@ -12957,9 +12957,9 @@ def _filter(pred, xs, acc):
         return new this(x2).cosh();
       }
       function clone$1(obj) {
-        var i3, p3, ps;
+        var i5, p3, ps;
         function Decimal2(v2) {
-          var e8, i4, t7, x2 = this;
+          var e7, i6, t7, x2 = this;
           if (!(x2 instanceof Decimal2)) return new Decimal2(v2);
           x2.constructor = Decimal2;
           if (isDecimalInstance(v2)) {
@@ -12996,20 +12996,20 @@ def _filter(pred, xs, acc):
               x2.s = 1;
             }
             if (v2 === ~~v2 && v2 < 1e7) {
-              for ((e8 = 0, i4 = v2); i4 >= 10; i4 /= 10) e8++;
+              for ((e7 = 0, i6 = v2); i6 >= 10; i6 /= 10) e7++;
               if (external) {
-                if (e8 > Decimal2.maxE) {
+                if (e7 > Decimal2.maxE) {
                   x2.e = NaN;
                   x2.d = null;
-                } else if (e8 < Decimal2.minE) {
+                } else if (e7 < Decimal2.minE) {
                   x2.e = 0;
                   x2.d = [0];
                 } else {
-                  x2.e = e8;
+                  x2.e = e7;
                   x2.d = [v2];
                 }
               } else {
-                x2.e = e8;
+                x2.e = e7;
                 x2.d = [v2];
               }
               return;
@@ -13023,11 +13023,11 @@ def _filter(pred, xs, acc):
             return parseDecimal(x2, v2.toString());
           }
           if (t7 === "string") {
-            if ((i4 = v2.charCodeAt(0)) === 45) {
+            if ((i6 = v2.charCodeAt(0)) === 45) {
               v2 = v2.slice(1);
               x2.s = -1;
             } else {
-              if (i4 === 43) v2 = v2.slice(1);
+              if (i6 === 43) v2 = v2.slice(1);
               x2.s = 1;
             }
             return isDecimal.test(v2) ? parseDecimal(x2, v2) : parseOther(x2, v2);
@@ -13099,7 +13099,7 @@ def _filter(pred, xs, acc):
         if (obj) {
           if (obj.defaults !== true) {
             ps = ["precision", "rounding", "toExpNeg", "toExpPos", "maxE", "minE", "modulo", "crypto"];
-            for (i3 = 0; i3 < ps.length; ) if (!obj.hasOwnProperty(p3 = ps[i3++])) obj[p3] = this[p3];
+            for (i5 = 0; i5 < ps.length; ) if (!obj.hasOwnProperty(p3 = ps[i5++])) obj[p3] = this[p3];
           }
         }
         Decimal2.config(obj);
@@ -13115,18 +13115,18 @@ def _filter(pred, xs, acc):
         return finalise(x2 = new this(x2), x2.e + 1, 3);
       }
       function hypot$1() {
-        var i3, n7, t7 = new this(0);
+        var i5, n6, t7 = new this(0);
         external = false;
-        for (i3 = 0; i3 < arguments.length; ) {
-          n7 = new this(arguments[i3++]);
-          if (!n7.d) {
-            if (n7.s) {
+        for (i5 = 0; i5 < arguments.length; ) {
+          n6 = new this(arguments[i5++]);
+          if (!n6.d) {
+            if (n6.s) {
               external = true;
               return new this(1 / 0);
             }
-            t7 = n7;
+            t7 = n6;
           } else if (t7.d) {
-            t7 = t7.plus(n7.times(n7));
+            t7 = t7.plus(n6.times(n6));
           }
         }
         external = true;
@@ -13163,53 +13163,53 @@ def _filter(pred, xs, acc):
         return new this(x2).pow(y2);
       }
       function random(sd) {
-        var d3, e8, k2, n7, i3 = 0, r4 = new this(1), rd = [];
+        var d3, e7, k2, n6, i5 = 0, r4 = new this(1), rd = [];
         if (sd === void 0) sd = this.precision; else checkInt32(sd, 1, MAX_DIGITS);
         k2 = Math.ceil(sd / LOG_BASE);
         if (!this.crypto) {
-          for (; i3 < k2; ) rd[i3++] = Math.random() * 1e7 | 0;
+          for (; i5 < k2; ) rd[i5++] = Math.random() * 1e7 | 0;
         } else if (crypto.getRandomValues) {
           d3 = crypto.getRandomValues(new Uint32Array(k2));
-          for (; i3 < k2; ) {
-            n7 = d3[i3];
-            if (n7 >= 429e7) {
-              d3[i3] = crypto.getRandomValues(new Uint32Array(1))[0];
+          for (; i5 < k2; ) {
+            n6 = d3[i5];
+            if (n6 >= 429e7) {
+              d3[i5] = crypto.getRandomValues(new Uint32Array(1))[0];
             } else {
-              rd[i3++] = n7 % 1e7;
+              rd[i5++] = n6 % 1e7;
             }
           }
         } else if (crypto.randomBytes) {
           d3 = crypto.randomBytes(k2 *= 4);
-          for (; i3 < k2; ) {
-            n7 = d3[i3] + (d3[i3 + 1] << 8) + (d3[i3 + 2] << 16) + ((d3[i3 + 3] & 127) << 24);
-            if (n7 >= 214e7) {
-              crypto.randomBytes(4).copy(d3, i3);
+          for (; i5 < k2; ) {
+            n6 = d3[i5] + (d3[i5 + 1] << 8) + (d3[i5 + 2] << 16) + ((d3[i5 + 3] & 127) << 24);
+            if (n6 >= 214e7) {
+              crypto.randomBytes(4).copy(d3, i5);
             } else {
-              rd.push(n7 % 1e7);
-              i3 += 4;
+              rd.push(n6 % 1e7);
+              i5 += 4;
             }
           }
-          i3 = k2 / 4;
+          i5 = k2 / 4;
         } else {
           throw Error(cryptoUnavailable);
         }
-        k2 = rd[--i3];
+        k2 = rd[--i5];
         sd %= LOG_BASE;
         if (k2 && sd) {
-          n7 = mathpow(10, LOG_BASE - sd);
-          rd[i3] = (k2 / n7 | 0) * n7;
+          n6 = mathpow(10, LOG_BASE - sd);
+          rd[i5] = (k2 / n6 | 0) * n6;
         }
-        for (; rd[i3] === 0; i3--) rd.pop();
-        if (i3 < 0) {
-          e8 = 0;
+        for (; rd[i5] === 0; i5--) rd.pop();
+        if (i5 < 0) {
+          e7 = 0;
           rd = [0];
         } else {
-          e8 = -1;
-          for (; rd[0] === 0; e8 -= LOG_BASE) rd.shift();
-          for ((k2 = 1, n7 = rd[0]); n7 >= 10; n7 /= 10) k2++;
-          if (k2 < LOG_BASE) e8 -= LOG_BASE - k2;
+          e7 = -1;
+          for (; rd[0] === 0; e7 -= LOG_BASE) rd.shift();
+          for ((k2 = 1, n6 = rd[0]); n6 >= 10; n6 /= 10) k2++;
+          if (k2 < LOG_BASE) e7 -= LOG_BASE - k2;
         }
-        r4.e = e8;
+        r4.e = e7;
         r4.d = rd;
         return r4;
       }
@@ -13233,9 +13233,9 @@ def _filter(pred, xs, acc):
         return new this(x2).sub(y2);
       }
       function sum() {
-        var i3 = 0, args = arguments, x2 = new this(args[i3]);
+        var i5 = 0, args = arguments, x2 = new this(args[i5]);
         external = false;
-        for (; x2.s && ++i3 < args.length; ) x2 = x2.plus(args[i3]);
+        for (; x2.s && ++i5 < args.length; ) x2 = x2.plus(args[i5]);
         external = true;
         return finalise(x2, this.precision, this.rounding);
       }
@@ -13366,32 +13366,32 @@ def _filter(pred, xs, acc):
             if (tokens === null) {
               parser_exit();
             }
-            for (let i3 = 0; i3 < tokens.length; i3++) {
-              const c3 = tokens[i3];
-              if (c3 === " " || c3 === "	" || c3 === "\n") ; else if (c3 === "+") {
+            for (let i5 = 0; i5 < tokens.length; i5++) {
+              const c4 = tokens[i5];
+              if (c4 === " " || c4 === "	" || c4 === "\n") ; else if (c4 === "+") {
                 plus++;
-              } else if (c3 === "-") {
+              } else if (c4 === "-") {
                 minus++;
-              } else if (c3 === "i" || c3 === "I") {
+              } else if (c4 === "i" || c4 === "I") {
                 if (plus + minus === 0) {
                   parser_exit();
                 }
-                if (tokens[i3 + 1] !== " " && !isNaN(tokens[i3 + 1])) {
-                  z2["im"] += parseFloat((minus % 2 ? "-" : "") + tokens[i3 + 1]);
-                  i3++;
+                if (tokens[i5 + 1] !== " " && !isNaN(tokens[i5 + 1])) {
+                  z2["im"] += parseFloat((minus % 2 ? "-" : "") + tokens[i5 + 1]);
+                  i5++;
                 } else {
                   z2["im"] += parseFloat((minus % 2 ? "-" : "") + "1");
                 }
                 plus = minus = 0;
               } else {
-                if (plus + minus === 0 || isNaN(c3)) {
+                if (plus + minus === 0 || isNaN(c4)) {
                   parser_exit();
                 }
-                if (tokens[i3 + 1] === "i" || tokens[i3 + 1] === "I") {
-                  z2["im"] += parseFloat((minus % 2 ? "-" : "") + c3);
-                  i3++;
+                if (tokens[i5 + 1] === "i" || tokens[i5 + 1] === "I") {
+                  z2["im"] += parseFloat((minus % 2 ? "-" : "") + c4);
+                  i5++;
                 } else {
-                  z2["re"] += parseFloat((minus % 2 ? "-" : "") + c3);
+                  z2["re"] += parseFloat((minus % 2 ? "-" : "") + c4);
                 }
                 plus = minus = 0;
               }
@@ -14028,9 +14028,9 @@ def _filter(pred, xs, acc):
       }, {
         isClass: true
       });
-      if (typeof BigInt === "undefined") BigInt = function (n7) {
-        if (isNaN(n7)) throw new Error("");
-        return n7;
+      if (typeof BigInt === "undefined") BigInt = function (n6) {
+        if (isNaN(n6)) throw new Error("");
+        return n6;
       };
       var C_ZERO = BigInt(0);
       var C_ONE = BigInt(1);
@@ -14045,73 +14045,73 @@ def _filter(pred, xs, acc):
         "n": C_ZERO,
         "d": C_ONE
       };
-      function assign(n7, s8) {
+      function assign(n6, s8) {
         try {
-          n7 = BigInt(n7);
-        } catch (e8) {
+          n6 = BigInt(n6);
+        } catch (e7) {
           throw InvalidParameter();
         }
-        return n7 * s8;
+        return n6 * s8;
       }
       function ifloor(x2) {
         return typeof x2 === "bigint" ? x2 : Math.floor(x2);
       }
-      function newFraction(n7, d3) {
+      function newFraction(n6, d3) {
         if (d3 === C_ZERO) {
           throw DivisionByZero();
         }
         const f3 = Object.create(Fraction$1.prototype);
-        f3["s"] = n7 < C_ZERO ? -C_ONE : C_ONE;
-        n7 = n7 < C_ZERO ? -n7 : n7;
-        const a6 = gcd(n7, d3);
-        f3["n"] = n7 / a6;
+        f3["s"] = n6 < C_ZERO ? -C_ONE : C_ONE;
+        n6 = n6 < C_ZERO ? -n6 : n6;
+        const a6 = gcd(n6, d3);
+        f3["n"] = n6 / a6;
         f3["d"] = d3 / a6;
         return f3;
       }
       var FACTORSTEPS = [C_TWO * C_TWO, C_TWO, C_TWO * C_TWO, C_TWO, C_TWO * C_TWO, C_TWO * C_THREE, C_TWO, C_TWO * C_THREE];
-      function factorize(n7) {
+      function factorize(n6) {
         const factors = Object.create(null);
-        if (n7 <= C_ONE) {
-          factors[n7] = C_ONE;
+        if (n6 <= C_ONE) {
+          factors[n6] = C_ONE;
           return factors;
         }
         const add2 = p3 => {
           factors[p3] = (factors[p3] || C_ZERO) + C_ONE;
         };
-        while (n7 % C_TWO === C_ZERO) {
+        while (n6 % C_TWO === C_ZERO) {
           add2(C_TWO);
-          n7 /= C_TWO;
+          n6 /= C_TWO;
         }
-        while (n7 % C_THREE === C_ZERO) {
+        while (n6 % C_THREE === C_ZERO) {
           add2(C_THREE);
-          n7 /= C_THREE;
+          n6 /= C_THREE;
         }
-        while (n7 % C_FIVE === C_ZERO) {
+        while (n6 % C_FIVE === C_ZERO) {
           add2(C_FIVE);
-          n7 /= C_FIVE;
+          n6 /= C_FIVE;
         }
-        for (let si = 0, p3 = C_TWO + C_FIVE; p3 * p3 <= n7; ) {
-          while (n7 % p3 === C_ZERO) {
+        for (let si = 0, p3 = C_TWO + C_FIVE; p3 * p3 <= n6; ) {
+          while (n6 % p3 === C_ZERO) {
             add2(p3);
-            n7 /= p3;
+            n6 /= p3;
           }
           p3 += FACTORSTEPS[si];
           si = si + 1 & 7;
         }
-        if (n7 > C_ONE) add2(n7);
+        if (n6 > C_ONE) add2(n6);
         return factors;
       }
       var parse = function (p1, p22) {
-        let n7 = C_ZERO, d3 = C_ONE, s8 = C_ONE;
+        let n6 = C_ZERO, d3 = C_ONE, s8 = C_ONE;
         if (p1 === void 0 || p1 === null) ; else if (p22 !== void 0) {
           if (typeof p1 === "bigint") {
-            n7 = p1;
+            n6 = p1;
           } else if (isNaN(p1)) {
             throw InvalidParameter();
           } else if (p1 % 1 !== 0) {
             throw NonIntegerParameter();
           } else {
-            n7 = BigInt(p1);
+            n6 = BigInt(p1);
           }
           if (typeof p22 === "bigint") {
             d3 = p22;
@@ -14122,21 +14122,21 @@ def _filter(pred, xs, acc):
           } else {
             d3 = BigInt(p22);
           }
-          s8 = n7 * d3;
+          s8 = n6 * d3;
         } else if (typeof p1 === "object") {
           if (("d" in p1) && ("n" in p1)) {
-            n7 = BigInt(p1["n"]);
+            n6 = BigInt(p1["n"]);
             d3 = BigInt(p1["d"]);
-            if (("s" in p1)) n7 *= BigInt(p1["s"]);
+            if (("s" in p1)) n6 *= BigInt(p1["s"]);
           } else if ((0 in p1)) {
-            n7 = BigInt(p1[0]);
+            n6 = BigInt(p1[0]);
             if ((1 in p1)) d3 = BigInt(p1[1]);
           } else if (typeof p1 === "bigint") {
-            n7 = p1;
+            n6 = p1;
           } else {
             throw InvalidParameter();
           }
-          s8 = n7 * d3;
+          s8 = n6 * d3;
         } else if (typeof p1 === "number") {
           if (isNaN(p1)) {
             throw InvalidParameter();
@@ -14146,7 +14146,7 @@ def _filter(pred, xs, acc):
             p1 = -p1;
           }
           if (p1 % 1 === 0) {
-            n7 = BigInt(p1);
+            n6 = BigInt(p1);
           } else {
             let z2 = 1;
             let A2 = 0, B2 = 1;
@@ -14160,13 +14160,13 @@ def _filter(pred, xs, acc):
               let M2 = (A2 + C2) / (B2 + D2);
               if (p1 === M2) {
                 if (B2 + D2 <= N4) {
-                  n7 = A2 + C2;
+                  n6 = A2 + C2;
                   d3 = B2 + D2;
                 } else if (D2 > B2) {
-                  n7 = C2;
+                  n6 = C2;
                   d3 = D2;
                 } else {
-                  n7 = A2;
+                  n6 = A2;
                   d3 = B2;
                 }
                 break;
@@ -14179,15 +14179,15 @@ def _filter(pred, xs, acc):
                   D2 += B2;
                 }
                 if (B2 > N4) {
-                  n7 = C2;
+                  n6 = C2;
                   d3 = D2;
                 } else {
-                  n7 = A2;
+                  n6 = A2;
                   d3 = B2;
                 }
               }
             }
-            n7 = BigInt(n7) * BigInt(z2);
+            n6 = BigInt(n6) * BigInt(z2);
             d3 = BigInt(d3);
           }
         } else if (typeof p1 === "string") {
@@ -14230,12 +14230,12 @@ def _filter(pred, xs, acc):
           }
           if (match.length <= ndx) {
             d3 = y2 * z2;
-            s8 = n7 = x2 + d3 * v2 + z2 * w2;
+            s8 = n6 = x2 + d3 * v2 + z2 * w2;
           } else {
             throw InvalidParameter();
           }
         } else if (typeof p1 === "bigint") {
-          n7 = p1;
+          n6 = p1;
           s8 = p1;
           d3 = C_ONE;
         } else {
@@ -14245,19 +14245,19 @@ def _filter(pred, xs, acc):
           throw DivisionByZero();
         }
         P$1["s"] = s8 < C_ZERO ? -C_ONE : C_ONE;
-        P$1["n"] = n7 < C_ZERO ? -n7 : n7;
+        P$1["n"] = n6 < C_ZERO ? -n6 : n6;
         P$1["d"] = d3 < C_ZERO ? -d3 : d3;
       };
-      function modpow(b2, e8, m3) {
+      function modpow(b2, e7, m3) {
         let r4 = C_ONE;
-        for (; e8 > C_ZERO; (b2 = b2 * b2 % m3, e8 >>= C_ONE)) {
-          if (e8 & C_ONE) {
+        for (; e7 > C_ZERO; (b2 = b2 * b2 % m3, e7 >>= C_ONE)) {
+          if (e7 & C_ONE) {
             r4 = r4 * b2 % m3;
           }
         }
         return r4;
       }
-      function cycleLen(n7, d3) {
+      function cycleLen(n6, d3) {
         for (; d3 % C_TWO === C_ZERO; d3 /= C_TWO) {}
         for (; d3 % C_FIVE === C_ZERO; d3 /= C_FIVE) {}
         if (d3 === C_ONE) return C_ZERO;
@@ -14269,7 +14269,7 @@ def _filter(pred, xs, acc):
         }
         return BigInt(t7);
       }
-      function cycleStart(n7, d3, len) {
+      function cycleStart(n6, d3, len) {
         let rem1 = C_ONE;
         let rem2 = modpow(C_TEN, len, d3);
         for (let t7 = 0; t7 < 300; t7++) {
@@ -14374,19 +14374,19 @@ def _filter(pred, xs, acc):
           if (this["s"] < C_ZERO) return null;
           let N4 = factorize(this["n"]);
           let D2 = factorize(this["d"]);
-          let n7 = C_ONE;
+          let n6 = C_ONE;
           let d3 = C_ONE;
           for (let k2 in N4) {
             if (k2 === "1") continue;
             if (k2 === "0") {
-              n7 = C_ZERO;
+              n6 = C_ZERO;
               break;
             }
             N4[k2] *= P$1["n"];
             if (N4[k2] % P$1["d"] === C_ZERO) {
               N4[k2] /= P$1["d"];
             } else return null;
-            n7 *= __pow(BigInt(k2), N4[k2]);
+            n6 *= __pow(BigInt(k2), N4[k2]);
           }
           for (let k2 in D2) {
             if (k2 === "1") continue;
@@ -14397,9 +14397,9 @@ def _filter(pred, xs, acc):
             d3 *= __pow(BigInt(k2), D2[k2]);
           }
           if (P$1["s"] < C_ZERO) {
-            return newFraction(d3, n7);
+            return newFraction(d3, n6);
           }
-          return newFraction(n7, d3);
+          return newFraction(n6, d3);
         },
         "log": function (a6, b2) {
           parse(a6, b2);
@@ -14487,10 +14487,10 @@ def _filter(pred, xs, acc):
         },
         "roundTo": function (a6, b2) {
           parse(a6, b2);
-          const n7 = this["n"] * P$1["d"];
+          const n6 = this["n"] * P$1["d"];
           const d3 = this["d"] * P$1["n"];
-          const r4 = n7 % d3;
-          let k2 = ifloor(n7 / d3);
+          const r4 = n6 % d3;
+          let k2 = ifloor(n6 / d3);
           if (r4 + r4 >= d3) {
             k2++;
           }
@@ -14515,20 +14515,20 @@ def _filter(pred, xs, acc):
           N4 *= C_TEN;
           if (N4) str += ".";
           if (cycLen) {
-            for (let i3 = cycOff; i3--; ) {
+            for (let i5 = cycOff; i5--; ) {
               str += ifloor(N4 / D2);
               N4 %= D2;
               N4 *= C_TEN;
             }
             str += "(";
-            for (let i3 = cycLen; i3--; ) {
+            for (let i5 = cycLen; i5--; ) {
               str += ifloor(N4 / D2);
               N4 %= D2;
               N4 *= C_TEN;
             }
             str += ")";
           } else {
-            for (let i3 = dec; N4 && i3--; ) {
+            for (let i5 = dec; N4 && i5--; ) {
               str += ifloor(N4 / D2);
               N4 %= D2;
               N4 *= C_TEN;
@@ -14537,38 +14537,38 @@ def _filter(pred, xs, acc):
           return str;
         },
         "toFraction": function (showMixed = false) {
-          let n7 = this["n"];
+          let n6 = this["n"];
           let d3 = this["d"];
           let str = this["s"] < C_ZERO ? "-" : "";
           if (d3 === C_ONE) {
-            str += n7;
+            str += n6;
           } else {
-            const whole = ifloor(n7 / d3);
+            const whole = ifloor(n6 / d3);
             if (showMixed && whole > C_ZERO) {
               str += whole;
               str += " ";
-              n7 %= d3;
+              n6 %= d3;
             }
-            str += n7;
+            str += n6;
             str += "/";
             str += d3;
           }
           return str;
         },
         "toLatex": function (showMixed = false) {
-          let n7 = this["n"];
+          let n6 = this["n"];
           let d3 = this["d"];
           let str = this["s"] < C_ZERO ? "-" : "";
           if (d3 === C_ONE) {
-            str += n7;
+            str += n6;
           } else {
-            const whole = ifloor(n7 / d3);
+            const whole = ifloor(n6 / d3);
             if (showMixed && whole > C_ZERO) {
               str += whole;
-              n7 %= d3;
+              n6 %= d3;
             }
             str += "\\frac{";
-            str += n7;
+            str += n6;
             str += "}{";
             str += d3;
             str += "}";
@@ -14591,9 +14591,9 @@ def _filter(pred, xs, acc):
           const ieps = BigInt(Math.ceil(1 / eps));
           const thisABS = this["abs"]();
           const cont = thisABS["toContinued"]();
-          for (let i3 = 1; i3 < cont.length; i3++) {
-            let s8 = newFraction(cont[i3 - 1], C_ONE);
-            for (let k2 = i3 - 2; k2 >= 0; k2--) {
+          for (let i5 = 1; i5 < cont.length; i5++) {
+            let s8 = newFraction(cont[i5 - 1], C_ONE);
+            for (let k2 = i5 - 2; k2 >= 0; k2--) {
               s8 = s8["inverse"]()["add"](cont[k2]);
             }
             let t7 = s8["sub"](thisABS);
@@ -14692,8 +14692,8 @@ def _filter(pred, xs, acc):
       }, {
         isClass: true
       });
-      function formatBigNumberToBase(n7, base, size2) {
-        var BigNumberCtor = n7.constructor;
+      function formatBigNumberToBase(n6, base, size2) {
+        var BigNumberCtor = n6.constructor;
         var big2 = new BigNumberCtor(2);
         var suffix = "";
         if (size2) {
@@ -14703,24 +14703,24 @@ def _filter(pred, xs, acc):
           if (!isInteger(size2)) {
             throw new Error("size must be an integer");
           }
-          if (n7.greaterThan(big2.pow(size2 - 1).sub(1)) || n7.lessThan(big2.pow(size2 - 1).mul(-1))) {
+          if (n6.greaterThan(big2.pow(size2 - 1).sub(1)) || n6.lessThan(big2.pow(size2 - 1).mul(-1))) {
             throw new Error(("Value must be in range [-2^").concat(size2 - 1, ", 2^").concat(size2 - 1, "-1]"));
           }
-          if (!n7.isInteger()) {
+          if (!n6.isInteger()) {
             throw new Error("Value must be an integer");
           }
-          if (n7.lessThan(0)) {
-            n7 = n7.add(big2.pow(size2));
+          if (n6.lessThan(0)) {
+            n6 = n6.add(big2.pow(size2));
           }
           suffix = ("i").concat(size2);
         }
         switch (base) {
           case 2:
-            return ("").concat(n7.toBinary()).concat(suffix);
+            return ("").concat(n6.toBinary()).concat(suffix);
           case 8:
-            return ("").concat(n7.toOctal()).concat(suffix);
+            return ("").concat(n6.toOctal()).concat(suffix);
           case 16:
-            return ("").concat(n7.toHexadecimal()).concat(suffix);
+            return ("").concat(n6.toHexadecimal()).concat(suffix);
           default:
             throw new Error(("Base ").concat(base, " not supported "));
         }
@@ -14761,8 +14761,8 @@ def _filter(pred, xs, acc):
               }
               return str.replace(/((\.\d*?)(0+))($|e)/, function () {
                 var digits2 = arguments[2];
-                var e8 = arguments[4];
-                return digits2 !== "." ? digits2 + e8 : e8;
+                var e7 = arguments[4];
+                return digits2 !== "." ? digits2 + e7 : e7;
               });
             }
           default:
@@ -14770,15 +14770,15 @@ def _filter(pred, xs, acc):
         }
       }
       function toEngineering(value, precision) {
-        var e8 = value.e;
-        var newExp = e8 % 3 === 0 ? e8 : e8 < 0 ? e8 - 3 - e8 % 3 : e8 - e8 % 3;
+        var e7 = value.e;
+        var newExp = e7 % 3 === 0 ? e7 : e7 < 0 ? e7 - 3 - e7 % 3 : e7 - e7 % 3;
         var valueWithoutExp = value.mul(Math.pow(10, -newExp));
         var valueStr = valueWithoutExp.toPrecision(precision);
         if (valueStr.includes("e")) {
           var BigNumber2 = value.constructor;
           valueStr = new BigNumber2(valueStr).toFixed();
         }
-        return valueStr + "e" + (e8 >= 0 ? "+" : "") + newExp.toString();
+        return valueStr + "e" + (e7 >= 0 ? "+" : "") + newExp.toString();
       }
       function toExponential(value, precision) {
         if (precision !== void 0) {
@@ -14846,11 +14846,11 @@ def _filter(pred, xs, acc):
       function stringify(value) {
         var text = String(value);
         var escaped = "";
-        var i3 = 0;
-        while (i3 < text.length) {
-          var c3 = text.charAt(i3);
-          escaped += (c3 in controlCharacters) ? controlCharacters[c3] : c3;
-          i3++;
+        var i5 = 0;
+        while (i5 < text.length) {
+          var c4 = text.charAt(i5);
+          escaped += (c4 in controlCharacters) ? controlCharacters[c4] : c4;
+          i5++;
         }
         return '"' + escaped + '"';
       }
@@ -14867,11 +14867,11 @@ def _filter(pred, xs, acc):
         if (Array.isArray(array)) {
           var str = "[";
           var len = array.length;
-          for (var i3 = 0; i3 < len; i3++) {
-            if (i3 !== 0) {
+          for (var i5 = 0; i5 < len; i5++) {
+            if (i5 !== 0) {
               str += ", ";
             }
-            str += formatArray(array[i3], options);
+            str += formatArray(array[i5], options);
           }
           str += "]";
           return str;
@@ -14930,23 +14930,23 @@ def _filter(pred, xs, acc):
         return s8;
       }
       function _validate(array, size2, dim) {
-        var i3;
+        var i5;
         var len = array.length;
         if (len !== size2[dim]) {
           throw new DimensionError(len, size2[dim]);
         }
         if (dim < size2.length - 1) {
           var dimNext = dim + 1;
-          for (i3 = 0; i3 < len; i3++) {
-            var child = array[i3];
+          for (i5 = 0; i5 < len; i5++) {
+            var child = array[i5];
             if (!Array.isArray(child)) {
               throw new DimensionError(size2.length - 1, size2.length, "<");
             }
-            _validate(array[i3], size2, dimNext);
+            _validate(array[i5], size2, dimNext);
           }
         } else {
-          for (i3 = 0; i3 < len; i3++) {
-            if (Array.isArray(array[i3])) {
+          for (i5 = 0; i5 < len; i5++) {
+            if (Array.isArray(array[i5])) {
               throw new DimensionError(size2.length + 1, size2.length, ">");
             }
           }
@@ -14992,7 +14992,7 @@ def _filter(pred, xs, acc):
         return array;
       }
       function _resize(array, size2, dim, defaultValue) {
-        var i3;
+        var i5;
         var elem;
         var oldLen = array.length;
         var newLen = size2[dim];
@@ -15000,27 +15000,27 @@ def _filter(pred, xs, acc):
         array.length = newLen;
         if (dim < size2.length - 1) {
           var dimNext = dim + 1;
-          for (i3 = 0; i3 < minLen; i3++) {
-            elem = array[i3];
+          for (i5 = 0; i5 < minLen; i5++) {
+            elem = array[i5];
             if (!Array.isArray(elem)) {
               elem = [elem];
-              array[i3] = elem;
+              array[i5] = elem;
             }
             _resize(elem, size2, dimNext, defaultValue);
           }
-          for (i3 = minLen; i3 < newLen; i3++) {
+          for (i5 = minLen; i5 < newLen; i5++) {
             elem = [];
-            array[i3] = elem;
+            array[i5] = elem;
             _resize(elem, size2, dimNext, defaultValue);
           }
         } else {
-          for (i3 = 0; i3 < minLen; i3++) {
-            while (Array.isArray(array[i3])) {
-              array[i3] = array[i3][0];
+          for (i5 = 0; i5 < minLen; i5++) {
+            while (Array.isArray(array[i5])) {
+              array[i5] = array[i5][0];
             }
           }
-          for (i3 = minLen; i3 < newLen; i3++) {
-            array[i3] = defaultValue;
+          for (i5 = minLen; i5 < newLen; i5++) {
+            array[i5] = defaultValue;
           }
         }
       }
@@ -15040,11 +15040,11 @@ def _filter(pred, xs, acc):
         }
         try {
           return _reshape(flatArray, sizes);
-        } catch (e8) {
-          if (e8 instanceof DimensionError) {
+        } catch (e7) {
+          if (e7 instanceof DimensionError) {
             throw new DimensionError(newLength, currentLength, "!=");
           }
-          throw e8;
+          throw e7;
         }
       }
       function processSizesWildcard(sizes, currentLength) {
@@ -15077,8 +15077,8 @@ def _filter(pred, xs, acc):
           var size2 = sizes[sizeIndex];
           tmpArray2 = [];
           var length = tmpArray.length / size2;
-          for (var i3 = 0; i3 < length; i3++) {
-            tmpArray2.push(tmpArray.slice(i3 * size2, (i3 + 1) * size2));
+          for (var i5 = 0; i5 < length; i5++) {
+            tmpArray2.push(tmpArray.slice(i5 * size2, (i5 + 1) * size2));
           }
           tmpArray = tmpArray2;
         }
@@ -15087,7 +15087,7 @@ def _filter(pred, xs, acc):
       function unsqueeze(array, dims, outer, size2) {
         var s8 = size2 || arraySize(array);
         if (outer) {
-          for (var i3 = 0; i3 < outer; i3++) {
+          for (var i5 = 0; i5 < outer; i5++) {
             array = [array];
             s8.unshift(1);
           }
@@ -15099,11 +15099,11 @@ def _filter(pred, xs, acc):
         return array;
       }
       function _unsqueeze(array, dims, dim) {
-        var i3, ii;
+        var i5, ii;
         if (Array.isArray(array)) {
           var next = dim + 1;
-          for ((i3 = 0, ii = array.length); i3 < ii; i3++) {
-            array[i3] = _unsqueeze(array[i3], dims, next);
+          for ((i5 = 0, ii = array.length); i5 < ii; i5++) {
+            array[i5] = _unsqueeze(array[i5], dims, next);
           }
         } else {
           for (var d3 = dim; d3 < dims; d3++) {
@@ -15128,8 +15128,8 @@ def _filter(pred, xs, acc):
         }
         return flat;
         function _flatten(array2) {
-          for (var i3 = 0; i3 < array2.length; i3++) {
-            var item = array2[i3];
+          for (var i5 = 0; i5 < array2.length; i5++) {
+            var item = array2[i5];
             if (Array.isArray(item)) {
               _flatten(item);
             } else {
@@ -15139,8 +15139,8 @@ def _filter(pred, xs, acc):
         }
         function _flattenRectangular(array2) {
           if (Array.isArray(array2[0])) {
-            for (var i3 = 0; i3 < array2.length; i3++) {
-              _flattenRectangular(array2[i3]);
+            for (var i5 = 0; i5 < array2.length; i5++) {
+              _flattenRectangular(array2[i5]);
             }
           } else {
             for (var _i = 0; _i < array2.length; _i++) {
@@ -15152,10 +15152,10 @@ def _filter(pred, xs, acc):
       function getArrayDataType(array, typeOf2) {
         var type;
         var length = 0;
-        for (var i3 = 0; i3 < array.length; i3++) {
-          var item = array[i3];
+        for (var i5 = 0; i5 < array.length; i5++) {
+          var item = array[i5];
           var _isArray = Array.isArray(item);
-          if (i3 === 0 && _isArray) {
+          if (i5 === 0 && _isArray) {
             length = item.length;
           }
           if (_isArray && item.length !== length) {
@@ -15175,11 +15175,11 @@ def _filter(pred, xs, acc):
           if (a6.length !== b2.length) {
             throw new DimensionError(a6.length, b2.length);
           }
-          var c3 = [];
-          for (var i3 = 0; i3 < a6.length; i3++) {
-            c3[i3] = concatRecursive(a6[i3], b2[i3], concatDim, dim + 1);
+          var c4 = [];
+          for (var i5 = 0; i5 < a6.length; i5++) {
+            c4[i5] = concatRecursive(a6[i5], b2[i5], concatDim, dim + 1);
           }
-          return c3;
+          return c4;
         } else {
           return a6.concat(b2);
         }
@@ -15205,13 +15205,13 @@ def _filter(pred, xs, acc):
         var dimensions = sizes.map(s8 => s8.length);
         var N4 = Math.max(...dimensions);
         var sizeMax = new Array(N4).fill(null);
-        for (var i3 = 0; i3 < sizes.length; i3++) {
-          var size2 = sizes[i3];
-          var dim = dimensions[i3];
+        for (var i5 = 0; i5 < sizes.length; i5++) {
+          var size2 = sizes[i5];
+          var dim = dimensions[i5];
           for (var j2 = 0; j2 < dim; j2++) {
-            var n7 = N4 - dim + j2;
-            if (size2[j2] > sizeMax[n7]) {
-              sizeMax[n7] = size2[j2];
+            var n6 = N4 - dim + j2;
+            if (size2[j2] > sizeMax[n6]) {
+              sizeMax[n6] = size2[j2];
             }
           }
         }
@@ -15224,9 +15224,9 @@ def _filter(pred, xs, acc):
         var N4 = toSize.length;
         var dim = size2.length;
         for (var j2 = 0; j2 < dim; j2++) {
-          var n7 = N4 - dim + j2;
-          if (size2[j2] < toSize[n7] && size2[j2] > 1 || size2[j2] > toSize[n7]) {
-            throw new Error(("shape mismatch: mismatch is found in arg with shape (").concat(size2, ") not possible to broadcast dimension ").concat(dim, " with size ").concat(size2[j2], " to size ").concat(toSize[n7]));
+          var n6 = N4 - dim + j2;
+          if (size2[j2] < toSize[n6] && size2[j2] > 1 || size2[j2] > toSize[n6]) {
+            throw new Error(("shape mismatch: mismatch is found in arg with shape (").concat(size2, ") not possible to broadcast dimension ").concat(dim, " with size ").concat(size2[j2], " to size ").concat(toSize[n6]));
           }
         }
       }
@@ -15285,9 +15285,9 @@ def _filter(pred, xs, acc):
           if (Array.isArray(value)) {
             var N4 = value.length;
             var result = Array(N4);
-            for (var i3 = 0; i3 < N4; i3++) {
-              index[depth] = i3;
-              result[i3] = recursiveMapWithIndex(value[i3], depth + 1);
+            for (var i5 = 0; i5 < N4; i5++) {
+              index[depth] = i5;
+              result[i5] = recursiveMapWithIndex(value[i5], depth + 1);
             }
             return result;
           } else {
@@ -15298,8 +15298,8 @@ def _filter(pred, xs, acc):
           if (Array.isArray(value)) {
             var N4 = value.length;
             var result = Array(N4);
-            for (var i3 = 0; i3 < N4; i3++) {
-              result[i3] = recursiveMap(value[i3]);
+            for (var i5 = 0; i5 < N4; i5++) {
+              result[i5] = recursiveMap(value[i5]);
             }
             return result;
           } else {
@@ -15390,10 +15390,10 @@ def _filter(pred, xs, acc):
       }
       function _findNumberOfArgumentsTyped(callback, value, index, array) {
         var testArgs = [value, index, array];
-        for (var i3 = 3; i3 > 0; i3--) {
-          var args = testArgs.slice(0, i3);
+        for (var i5 = 3; i5 > 0; i5--) {
+          var args = testArgs.slice(0, i5);
           if (typedFunction.resolve(callback, args) !== null) {
-            return i3;
+            return i5;
           }
         }
       }
@@ -15502,14 +15502,14 @@ def _filter(pred, xs, acc):
           if (index.length < this._size.length) {
             throw new DimensionError(index.length, this._size.length, "<");
           }
-          var i3, ii, indexI;
-          var size2 = index.map(function (i4) {
-            return i4 + 1;
+          var i5, ii, indexI;
+          var size2 = index.map(function (i6) {
+            return i6 + 1;
           });
           _fit(this, size2, defaultValue);
           var data = this._data;
-          for ((i3 = 0, ii = index.length - 1); i3 < ii; i3++) {
-            indexI = index[i3];
+          for ((i5 = 0, ii = index.length - 1); i5 < ii; i5++) {
+            indexI = index[i5];
             validateIndex(indexI, data.length);
             data = data[indexI];
           }
@@ -15532,9 +15532,9 @@ def _filter(pred, xs, acc):
             }
             var min2 = index.min();
             var max2 = index.max();
-            for (var i3 = 0, ii = matrix2._size.length; i3 < ii; i3++) {
-              validateIndex(min2[i3], matrix2._size[i3]);
-              validateIndex(max2[i3], matrix2._size[i3]);
+            for (var i5 = 0, ii = matrix2._size.length; i5 < ii; i5++) {
+              validateIndex(min2[i5], matrix2._size[i5]);
+              validateIndex(max2[i5], matrix2._size[i5]);
             }
             var returnMatrix = new DenseMatrix2();
             var submatrix = _getSubmatrix(matrix2._data, index);
@@ -15608,22 +15608,22 @@ def _filter(pred, xs, acc):
               throw new DimensionError(iSize.length, matrix2._size.length, "<");
             }
             if (submatrixSize.length < iSize.length) {
-              var i3 = 0;
+              var i5 = 0;
               var outer = 0;
-              while (iSize[i3] === 1 && submatrixSize[i3] === 1) {
-                i3++;
+              while (iSize[i5] === 1 && submatrixSize[i5] === 1) {
+                i5++;
               }
-              while (iSize[i3] === 1) {
+              while (iSize[i5] === 1) {
                 outer++;
-                i3++;
+                i5++;
               }
               submatrix = unsqueeze(submatrix, iSize.length, outer, submatrixSize);
             }
             if (!deepStrictEqual(iSize, submatrixSize)) {
               throw new DimensionError(iSize, submatrixSize, ">");
             }
-            var size2 = index.max().map(function (i4) {
-              return i4 + 1;
+            var size2 = index.max().map(function (i6) {
+              return i6 + 1;
             });
             _fit(matrix2, size2, defaultValue);
             _setSubmatrix(matrix2._data, index, submatrix);
@@ -15636,13 +15636,13 @@ def _filter(pred, xs, acc):
           function setSubmatrixRecursive(data2, submatrix2) {
             var depth = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : 0;
             var range = index.dimension(depth);
-            var recursiveCallback = (rangeIndex, i3) => {
+            var recursiveCallback = (rangeIndex, i5) => {
               validateIndex(rangeIndex, data2.length);
-              setSubmatrixRecursive(data2[rangeIndex], submatrix2[i3[0]], depth + 1);
+              setSubmatrixRecursive(data2[rangeIndex], submatrix2[i5[0]], depth + 1);
             };
-            var finalCallback = (rangeIndex, i3) => {
+            var finalCallback = (rangeIndex, i5) => {
               validateIndex(rangeIndex, data2.length);
-              data2[rangeIndex] = submatrix2[i3[0]];
+              data2[rangeIndex] = submatrix2[i5[0]];
             };
             if (depth < maxDepth) {
               if (isNumber(range)) recursiveCallback(range, [0]); else range.forEach(recursiveCallback);
@@ -15687,9 +15687,9 @@ def _filter(pred, xs, acc):
             newSize.push(0);
             changed = true;
           }
-          for (var i3 = 0, ii = size2.length; i3 < ii; i3++) {
-            if (size2[i3] > newSize[i3]) {
-              newSize[i3] = size2[i3];
+          for (var i5 = 0, ii = size2.length; i5 < ii; i5++) {
+            if (size2[i5] > newSize[i5]) {
+              newSize[i5] = size2[i5];
               changed = true;
             }
           }
@@ -15724,8 +15724,8 @@ def _filter(pred, xs, acc):
           if (maxDepth === 0) {
             var inputData = me.valueOf();
             var data = Array(inputData.length);
-            for (var i3 = 0; i3 < inputData.length; i3++) {
-              data[i3] = fastCallbackFn(inputData[i3], [i3], me);
+            for (var i5 = 0; i5 < inputData.length; i5++) {
+              data[i5] = fastCallbackFn(inputData[i5], [i5], me);
             }
             result._data = data;
             return result;
@@ -15776,8 +15776,8 @@ def _filter(pred, xs, acc):
             return;
           }
           if (maxDepth === 0) {
-            for (var i3 = 0; i3 < me._data.length; i3++) {
-              fastCallbackFn(me._data[i3], [i3], me);
+            for (var i5 = 0; i5 < me._data.length; i5++) {
+              fastCallbackFn(me._data[i5], [i5], me);
             }
             return;
           }
@@ -15816,10 +15816,10 @@ def _filter(pred, xs, acc):
             return;
           }
           if (maxDepth === 0) {
-            for (var i3 = 0; i3 < this._data.length; i3++) {
+            for (var i5 = 0; i5 < this._data.length; i5++) {
               yield {
-                value: this._data[i3],
-                index: [i3]
+                value: this._data[i5],
+                index: [i5]
               };
             }
             return;
@@ -15862,12 +15862,12 @@ def _filter(pred, xs, acc):
             throw new TypeError("Rows can only be returned for a 2D matrix.");
           }
           var data = this._data;
-          var _loop = function _loop2(i4) {
-            var col = data.map(row => [row[i4]]);
+          var _loop = function _loop2(i6) {
+            var col = data.map(row => [row[i6]]);
             result.push(new DenseMatrix2(col, _this._datatype));
           };
-          for (var i3 = 0; i3 < s8[1]; i3++) {
-            _loop(i3);
+          for (var i5 = 0; i5 < s8[1]; i5++) {
+            _loop(i5);
           }
           return result;
         };
@@ -15906,14 +15906,14 @@ def _filter(pred, xs, acc):
           var kSub = k2 < 0 ? -k2 : 0;
           var rows = this._size[0];
           var columns = this._size[1];
-          var n7 = Math.min(rows - kSub, columns - kSuper);
+          var n6 = Math.min(rows - kSub, columns - kSuper);
           var data = [];
-          for (var i3 = 0; i3 < n7; i3++) {
-            data[i3] = this._data[i3 + kSub][i3 + kSuper];
+          for (var i5 = 0; i5 < n6; i5++) {
+            data[i5] = this._data[i5 + kSub][i5 + kSuper];
           }
           return new DenseMatrix2({
             data,
-            size: [n7],
+            size: [n6],
             datatype: this._datatype
           });
         };
@@ -15947,22 +15947,22 @@ def _filter(pred, xs, acc):
           var kSub = k2 < 0 ? -k2 : 0;
           var rows = size2[0];
           var columns = size2[1];
-          var n7 = Math.min(rows - kSub, columns - kSuper);
+          var n6 = Math.min(rows - kSub, columns - kSuper);
           var _value;
           if (isArray(value)) {
-            if (value.length !== n7) {
+            if (value.length !== n6) {
               throw new Error("Invalid value array length");
             }
-            _value = function _value2(i3) {
-              return value[i3];
+            _value = function _value2(i5) {
+              return value[i5];
             };
           } else if (isMatrix(value)) {
             var ms = value.size();
-            if (ms.length !== 1 || ms[0] !== n7) {
+            if (ms.length !== 1 || ms[0] !== n6) {
               throw new Error("Invalid matrix length");
             }
-            _value = function _value2(i3) {
-              return value.get([i3]);
+            _value = function _value2(i5) {
+              return value.get([i5]);
             };
           } else {
             _value = function _value2() {
@@ -15975,7 +15975,7 @@ def _filter(pred, xs, acc):
           var data = [];
           if (size2.length > 0) {
             data = resize(data, size2, defaultValue);
-            for (var d3 = 0; d3 < n7; d3++) {
+            for (var d3 = 0; d3 < n6; d3++) {
               data[d3 + kSub][d3 + kSuper] = _value(d3);
             }
           }
@@ -15987,21 +15987,21 @@ def _filter(pred, xs, acc):
         DenseMatrix2.fromJSON = function (json) {
           return new DenseMatrix2(json);
         };
-        DenseMatrix2.prototype.swapRows = function (i3, j2) {
-          if (!isNumber(i3) || !isInteger(i3) || !isNumber(j2) || !isInteger(j2)) {
+        DenseMatrix2.prototype.swapRows = function (i5, j2) {
+          if (!isNumber(i5) || !isInteger(i5) || !isNumber(j2) || !isInteger(j2)) {
             throw new Error("Row index must be positive integers");
           }
           if (this._size.length !== 2) {
             throw new Error("Only two dimensional matrix is supported");
           }
-          validateIndex(i3, this._size[0]);
+          validateIndex(i5, this._size[0]);
           validateIndex(j2, this._size[0]);
-          DenseMatrix2._swapRows(i3, j2, this._data);
+          DenseMatrix2._swapRows(i5, j2, this._data);
           return this;
         };
-        DenseMatrix2._swapRows = function (i3, j2, data) {
-          var vi = data[i3];
-          data[i3] = data[j2];
+        DenseMatrix2._swapRows = function (i5, j2, data) {
+          var vi = data[i5];
+          data[i5] = data[j2];
           data[j2] = vi;
         };
         function preprocess(data) {
@@ -16061,47 +16061,47 @@ def _filter(pred, xs, acc):
         return Math.pow(x2, y2);
       }
       powNumber.signature = n22;
-      function product(i3, n7) {
-        if (n7 < i3) {
+      function product(i5, n6) {
+        if (n6 < i5) {
           return 1;
         }
-        if (n7 === i3) {
-          return n7;
+        if (n6 === i5) {
+          return n6;
         }
-        var half = n7 + i3 >> 1;
-        return product(i3, half) * product(half + 1, n7);
+        var half = n6 + i5 >> 1;
+        return product(i5, half) * product(half + 1, n6);
       }
-      function gammaNumber(n7) {
+      function gammaNumber(n6) {
         var x2;
-        if (isInteger(n7)) {
-          if (n7 <= 0) {
-            return Number.isFinite(n7) ? Infinity : NaN;
+        if (isInteger(n6)) {
+          if (n6 <= 0) {
+            return Number.isFinite(n6) ? Infinity : NaN;
           }
-          if (n7 > 171) {
+          if (n6 > 171) {
             return Infinity;
           }
-          return product(1, n7 - 1);
+          return product(1, n6 - 1);
         }
-        if (n7 < 0.5) {
-          return Math.PI / (Math.sin(Math.PI * n7) * gammaNumber(1 - n7));
+        if (n6 < 0.5) {
+          return Math.PI / (Math.sin(Math.PI * n6) * gammaNumber(1 - n6));
         }
-        if (n7 >= 171.35) {
+        if (n6 >= 171.35) {
           return Infinity;
         }
-        if (n7 > 85) {
-          var twoN = n7 * n7;
-          var threeN = twoN * n7;
-          var fourN = threeN * n7;
-          var fiveN = fourN * n7;
-          return Math.sqrt(2 * Math.PI / n7) * Math.pow(n7 / Math.E, n7) * (1 + 1 / (12 * n7) + 1 / (288 * twoN) - 139 / (51840 * threeN) - 571 / (2488320 * fourN) + 163879 / (209018880 * fiveN) + 5246819 / (75246796800 * fiveN * n7));
+        if (n6 > 85) {
+          var twoN = n6 * n6;
+          var threeN = twoN * n6;
+          var fourN = threeN * n6;
+          var fiveN = fourN * n6;
+          return Math.sqrt(2 * Math.PI / n6) * Math.pow(n6 / Math.E, n6) * (1 + 1 / (12 * n6) + 1 / (288 * twoN) - 139 / (51840 * threeN) - 571 / (2488320 * fourN) + 163879 / (209018880 * fiveN) + 5246819 / (75246796800 * fiveN * n6));
         }
-        --n7;
+        --n6;
         x2 = gammaP[0];
-        for (var i3 = 1; i3 < gammaP.length; ++i3) {
-          x2 += gammaP[i3] / (n7 + i3);
+        for (var i5 = 1; i5 < gammaP.length; ++i5) {
+          x2 += gammaP[i5] / (n6 + i5);
         }
-        var t7 = n7 + gammaG + 0.5;
-        return Math.sqrt(2 * Math.PI) * Math.pow(t7, n7 + 0.5) * Math.exp(-t7) * x2;
+        var t7 = n6 + gammaG + 0.5;
+        return Math.sqrt(2 * Math.PI) * Math.pow(t7, n6 + 0.5) * Math.exp(-t7) * x2;
       }
       gammaNumber.signature = "number";
       var gammaG = 4.7421875;
@@ -16110,20 +16110,20 @@ def _filter(pred, xs, acc):
       var lgammaG = 5;
       var lgammaN = 7;
       var lgammaSeries = [1.000000000190015, 76.18009172947146, -86.50532032941678, 24.01409824083091, -1.231739572450155, 0.001208650973866179, -5395239384953e-18];
-      function lgammaNumber(n7) {
-        if (n7 < 0) return NaN;
-        if (n7 === 0) return Infinity;
-        if (!Number.isFinite(n7)) return n7;
-        if (n7 < 0.5) {
-          return Math.log(Math.PI / Math.sin(Math.PI * n7)) - lgammaNumber(1 - n7);
+      function lgammaNumber(n6) {
+        if (n6 < 0) return NaN;
+        if (n6 === 0) return Infinity;
+        if (!Number.isFinite(n6)) return n6;
+        if (n6 < 0.5) {
+          return Math.log(Math.PI / Math.sin(Math.PI * n6)) - lgammaNumber(1 - n6);
         }
-        n7 = n7 - 1;
-        var base = n7 + lgammaG + 0.5;
+        n6 = n6 - 1;
+        var base = n6 + lgammaG + 0.5;
         var sum2 = lgammaSeries[0];
-        for (var i3 = lgammaN - 1; i3 >= 1; i3--) {
-          sum2 += lgammaSeries[i3] / (n7 + i3);
+        for (var i5 = lgammaN - 1; i5 >= 1; i5--) {
+          sum2 += lgammaSeries[i5] / (n6 + i5);
         }
-        return lnSqrt2PI + (n7 + 0.5) * Math.log(base) - base + Math.log(sum2);
+        return lnSqrt2PI + (n6 + 0.5) * Math.log(base) - base + Math.log(sum2);
       }
       lgammaNumber.signature = "number";
       function nearlyEqual(a6, b2) {
@@ -16266,8 +16266,8 @@ def _filter(pred, xs, acc):
             var j2 = 0;
             do {
               matrix2._ptr.push(matrix2._index.length);
-              for (var i3 = 0; i3 < rows; i3++) {
-                var row = data[i3];
+              for (var i5 = 0; i5 < rows; i5++) {
+                var row = data[i5];
                 if (isArray(row)) {
                   if (j2 === 0 && columns < row.length) {
                     columns = row.length;
@@ -16276,7 +16276,7 @@ def _filter(pred, xs, acc):
                     var v2 = row[j2];
                     if (!eq(v2, zero)) {
                       matrix2._values.push(v2);
-                      matrix2._index.push(i3);
+                      matrix2._index.push(i5);
                     }
                   }
                 } else {
@@ -16285,7 +16285,7 @@ def _filter(pred, xs, acc):
                   }
                   if (!eq(row, zero)) {
                     matrix2._values.push(row);
-                    matrix2._index.push(i3);
+                    matrix2._index.push(i5);
                   }
                 }
               }
@@ -16350,12 +16350,12 @@ def _filter(pred, xs, acc):
           if (size2.length !== matrix2._size.length) {
             throw new DimensionError(size2.length, matrix2._size.length);
           }
-          var i3, ii, k2, kk;
+          var i5, ii, k2, kk;
           var min2 = idx.min();
           var max2 = idx.max();
-          for ((i3 = 0, ii = matrix2._size.length); i3 < ii; i3++) {
-            validateIndex(min2[i3], matrix2._size[i3]);
-            validateIndex(max2[i3], matrix2._size[i3]);
+          for ((i5 = 0, ii = matrix2._size.length); i5 < ii; i5++) {
+            validateIndex(min2[i5], matrix2._size[i5]);
+            validateIndex(max2[i5], matrix2._size[i5]);
           }
           var mvalues = matrix2._values;
           var mindex = matrix2._index;
@@ -16364,9 +16364,9 @@ def _filter(pred, xs, acc):
           var columns = idx.dimension(1);
           var w2 = [];
           var pv = [];
-          function rowsCallback(i4, r4) {
-            pv[i4] = r4[0];
-            w2[i4] = true;
+          function rowsCallback(i6, r4) {
+            pv[i6] = r4[0];
+            w2[i6] = true;
           }
           if (Number.isInteger(rows)) rowsCallback(rows, [0]); else rows.forEach(rowsCallback);
           var values = mvalues ? [] : void 0;
@@ -16375,9 +16375,9 @@ def _filter(pred, xs, acc):
           function columnsCallback(j2) {
             ptr.push(index.length);
             for ((k2 = mptr[j2], kk = mptr[j2 + 1]); k2 < kk; k2++) {
-              i3 = mindex[k2];
-              if (w2[i3] === true) {
-                index.push(pv[i3]);
+              i5 = mindex[k2];
+              if (w2[i5] === true) {
+                index.push(pv[i5]);
                 if (values) {
                   values.push(mvalues[k2]);
                 }
@@ -16417,14 +16417,14 @@ def _filter(pred, xs, acc):
               throw new DimensionError(iSize.length, matrix2._size.length, "<");
             }
             if (sSize.length < iSize.length) {
-              var i3 = 0;
+              var i5 = 0;
               var outer = 0;
-              while (iSize[i3] === 1 && sSize[i3] === 1) {
-                i3++;
+              while (iSize[i5] === 1 && sSize[i5] === 1) {
+                i5++;
               }
-              while (iSize[i3] === 1) {
+              while (iSize[i5] === 1) {
                 outer++;
-                i3++;
+                i5++;
               }
               submatrix = unsqueeze(submatrix, iSize.length, outer, sSize);
             }
@@ -16464,12 +16464,12 @@ def _filter(pred, xs, acc):
           if (!this._values) {
             throw new Error("Cannot invoke get on a Pattern only matrix");
           }
-          var i3 = index[0];
+          var i5 = index[0];
           var j2 = index[1];
-          validateIndex(i3, this._size[0]);
+          validateIndex(i5, this._size[0]);
           validateIndex(j2, this._size[1]);
-          var k2 = _getValueIndex(i3, this._ptr[j2], this._ptr[j2 + 1], this._index);
-          if (k2 < this._ptr[j2 + 1] && this._index[k2] === i3) {
+          var k2 = _getValueIndex(i5, this._ptr[j2], this._ptr[j2 + 1], this._index);
+          if (k2 < this._ptr[j2 + 1] && this._index[k2] === i5) {
             return this._values[k2];
           }
           return 0;
@@ -16484,7 +16484,7 @@ def _filter(pred, xs, acc):
           if (!this._values) {
             throw new Error("Cannot invoke set on a Pattern only matrix");
           }
-          var i3 = index[0];
+          var i5 = index[0];
           var j2 = index[1];
           var rows = this._size[0];
           var columns = this._size[1];
@@ -16494,15 +16494,15 @@ def _filter(pred, xs, acc):
             eq = typed2.find(equalScalar2, [this._datatype, this._datatype]) || equalScalar2;
             zero = typed2.convert(0, this._datatype);
           }
-          if (i3 > rows - 1 || j2 > columns - 1) {
-            _resize2(this, Math.max(i3 + 1, rows), Math.max(j2 + 1, columns), defaultValue);
+          if (i5 > rows - 1 || j2 > columns - 1) {
+            _resize2(this, Math.max(i5 + 1, rows), Math.max(j2 + 1, columns), defaultValue);
             rows = this._size[0];
             columns = this._size[1];
           }
-          validateIndex(i3, rows);
+          validateIndex(i5, rows);
           validateIndex(j2, columns);
-          var k2 = _getValueIndex(i3, this._ptr[j2], this._ptr[j2 + 1], this._index);
-          if (k2 < this._ptr[j2 + 1] && this._index[k2] === i3) {
+          var k2 = _getValueIndex(i5, this._ptr[j2], this._ptr[j2 + 1], this._index);
+          if (k2 < this._ptr[j2 + 1] && this._index[k2] === i5) {
             if (!eq(v2, zero)) {
               this._values[k2] = v2;
             } else {
@@ -16510,17 +16510,17 @@ def _filter(pred, xs, acc):
             }
           } else {
             if (!eq(v2, zero)) {
-              _insert(k2, i3, j2, v2, this._values, this._index, this._ptr);
+              _insert(k2, i5, j2, v2, this._values, this._index, this._ptr);
             }
           }
           return this;
         };
-        function _getValueIndex(i3, top, bottom, index) {
+        function _getValueIndex(i5, top, bottom, index) {
           if (bottom - top === 0) {
             return bottom;
           }
           for (var r4 = top; r4 < bottom; r4++) {
-            if (index[r4] === i3) {
+            if (index[r4] === i5) {
               return r4;
             }
           }
@@ -16533,9 +16533,9 @@ def _filter(pred, xs, acc):
             ptr[x2]--;
           }
         }
-        function _insert(k2, i3, j2, v2, values, index, ptr) {
+        function _insert(k2, i5, j2, v2, values, index, ptr) {
           values.splice(k2, 0, v2);
-          index.splice(k2, 0, i3);
+          index.splice(k2, 0, i5);
           for (var x2 = j2 + 1; x2 < ptr.length; x2++) {
             ptr[x2]++;
           }
@@ -16569,49 +16569,49 @@ def _filter(pred, xs, acc):
           }
           var ins = !eq(value, zero);
           var r4 = matrix2._size[0];
-          var c3 = matrix2._size[1];
-          var i3, j2, k2;
-          if (columns > c3) {
-            for (j2 = c3; j2 < columns; j2++) {
+          var c4 = matrix2._size[1];
+          var i5, j2, k2;
+          if (columns > c4) {
+            for (j2 = c4; j2 < columns; j2++) {
               matrix2._ptr[j2] = matrix2._values.length;
               if (ins) {
-                for (i3 = 0; i3 < r4; i3++) {
+                for (i5 = 0; i5 < r4; i5++) {
                   matrix2._values.push(value);
-                  matrix2._index.push(i3);
+                  matrix2._index.push(i5);
                 }
               }
             }
             matrix2._ptr[columns] = matrix2._values.length;
-          } else if (columns < c3) {
-            matrix2._ptr.splice(columns + 1, c3 - columns);
+          } else if (columns < c4) {
+            matrix2._ptr.splice(columns + 1, c4 - columns);
             matrix2._values.splice(matrix2._ptr[columns], matrix2._values.length);
             matrix2._index.splice(matrix2._ptr[columns], matrix2._index.length);
           }
-          c3 = columns;
+          c4 = columns;
           if (rows > r4) {
             if (ins) {
-              var n7 = 0;
-              for (j2 = 0; j2 < c3; j2++) {
-                matrix2._ptr[j2] = matrix2._ptr[j2] + n7;
-                k2 = matrix2._ptr[j2 + 1] + n7;
+              var n6 = 0;
+              for (j2 = 0; j2 < c4; j2++) {
+                matrix2._ptr[j2] = matrix2._ptr[j2] + n6;
+                k2 = matrix2._ptr[j2 + 1] + n6;
                 var p3 = 0;
-                for (i3 = r4; i3 < rows; (i3++, p3++)) {
+                for (i5 = r4; i5 < rows; (i5++, p3++)) {
                   matrix2._values.splice(k2 + p3, 0, value);
-                  matrix2._index.splice(k2 + p3, 0, i3);
-                  n7++;
+                  matrix2._index.splice(k2 + p3, 0, i5);
+                  n6++;
                 }
               }
-              matrix2._ptr[c3] = matrix2._values.length;
+              matrix2._ptr[c4] = matrix2._values.length;
             }
           } else if (rows < r4) {
             var d3 = 0;
-            for (j2 = 0; j2 < c3; j2++) {
+            for (j2 = 0; j2 < c4; j2++) {
               matrix2._ptr[j2] = matrix2._ptr[j2] - d3;
               var k0 = matrix2._ptr[j2];
               var k1 = matrix2._ptr[j2 + 1] - d3;
               for (k2 = k0; k2 < k1; k2++) {
-                i3 = matrix2._index[k2];
-                if (i3 > rows - 1) {
+                i5 = matrix2._index[k2];
+                if (i5 > rows - 1) {
                   matrix2._values.splice(k2, 1);
                   matrix2._index.splice(k2, 1);
                   d3++;
@@ -16647,9 +16647,9 @@ def _filter(pred, xs, acc):
             return m3;
           }
           var colIndex = [];
-          for (var i3 = 0; i3 < m3._ptr.length; i3++) {
-            for (var j2 = 0; j2 < m3._ptr[i3 + 1] - m3._ptr[i3]; j2++) {
-              colIndex.push(i3);
+          for (var i5 = 0; i5 < m3._ptr.length; i5++) {
+            for (var j2 = 0; j2 < m3._ptr[i5 + 1] - m3._ptr[i5]; j2++) {
+              colIndex.push(i5);
             }
           }
           var values = m3._values.slice();
@@ -16668,10 +16668,10 @@ def _filter(pred, xs, acc):
           for (var _i2 = 0; _i2 < m3._ptr.length; _i2++) {
             m3._ptr[_i2] = 0;
           }
-          for (var h3 = 0; h3 < values.length; h3++) {
-            var _i3 = rowIndex[h3];
-            var _j = colIndex[h3];
-            var v2 = values[h3];
+          for (var h2 = 0; h2 < values.length; h2++) {
+            var _i3 = rowIndex[h2];
+            var _j = colIndex[h2];
+            var v2 = values[h2];
             var k2 = _getValueIndex(_i3, m3._ptr[_j], m3._ptr[_j + 1], m3._index);
             _insert(k2, _i3, _j, v2, m3._values, m3._index, m3._ptr);
           }
@@ -16698,8 +16698,8 @@ def _filter(pred, xs, acc):
           var rows = this._size[0];
           var columns = this._size[1];
           var fastCallback = optimizeCallback(callback, me, "map");
-          var invoke = function invoke2(v2, i3, j2) {
-            return fastCallback.fn(v2, [i3, j2], me);
+          var invoke = function invoke2(v2, i5, j2) {
+            return fastCallback.fn(v2, [i5, j2], me);
           };
           return _map(this, 0, rows - 1, 0, columns - 1, invoke, skipZeros);
         };
@@ -16726,9 +16726,9 @@ def _filter(pred, xs, acc):
             var k1 = matrix2._ptr[j2 + 1];
             if (skipZeros) {
               for (var k2 = k0; k2 < k1; k2++) {
-                var i3 = matrix2._index[k2];
-                if (i3 >= minRow && i3 <= maxRow) {
-                  invoke(matrix2._values[k2], i3 - minRow, j2 - minColumn);
+                var i5 = matrix2._index[k2];
+                if (i5 >= minRow && i5 <= maxRow) {
+                  invoke(matrix2._values[k2], i5 - minRow, j2 - minColumn);
                 }
               }
             } else {
@@ -16764,8 +16764,8 @@ def _filter(pred, xs, acc):
             var k1 = this._ptr[j2 + 1];
             if (skipZeros) {
               for (var k2 = k0; k2 < k1; k2++) {
-                var i3 = this._index[k2];
-                fastCallback.fn(this._values[k2], [i3, j2], me);
+                var i5 = this._index[k2];
+                fastCallback.fn(this._values[k2], [i5, j2], me);
               }
             } else {
               var values = {};
@@ -16789,10 +16789,10 @@ def _filter(pred, xs, acc):
             var k0 = this._ptr[j2];
             var k1 = this._ptr[j2 + 1];
             for (var k2 = k0; k2 < k1; k2++) {
-              var i3 = this._index[k2];
+              var i5 = this._index[k2];
               yield {
                 value: this._values[k2],
-                index: [i3, j2]
+                index: [i5, j2]
               };
             }
           }
@@ -16807,19 +16807,19 @@ def _filter(pred, xs, acc):
           var rows = size2[0];
           var columns = size2[1];
           var a6 = [];
-          var i3, j2;
-          for (i3 = 0; i3 < rows; i3++) {
-            a6[i3] = [];
+          var i5, j2;
+          for (i5 = 0; i5 < rows; i5++) {
+            a6[i5] = [];
             for (j2 = 0; j2 < columns; j2++) {
-              a6[i3][j2] = 0;
+              a6[i5][j2] = 0;
             }
           }
           for (j2 = 0; j2 < columns; j2++) {
             var k0 = ptr[j2];
             var k1 = ptr[j2 + 1];
             for (var k2 = k0; k2 < k1; k2++) {
-              i3 = index[k2];
-              a6[i3][j2] = values ? copy ? clone$2(values[k2]) : values[k2] : 1;
+              i5 = index[k2];
+              a6[i5][j2] = values ? copy ? clone$2(values[k2]) : values[k2] : 1;
             }
           }
           return a6;
@@ -16833,8 +16833,8 @@ def _filter(pred, xs, acc):
             var k0 = this._ptr[j2];
             var k1 = this._ptr[j2 + 1];
             for (var k2 = k0; k2 < k1; k2++) {
-              var i3 = this._index[k2];
-              str += "\n    (" + format(i3, options) + ", " + format(j2, options) + ") ==> " + (this._values ? format(this._values[k2], options) : "X");
+              var i5 = this._index[k2];
+              str += "\n    (" + format(i5, options) + ", " + format(j2, options) + ") ==> " + (this._values ? format(this._values[k2], options) : "X");
             }
           }
           return str;
@@ -16867,19 +16867,19 @@ def _filter(pred, xs, acc):
           var kSub = k2 < 0 ? -k2 : 0;
           var rows = this._size[0];
           var columns = this._size[1];
-          var n7 = Math.min(rows - kSub, columns - kSuper);
+          var n6 = Math.min(rows - kSub, columns - kSuper);
           var values = [];
           var index = [];
           var ptr = [];
           ptr[0] = 0;
-          for (var j2 = kSuper; j2 < columns && values.length < n7; j2++) {
+          for (var j2 = kSuper; j2 < columns && values.length < n6; j2++) {
             var k0 = this._ptr[j2];
             var k1 = this._ptr[j2 + 1];
             for (var x2 = k0; x2 < k1; x2++) {
-              var i3 = this._index[x2];
-              if (i3 === j2 - kSuper + kSub) {
+              var i5 = this._index[x2];
+              if (i5 === j2 - kSuper + kSub) {
                 values.push(this._values[x2]);
-                index[values.length - 1] = i3 - kSub;
+                index[values.length - 1] = i5 - kSub;
                 break;
               }
             }
@@ -16889,7 +16889,7 @@ def _filter(pred, xs, acc):
             values,
             index,
             ptr,
-            size: [n7, 1]
+            size: [n6, 1]
           });
         };
         SparseMatrix2.fromJSON = function (json) {
@@ -16931,22 +16931,22 @@ def _filter(pred, xs, acc):
           var kSub = k2 < 0 ? -k2 : 0;
           var rows = size2[0];
           var columns = size2[1];
-          var n7 = Math.min(rows - kSub, columns - kSuper);
+          var n6 = Math.min(rows - kSub, columns - kSuper);
           var _value;
           if (isArray(value)) {
-            if (value.length !== n7) {
+            if (value.length !== n6) {
               throw new Error("Invalid value array length");
             }
-            _value = function _value2(i4) {
-              return value[i4];
+            _value = function _value2(i6) {
+              return value[i6];
             };
           } else if (isMatrix(value)) {
             var ms = value.size();
-            if (ms.length !== 1 || ms[0] !== n7) {
+            if (ms.length !== 1 || ms[0] !== n6) {
               throw new Error("Invalid matrix length");
             }
-            _value = function _value2(i4) {
-              return value.get([i4]);
+            _value = function _value2(i6) {
+              return value.get([i6]);
             };
           } else {
             _value = function _value2() {
@@ -16958,11 +16958,11 @@ def _filter(pred, xs, acc):
           var ptr = [];
           for (var j2 = 0; j2 < columns; j2++) {
             ptr.push(values.length);
-            var i3 = j2 - kSuper;
-            if (i3 >= 0 && i3 < n7) {
-              var v2 = _value(i3);
+            var i5 = j2 - kSuper;
+            if (i5 >= 0 && i5 < n6) {
+              var v2 = _value(i5);
               if (!eq(v2, zero)) {
-                index.push(i3 + kSub);
+                index.push(i5 + kSub);
                 values.push(v2);
               }
             }
@@ -16975,16 +16975,16 @@ def _filter(pred, xs, acc):
             size: [rows, columns]
           });
         };
-        SparseMatrix2.prototype.swapRows = function (i3, j2) {
-          if (!isNumber(i3) || !isInteger(i3) || !isNumber(j2) || !isInteger(j2)) {
+        SparseMatrix2.prototype.swapRows = function (i5, j2) {
+          if (!isNumber(i5) || !isInteger(i5) || !isNumber(j2) || !isInteger(j2)) {
             throw new Error("Row index must be positive integers");
           }
           if (this._size.length !== 2) {
             throw new Error("Only two dimensional matrix is supported");
           }
-          validateIndex(i3, this._size[0]);
+          validateIndex(i5, this._size[0]);
           validateIndex(j2, this._size[0]);
-          SparseMatrix2._swapRows(i3, j2, this._size[1], this._values, this._index, this._ptr);
+          SparseMatrix2._swapRows(i5, j2, this._size[1], this._values, this._index, this._ptr);
           return this;
         };
         SparseMatrix2._forEachRow = function (j2, values, index, ptr, callback) {
@@ -17060,13 +17060,13 @@ def _filter(pred, xs, acc):
         }
       }
       function makeNumberFromNonDecimalParts(parts) {
-        var n7 = parseInt(parts.integerPart, parts.radix);
+        var n6 = parseInt(parts.integerPart, parts.radix);
         var f3 = 0;
-        for (var i3 = 0; i3 < parts.fractionalPart.length; i3++) {
-          var digitValue = parseInt(parts.fractionalPart[i3], parts.radix);
-          f3 += digitValue / Math.pow(parts.radix, i3 + 1);
+        for (var i5 = 0; i5 < parts.fractionalPart.length; i5++) {
+          var digitValue = parseInt(parts.fractionalPart[i5], parts.radix);
+          f3 += digitValue / Math.pow(parts.radix, i5 + 1);
         }
-        var result = n7 + f3;
+        var result = n6 + f3;
         if (isNaN(result)) {
           throw new SyntaxError('String "' + parts.input + '" is not a valid number');
         }
@@ -17075,7 +17075,7 @@ def _filter(pred, xs, acc):
       var createNumber = factory(name$n, dependencies$n, _ref => {
         var {typed: typed2} = _ref;
         var number2 = typed2("number", {
-          "": function _4() {
+          "": function _5() {
             return 0;
           },
           number: function number3(x2) {
@@ -17139,7 +17139,7 @@ def _filter(pred, xs, acc):
       var createBignumber = factory(name$m, dependencies$m, _ref => {
         var {typed: typed2, BigNumber: BigNumber2} = _ref;
         return typed2("bignumber", {
-          "": function _4() {
+          "": function _5() {
             return new BigNumber2(0);
           },
           number: function number2(x2) {
@@ -17149,16 +17149,16 @@ def _filter(pred, xs, acc):
             var wordSizeSuffixMatch = x2.match(/(0[box][0-9a-fA-F]*)i([0-9]*)/);
             if (wordSizeSuffixMatch) {
               var size2 = wordSizeSuffixMatch[2];
-              var n7 = BigNumber2(wordSizeSuffixMatch[1]);
+              var n6 = BigNumber2(wordSizeSuffixMatch[1]);
               var twoPowSize = new BigNumber2(2).pow(Number(size2));
-              if (n7.gt(twoPowSize.sub(1))) {
+              if (n6.gt(twoPowSize.sub(1))) {
                 throw new SyntaxError(('String "').concat(x2, '" is out of range'));
               }
               var twoPowSizeSubOne = new BigNumber2(2).pow(Number(size2) - 1);
-              if (n7.gte(twoPowSizeSubOne)) {
-                return n7.sub(twoPowSize);
+              if (n6.gte(twoPowSizeSubOne)) {
+                return n6.sub(twoPowSize);
               } else {
-                return n7;
+                return n6;
               }
             }
             return new BigNumber2(x2);
@@ -17231,7 +17231,7 @@ def _filter(pred, xs, acc):
       var createMatrix = factory(name$k, dependencies$k, _ref => {
         var {typed: typed2, Matrix: Matrix5, DenseMatrix: DenseMatrix2, SparseMatrix: SparseMatrix2} = _ref;
         return typed2(name$k, {
-          "": function _4() {
+          "": function _5() {
             return _create([]);
           },
           string: function string(format2) {
@@ -17384,10 +17384,10 @@ def _filter(pred, xs, acc):
           for (var j2 = 0; j2 < columns; j2++) {
             cptr[j2] = cindex.length;
             for (var k0 = aptr[j2], k1 = aptr[j2 + 1], k2 = k0; k2 < k1; k2++) {
-              var i3 = aindex[k2];
+              var i5 = aindex[k2];
               var v2 = inverse ? cf(b2, avalues[k2]) : cf(avalues[k2], b2);
               if (!eq(v2, zero)) {
-                cindex.push(i3);
+                cindex.push(i5);
                 cvalues.push(v2);
               }
             }
@@ -17424,14 +17424,14 @@ def _filter(pred, xs, acc):
             datatype: dt
           });
         };
-        function _iterate(f3, level, s8, n7, av, bv, inverse) {
+        function _iterate(f3, level, s8, n6, av, bv, inverse) {
           var cv = [];
           if (level === s8.length - 1) {
-            for (var i3 = 0; i3 < n7; i3++) {
-              cv[i3] = inverse ? f3(bv, av[i3]) : f3(av[i3], bv);
+            for (var i5 = 0; i5 < n6; i5++) {
+              cv[i5] = inverse ? f3(bv, av[i5]) : f3(av[i5], bv);
             }
           } else {
-            for (var j2 = 0; j2 < n7; j2++) {
+            for (var j2 = 0; j2 < n6; j2++) {
               cv[j2] = _iterate(f3, level + 1, s8, s8[level + 1], av[j2], bv, inverse);
             }
           }
@@ -17509,8 +17509,8 @@ def _filter(pred, xs, acc):
               throw new Error("Can only multiply a 1 or 2 dimensional matrix (Matrix A has " + size1.length + " dimensions)");
           }
         }
-        function _multiplyVectorVector(a6, b2, n7) {
-          if (n7 === 0) {
+        function _multiplyVectorVector(a6, b2, n6) {
+          if (n6 === 0) {
             throw new Error("Cannot multiply two empty vectors");
           }
           return dot2(a6, b2);
@@ -17538,16 +17538,16 @@ def _filter(pred, xs, acc):
             af = typed2.find(addScalar2, [dt, dt]);
             mf = typed2.find(multiplyScalar2, [dt, dt]);
           }
-          var c3 = [];
+          var c4 = [];
           for (var j2 = 0; j2 < bcolumns; j2++) {
             var sum2 = mf(adata[0], bdata[0][j2]);
-            for (var i3 = 1; i3 < alength; i3++) {
-              sum2 = af(sum2, mf(adata[i3], bdata[i3][j2]));
+            for (var i5 = 1; i5 < alength; i5++) {
+              sum2 = af(sum2, mf(adata[i5], bdata[i5][j2]));
             }
-            c3[j2] = sum2;
+            c4[j2] = sum2;
           }
           return a6.createDenseMatrix({
-            data: c3,
+            data: c4,
             size: [bcolumns],
             datatype: adt === a6._datatype && bdt === b2._datatype ? dt : void 0
           });
@@ -17578,17 +17578,17 @@ def _filter(pred, xs, acc):
             af = typed2.find(addScalar2, [dt, dt]);
             mf = typed2.find(multiplyScalar2, [dt, dt]);
           }
-          var c3 = [];
-          for (var i3 = 0; i3 < arows; i3++) {
-            var row = adata[i3];
+          var c4 = [];
+          for (var i5 = 0; i5 < arows; i5++) {
+            var row = adata[i5];
             var sum2 = mf(row[0], bdata[0]);
             for (var j2 = 1; j2 < acolumns; j2++) {
               sum2 = af(sum2, mf(row[j2], bdata[j2]));
             }
-            c3[i3] = sum2;
+            c4[i5] = sum2;
           }
           return a6.createDenseMatrix({
-            data: c3,
+            data: c4,
             size: [arows],
             datatype: adt === a6._datatype && bdt === b2._datatype ? dt : void 0
           });
@@ -17611,20 +17611,20 @@ def _filter(pred, xs, acc):
             af = typed2.find(addScalar2, [dt, dt]);
             mf = typed2.find(multiplyScalar2, [dt, dt]);
           }
-          var c3 = [];
-          for (var i3 = 0; i3 < arows; i3++) {
-            var row = adata[i3];
-            c3[i3] = [];
+          var c4 = [];
+          for (var i5 = 0; i5 < arows; i5++) {
+            var row = adata[i5];
+            c4[i5] = [];
             for (var j2 = 0; j2 < bcolumns; j2++) {
               var sum2 = mf(row[0], bdata[0][j2]);
               for (var x2 = 1; x2 < acolumns; x2++) {
                 sum2 = af(sum2, mf(row[x2], bdata[x2][j2]));
               }
-              c3[i3][j2] = sum2;
+              c4[i5][j2] = sum2;
             }
           }
           return a6.createDenseMatrix({
-            data: c3,
+            data: c4,
             size: [arows, bcolumns],
             datatype: adt === a6._datatype && bdt === b2._datatype ? dt : void 0
           });
@@ -17658,7 +17658,7 @@ def _filter(pred, xs, acc):
           var cvalues = [];
           var cindex = [];
           var cptr = [];
-          var c3 = b2.createSparseMatrix({
+          var c4 = b2.createSparseMatrix({
             values: cvalues,
             index: cindex,
             ptr: cptr,
@@ -17671,27 +17671,27 @@ def _filter(pred, xs, acc):
             var kb1 = bptr[jb + 1];
             if (kb1 > kb0) {
               var last = 0;
-              for (var i3 = 0; i3 < arows; i3++) {
-                var mark = i3 + 1;
+              for (var i5 = 0; i5 < arows; i5++) {
+                var mark = i5 + 1;
                 var cij = void 0;
                 for (var kb = kb0; kb < kb1; kb++) {
                   var ib = bindex[kb];
                   if (last !== mark) {
-                    cij = mf(adata[i3][ib], bvalues[kb]);
+                    cij = mf(adata[i5][ib], bvalues[kb]);
                     last = mark;
                   } else {
-                    cij = af(cij, mf(adata[i3][ib], bvalues[kb]));
+                    cij = af(cij, mf(adata[i5][ib], bvalues[kb]));
                   }
                 }
                 if (last === mark && !eq(cij, zero)) {
-                  cindex.push(i3);
+                  cindex.push(i5);
                   cvalues.push(cij);
                 }
               }
             }
           }
           cptr[bcolumns] = cindex.length;
-          return c3;
+          return c4;
         }
         function _multiplySparseMatrixVector(a6, b2) {
           var avalues = a6._values;
@@ -17779,7 +17779,7 @@ def _filter(pred, xs, acc):
           var cvalues = [];
           var cindex = [];
           var cptr = [];
-          var c3 = a6.createSparseMatrix({
+          var c4 = a6.createSparseMatrix({
             values: cvalues,
             index: cindex,
             ptr: cptr,
@@ -17812,7 +17812,7 @@ def _filter(pred, xs, acc):
             }
           }
           cptr[bcolumns] = cindex.length;
-          return c3;
+          return c4;
         }
         function _multiplySparseMatrixSparseMatrix(a6, b2) {
           var avalues = a6._values;
@@ -17837,7 +17837,7 @@ def _filter(pred, xs, acc):
           var cvalues = values ? [] : void 0;
           var cindex = [];
           var cptr = [];
-          var c3 = a6.createSparseMatrix({
+          var c4 = a6.createSparseMatrix({
             values: cvalues,
             index: cindex,
             ptr: cptr,
@@ -17881,7 +17881,7 @@ def _filter(pred, xs, acc):
             }
           }
           cptr[bcolumns] = cindex.length;
-          return c3;
+          return c4;
         }
         return typed2(name$c, multiplyScalar2, {
           "Array, Array": typed2.referTo("Matrix, Matrix", selfMM => (x2, y2) => {
@@ -17929,8 +17929,8 @@ def _filter(pred, xs, acc):
           "any, any": multiplyScalar2,
           "any, any, ...any": typed2.referToSelf(self2 => (x2, y2, rest) => {
             var result = self2(x2, y2);
-            for (var i3 = 0; i3 < rest.length; i3++) {
-              result = self2(result, rest[i3]);
+            for (var i5 = 0; i5 < rest.length; i5++) {
+              result = self2(result, rest[i5]);
             }
             return result;
           })
@@ -17952,7 +17952,7 @@ def _filter(pred, xs, acc):
       var createIdentity = factory(name$a, dependencies$a, _ref => {
         var {typed: typed2, config: config2, matrix: matrix2, BigNumber: BigNumber2, DenseMatrix: DenseMatrix2, SparseMatrix: SparseMatrix2} = _ref;
         return typed2(name$a, {
-          "": function _4() {
+          "": function _5() {
             return config2.matrix === "Matrix" ? matrix2([]) : [];
           },
           string: function string(format2) {
@@ -18060,26 +18060,26 @@ def _filter(pred, xs, acc):
             }
             return sign$1(x2) * (1 - erfc3(y2));
           },
-          "Array | Matrix": typed2.referToSelf(self2 => n7 => deepMap(n7, self2))
+          "Array | Matrix": typed2.referToSelf(self2 => n6 => deepMap(n6, self2))
         });
         function erf1(y2) {
           var ysq = y2 * y2;
           var xnum = P2[0][4] * ysq;
           var xden = ysq;
-          var i3;
-          for (i3 = 0; i3 < 3; i3 += 1) {
-            xnum = (xnum + P2[0][i3]) * ysq;
-            xden = (xden + Q2[0][i3]) * ysq;
+          var i5;
+          for (i5 = 0; i5 < 3; i5 += 1) {
+            xnum = (xnum + P2[0][i5]) * ysq;
+            xden = (xden + Q2[0][i5]) * ysq;
           }
           return y2 * (xnum + P2[0][3]) / (xden + Q2[0][3]);
         }
         function erfc2(y2) {
           var xnum = P2[1][8] * y2;
           var xden = y2;
-          var i3;
-          for (i3 = 0; i3 < 7; i3 += 1) {
-            xnum = (xnum + P2[1][i3]) * y2;
-            xden = (xden + Q2[1][i3]) * y2;
+          var i5;
+          for (i5 = 0; i5 < 7; i5 += 1) {
+            xnum = (xnum + P2[1][i5]) * y2;
+            xden = (xden + Q2[1][i5]) * y2;
           }
           var result = (xnum + P2[1][7]) / (xden + Q2[1][7]);
           var ysq = parseInt(y2 * 16) / 16;
@@ -18090,10 +18090,10 @@ def _filter(pred, xs, acc):
           var ysq = 1 / (y2 * y2);
           var xnum = P2[2][5] * ysq;
           var xden = ysq;
-          var i3;
-          for (i3 = 0; i3 < 4; i3 += 1) {
-            xnum = (xnum + P2[2][i3]) * ysq;
-            xden = (xden + Q2[2][i3]) * ysq;
+          var i5;
+          for (i5 = 0; i5 < 4; i5 += 1) {
+            xnum = (xnum + P2[2][i5]) * ysq;
+            xden = (xden + Q2[2][i5]) * ysq;
           }
           var result = ysq * (xnum + P2[2][4]) / (xden + Q2[2][4]);
           result = (SQRPI - result) / y2;
@@ -18313,11 +18313,11 @@ def _filter(pred, xs, acc):
             mul2 = typed2.find(multiplyScalar2, [dt, dt]);
           }
           if (!aIsColumn && !bIsColumn) {
-            var c3 = mul2(conj2(adata[0]), bdata[0]);
-            for (var i3 = 1; i3 < N4; i3++) {
-              c3 = add2(c3, mul2(conj2(adata[i3]), bdata[i3]));
+            var c4 = mul2(conj2(adata[0]), bdata[0]);
+            for (var i5 = 1; i5 < N4; i5++) {
+              c4 = add2(c4, mul2(conj2(adata[i5]), bdata[i5]));
             }
-            return c3;
+            return c4;
           }
           if (!aIsColumn && bIsColumn) {
             var _c = mul2(conj2(adata[0]), bdata[0][0]);
@@ -18347,16 +18347,16 @@ def _filter(pred, xs, acc):
           var xvalues = x2._values;
           var yindex = y2._index;
           var yvalues = y2._values;
-          var c3 = 0;
+          var c4 = 0;
           var add2 = addScalar2;
           var mul2 = multiplyScalar2;
-          var i3 = 0;
+          var i5 = 0;
           var j2 = 0;
-          while (i3 < xindex.length && j2 < yindex.length) {
-            var I2 = xindex[i3];
+          while (i5 < xindex.length && j2 < yindex.length) {
+            var I2 = xindex[i5];
             var J2 = yindex[j2];
             if (I2 < J2) {
-              i3++;
+              i5++;
               continue;
             }
             if (I2 > J2) {
@@ -18364,12 +18364,12 @@ def _filter(pred, xs, acc):
               continue;
             }
             if (I2 === J2) {
-              c3 = add2(c3, mul2(xvalues[i3], yvalues[j2]));
-              i3++;
+              c4 = add2(c4, mul2(xvalues[i5], yvalues[j2]));
+              i5++;
               j2++;
             }
           }
-          return c3;
+          return c4;
         }
       });
       var name$3 = "det";
@@ -18427,7 +18427,7 @@ def _filter(pred, xs, acc):
             return subtractScalar2(multiply2(matrix3[0][0], matrix3[1][1]), multiply2(matrix3[1][0], matrix3[0][1]));
           } else {
             var negated = false;
-            var rowIndices = new Array(rows).fill(0).map((_4, i4) => i4);
+            var rowIndices = new Array(rows).fill(0).map((_5, i6) => i6);
             for (var k2 = 0; k2 < rows; k2++) {
               var k_ = rowIndices[k2];
               if (isZero2(matrix3[k_][k2])) {
@@ -18445,8 +18445,8 @@ def _filter(pred, xs, acc):
               }
               var piv = matrix3[k_][k2];
               var piv_ = k2 === 0 ? 1 : matrix3[rowIndices[k2 - 1]][k2 - 1];
-              for (var i3 = k2 + 1; i3 < rows; i3++) {
-                var i_ = rowIndices[i3];
+              for (var i5 = k2 + 1; i5 < rows; i5++) {
+                var i_ = rowIndices[i5];
                 for (var j2 = k2 + 1; j2 < rows; j2++) {
                   matrix3[i_][j2] = divideScalar2(subtractScalar2(multiply2(matrix3[i_][j2], piv), multiply2(matrix3[i_][k2], matrix3[k_][j2])), piv_);
                 }
@@ -18517,13 +18517,13 @@ def _filter(pred, xs, acc):
               A2[r4] = A2[r4].concat();
             }
             var B2 = identity2(rows).valueOf();
-            for (var c3 = 0; c3 < cols; c3++) {
-              var ABig = abs2(A2[c3][c3]);
-              var rBig = c3;
-              r4 = c3 + 1;
+            for (var c4 = 0; c4 < cols; c4++) {
+              var ABig = abs2(A2[c4][c4]);
+              var rBig = c4;
+              r4 = c4 + 1;
               while (r4 < rows) {
-                if (abs2(A2[r4][c3]) > ABig) {
-                  ABig = abs2(A2[r4][c3]);
+                if (abs2(A2[r4][c4]) > ABig) {
+                  ABig = abs2(A2[r4][c4]);
                   rBig = r4;
                 }
                 r4++;
@@ -18532,23 +18532,23 @@ def _filter(pred, xs, acc):
                 throw Error("Cannot calculate inverse, determinant is zero");
               }
               r4 = rBig;
-              if (r4 !== c3) {
-                temp = A2[c3];
-                A2[c3] = A2[r4];
+              if (r4 !== c4) {
+                temp = A2[c4];
+                A2[c4] = A2[r4];
                 A2[r4] = temp;
-                temp = B2[c3];
-                B2[c3] = B2[r4];
+                temp = B2[c4];
+                B2[c4] = B2[r4];
                 B2[r4] = temp;
               }
-              var Ac = A2[c3];
-              var Bc = B2[c3];
+              var Ac = A2[c4];
+              var Bc = B2[c4];
               for (r4 = 0; r4 < rows; r4++) {
                 var Ar = A2[r4];
                 var Br = B2[r4];
-                if (r4 !== c3) {
-                  if (Ar[c3] !== 0) {
-                    f3 = divideScalar2(unaryMinus2(Ar[c3]), Ac[c3]);
-                    for (s8 = c3; s8 < cols; s8++) {
+                if (r4 !== c4) {
+                  if (Ar[c4] !== 0) {
+                    f3 = divideScalar2(unaryMinus2(Ar[c4]), Ac[c4]);
+                    for (s8 = c4; s8 < cols; s8++) {
                       Ar[s8] = addScalar2(Ar[s8], multiply2(f3, Ac[s8]));
                     }
                     for (s8 = 0; s8 < cols; s8++) {
@@ -18556,8 +18556,8 @@ def _filter(pred, xs, acc):
                     }
                   }
                 } else {
-                  f3 = Ac[c3];
-                  for (s8 = c3; s8 < cols; s8++) {
+                  f3 = Ac[c4];
+                  for (s8 = c4; s8 < cols; s8++) {
                     Ar[s8] = divideScalar2(Ar[s8], f3);
                   }
                   for (s8 = 0; s8 < cols; s8++) {
@@ -18574,54 +18574,54 @@ def _filter(pred, xs, acc):
       var dependencies$1 = ["typed", "config", "multiplyScalar", "pow", "BigNumber", "Complex"];
       var createGamma = factory(name$1, dependencies$1, _ref => {
         var {typed: typed2, config: config2, multiplyScalar: multiplyScalar2, pow: pow2, BigNumber: _BigNumber, Complex: Complex2} = _ref;
-        function gammaComplex(n7) {
-          if (n7.im === 0) {
-            return gammaNumber(n7.re);
+        function gammaComplex(n6) {
+          if (n6.im === 0) {
+            return gammaNumber(n6.re);
           }
-          if (n7.re < 0.5) {
-            var _t = new Complex2(1 - n7.re, -n7.im);
-            var r4 = new Complex2(Math.PI * n7.re, Math.PI * n7.im);
+          if (n6.re < 0.5) {
+            var _t = new Complex2(1 - n6.re, -n6.im);
+            var r4 = new Complex2(Math.PI * n6.re, Math.PI * n6.im);
             return new Complex2(Math.PI).div(r4.sin()).div(gammaComplex(_t));
           }
-          n7 = new Complex2(n7.re - 1, n7.im);
+          n6 = new Complex2(n6.re - 1, n6.im);
           var x2 = new Complex2(gammaP[0], 0);
-          for (var i3 = 1; i3 < gammaP.length; ++i3) {
-            var gammaPval = new Complex2(gammaP[i3], 0);
-            x2 = x2.add(gammaPval.div(n7.add(i3)));
+          for (var i5 = 1; i5 < gammaP.length; ++i5) {
+            var gammaPval = new Complex2(gammaP[i5], 0);
+            x2 = x2.add(gammaPval.div(n6.add(i5)));
           }
-          var t7 = new Complex2(n7.re + gammaG + 0.5, n7.im);
+          var t7 = new Complex2(n6.re + gammaG + 0.5, n6.im);
           var twoPiSqrt = Math.sqrt(2 * Math.PI);
-          var tpow = t7.pow(n7.add(0.5));
+          var tpow = t7.pow(n6.add(0.5));
           var expt = t7.neg().exp();
           return x2.mul(twoPiSqrt).mul(tpow).mul(expt);
         }
         return typed2(name$1, {
           number: gammaNumber,
           Complex: gammaComplex,
-          BigNumber: function BigNumber2(n7) {
-            if (n7.isInteger()) {
-              return n7.isNegative() || n7.isZero() ? new _BigNumber(Infinity) : bigFactorial(n7.minus(1));
+          BigNumber: function BigNumber2(n6) {
+            if (n6.isInteger()) {
+              return n6.isNegative() || n6.isZero() ? new _BigNumber(Infinity) : bigFactorial(n6.minus(1));
             }
-            if (!n7.isFinite()) {
-              return new _BigNumber(n7.isNegative() ? NaN : Infinity);
+            if (!n6.isFinite()) {
+              return new _BigNumber(n6.isNegative() ? NaN : Infinity);
             }
             throw new Error("Integer BigNumber expected");
           }
         });
-        function bigFactorial(n7) {
-          if (n7 < 8) {
-            return new _BigNumber([1, 1, 2, 6, 24, 120, 720, 5040][n7]);
+        function bigFactorial(n6) {
+          if (n6 < 8) {
+            return new _BigNumber([1, 1, 2, 6, 24, 120, 720, 5040][n6]);
           }
-          var precision = config2.precision + (Math.log(n7.toNumber()) | 0);
+          var precision = config2.precision + (Math.log(n6.toNumber()) | 0);
           var Big = _BigNumber.clone({
             precision
           });
-          if (n7 % 2 === 1) {
-            return n7.times(bigFactorial(new _BigNumber(n7 - 1)));
+          if (n6 % 2 === 1) {
+            return n6.times(bigFactorial(new _BigNumber(n6 - 1)));
           }
-          var p3 = n7;
-          var prod = new Big(n7);
-          var sum2 = n7.toNumber();
+          var p3 = n6;
+          var prod = new Big(n6);
+          var sum2 = n6.toNumber();
           while (p3 > 2) {
             p3 -= 2;
             sum2 += p3;
@@ -18644,25 +18644,25 @@ def _filter(pred, xs, acc):
             throw new Error("mathjs doesn't yet provide an implementation of the algorithm lgamma for BigNumber");
           }
         });
-        function lgammaComplex(n7) {
+        function lgammaComplex(n6) {
           var TWOPI = 6.283185307179586;
           var LOGPI = 1.1447298858494002;
           var REFLECTION = 0.1;
-          if (n7.isNaN()) {
+          if (n6.isNaN()) {
             return new Complex2(NaN, NaN);
-          } else if (n7.im === 0) {
-            return new Complex2(lgammaNumber(n7.re), 0);
-          } else if (n7.re >= SMALL_RE || Math.abs(n7.im) >= SMALL_IM) {
-            return lgammaStirling(n7);
-          } else if (n7.re <= REFLECTION) {
-            var tmp = copysign(TWOPI, n7.im) * Math.floor(0.5 * n7.re + 0.25);
-            var a6 = n7.mul(Math.PI).sin().log();
-            var b2 = lgammaComplex(new Complex2(1 - n7.re, -n7.im));
+          } else if (n6.im === 0) {
+            return new Complex2(lgammaNumber(n6.re), 0);
+          } else if (n6.re >= SMALL_RE || Math.abs(n6.im) >= SMALL_IM) {
+            return lgammaStirling(n6);
+          } else if (n6.re <= REFLECTION) {
+            var tmp = copysign(TWOPI, n6.im) * Math.floor(0.5 * n6.re + 0.25);
+            var a6 = n6.mul(Math.PI).sin().log();
+            var b2 = lgammaComplex(new Complex2(1 - n6.re, -n6.im));
             return new Complex2(LOGPI, tmp).sub(a6).sub(b2);
-          } else if (n7.im >= 0) {
-            return lgammaRecurrence(n7);
+          } else if (n6.im >= 0) {
+            return lgammaRecurrence(n6);
           } else {
-            return lgammaRecurrence(n7.conjugate()).conjugate();
+            return lgammaRecurrence(n6.conjugate()).conjugate();
           }
         }
         function lgammaStirling(z2) {
@@ -18673,9 +18673,9 @@ def _filter(pred, xs, acc):
           var b2 = coeffs[1];
           var r4 = 2 * rzz.re;
           var s8 = rzz.re * rzz.re + rzz.im * rzz.im;
-          for (var i3 = 2; i3 < 8; i3++) {
+          for (var i5 = 2; i5 < 8; i5++) {
             var tmp = b2;
-            b2 = -s8 * a6 + coeffs[i3];
+            b2 = -s8 * a6 + coeffs[i5];
             a6 = r4 * a6 + tmp;
           }
           var rightPart = rz.mul(rzz.mul(a6).add(b2));
@@ -19084,14 +19084,14 @@ def _filter(pred, xs, acc):
           };
         }
         static math_comb(args, source2, command, context) {
-          const n7 = args[0];
+          const n6 = args[0];
           const k2 = args[1];
-          if (n7.type !== "bigint") {
-            handleRuntimeError(context, new TypeError$1(source2, command, context, n7.type));
+          if (n6.type !== "bigint") {
+            handleRuntimeError(context, new TypeError$1(source2, command, context, n6.type));
           } else if (k2.type !== "bigint") {
             handleRuntimeError(context, new TypeError$1(source2, command, context, k2.type));
           }
-          const nVal = BigInt(n7.value);
+          const nVal = BigInt(n6.value);
           const kVal = BigInt(k2.value);
           if (nVal < 0 || kVal < 0) {
             handleRuntimeError(context, new ValueError(source2, command, context, "math_comb"));
@@ -19104,8 +19104,8 @@ def _filter(pred, xs, acc):
           }
           let result = BigInt(1);
           const kk = kVal > nVal - kVal ? nVal - kVal : kVal;
-          for (let i3 = BigInt(0); i3 < kk; i3++) {
-            result = result * (nVal - i3) / (i3 + BigInt(1));
+          for (let i5 = BigInt(0); i5 < kk; i5++) {
+            result = result * (nVal - i5) / (i5 + BigInt(1));
           }
           return {
             type: "bigint",
@@ -19113,11 +19113,11 @@ def _filter(pred, xs, acc):
           };
         }
         static math_factorial(args, source2, command, context) {
-          const n7 = args[0];
-          if (n7.type !== "bigint") {
-            handleRuntimeError(context, new TypeError$1(source2, command, context, n7.type));
+          const n6 = args[0];
+          if (n6.type !== "bigint") {
+            handleRuntimeError(context, new TypeError$1(source2, command, context, n6.type));
           }
-          const nVal = BigInt(n7.value);
+          const nVal = BigInt(n6.value);
           if (nVal < 0) {
             handleRuntimeError(context, new ValueError(source2, command, context, "math_factorial"));
           }
@@ -19128,8 +19128,8 @@ def _filter(pred, xs, acc):
             };
           }
           let result = BigInt(1);
-          for (let i3 = BigInt(1); i3 <= nVal; i3++) {
-            result *= i3;
+          for (let i5 = BigInt(1); i5 <= nVal; i5++) {
+            result *= i5;
           }
           return {
             type: "bigint",
@@ -19157,8 +19157,8 @@ def _filter(pred, xs, acc):
             };
           }
           let currentGcd = values[0] < 0 ? -values[0] : values[0];
-          for (let i3 = 1; i3 < values.length; i3++) {
-            currentGcd = _MathBuiltins._gcdOfTwo(currentGcd, values[i3] < 0 ? -values[i3] : values[i3]);
+          for (let i5 = 1; i5 < values.length; i5++) {
+            currentGcd = _MathBuiltins._gcdOfTwo(currentGcd, values[i5] < 0 ? -values[i5] : values[i5]);
             if (currentGcd === BigInt(1)) {
               break;
             }
@@ -19183,22 +19183,22 @@ def _filter(pred, xs, acc):
           if (nValObj.type !== "bigint") {
             handleRuntimeError(context, new TypeError$1(source2, command, context, nValObj.type));
           }
-          const n7 = nValObj.value;
-          if (n7 < 0) {
+          const n6 = nValObj.value;
+          if (n6 < 0) {
             handleRuntimeError(context, new ValueError(source2, command, context, "math_isqrt"));
           }
-          if (n7 < 2) {
+          if (n6 < 2) {
             return {
               type: "bigint",
-              value: n7
+              value: n6
             };
           }
           let low = BigInt(1);
-          let high = n7;
+          let high = n6;
           while (low < high) {
             const mid = low + high + BigInt(1) >> BigInt(1);
             const sq = mid * mid;
-            if (sq <= n7) {
+            if (sq <= n6) {
               low = mid;
             } else {
               high = mid - BigInt(1);
@@ -19229,8 +19229,8 @@ def _filter(pred, xs, acc):
             };
           }
           let currentLcm = _MathBuiltins._absBigInt(values[0]);
-          for (let i3 = 1; i3 < values.length; i3++) {
-            currentLcm = _MathBuiltins._lcmOfTwo(currentLcm, _MathBuiltins._absBigInt(values[i3]));
+          for (let i5 = 1; i5 < values.length; i5++) {
+            currentLcm = _MathBuiltins._lcmOfTwo(currentLcm, _MathBuiltins._absBigInt(values[i5]));
             if (currentLcm === BigInt(0)) {
               break;
             }
@@ -19252,30 +19252,30 @@ def _filter(pred, xs, acc):
           if (nValObj.type !== "bigint") {
             handleRuntimeError(context, new TypeError$1(source2, command, context, nValObj.type));
           }
-          const n7 = BigInt(nValObj.value);
-          let k2 = n7;
+          const n6 = BigInt(nValObj.value);
+          let k2 = n6;
           if (args.length === 2) {
             const kValObj = args[1];
             if (kValObj.type === "none") {
-              k2 = n7;
+              k2 = n6;
             } else if (kValObj.type === "bigint") {
               k2 = BigInt(kValObj.value);
             } else {
               handleRuntimeError(context, new TypeError$1(source2, command, context, kValObj.type));
             }
           }
-          if (n7 < 0 || k2 < 0) {
+          if (n6 < 0 || k2 < 0) {
             handleRuntimeError(context, new ValueError(source2, command, context, "math_perm"));
           }
-          if (k2 > n7) {
+          if (k2 > n6) {
             return {
               type: "bigint",
               value: BigInt(0)
             };
           }
           let result = BigInt(1);
-          for (let i3 = BigInt(0); i3 < k2; i3++) {
-            result *= n7 - i3;
+          for (let i5 = BigInt(0); i5 < k2; i5++) {
+            result *= n6 - i5;
           }
           return {
             type: "bigint",
@@ -19340,10 +19340,10 @@ def _filter(pred, xs, acc):
         }
         static _twoProd(a6, b2) {
           const prod = a6 * b2;
-          const c3 = 134217729;
-          const a_hi = a6 * c3 - (a6 * c3 - a6);
+          const c4 = 134217729;
+          const a_hi = a6 * c4 - (a6 * c4 - a6);
           const a_lo = a6 - a_hi;
-          const b_hi = b2 * c3 - (b2 * c3 - b2);
+          const b_hi = b2 * c4 - (b2 * c4 - b2);
           const b_lo = b2 - b_hi;
           const err = a_lo * b_lo - (prod - a_hi * b_hi - a_lo * b_hi - a_hi * b_lo);
           return {
@@ -19451,8 +19451,8 @@ def _filter(pred, xs, acc):
             handleRuntimeError(context, new ValueError(source2, command, context, "math_remainder"));
           }
           const quotient = xValue / yValue;
-          const n7 = _MathBuiltins._roundToEven(quotient);
-          const remainder = xValue - n7 * yValue;
+          const n6 = _MathBuiltins._roundToEven(quotient);
+          const remainder = xValue - n6 * yValue;
           return {
             type: "number",
             value: remainder
@@ -20343,16 +20343,16 @@ def stream_ref(s, n):
       var None = {
         type: "none"
       };
-      function pair(h3, t7) {
+      function pair(h2, t7) {
         return {
           type: "list",
-          value: [h3, t7]
+          value: [h2, t7]
         };
       }
       function vector_to_llist(arr) {
         let res = None;
-        for (let i3 = arr.length - 1; i3 >= 0; i3--) {
-          res = pair(arr[i3], res);
+        for (let i5 = arr.length - 1; i5 >= 0; i5--) {
+          res = pair(arr[i5], res);
         }
         return res;
       }
@@ -20601,31 +20601,31 @@ def stream_ref(s, n):
             }, {
               type: "string",
               value: node.module.lexeme
-            }, vector_to_llist(node.names.map(n7 => ({
+            }, vector_to_llist(node.names.map(n6 => ({
               type: "string",
-              value: n7.name.lexeme
+              value: n6.name.lexeme
             })))]);
           case "Global":
             return vector_to_llist([{
               type: "string",
               value: "global_statement"
-            }, vector_to_llist(node.names.map(n7 => vector_to_llist([{
+            }, vector_to_llist(node.names.map(n6 => vector_to_llist([{
               type: "string",
               value: "name"
             }, {
               type: "string",
-              value: n7.lexeme
+              value: n6.lexeme
             }])))]);
           case "NonLocal":
             return vector_to_llist([{
               type: "string",
               value: "nonlocal_statement"
-            }, vector_to_llist(node.names.map(n7 => vector_to_llist([{
+            }, vector_to_llist(node.names.map(n6 => vector_to_llist([{
               type: "string",
               value: "name"
             }, {
               type: "string",
-              value: n7.lexeme
+              value: n6.lexeme
             }])))]);
           case "Assert":
             return vector_to_llist([{
@@ -20776,7 +20776,7 @@ def stream_ref(s, n):
           }).join("\n");
           if (preludeText.trim()) {
             const preludeErrors = [];
-            context.streams = makeMemoryStreams(() => {}, e8 => preludeErrors.push(e8));
+            context.streams = makeMemoryStreams(() => {}, e7 => preludeErrors.push(e7));
             try {
               const preludeAst = parse$2(preludeText + "\n");
               yield collectSnapshots(context, new Control(preludeAst), new Stash(), stepLimit, variant, preludeText + "\n", 0);
@@ -20784,22 +20784,22 @@ def stream_ref(s, n):
               yield destroyStreams(context);
             }
             if (context.errors.length > 0 || preludeErrors.length > 0) {
-              throw new RunError("runtime", preludeErrors.join("\n") || context.errors.map(e8 => e8.message).join("\n") || "Prelude failed");
+              throw new RunError("runtime", preludeErrors.join("\n") || context.errors.map(e7 => e7.message).join("\n") || "Prelude failed");
             }
           }
           const output = [];
           const errors = [];
           try {
-            context.streams = makeMemoryStreams(s8 => output.push(s8), e8 => errors.push(e8));
+            context.streams = makeMemoryStreams(s8 => output.push(s8), e7 => errors.push(e7));
             let ast;
             try {
               ast = parse$2(script);
-            } catch (e8) {
-              throw new RunError("parse", String((_a = e8 == null ? void 0 : e8.message) != null ? _a : e8));
+            } catch (e7) {
+              throw new RunError("parse", String((_a = e7 == null ? void 0 : e7.message) != null ? _a : e7));
             }
             const analysisErrors = analyze(ast, script, variant, groups, Object.keys(context.runtime.environments[0].head));
             if (analysisErrors.length > 0) {
-              yield Promise.all(analysisErrors.map(e8 => displayError(context, e8, _$1.EVALUATOR_SYNTAX)));
+              yield Promise.all(analysisErrors.map(e7 => displayError(context, e7, _$1.EVALUATOR_SYNTAX)));
               throw new RunError("analysis", errors.join("\n"));
             }
             const control = new Control(ast);
@@ -20808,13 +20808,13 @@ def stream_ref(s, n):
             context.stash = stash;
             try {
               yield collectSnapshots(context, control, stash, stepLimit, variant, script, 0);
-            } catch (e8) {
+            } catch (e7) {
               if (context.errors.length === 0) {
-                throw new RunError("runtime", String((_b = e8 == null ? void 0 : e8.message) != null ? _b : e8));
+                throw new RunError("runtime", String((_b = e7 == null ? void 0 : e7.message) != null ? _b : e7));
               }
             }
             if (context.errors.length > 0 || errors.length > 0) {
-              throw new RunError("runtime", errors.join("\n") || context.errors.map(e8 => e8.message).join("\n") || "Unknown runtime error");
+              throw new RunError("runtime", errors.join("\n") || context.errors.map(e7 => e7.message).join("\n") || "Unknown runtime error");
             }
           } finally {
             yield destroyStreams(context);
@@ -20843,8 +20843,8 @@ def stream_ref(s, n):
   init_define_process();
   init_define_process();
   var _;
-  !(function (_3) {
-    (_3.UNKNOWN = "__unknown", _3.INTERNAL = "__internal", _3.EVALUATOR = "__evaluator", _3.EVALUATOR_SYNTAX = "__evaluator_syntax", _3.EVALUATOR_TYPE = "__evaluator_type", _3.EVALUATOR_RUNTIME = "__evaluator_runtime");
+  !(function (_4) {
+    (_4.UNKNOWN = "__unknown", _4.INTERNAL = "__internal", _4.EVALUATOR = "__evaluator", _4.EVALUATOR_SYNTAX = "__evaluator_syntax", _4.EVALUATOR_TYPE = "__evaluator_type", _4.EVALUATOR_RUNTIME = "__evaluator_runtime");
   })(_ || (_ = {}));
   var o = class extends Error {
     constructor(r4) {
@@ -20853,6 +20853,7 @@ def stream_ref(s, n):
       __publicField(this, "errorType", _.UNKNOWN);
     }
   };
+  init_define_process();
   init_define_process();
   var s = class extends o {
     constructor(r4) {
@@ -20864,15 +20865,15 @@ def stream_ref(s, n):
   init_define_process();
   init_define_process();
   var s2 = class extends o {
-    constructor(r4, o5, s8, e7) {
-      super(`${void 0 !== o5 ? `${e7 ? e7 + ":" : ""}${o5}${void 0 !== s8 ? ":" + s8 : ""}: ` : ""}${r4}`);
+    constructor(r4, o5, s8, e6) {
+      super(`${void 0 !== o5 ? `${e6 ? e6 + ":" : ""}${o5}${void 0 !== s8 ? ":" + s8 : ""}: ` : ""}${r4}`);
       __publicField(this, "name", "EvaluatorError");
       __publicField(this, "errorType", _.EVALUATOR);
       __publicField(this, "rawMessage");
       __publicField(this, "line");
       __publicField(this, "column");
       __publicField(this, "fileName");
-      (this.rawMessage = r4, this.line = o5, this.column = s8, this.fileName = e7);
+      (this.rawMessage = r4, this.line = o5, this.column = s8, this.fileName = e6);
     }
   };
   function e(r4) {
@@ -20887,10 +20888,10 @@ def stream_ref(s, n):
       if ("function" == typeof r5) return r5.name ? `function ${r5.name}` : "anonymous function";
       try {
         return (_a = JSON.stringify(r5)) != null ? _a : Object.prototype.toString.call(r5);
-      } catch (e7) {
+      } catch (e6) {
         try {
           return String(r5);
-        } catch (e8) {
+        } catch (e7) {
           return Object.prototype.toString.call(r5);
         }
       }
@@ -20898,20 +20899,20 @@ def stream_ref(s, n):
     return t6.length > 100 ? `${t6.slice(0, 100)}...` : t6;
   }
   var n = class extends s2 {
-    constructor(r4, t6, n6, o5, u4, a5, i2) {
-      super(`${r4}: Expected ${n6}${t6 ? ` for ${t6}` : ""}, got ${e(o5)}.`, u4, a5, i2);
+    constructor(r4, t6, n5, o5, u5, a5, i4) {
+      super(`${r4}: Expected ${n5}${t6 ? ` for ${t6}` : ""}, got ${e(o5)}.`, u5, a5, i4);
       __publicField(this, "name", "EvaluatorParameterTypeError");
       __publicField(this, "errorType", _.EVALUATOR_TYPE);
       __publicField(this, "funcName");
       __publicField(this, "paramName");
       __publicField(this, "expected");
       __publicField(this, "actual");
-      (this.funcName = r4, this.paramName = t6, this.expected = n6, this.actual = o5);
+      (this.funcName = r4, this.paramName = t6, this.expected = n5, this.actual = o5);
     }
   };
   init_define_process();
   init_define_process();
-  var e2 = class extends s2 {
+  var t = class extends s2 {
     constructor() {
       super(...arguments);
       __publicField(this, "name", "EvaluatorRuntimeError");
@@ -20960,49 +20961,63 @@ def stream_ref(s, n):
     }
   };
   init_define_process();
-  function s4(s8, o5) {
-    const c3 = [];
-    let a5 = 0;
-    return (s8.subscribe(n6 => __async(null, null, function* () {
-      var _a, _b, _c, _d;
-      switch (n6.type) {
+  function s5(s8, o5) {
+    var _a;
+    const c4 = new Map();
+    let a5;
+    (_a = s8.onClose) == null ? void 0 : _a.call(s8, e6 => {
+      a5 = e6;
+      for (const [, t6] of c4.values()) t6(e6);
+      c4.clear();
+    });
+    let i4 = 0;
+    return (s8.subscribe(n5 => __async(null, null, function* () {
+      var _a2, _b;
+      switch (n5.type) {
         case R.CALL:
           {
-            const {fn: r4, args: c4, invokeId: a6} = n6.data;
+            const {fn: r4, args: c5, invokeId: i5} = n5.data;
             try {
-              const t6 = yield o5[r4](...c4);
-              a6 > 0 && s8.send(new a2(a6, t6));
-            } catch (e7) {
-              a6 > 0 && s8.send(new r2(a6, e7));
+              const t6 = yield o5[r4](...c5);
+              i5 > 0 && !a5 && s8.send(new a2(i5, t6));
+            } catch (e6) {
+              i5 > 0 && !a5 && s8.send(new r2(i5, e6));
             }
             break;
           }
         case R.RETURN:
           {
-            const {invokeId: e7, res: t6} = n6.data;
-            ((_b = (_a = c3[e7]) == null ? void 0 : _a[0]) == null ? void 0 : _b.call(_a, t6), delete c3[e7]);
+            const {invokeId: e6, res: t6} = n5.data;
+            ((_a2 = c4.get(e6)) == null ? void 0 : _a2[0](t6), c4.delete(e6));
             break;
           }
         case R.RETURN_ERR:
           {
-            const {invokeId: e7, err: t6} = n6.data;
-            ((_d = (_c = c3[e7]) == null ? void 0 : _c[1]) == null ? void 0 : _d.call(_c, t6), delete c3[e7]);
+            const {invokeId: e6, err: t6} = n5.data;
+            ((_b = c4.get(e6)) == null ? void 0 : _b[1](t6), c4.delete(e6));
             break;
           }
       }
     })), new Proxy({}, {
-      get(e7, t6, r4) {
-        const o6 = Reflect.get(e7, t6, r4);
+      get(e6, t6, r4) {
+        const o6 = Reflect.get(e6, t6, r4);
         if (o6) return o6;
-        const i2 = "string" == typeof t6 && "$" === t6.charAt(0) ? (...e8) => {
-          s8.send(new t3(t6, e8, 0));
-        } : (...e8) => {
-          const r5 = ++a5;
-          return (s8.send(new t3(t6, e8, r5)), new Promise((e9, t7) => {
-            c3[r5] = [e9, t7];
-          }));
+        const f3 = "string" == typeof t6 && "$" === t6.charAt(0) ? (...e7) => {
+          s8.send(new t3(t6, e7, 0));
+        } : (...e7) => {
+          const r5 = ++i4;
+          return new Promise((o7, i5) => {
+            if (a5) i5(a5); else {
+              c4.set(r5, [o7, i5]);
+              try {
+                s8.send(new t3(t6, e7, r5));
+              } catch (e8) {
+                (c4.delete(r5), i5(e8));
+              }
+            }
+          });
         };
-        return (Reflect.set(e7, t6, i2, r4), i2);
+        return (Reflect.set(e6, t6, f3, r4), f3);
       }
     }));
   }
@@ -21010,49 +21025,52 @@ def stream_ref(s, n):
   init_define_process();
   init_define_process();
   init_define_process();
+  init_define_process();
   var O;
-  !(function (O3) {
-    (O3[O3.PROTOCOL_VERSION = 0] = "PROTOCOL_VERSION", O3[O3.PROTOCOL_MIN_VERSION = 0] = "PROTOCOL_MIN_VERSION", O3[O3.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
-  })(O || (O = {}));
+  var E;
+  (!(function (O3) {
+    (O3[O3.PROTOCOL_VERSION = 1] = "PROTOCOL_VERSION", O3[O3.PROTOCOL_MIN_VERSION = 1] = "PROTOCOL_MIN_VERSION", O3[O3.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
+  })(O || (O = {})), (function (O3) {
+    (O3[O3.HELLO = 0] = "HELLO", O3[O3.ABORT = 1] = "ABORT", O3[O3.ENTRY = 2] = "ENTRY");
+  })(E || (E = {})));
   init_define_process();
   init_define_process();
-  var o3 = class {
-    constructor(t6, o5, s8) {
+  var i2 = class {
+    constructor(t6, i4, s8) {
       __publicField(this, "exports", []);
       __publicField(this, "exportedNames", []);
+      __publicField(this, "t");
       __publicField(this, "evaluator");
       this.evaluator = s8;
     }
     initialise() {
+      var _a;
+      return ((_a = this.t) != null ? _a : this.t = this.i(), this.t);
+    }
+    i() {
       return __async(this, null, function* () {
-        for (const o5 of this.exportedNames) {
-          const s8 = this[o5];
-          if (!s8.signature || "function" != typeof s8 || "string" != typeof o5) throw new s(`'${String(o5)}' is not an exportable method`);
-          const r4 = s8.bind(this);
-          (r4.signature = s8.signature, s8.sync && (r4.sync = s8.sync.bind(this)));
-          const i2 = yield this.evaluator.closure_make(s8.signature, r4);
+        for (const i4 of this.exportedNames) {
+          const s8 = this[i4];
+          if (!s8.signature || "function" != typeof s8 || "string" != typeof i4) throw new s(`'${String(i4)}' is not an exportable method`);
+          const o5 = s8.bind(this);
+          (o5.signature = s8.signature, s8.sync && (o5.sync = s8.sync.bind(this)));
+          const r4 = yield this.evaluator.closure_make(s8.signature, o5);
           this.exports.push({
-            symbol: o5,
-            value: i2,
+            symbol: i4,
+            value: r4,
             signature: s8.signature
           });
         }
       });
     }
   };
-  __publicField(o3, "channelAttach");
+  __publicField(i2, "channelAttach");
   init_define_process();
   init_define_process();
-  var E;
-  !(function (E3) {
-    (E3[E3.VOID = 0] = "VOID", E3[E3.BOOLEAN = 1] = "BOOLEAN", E3[E3.NUMBER = 2] = "NUMBER", E3[E3.CONST_STRING = 3] = "CONST_STRING", E3[E3.EMPTY_LIST = 4] = "EMPTY_LIST", E3[E3.PAIR = 5] = "PAIR", E3[E3.ARRAY = 6] = "ARRAY", E3[E3.CLOSURE = 7] = "CLOSURE", E3[E3.OPAQUE = 8] = "OPAQUE", E3[E3.LIST = 9] = "LIST", E3[E3.ANY = 10] = "ANY", E3[E3.INTEGER = 11] = "INTEGER");
-  })(E || (E = {}));
-  init_define_process();
-  init_define_process();
-  var a3;
-  !(function (a5) {
-    (a5[a5.HELLO = 0] = "HELLO", a5[a5.ABORT = 1] = "ABORT", a5[a5.ENTRY = 2] = "ENTRY");
-  })(a3 || (a3 = {}));
+  var E2;
+  !(function (E4) {
+    (E4[E4.VOID = 0] = "VOID", E4[E4.BOOLEAN = 1] = "BOOLEAN", E4[E4.NUMBER = 2] = "NUMBER", E4[E4.CONST_STRING = 3] = "CONST_STRING", E4[E4.EMPTY_LIST = 4] = "EMPTY_LIST", E4[E4.PAIR = 5] = "PAIR", E4[E4.ARRAY = 6] = "ARRAY", E4[E4.CLOSURE = 7] = "CLOSURE", E4[E4.OPAQUE = 8] = "OPAQUE", E4[E4.LIST = 9] = "LIST", E4[E4.ANY = 10] = "ANY", E4[E4.INTEGER = 11] = "INTEGER");
+  })(E2 || (E2 = {}));
   init_define_process();
   init_define_process();
   var N;
@@ -21132,8 +21150,8 @@ def stream_ref(s, n):
   var WebGLCoordinateSystem = 2e3;
   var WebGPUCoordinateSystem = 2001;
   function arrayNeedsUint32(array) {
-    for (let i2 = array.length - 1; i2 >= 0; --i2) {
-      if (array[i2] >= 65535) return true;
+    for (let i4 = array.length - 1; i4 >= 0; --i4) {
+      if (array[i4] >= 65535) return true;
     }
     return false;
   }
@@ -21235,8 +21253,8 @@ def stream_ref(s, n):
       if (listenerArray !== void 0) {
         event.target = this;
         const array = listenerArray.slice(0);
-        for (let i2 = 0, l3 = array.length; i2 < l3; i2++) {
-          array[i2].call(this, event);
+        for (let i4 = 0, l3 = array.length; i4 < l3; i4++) {
+          array[i4].call(this, event);
         }
         event.target = null;
       }
@@ -21256,8 +21274,8 @@ def stream_ref(s, n):
   function clamp(value, min, max) {
     return Math.max(min, Math.min(max, value));
   }
-  function euclideanModulo(n6, m3) {
-    return (n6 % m3 + m3) % m3;
+  function euclideanModulo(n5, m3) {
+    return (n5 % m3 + m3) % m3;
   }
   function lerp(x2, y2, t6) {
     return (1 - t6) * x2 + t6 * y2;
@@ -21425,9 +21443,9 @@ def stream_ref(s, n):
     }
     applyMatrix3(m3) {
       const x2 = this.x, y2 = this.y;
-      const e7 = m3.elements;
-      this.x = e7[0] * x2 + e7[3] * y2 + e7[6];
-      this.y = e7[1] * x2 + e7[4] * y2 + e7[7];
+      const e6 = m3.elements;
+      this.x = e6[0] * x2 + e6[3] * y2 + e6[6];
+      this.y = e6[1] * x2 + e6[4] * y2 + e6[7];
       return this;
     }
     min(v2) {
@@ -21549,11 +21567,11 @@ def stream_ref(s, n):
       return this;
     }
     rotateAround(center, angle) {
-      const c3 = Math.cos(angle), s8 = Math.sin(angle);
+      const c4 = Math.cos(angle), s8 = Math.sin(angle);
       const x2 = this.x - center.x;
       const y2 = this.y - center.y;
-      this.x = x2 * c3 - y2 * s8 + center.x;
-      this.y = x2 * s8 + y2 * c3 + center.y;
+      this.x = x2 * c4 - y2 * s8 + center.x;
+      this.y = x2 * s8 + y2 * c4 + center.y;
       return this;
     }
     random() {
@@ -21683,46 +21701,46 @@ def stream_ref(s, n):
       const sin = Math.sin;
       const c1 = cos(x2 / 2);
       const c22 = cos(y2 / 2);
-      const c3 = cos(z2 / 2);
+      const c32 = cos(z2 / 2);
       const s1 = sin(x2 / 2);
       const s22 = sin(y2 / 2);
       const s32 = sin(z2 / 2);
       switch (order) {
         case "XYZ":
-          this._x = s1 * c22 * c3 + c1 * s22 * s32;
-          this._y = c1 * s22 * c3 - s1 * c22 * s32;
-          this._z = c1 * c22 * s32 + s1 * s22 * c3;
-          this._w = c1 * c22 * c3 - s1 * s22 * s32;
+          this._x = s1 * c22 * c32 + c1 * s22 * s32;
+          this._y = c1 * s22 * c32 - s1 * c22 * s32;
+          this._z = c1 * c22 * s32 + s1 * s22 * c32;
+          this._w = c1 * c22 * c32 - s1 * s22 * s32;
           break;
         case "YXZ":
-          this._x = s1 * c22 * c3 + c1 * s22 * s32;
-          this._y = c1 * s22 * c3 - s1 * c22 * s32;
-          this._z = c1 * c22 * s32 - s1 * s22 * c3;
-          this._w = c1 * c22 * c3 + s1 * s22 * s32;
+          this._x = s1 * c22 * c32 + c1 * s22 * s32;
+          this._y = c1 * s22 * c32 - s1 * c22 * s32;
+          this._z = c1 * c22 * s32 - s1 * s22 * c32;
+          this._w = c1 * c22 * c32 + s1 * s22 * s32;
           break;
         case "ZXY":
-          this._x = s1 * c22 * c3 - c1 * s22 * s32;
-          this._y = c1 * s22 * c3 + s1 * c22 * s32;
-          this._z = c1 * c22 * s32 + s1 * s22 * c3;
-          this._w = c1 * c22 * c3 - s1 * s22 * s32;
+          this._x = s1 * c22 * c32 - c1 * s22 * s32;
+          this._y = c1 * s22 * c32 + s1 * c22 * s32;
+          this._z = c1 * c22 * s32 + s1 * s22 * c32;
+          this._w = c1 * c22 * c32 - s1 * s22 * s32;
           break;
         case "ZYX":
-          this._x = s1 * c22 * c3 - c1 * s22 * s32;
-          this._y = c1 * s22 * c3 + s1 * c22 * s32;
-          this._z = c1 * c22 * s32 - s1 * s22 * c3;
-          this._w = c1 * c22 * c3 + s1 * s22 * s32;
+          this._x = s1 * c22 * c32 - c1 * s22 * s32;
+          this._y = c1 * s22 * c32 + s1 * c22 * s32;
+          this._z = c1 * c22 * s32 - s1 * s22 * c32;
+          this._w = c1 * c22 * c32 + s1 * s22 * s32;
           break;
         case "YZX":
-          this._x = s1 * c22 * c3 + c1 * s22 * s32;
-          this._y = c1 * s22 * c3 + s1 * c22 * s32;
-          this._z = c1 * c22 * s32 - s1 * s22 * c3;
-          this._w = c1 * c22 * c3 - s1 * s22 * s32;
+          this._x = s1 * c22 * c32 + c1 * s22 * s32;
+          this._y = c1 * s22 * c32 + s1 * c22 * s32;
+          this._z = c1 * c22 * s32 - s1 * s22 * c32;
+          this._w = c1 * c22 * c32 - s1 * s22 * s32;
           break;
         case "XZY":
-          this._x = s1 * c22 * c3 - c1 * s22 * s32;
-          this._y = c1 * s22 * c3 - s1 * c22 * s32;
-          this._z = c1 * c22 * s32 + s1 * s22 * c3;
-          this._w = c1 * c22 * c3 + s1 * s22 * s32;
+          this._x = s1 * c22 * c32 - c1 * s22 * s32;
+          this._y = c1 * s22 * c32 - s1 * c22 * s32;
+          this._z = c1 * c22 * s32 + s1 * s22 * c32;
+          this._w = c1 * c22 * c32 + s1 * s22 * s32;
           break;
         default:
           warn("Quaternion: .setFromEuler() encountered an unknown order: " + order);
@@ -22075,10 +22093,10 @@ def stream_ref(s, n):
     }
     applyMatrix3(m3) {
       const x2 = this.x, y2 = this.y, z2 = this.z;
-      const e7 = m3.elements;
-      this.x = e7[0] * x2 + e7[3] * y2 + e7[6] * z2;
-      this.y = e7[1] * x2 + e7[4] * y2 + e7[7] * z2;
-      this.z = e7[2] * x2 + e7[5] * y2 + e7[8] * z2;
+      const e6 = m3.elements;
+      this.x = e6[0] * x2 + e6[3] * y2 + e6[6] * z2;
+      this.y = e6[1] * x2 + e6[4] * y2 + e6[7] * z2;
+      this.z = e6[2] * x2 + e6[5] * y2 + e6[8] * z2;
       return this;
     }
     applyNormalMatrix(m3) {
@@ -22086,11 +22104,11 @@ def stream_ref(s, n):
     }
     applyMatrix4(m3) {
       const x2 = this.x, y2 = this.y, z2 = this.z;
-      const e7 = m3.elements;
-      const w2 = 1 / (e7[3] * x2 + e7[7] * y2 + e7[11] * z2 + e7[15]);
-      this.x = (e7[0] * x2 + e7[4] * y2 + e7[8] * z2 + e7[12]) * w2;
-      this.y = (e7[1] * x2 + e7[5] * y2 + e7[9] * z2 + e7[13]) * w2;
-      this.z = (e7[2] * x2 + e7[6] * y2 + e7[10] * z2 + e7[14]) * w2;
+      const e6 = m3.elements;
+      const w2 = 1 / (e6[3] * x2 + e6[7] * y2 + e6[11] * z2 + e6[15]);
+      this.x = (e6[0] * x2 + e6[4] * y2 + e6[8] * z2 + e6[12]) * w2;
+      this.y = (e6[1] * x2 + e6[5] * y2 + e6[9] * z2 + e6[13]) * w2;
+      this.z = (e6[2] * x2 + e6[6] * y2 + e6[10] * z2 + e6[14]) * w2;
       return this;
     }
     applyQuaternion(q2) {
@@ -22112,10 +22130,10 @@ def stream_ref(s, n):
     }
     transformDirection(m3) {
       const x2 = this.x, y2 = this.y, z2 = this.z;
-      const e7 = m3.elements;
-      this.x = e7[0] * x2 + e7[4] * y2 + e7[8] * z2;
-      this.y = e7[1] * x2 + e7[5] * y2 + e7[9] * z2;
-      this.z = e7[2] * x2 + e7[6] * y2 + e7[10] * z2;
+      const e6 = m3.elements;
+      this.x = e6[0] * x2 + e6[4] * y2 + e6[8] * z2;
+      this.y = e6[1] * x2 + e6[5] * y2 + e6[9] * z2;
+      this.z = e6[2] * x2 + e6[6] * y2 + e6[10] * z2;
       return this.normalize();
     }
     divide(v2) {
@@ -22265,8 +22283,8 @@ def stream_ref(s, n):
       this.z = sinPhiRadius * Math.cos(theta);
       return this;
     }
-    setFromCylindrical(c3) {
-      return this.setFromCylindricalCoords(c3.radius, c3.theta, c3.y);
+    setFromCylindrical(c4) {
+      return this.setFromCylindricalCoords(c4.radius, c4.theta, c4.y);
     }
     setFromCylindricalCoords(radius, theta, y2) {
       this.x = radius * Math.sin(theta);
@@ -22275,10 +22293,10 @@ def stream_ref(s, n):
       return this;
     }
     setFromMatrixPosition(m3) {
-      const e7 = m3.elements;
-      this.x = e7[12];
-      this.y = e7[13];
-      this.z = e7[14];
+      const e6 = m3.elements;
+      this.x = e6[12];
+      this.y = e6[13];
+      this.z = e6[14];
       return this;
     }
     setFromMatrixScale(m3) {
@@ -22296,16 +22314,16 @@ def stream_ref(s, n):
     setFromMatrix3Column(m3, index) {
       return this.fromArray(m3.elements, index * 3);
     }
-    setFromEuler(e7) {
-      this.x = e7._x;
-      this.y = e7._y;
-      this.z = e7._z;
+    setFromEuler(e6) {
+      this.x = e6._x;
+      this.y = e6._y;
+      this.z = e6._z;
       return this;
     }
-    setFromColor(c3) {
-      this.x = c3.r;
-      this.y = c3.g;
-      this.z = c3.b;
+    setFromColor(c4) {
+      this.x = c4.r;
+      this.y = c4.g;
+      this.z = c4.b;
       return this;
     }
     equals(v2) {
@@ -22337,11 +22355,11 @@ def stream_ref(s, n):
     }
     randomDirection() {
       const theta = Math.random() * Math.PI * 2;
-      const u4 = Math.random() * 2 - 1;
-      const c3 = Math.sqrt(1 - u4 * u4);
-      this.x = c3 * Math.cos(theta);
-      this.y = u4;
-      this.z = c3 * Math.sin(theta);
+      const u5 = Math.random() * 2 - 1;
+      const c4 = Math.sqrt(1 - u5 * u5);
+      this.x = c4 * Math.cos(theta);
+      this.y = u5;
+      this.z = c4 * Math.sin(theta);
       return this;
     }
     *[Symbol.iterator]() {
@@ -22445,8 +22463,8 @@ def stream_ref(s, n):
     }
     determinant() {
       const te = this.elements;
-      const a5 = te[0], b2 = te[1], c3 = te[2], d3 = te[3], e7 = te[4], f3 = te[5], g2 = te[6], h3 = te[7], i2 = te[8];
-      return a5 * e7 * i2 - a5 * f3 * h3 - b2 * d3 * i2 + b2 * f3 * g2 + c3 * d3 * h3 - c3 * e7 * g2;
+      const a5 = te[0], b2 = te[1], c4 = te[2], d3 = te[3], e6 = te[4], f3 = te[5], g2 = te[6], h2 = te[7], i4 = te[8];
+      return a5 * e6 * i4 - a5 * f3 * h2 - b2 * d3 * i4 + b2 * f3 * g2 + c4 * d3 * h2 - c4 * e6 * g2;
     }
     invert() {
       const te = this.elements, n11 = te[0], n21 = te[1], n31 = te[2], n12 = te[3], n22 = te[4], n32 = te[5], n13 = te[6], n23 = te[7], n33 = te[8], t11 = n33 * n22 - n32 * n23, t12 = n32 * n13 - n33 * n12, t13 = n23 * n12 - n22 * n13, det = n11 * t11 + n21 * t12 + n31 * t13;
@@ -22494,9 +22512,9 @@ def stream_ref(s, n):
       return this;
     }
     setUvTransform(tx, ty, sx, sy, rotation, cx, cy) {
-      const c3 = Math.cos(rotation);
+      const c4 = Math.cos(rotation);
       const s8 = Math.sin(rotation);
-      this.set(sx * c3, sx * s8, -sx * (c3 * cx + s8 * cy) + cx + tx, -sy * s8, sy * c3, -sy * (-s8 * cx + c3 * cy) + cy + ty, 0, 0, 1);
+      this.set(sx * c4, sx * s8, -sx * (c4 * cx + s8 * cy) + cx + tx, -sy * s8, sy * c4, -sy * (-s8 * cx + c4 * cy) + cy + ty, 0, 0, 1);
       return this;
     }
     scale(sx, sy) {
@@ -22523,9 +22541,9 @@ def stream_ref(s, n):
       return this;
     }
     makeRotation(theta) {
-      const c3 = Math.cos(theta);
+      const c4 = Math.cos(theta);
       const s8 = Math.sin(theta);
-      this.set(c3, -s8, 0, s8, c3, 0, 0, 0, 1);
+      this.set(c4, -s8, 0, s8, c4, 0, 0, 0, 1);
       return this;
     }
     makeScale(x2, y2) {
@@ -22535,14 +22553,14 @@ def stream_ref(s, n):
     equals(matrix) {
       const te = this.elements;
       const me = matrix.elements;
-      for (let i2 = 0; i2 < 9; i2++) {
-        if (te[i2] !== me[i2]) return false;
+      for (let i4 = 0; i4 < 9; i4++) {
+        if (te[i4] !== me[i4]) return false;
       }
       return true;
     }
     fromArray(array, offset = 0) {
-      for (let i2 = 0; i2 < 9; i2++) {
-        this.elements[i2] = array[i2 + offset];
+      for (let i4 = 0; i4 < 9; i4++) {
+        this.elements[i4] = array[i4 + offset];
       }
       return this;
     }
@@ -22666,11 +22684,11 @@ def stream_ref(s, n):
     return ColorManagement2;
   }
   var ColorManagement = createColorManagement();
-  function SRGBToLinear(c3) {
-    return c3 < 0.04045 ? c3 * 0.0773993808 : Math.pow(c3 * 0.9478672986 + 0.0521327014, 2.4);
+  function SRGBToLinear(c4) {
+    return c4 < 0.04045 ? c4 * 0.0773993808 : Math.pow(c4 * 0.9478672986 + 0.0521327014, 2.4);
   }
-  function LinearToSRGB(c3) {
-    return c3 < 31308e-7 ? c3 * 12.92 : 1.055 * Math.pow(c3, 0.41666) - 0.055;
+  function LinearToSRGB(c4) {
+    return c4 < 31308e-7 ? c4 * 12.92 : 1.055 * Math.pow(c4, 0.41666) - 0.055;
   }
   var _canvas;
   var ImageUtils = class {
@@ -22707,18 +22725,18 @@ def stream_ref(s, n):
         context.drawImage(image, 0, 0, image.width, image.height);
         const imageData = context.getImageData(0, 0, image.width, image.height);
         const data = imageData.data;
-        for (let i2 = 0; i2 < data.length; i2++) {
-          data[i2] = SRGBToLinear(data[i2] / 255) * 255;
+        for (let i4 = 0; i4 < data.length; i4++) {
+          data[i4] = SRGBToLinear(data[i4] / 255) * 255;
         }
         context.putImageData(imageData, 0, 0);
         return canvas;
       } else if (image.data) {
         const data = image.data.slice(0);
-        for (let i2 = 0; i2 < data.length; i2++) {
+        for (let i4 = 0; i4 < data.length; i4++) {
           if (data instanceof Uint8Array || data instanceof Uint8ClampedArray) {
-            data[i2] = Math.floor(SRGBToLinear(data[i2] / 255) * 255);
+            data[i4] = Math.floor(SRGBToLinear(data[i4] / 255) * 255);
           } else {
-            data[i2] = SRGBToLinear(data[i2]);
+            data[i4] = SRGBToLinear(data[i4]);
           }
         }
         return {
@@ -22774,11 +22792,11 @@ def stream_ref(s, n):
         let url;
         if (Array.isArray(data)) {
           url = [];
-          for (let i2 = 0, l3 = data.length; i2 < l3; i2++) {
-            if (data[i2].isDataTexture) {
-              url.push(serializeImage(data[i2].image));
+          for (let i4 = 0, l3 = data.length; i4 < l3; i4++) {
+            if (data[i4].isDataTexture) {
+              url.push(serializeImage(data[i4].image));
             } else {
-              url.push(serializeImage(data[i2]));
+              url.push(serializeImage(data[i4]));
             }
           }
         } else {
@@ -23198,11 +23216,11 @@ def stream_ref(s, n):
     }
     applyMatrix4(m3) {
       const x2 = this.x, y2 = this.y, z2 = this.z, w2 = this.w;
-      const e7 = m3.elements;
-      this.x = e7[0] * x2 + e7[4] * y2 + e7[8] * z2 + e7[12] * w2;
-      this.y = e7[1] * x2 + e7[5] * y2 + e7[9] * z2 + e7[13] * w2;
-      this.z = e7[2] * x2 + e7[6] * y2 + e7[10] * z2 + e7[14] * w2;
-      this.w = e7[3] * x2 + e7[7] * y2 + e7[11] * z2 + e7[15] * w2;
+      const e6 = m3.elements;
+      this.x = e6[0] * x2 + e6[4] * y2 + e6[8] * z2 + e6[12] * w2;
+      this.y = e6[1] * x2 + e6[5] * y2 + e6[9] * z2 + e6[13] * w2;
+      this.z = e6[2] * x2 + e6[6] * y2 + e6[10] * z2 + e6[14] * w2;
+      this.w = e6[3] * x2 + e6[7] * y2 + e6[11] * z2 + e6[15] * w2;
       return this;
     }
     divide(v2) {
@@ -23287,11 +23305,11 @@ def stream_ref(s, n):
       return this;
     }
     setFromMatrixPosition(m3) {
-      const e7 = m3.elements;
-      this.x = e7[12];
-      this.y = e7[13];
-      this.z = e7[14];
-      this.w = e7[15];
+      const e6 = m3.elements;
+      this.x = e6[12];
+      this.y = e6[13];
+      this.z = e6[14];
+      this.w = e6[15];
       return this;
     }
     min(v2) {
@@ -23547,73 +23565,73 @@ def stream_ref(s, n):
       const te = this.elements;
       const x2 = euler.x, y2 = euler.y, z2 = euler.z;
       const a5 = Math.cos(x2), b2 = Math.sin(x2);
-      const c3 = Math.cos(y2), d3 = Math.sin(y2);
-      const e7 = Math.cos(z2), f3 = Math.sin(z2);
+      const c4 = Math.cos(y2), d3 = Math.sin(y2);
+      const e6 = Math.cos(z2), f3 = Math.sin(z2);
       if (euler.order === "XYZ") {
-        const ae = a5 * e7, af = a5 * f3, be = b2 * e7, bf = b2 * f3;
-        te[0] = c3 * e7;
-        te[4] = -c3 * f3;
+        const ae = a5 * e6, af = a5 * f3, be = b2 * e6, bf = b2 * f3;
+        te[0] = c4 * e6;
+        te[4] = -c4 * f3;
         te[8] = d3;
         te[1] = af + be * d3;
         te[5] = ae - bf * d3;
-        te[9] = -b2 * c3;
+        te[9] = -b2 * c4;
         te[2] = bf - ae * d3;
         te[6] = be + af * d3;
-        te[10] = a5 * c3;
+        te[10] = a5 * c4;
       } else if (euler.order === "YXZ") {
-        const ce = c3 * e7, cf = c3 * f3, de = d3 * e7, df = d3 * f3;
+        const ce = c4 * e6, cf = c4 * f3, de = d3 * e6, df = d3 * f3;
         te[0] = ce + df * b2;
         te[4] = de * b2 - cf;
         te[8] = a5 * d3;
         te[1] = a5 * f3;
-        te[5] = a5 * e7;
+        te[5] = a5 * e6;
         te[9] = -b2;
         te[2] = cf * b2 - de;
         te[6] = df + ce * b2;
-        te[10] = a5 * c3;
+        te[10] = a5 * c4;
       } else if (euler.order === "ZXY") {
-        const ce = c3 * e7, cf = c3 * f3, de = d3 * e7, df = d3 * f3;
+        const ce = c4 * e6, cf = c4 * f3, de = d3 * e6, df = d3 * f3;
         te[0] = ce - df * b2;
         te[4] = -a5 * f3;
         te[8] = de + cf * b2;
         te[1] = cf + de * b2;
-        te[5] = a5 * e7;
+        te[5] = a5 * e6;
         te[9] = df - ce * b2;
         te[2] = -a5 * d3;
         te[6] = b2;
-        te[10] = a5 * c3;
+        te[10] = a5 * c4;
       } else if (euler.order === "ZYX") {
-        const ae = a5 * e7, af = a5 * f3, be = b2 * e7, bf = b2 * f3;
-        te[0] = c3 * e7;
+        const ae = a5 * e6, af = a5 * f3, be = b2 * e6, bf = b2 * f3;
+        te[0] = c4 * e6;
         te[4] = be * d3 - af;
         te[8] = ae * d3 + bf;
-        te[1] = c3 * f3;
+        te[1] = c4 * f3;
         te[5] = bf * d3 + ae;
         te[9] = af * d3 - be;
         te[2] = -d3;
-        te[6] = b2 * c3;
-        te[10] = a5 * c3;
+        te[6] = b2 * c4;
+        te[10] = a5 * c4;
       } else if (euler.order === "YZX") {
-        const ac = a5 * c3, ad = a5 * d3, bc = b2 * c3, bd = b2 * d3;
-        te[0] = c3 * e7;
+        const ac = a5 * c4, ad = a5 * d3, bc = b2 * c4, bd = b2 * d3;
+        te[0] = c4 * e6;
         te[4] = bd - ac * f3;
         te[8] = bc * f3 + ad;
         te[1] = f3;
-        te[5] = a5 * e7;
-        te[9] = -b2 * e7;
-        te[2] = -d3 * e7;
+        te[5] = a5 * e6;
+        te[9] = -b2 * e6;
+        te[2] = -d3 * e6;
         te[6] = ad * f3 + bc;
         te[10] = ac - bd * f3;
       } else if (euler.order === "XZY") {
-        const ac = a5 * c3, ad = a5 * d3, bc = b2 * c3, bd = b2 * d3;
-        te[0] = c3 * e7;
+        const ac = a5 * c4, ad = a5 * d3, bc = b2 * c4, bd = b2 * d3;
+        te[0] = c4 * e6;
         te[4] = -f3;
-        te[8] = d3 * e7;
+        te[8] = d3 * e6;
         te[1] = ac * f3 + bd;
-        te[5] = a5 * e7;
+        te[5] = a5 * e6;
         te[9] = ad * f3 - bc;
         te[2] = bc * f3 - ad;
-        te[6] = b2 * e7;
+        te[6] = b2 * e6;
         te[10] = bd * f3 + ac;
       }
       te[3] = 0;
@@ -23827,27 +23845,27 @@ def stream_ref(s, n):
       return this;
     }
     makeRotationX(theta) {
-      const c3 = Math.cos(theta), s8 = Math.sin(theta);
-      this.set(1, 0, 0, 0, 0, c3, -s8, 0, 0, s8, c3, 0, 0, 0, 0, 1);
+      const c4 = Math.cos(theta), s8 = Math.sin(theta);
+      this.set(1, 0, 0, 0, 0, c4, -s8, 0, 0, s8, c4, 0, 0, 0, 0, 1);
       return this;
     }
     makeRotationY(theta) {
-      const c3 = Math.cos(theta), s8 = Math.sin(theta);
-      this.set(c3, 0, s8, 0, 0, 1, 0, 0, -s8, 0, c3, 0, 0, 0, 0, 1);
+      const c4 = Math.cos(theta), s8 = Math.sin(theta);
+      this.set(c4, 0, s8, 0, 0, 1, 0, 0, -s8, 0, c4, 0, 0, 0, 0, 1);
       return this;
     }
     makeRotationZ(theta) {
-      const c3 = Math.cos(theta), s8 = Math.sin(theta);
-      this.set(c3, -s8, 0, 0, s8, c3, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+      const c4 = Math.cos(theta), s8 = Math.sin(theta);
+      this.set(c4, -s8, 0, 0, s8, c4, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
       return this;
     }
     makeRotationAxis(axis, angle) {
-      const c3 = Math.cos(angle);
+      const c4 = Math.cos(angle);
       const s8 = Math.sin(angle);
-      const t6 = 1 - c3;
+      const t6 = 1 - c4;
       const x2 = axis.x, y2 = axis.y, z2 = axis.z;
       const tx = t6 * x2, ty = t6 * y2;
-      this.set(tx * x2 + c3, tx * y2 - s8 * z2, tx * z2 + s8 * y2, 0, tx * y2 + s8 * z2, ty * y2 + c3, ty * z2 - s8 * x2, 0, tx * z2 - s8 * y2, ty * z2 + s8 * x2, t6 * z2 * z2 + c3, 0, 0, 0, 0, 1);
+      this.set(tx * x2 + c4, tx * y2 - s8 * z2, tx * z2 + s8 * y2, 0, tx * y2 + s8 * z2, ty * y2 + c4, ty * z2 - s8 * x2, 0, tx * z2 - s8 * y2, ty * z2 + s8 * x2, t6 * z2 * z2 + c4, 0, 0, 0, 0, 1);
       return this;
     }
     makeScale(x2, y2, z2) {
@@ -23924,16 +23942,16 @@ def stream_ref(s, n):
       const y2 = 2 * near / (top - bottom);
       const a5 = (right + left) / (right - left);
       const b2 = (top + bottom) / (top - bottom);
-      let c3, d3;
+      let c4, d3;
       if (reversedDepth) {
-        c3 = near / (far - near);
+        c4 = near / (far - near);
         d3 = far * near / (far - near);
       } else {
         if (coordinateSystem === WebGLCoordinateSystem) {
-          c3 = -(far + near) / (far - near);
+          c4 = -(far + near) / (far - near);
           d3 = -2 * far * near / (far - near);
         } else if (coordinateSystem === WebGPUCoordinateSystem) {
-          c3 = -far / (far - near);
+          c4 = -far / (far - near);
           d3 = -far * near / (far - near);
         } else {
           throw new Error("THREE.Matrix4.makePerspective(): Invalid coordinate system: " + coordinateSystem);
@@ -23949,7 +23967,7 @@ def stream_ref(s, n):
       te[13] = 0;
       te[2] = 0;
       te[6] = 0;
-      te[10] = c3;
+      te[10] = c4;
       te[14] = d3;
       te[3] = 0;
       te[7] = 0;
@@ -23963,16 +23981,16 @@ def stream_ref(s, n):
       const y2 = 2 / (top - bottom);
       const a5 = -(right + left) / (right - left);
       const b2 = -(top + bottom) / (top - bottom);
-      let c3, d3;
+      let c4, d3;
       if (reversedDepth) {
-        c3 = 1 / (far - near);
+        c4 = 1 / (far - near);
         d3 = far / (far - near);
       } else {
         if (coordinateSystem === WebGLCoordinateSystem) {
-          c3 = -2 / (far - near);
+          c4 = -2 / (far - near);
           d3 = -(far + near) / (far - near);
         } else if (coordinateSystem === WebGPUCoordinateSystem) {
-          c3 = -1 / (far - near);
+          c4 = -1 / (far - near);
           d3 = -near / (far - near);
         } else {
           throw new Error("THREE.Matrix4.makeOrthographic(): Invalid coordinate system: " + coordinateSystem);
@@ -23988,7 +24006,7 @@ def stream_ref(s, n):
       te[13] = b2;
       te[2] = 0;
       te[6] = 0;
-      te[10] = c3;
+      te[10] = c4;
       te[14] = d3;
       te[3] = 0;
       te[7] = 0;
@@ -23999,14 +24017,14 @@ def stream_ref(s, n):
     equals(matrix) {
       const te = this.elements;
       const me = matrix.elements;
-      for (let i2 = 0; i2 < 16; i2++) {
-        if (te[i2] !== me[i2]) return false;
+      for (let i4 = 0; i4 < 16; i4++) {
+        if (te[i4] !== me[i4]) return false;
       }
       return true;
     }
     fromArray(array, offset = 0) {
-      for (let i2 = 0; i2 < 16; i2++) {
-        this.elements[i2] = array[i2 + offset];
+      for (let i4 = 0; i4 < 16; i4++) {
+        this.elements[i4] = array[i4 + offset];
       }
       return this;
     }
@@ -24426,8 +24444,8 @@ def stream_ref(s, n):
     }
     add(object) {
       if (arguments.length > 1) {
-        for (let i2 = 0; i2 < arguments.length; i2++) {
-          this.add(arguments[i2]);
+        for (let i4 = 0; i4 < arguments.length; i4++) {
+          this.add(arguments[i4]);
         }
         return this;
       }
@@ -24450,8 +24468,8 @@ def stream_ref(s, n):
     }
     remove(object) {
       if (arguments.length > 1) {
-        for (let i2 = 0; i2 < arguments.length; i2++) {
-          this.remove(arguments[i2]);
+        for (let i4 = 0; i4 < arguments.length; i4++) {
+          this.remove(arguments[i4]);
         }
         return this;
       }
@@ -24502,8 +24520,8 @@ def stream_ref(s, n):
     }
     getObjectByProperty(name, value) {
       if (this[name] === value) return this;
-      for (let i2 = 0, l3 = this.children.length; i2 < l3; i2++) {
-        const child = this.children[i2];
+      for (let i4 = 0, l3 = this.children.length; i4 < l3; i4++) {
+        const child = this.children[i4];
         const object = child.getObjectByProperty(name, value);
         if (object !== void 0) {
           return object;
@@ -24514,8 +24532,8 @@ def stream_ref(s, n):
     getObjectsByProperty(name, value, result = []) {
       if (this[name] === value) result.push(this);
       const children = this.children;
-      for (let i2 = 0, l3 = children.length; i2 < l3; i2++) {
-        children[i2].getObjectsByProperty(name, value, result);
+      for (let i4 = 0, l3 = children.length; i4 < l3; i4++) {
+        children[i4].getObjectsByProperty(name, value, result);
       }
       return result;
     }
@@ -24535,24 +24553,24 @@ def stream_ref(s, n):
     }
     getWorldDirection(target) {
       this.updateWorldMatrix(true, false);
-      const e7 = this.matrixWorld.elements;
-      return target.set(e7[8], e7[9], e7[10]).normalize();
+      const e6 = this.matrixWorld.elements;
+      return target.set(e6[8], e6[9], e6[10]).normalize();
     }
     raycast() {}
     intersectsFrustum() {}
     traverse(callback) {
       callback(this);
       const children = this.children;
-      for (let i2 = 0, l3 = children.length; i2 < l3; i2++) {
-        children[i2].traverse(callback);
+      for (let i4 = 0, l3 = children.length; i4 < l3; i4++) {
+        children[i4].traverse(callback);
       }
     }
     traverseVisible(callback) {
       if (this.visible === false) return;
       callback(this);
       const children = this.children;
-      for (let i2 = 0, l3 = children.length; i2 < l3; i2++) {
-        children[i2].traverseVisible(callback);
+      for (let i4 = 0, l3 = children.length; i4 < l3; i4++) {
+        children[i4].traverseVisible(callback);
       }
     }
     traverseAncestors(callback) {
@@ -24588,8 +24606,8 @@ def stream_ref(s, n):
         force = true;
       }
       const children = this.children;
-      for (let i2 = 0, l3 = children.length; i2 < l3; i2++) {
-        const child = children[i2];
+      for (let i4 = 0, l3 = children.length; i4 < l3; i4++) {
+        const child = children[i4];
         child.updateMatrixWorld(force);
       }
     }
@@ -24612,8 +24630,8 @@ def stream_ref(s, n):
       }
       if (updateChildren === true) {
         const children = this.children;
-        for (let i2 = 0, l3 = children.length; i2 < l3; i2++) {
-          const child = children[i2];
+        for (let i4 = 0, l3 = children.length; i4 < l3; i4++) {
+          const child = children[i4];
           child.updateWorldMatrix(false, true, force);
         }
       }
@@ -24717,8 +24735,8 @@ def stream_ref(s, n):
         if (parameters !== void 0 && parameters.shapes !== void 0) {
           const shapes = parameters.shapes;
           if (Array.isArray(shapes)) {
-            for (let i2 = 0, l3 = shapes.length; i2 < l3; i2++) {
-              const shape = shapes[i2];
+            for (let i4 = 0, l3 = shapes.length; i4 < l3; i4++) {
+              const shape = shapes[i4];
               serialize(meta.shapes, shape);
             }
           } else {
@@ -24737,8 +24755,8 @@ def stream_ref(s, n):
       if (this.material !== void 0) {
         if (Array.isArray(this.material)) {
           const uuids = [];
-          for (let i2 = 0, l3 = this.material.length; i2 < l3; i2++) {
-            uuids.push(serialize(meta.materials, this.material[i2]));
+          for (let i4 = 0, l3 = this.material.length; i4 < l3; i4++) {
+            uuids.push(serialize(meta.materials, this.material[i4]));
           }
           object.material = uuids;
         } else {
@@ -24747,14 +24765,14 @@ def stream_ref(s, n):
       }
       if (this.children.length > 0) {
         object.children = [];
-        for (let i2 = 0; i2 < this.children.length; i2++) {
-          object.children.push(this.children[i2].toJSON(meta).object);
+        for (let i4 = 0; i4 < this.children.length; i4++) {
+          object.children.push(this.children[i4].toJSON(meta).object);
         }
       }
       if (this.animations.length > 0) {
         object.animations = [];
-        for (let i2 = 0; i2 < this.animations.length; i2++) {
-          const animation = this.animations[i2];
+        for (let i4 = 0; i4 < this.animations.length; i4++) {
+          const animation = this.animations[i4];
           object.animations.push(serialize(meta.animations, animation));
         }
       }
@@ -24814,8 +24832,8 @@ def stream_ref(s, n):
       this.animations = source.animations.slice();
       this.userData = JSON.parse(JSON.stringify(source.userData));
       if (recursive === true) {
-        for (let i2 = 0; i2 < source.children.length; i2++) {
-          const child = source.children[i2];
+        for (let i4 = 0; i4 < source.children.length; i4++) {
+          const child = source.children[i4];
           this.add(child.clone());
         }
       }
@@ -25042,8 +25060,8 @@ def stream_ref(s, n):
       ColorManagement.colorSpaceToWorking(this, colorSpace);
       return this;
     }
-    setHSL(h3, s8, l3, colorSpace = ColorManagement.workingColorSpace) {
-      h3 = euclideanModulo(h3, 1);
+    setHSL(h2, s8, l3, colorSpace = ColorManagement.workingColorSpace) {
+      h2 = euclideanModulo(h2, 1);
       s8 = clamp(s8, 0, 1);
       l3 = clamp(l3, 0, 1);
       if (s8 === 0) {
@@ -25051,9 +25069,9 @@ def stream_ref(s, n):
       } else {
         const p3 = l3 <= 0.5 ? l3 * (1 + s8) : l3 + s8 - l3 * s8;
         const q2 = 2 * l3 - p3;
-        this.r = hue2rgb(q2, p3, h3 + 1 / 3);
-        this.g = hue2rgb(q2, p3, h3);
-        this.b = hue2rgb(q2, p3, h3 - 1 / 3);
+        this.r = hue2rgb(q2, p3, h2 + 1 / 3);
+        this.g = hue2rgb(q2, p3, h2);
+        this.b = hue2rgb(q2, p3, h2 - 1 / 3);
       }
       ColorManagement.colorSpaceToWorking(this, colorSpace);
       return this;
@@ -25198,9 +25216,9 @@ def stream_ref(s, n):
       }
       return `rgb(${Math.round(r4 * 255)},${Math.round(g2 * 255)},${Math.round(b2 * 255)})`;
     }
-    offsetHSL(h3, s8, l3) {
+    offsetHSL(h2, s8, l3) {
       this.getHSL(_hslA);
-      return this.setHSL(_hslA.h + h3, _hslA.s + s8, _hslA.l + l3);
+      return this.setHSL(_hslA.h + h2, _hslA.s + s8, _hslA.l + l3);
     }
     add(color) {
       this.r += color.r;
@@ -25253,10 +25271,10 @@ def stream_ref(s, n):
     lerpHSL(color, alpha) {
       this.getHSL(_hslA);
       color.getHSL(_hslB);
-      const h3 = lerp(_hslA.h, _hslB.h, alpha);
+      const h2 = lerp(_hslA.h, _hslB.h, alpha);
       const s8 = lerp(_hslA.s, _hslB.s, alpha);
       const l3 = lerp(_hslA.l, _hslB.l, alpha);
-      this.setHSL(h3, s8, l3);
+      this.setHSL(h2, s8, l3);
       return this;
     }
     setFromVector3(v2) {
@@ -25267,14 +25285,14 @@ def stream_ref(s, n):
     }
     applyMatrix3(m3) {
       const r4 = this.r, g2 = this.g, b2 = this.b;
-      const e7 = m3.elements;
-      this.r = e7[0] * r4 + e7[3] * g2 + e7[6] * b2;
-      this.g = e7[1] * r4 + e7[4] * g2 + e7[7] * b2;
-      this.b = e7[2] * r4 + e7[5] * g2 + e7[8] * b2;
+      const e6 = m3.elements;
+      this.r = e6[0] * r4 + e6[3] * g2 + e6[6] * b2;
+      this.g = e6[1] * r4 + e6[4] * g2 + e6[7] * b2;
+      this.b = e6[2] * r4 + e6[5] * g2 + e6[8] * b2;
       return this;
     }
-    equals(c3) {
-      return c3.r === this.r && c3.g === this.g && c3.b === this.b;
+    equals(c4) {
+      return c4.r === this.r && c4.g === this.g && c4.b === this.b;
     }
     fromArray(array, offset = 0) {
       this.r = array[offset];
@@ -25319,13 +25337,13 @@ def stream_ref(s, n):
   var _v41 = new Vector4();
   var _v42 = new Vector4();
   var Triangle = class _Triangle {
-    constructor(a5 = new Vector3(), b2 = new Vector3(), c3 = new Vector3()) {
+    constructor(a5 = new Vector3(), b2 = new Vector3(), c4 = new Vector3()) {
       this.a = a5;
       this.b = b2;
-      this.c = c3;
+      this.c = c4;
     }
-    static getNormal(a5, b2, c3, target) {
-      target.subVectors(c3, b2);
+    static getNormal(a5, b2, c4, target) {
+      target.subVectors(c4, b2);
       _v0$2.subVectors(a5, b2);
       target.cross(_v0$2);
       const targetLengthSq = target.lengthSq();
@@ -25334,8 +25352,8 @@ def stream_ref(s, n):
       }
       return target.set(0, 0, 0);
     }
-    static getBarycoord(point, a5, b2, c3, target) {
-      _v0$2.subVectors(c3, a5);
+    static getBarycoord(point, a5, b2, c4, target) {
+      _v0$2.subVectors(c4, a5);
       _v1$5.subVectors(b2, a5);
       _v2$4.subVectors(point, a5);
       const dot00 = _v0$2.dot(_v0$2);
@@ -25349,12 +25367,12 @@ def stream_ref(s, n):
         return null;
       }
       const invDenom = 1 / denom;
-      const u4 = (dot11 * dot02 - dot01 * dot12) * invDenom;
+      const u5 = (dot11 * dot02 - dot01 * dot12) * invDenom;
       const v2 = (dot00 * dot12 - dot01 * dot02) * invDenom;
-      return target.set(1 - u4 - v2, v2, u4);
+      return target.set(1 - u5 - v2, v2, u5);
     }
-    static containsPoint(point, a5, b2, c3) {
-      if (this.getBarycoord(point, a5, b2, c3, _v3$2) === null) {
+    static containsPoint(point, a5, b2, c4) {
+      if (this.getBarycoord(point, a5, b2, c4, _v3$2) === null) {
         return false;
       }
       return _v3$2.x >= 0 && _v3$2.y >= 0 && _v3$2.x + _v3$2.y <= 1;
@@ -25373,40 +25391,40 @@ def stream_ref(s, n):
       target.addScaledVector(v3, _v3$2.z);
       return target;
     }
-    static getInterpolatedAttribute(attr, i1, i2, i3, barycoord, target) {
+    static getInterpolatedAttribute(attr, i1, i22, i32, barycoord, target) {
       _v40.setScalar(0);
       _v41.setScalar(0);
       _v42.setScalar(0);
       _v40.fromBufferAttribute(attr, i1);
-      _v41.fromBufferAttribute(attr, i2);
-      _v42.fromBufferAttribute(attr, i3);
+      _v41.fromBufferAttribute(attr, i22);
+      _v42.fromBufferAttribute(attr, i32);
       target.setScalar(0);
       target.addScaledVector(_v40, barycoord.x);
       target.addScaledVector(_v41, barycoord.y);
       target.addScaledVector(_v42, barycoord.z);
       return target;
     }
-    static isFrontFacing(a5, b2, c3, direction) {
-      _v0$2.subVectors(c3, b2);
+    static isFrontFacing(a5, b2, c4, direction) {
+      _v0$2.subVectors(c4, b2);
       _v1$5.subVectors(a5, b2);
       return _v0$2.cross(_v1$5).dot(direction) < 0;
     }
-    set(a5, b2, c3) {
+    set(a5, b2, c4) {
       this.a.copy(a5);
       this.b.copy(b2);
-      this.c.copy(c3);
+      this.c.copy(c4);
       return this;
     }
-    setFromPointsAndIndices(points, i0, i1, i2) {
+    setFromPointsAndIndices(points, i0, i1, i22) {
       this.a.copy(points[i0]);
       this.b.copy(points[i1]);
-      this.c.copy(points[i2]);
+      this.c.copy(points[i22]);
       return this;
     }
-    setFromAttributeAndIndices(attribute, i0, i1, i2) {
+    setFromAttributeAndIndices(attribute, i0, i1, i22) {
       this.a.fromBufferAttribute(attribute, i0);
       this.b.fromBufferAttribute(attribute, i1);
-      this.c.fromBufferAttribute(attribute, i2);
+      this.c.fromBufferAttribute(attribute, i22);
       return this;
     }
     clone() {
@@ -25448,10 +25466,10 @@ def stream_ref(s, n):
       return box.intersectsTriangle(this);
     }
     closestPointToPoint(p3, target) {
-      const a5 = this.a, b2 = this.b, c3 = this.c;
+      const a5 = this.a, b2 = this.b, c4 = this.c;
       let v2, w2;
       _vab.subVectors(b2, a5);
-      _vac.subVectors(c3, a5);
+      _vac.subVectors(c4, a5);
       _vap.subVectors(p3, a5);
       const d1 = _vab.dot(_vap);
       const d22 = _vac.dot(_vap);
@@ -25469,11 +25487,11 @@ def stream_ref(s, n):
         v2 = d1 / (d1 - d3);
         return target.copy(a5).addScaledVector(_vab, v2);
       }
-      _vcp.subVectors(p3, c3);
+      _vcp.subVectors(p3, c4);
       const d5 = _vab.dot(_vcp);
       const d6 = _vac.dot(_vcp);
       if (d6 >= 0 && d5 <= d6) {
-        return target.copy(c3);
+        return target.copy(c4);
       }
       const vb = d5 * d22 - d1 * d6;
       if (vb <= 0 && d22 >= 0 && d6 <= 0) {
@@ -25482,7 +25500,7 @@ def stream_ref(s, n):
       }
       const va = d3 * d6 - d5 * d4;
       if (va <= 0 && d4 - d3 >= 0 && d5 - d6 >= 0) {
-        _vbc.subVectors(c3, b2);
+        _vbc.subVectors(c4, b2);
         w2 = (d4 - d3) / (d4 - d3 + (d5 - d6));
         return target.copy(b2).addScaledVector(_vbc, w2);
       }
@@ -25508,22 +25526,22 @@ def stream_ref(s, n):
     }
     setFromArray(array) {
       this.makeEmpty();
-      for (let i2 = 0, il = array.length; i2 < il; i2 += 3) {
-        this.expandByPoint(_vector$b.fromArray(array, i2));
+      for (let i4 = 0, il = array.length; i4 < il; i4 += 3) {
+        this.expandByPoint(_vector$b.fromArray(array, i4));
       }
       return this;
     }
     setFromBufferAttribute(attribute) {
       this.makeEmpty();
-      for (let i2 = 0, il = attribute.count; i2 < il; i2++) {
-        this.expandByPoint(_vector$b.fromBufferAttribute(attribute, i2));
+      for (let i4 = 0, il = attribute.count; i4 < il; i4++) {
+        this.expandByPoint(_vector$b.fromBufferAttribute(attribute, i4));
       }
       return this;
     }
     setFromPoints(points) {
       this.makeEmpty();
-      for (let i2 = 0, il = points.length; i2 < il; i2++) {
-        this.expandByPoint(points[i2]);
+      for (let i4 = 0, il = points.length; i4 < il; i4++) {
+        this.expandByPoint(points[i4]);
       }
       return this;
     }
@@ -25580,11 +25598,11 @@ def stream_ref(s, n):
       if (geometry !== void 0) {
         const positionAttribute = geometry.getAttribute("position");
         if (precise === true && positionAttribute !== void 0 && object.isInstancedMesh !== true) {
-          for (let i2 = 0, l3 = positionAttribute.count; i2 < l3; i2++) {
+          for (let i4 = 0, l3 = positionAttribute.count; i4 < l3; i4++) {
             if (object.isMesh === true) {
-              object.getVertexPosition(i2, _vector$b);
+              object.getVertexPosition(i4, _vector$b);
             } else {
-              _vector$b.fromBufferAttribute(positionAttribute, i2);
+              _vector$b.fromBufferAttribute(positionAttribute, i4);
             }
             _vector$b.applyMatrix4(object.matrixWorld);
             this.expandByPoint(_vector$b);
@@ -25606,8 +25624,8 @@ def stream_ref(s, n):
         }
       }
       const children = object.children;
-      for (let i2 = 0, l3 = children.length; i2 < l3; i2++) {
-        this.expandByObject(children[i2], precise);
+      for (let i4 = 0, l3 = children.length; i4 < l3; i4++) {
+        this.expandByObject(children[i4], precise);
       }
       return this;
     }
@@ -25749,8 +25767,8 @@ def stream_ref(s, n):
   var _triangleNormal = new Vector3();
   var _testAxis = new Vector3();
   function satForAxes(axes, v0, v1, v2, extents) {
-    for (let i2 = 0, j2 = axes.length - 3; i2 <= j2; i2 += 3) {
-      _testAxis.fromArray(axes, i2);
+    for (let i4 = 0, j2 = axes.length - 3; i4 <= j2; i4 += 3) {
+      _testAxis.fromArray(axes, i4);
       const r4 = extents.x * Math.abs(_testAxis.x) + extents.y * Math.abs(_testAxis.y) + extents.z * Math.abs(_testAxis.z);
       const p0 = v0.dot(_testAxis);
       const p1 = v1.dot(_testAxis);
@@ -25814,8 +25832,8 @@ def stream_ref(s, n):
     copyAt(index1, attribute, index2) {
       index1 *= this.itemSize;
       index2 *= attribute.itemSize;
-      for (let i2 = 0, l3 = this.itemSize; i2 < l3; i2++) {
-        this.array[index1 + i2] = attribute.array[index2 + i2];
+      for (let i4 = 0, l3 = this.itemSize; i4 < l3; i4++) {
+        this.array[index1 + i4] = attribute.array[index2 + i4];
       }
       return this;
     }
@@ -25825,41 +25843,41 @@ def stream_ref(s, n):
     }
     applyMatrix3(m3) {
       if (this.itemSize === 2) {
-        for (let i2 = 0, l3 = this.count; i2 < l3; i2++) {
-          _vector2$1.fromBufferAttribute(this, i2);
+        for (let i4 = 0, l3 = this.count; i4 < l3; i4++) {
+          _vector2$1.fromBufferAttribute(this, i4);
           _vector2$1.applyMatrix3(m3);
-          this.setXY(i2, _vector2$1.x, _vector2$1.y);
+          this.setXY(i4, _vector2$1.x, _vector2$1.y);
         }
       } else if (this.itemSize === 3) {
-        for (let i2 = 0, l3 = this.count; i2 < l3; i2++) {
-          _vector$a.fromBufferAttribute(this, i2);
+        for (let i4 = 0, l3 = this.count; i4 < l3; i4++) {
+          _vector$a.fromBufferAttribute(this, i4);
           _vector$a.applyMatrix3(m3);
-          this.setXYZ(i2, _vector$a.x, _vector$a.y, _vector$a.z);
+          this.setXYZ(i4, _vector$a.x, _vector$a.y, _vector$a.z);
         }
       }
       return this;
     }
     applyMatrix4(m3) {
-      for (let i2 = 0, l3 = this.count; i2 < l3; i2++) {
-        _vector$a.fromBufferAttribute(this, i2);
+      for (let i4 = 0, l3 = this.count; i4 < l3; i4++) {
+        _vector$a.fromBufferAttribute(this, i4);
         _vector$a.applyMatrix4(m3);
-        this.setXYZ(i2, _vector$a.x, _vector$a.y, _vector$a.z);
+        this.setXYZ(i4, _vector$a.x, _vector$a.y, _vector$a.z);
       }
       return this;
     }
     applyNormalMatrix(m3) {
-      for (let i2 = 0, l3 = this.count; i2 < l3; i2++) {
-        _vector$a.fromBufferAttribute(this, i2);
+      for (let i4 = 0, l3 = this.count; i4 < l3; i4++) {
+        _vector$a.fromBufferAttribute(this, i4);
         _vector$a.applyNormalMatrix(m3);
-        this.setXYZ(i2, _vector$a.x, _vector$a.y, _vector$a.z);
+        this.setXYZ(i4, _vector$a.x, _vector$a.y, _vector$a.z);
       }
       return this;
     }
     transformDirection(m3) {
-      for (let i2 = 0, l3 = this.count; i2 < l3; i2++) {
-        _vector$a.fromBufferAttribute(this, i2);
+      for (let i4 = 0, l3 = this.count; i4 < l3; i4++) {
+        _vector$a.fromBufferAttribute(this, i4);
         _vector$a.transformDirection(m3);
-        this.setXYZ(i2, _vector$a.x, _vector$a.y, _vector$a.z);
+        this.setXYZ(i4, _vector$a.x, _vector$a.y, _vector$a.z);
       }
       return this;
     }
@@ -26015,8 +26033,8 @@ def stream_ref(s, n):
         _box$3.setFromPoints(points).getCenter(center);
       }
       let maxRadiusSq = 0;
-      for (let i2 = 0, il = points.length; i2 < il; i2++) {
-        maxRadiusSq = Math.max(maxRadiusSq, center.distanceToSquared(points[i2]));
+      for (let i4 = 0, il = points.length; i4 < il; i4++) {
+        maxRadiusSq = Math.max(maxRadiusSq, center.distanceToSquared(points[i4]));
       }
       this.radius = Math.sqrt(maxRadiusSq);
       return this;
@@ -26280,16 +26298,16 @@ def stream_ref(s, n):
       const positionAttribute = this.getAttribute("position");
       if (positionAttribute === void 0) {
         const position = [];
-        for (let i2 = 0, l3 = points.length; i2 < l3; i2++) {
-          const point = points[i2];
+        for (let i4 = 0, l3 = points.length; i4 < l3; i4++) {
+          const point = points[i4];
           position.push(point.x, point.y, point.z || 0);
         }
         this.setAttribute("position", new Float32BufferAttribute(position, 3));
       } else {
         const l3 = Math.min(points.length, positionAttribute.count);
-        for (let i2 = 0; i2 < l3; i2++) {
-          const point = points[i2];
-          positionAttribute.setXYZ(i2, point.x, point.y, point.z || 0);
+        for (let i4 = 0; i4 < l3; i4++) {
+          const point = points[i4];
+          positionAttribute.setXYZ(i4, point.x, point.y, point.z || 0);
         }
         if (points.length > positionAttribute.count) {
           warn("BufferGeometry: Buffer size too small for points data. Use .dispose() and create a new geometry.");
@@ -26312,8 +26330,8 @@ def stream_ref(s, n):
       if (position !== void 0) {
         this.boundingBox.setFromBufferAttribute(position);
         if (morphAttributesPosition) {
-          for (let i2 = 0, il = morphAttributesPosition.length; i2 < il; i2++) {
-            const morphAttribute = morphAttributesPosition[i2];
+          for (let i4 = 0, il = morphAttributesPosition.length; i4 < il; i4++) {
+            const morphAttribute = morphAttributesPosition[i4];
             _box$2.setFromBufferAttribute(morphAttribute);
             if (this.morphTargetsRelative) {
               _vector$9.addVectors(this.boundingBox.min, _box$2.min);
@@ -26348,8 +26366,8 @@ def stream_ref(s, n):
         const center = this.boundingSphere.center;
         _box$2.setFromBufferAttribute(position);
         if (morphAttributesPosition) {
-          for (let i2 = 0, il = morphAttributesPosition.length; i2 < il; i2++) {
-            const morphAttribute = morphAttributesPosition[i2];
+          for (let i4 = 0, il = morphAttributesPosition.length; i4 < il; i4++) {
+            const morphAttribute = morphAttributesPosition[i4];
             _boxMorphTargets.setFromBufferAttribute(morphAttribute);
             if (this.morphTargetsRelative) {
               _vector$9.addVectors(_box$2.min, _boxMorphTargets.min);
@@ -26364,13 +26382,13 @@ def stream_ref(s, n):
         }
         _box$2.getCenter(center);
         let maxRadiusSq = 0;
-        for (let i2 = 0, il = position.count; i2 < il; i2++) {
-          _vector$9.fromBufferAttribute(position, i2);
+        for (let i4 = 0, il = position.count; i4 < il; i4++) {
+          _vector$9.fromBufferAttribute(position, i4);
           maxRadiusSq = Math.max(maxRadiusSq, center.distanceToSquared(_vector$9));
         }
         if (morphAttributesPosition) {
-          for (let i2 = 0, il = morphAttributesPosition.length; i2 < il; i2++) {
-            const morphAttribute = morphAttributesPosition[i2];
+          for (let i4 = 0, il = morphAttributesPosition.length; i4 < il; i4++) {
+            const morphAttribute = morphAttributesPosition[i4];
             const morphTargetsRelative = this.morphTargetsRelative;
             for (let j2 = 0, jl = morphAttribute.count; j2 < jl; j2++) {
               _vector$9.fromBufferAttribute(morphAttribute, j2);
@@ -26404,18 +26422,18 @@ def stream_ref(s, n):
         this.setAttribute("tangent", tangentAttribute);
       }
       const tan1 = [], tan2 = [];
-      for (let i2 = 0; i2 < positionAttribute.count; i2++) {
-        tan1[i2] = new Vector3();
-        tan2[i2] = new Vector3();
+      for (let i4 = 0; i4 < positionAttribute.count; i4++) {
+        tan1[i4] = new Vector3();
+        tan2[i4] = new Vector3();
       }
       const vA2 = new Vector3(), vB = new Vector3(), vC = new Vector3(), uvA = new Vector2(), uvB = new Vector2(), uvC = new Vector2(), sdir = new Vector3(), tdir = new Vector3();
-      function handleTriangle(a5, b2, c3) {
+      function handleTriangle(a5, b2, c4) {
         vA2.fromBufferAttribute(positionAttribute, a5);
         vB.fromBufferAttribute(positionAttribute, b2);
-        vC.fromBufferAttribute(positionAttribute, c3);
+        vC.fromBufferAttribute(positionAttribute, c4);
         uvA.fromBufferAttribute(uvAttribute, a5);
         uvB.fromBufferAttribute(uvAttribute, b2);
-        uvC.fromBufferAttribute(uvAttribute, c3);
+        uvC.fromBufferAttribute(uvAttribute, c4);
         vB.sub(vA2);
         vC.sub(vA2);
         uvB.sub(uvA);
@@ -26426,10 +26444,10 @@ def stream_ref(s, n):
         tdir.copy(vC).multiplyScalar(uvB.x).addScaledVector(vB, -uvC.x).multiplyScalar(r4);
         tan1[a5].add(sdir);
         tan1[b2].add(sdir);
-        tan1[c3].add(sdir);
+        tan1[c4].add(sdir);
         tan2[a5].add(tdir);
         tan2[b2].add(tdir);
-        tan2[c3].add(tdir);
+        tan2[c4].add(tdir);
       }
       let groups = this.groups;
       if (groups.length === 0) {
@@ -26438,8 +26456,8 @@ def stream_ref(s, n):
           count: index.count
         }];
       }
-      for (let i2 = 0, il = groups.length; i2 < il; ++i2) {
-        const group = groups[i2];
+      for (let i4 = 0, il = groups.length; i4 < il; ++i4) {
+        const group = groups[i4];
         const start = group.start;
         const count = group.count;
         for (let j2 = start, jl = start + count; j2 < jl; j2 += 3) {
@@ -26447,20 +26465,20 @@ def stream_ref(s, n):
         }
       }
       const tmp = new Vector3(), tmp2 = new Vector3();
-      const n6 = new Vector3(), n22 = new Vector3();
+      const n5 = new Vector3(), n22 = new Vector3();
       function handleVertex(v2) {
-        n6.fromBufferAttribute(normalAttribute, v2);
-        n22.copy(n6);
+        n5.fromBufferAttribute(normalAttribute, v2);
+        n22.copy(n5);
         const t6 = tan1[v2];
         tmp.copy(t6);
-        tmp.sub(n6.multiplyScalar(n6.dot(t6))).normalize();
+        tmp.sub(n5.multiplyScalar(n5.dot(t6))).normalize();
         tmp2.crossVectors(n22, t6);
         const test = tmp2.dot(tan2[v2]);
         const w2 = test < 0 ? -1 : 1;
         tangentAttribute.setXYZW(v2, tmp.x, tmp.y, tmp.z, w2);
       }
-      for (let i2 = 0, il = groups.length; i2 < il; ++i2) {
-        const group = groups[i2];
+      for (let i4 = 0, il = groups.length; i4 < il; ++i4) {
+        const group = groups[i4];
         const start = group.start;
         const count = group.count;
         for (let j2 = start, jl = start + count; j2 < jl; j2 += 3) {
@@ -26480,18 +26498,18 @@ def stream_ref(s, n):
           normalAttribute = new BufferAttribute(new Float32Array(positionAttribute.count * 3), 3);
           this.setAttribute("normal", normalAttribute);
         } else {
-          for (let i2 = 0, il = normalAttribute.count; i2 < il; i2++) {
-            normalAttribute.setXYZ(i2, 0, 0, 0);
+          for (let i4 = 0, il = normalAttribute.count; i4 < il; i4++) {
+            normalAttribute.setXYZ(i4, 0, 0, 0);
           }
         }
         const pA2 = new Vector3(), pB = new Vector3(), pC = new Vector3();
         const nA2 = new Vector3(), nB = new Vector3(), nC = new Vector3();
         const cb = new Vector3(), ab = new Vector3();
         if (index) {
-          for (let i2 = 0, il = index.count; i2 < il; i2 += 3) {
-            const vA2 = index.getX(i2 + 0);
-            const vB = index.getX(i2 + 1);
-            const vC = index.getX(i2 + 2);
+          for (let i4 = 0, il = index.count; i4 < il; i4 += 3) {
+            const vA2 = index.getX(i4 + 0);
+            const vB = index.getX(i4 + 1);
+            const vC = index.getX(i4 + 2);
             pA2.fromBufferAttribute(positionAttribute, vA2);
             pB.fromBufferAttribute(positionAttribute, vB);
             pC.fromBufferAttribute(positionAttribute, vC);
@@ -26509,16 +26527,16 @@ def stream_ref(s, n):
             normalAttribute.setXYZ(vC, nC.x, nC.y, nC.z);
           }
         } else {
-          for (let i2 = 0, il = positionAttribute.count; i2 < il; i2 += 3) {
-            pA2.fromBufferAttribute(positionAttribute, i2 + 0);
-            pB.fromBufferAttribute(positionAttribute, i2 + 1);
-            pC.fromBufferAttribute(positionAttribute, i2 + 2);
+          for (let i4 = 0, il = positionAttribute.count; i4 < il; i4 += 3) {
+            pA2.fromBufferAttribute(positionAttribute, i4 + 0);
+            pB.fromBufferAttribute(positionAttribute, i4 + 1);
+            pC.fromBufferAttribute(positionAttribute, i4 + 2);
             cb.subVectors(pC, pB);
             ab.subVectors(pA2, pB);
             cb.cross(ab);
-            normalAttribute.setXYZ(i2 + 0, cb.x, cb.y, cb.z);
-            normalAttribute.setXYZ(i2 + 1, cb.x, cb.y, cb.z);
-            normalAttribute.setXYZ(i2 + 2, cb.x, cb.y, cb.z);
+            normalAttribute.setXYZ(i4 + 0, cb.x, cb.y, cb.z);
+            normalAttribute.setXYZ(i4 + 1, cb.x, cb.y, cb.z);
+            normalAttribute.setXYZ(i4 + 2, cb.x, cb.y, cb.z);
           }
         }
         this.normalizeNormals();
@@ -26527,10 +26545,10 @@ def stream_ref(s, n):
     }
     normalizeNormals() {
       const normals = this.attributes.normal;
-      for (let i2 = 0, il = normals.count; i2 < il; i2++) {
-        _vector$9.fromBufferAttribute(normals, i2);
+      for (let i4 = 0, il = normals.count; i4 < il; i4++) {
+        _vector$9.fromBufferAttribute(normals, i4);
         _vector$9.normalize();
-        normals.setXYZ(i2, _vector$9.x, _vector$9.y, _vector$9.z);
+        normals.setXYZ(i4, _vector$9.x, _vector$9.y, _vector$9.z);
       }
     }
     toNonIndexed() {
@@ -26540,11 +26558,11 @@ def stream_ref(s, n):
         const normalized = attribute.normalized;
         const array2 = new array.constructor(indices2.length * itemSize);
         let index = 0, index2 = 0;
-        for (let i2 = 0, l3 = indices2.length; i2 < l3; i2++) {
+        for (let i4 = 0, l3 = indices2.length; i4 < l3; i4++) {
           if (attribute.isInterleavedBufferAttribute) {
-            index = indices2[i2] * attribute.data.stride + attribute.offset;
+            index = indices2[i4] * attribute.data.stride + attribute.offset;
           } else {
-            index = indices2[i2] * itemSize;
+            index = indices2[i4] * itemSize;
           }
           for (let j2 = 0; j2 < itemSize; j2++) {
             array2[index2++] = array[index++];
@@ -26568,8 +26586,8 @@ def stream_ref(s, n):
       for (const name in morphAttributes) {
         const morphArray = [];
         const morphAttribute = morphAttributes[name];
-        for (let i2 = 0, il = morphAttribute.length; i2 < il; i2++) {
-          const attribute = morphAttribute[i2];
+        for (let i4 = 0, il = morphAttribute.length; i4 < il; i4++) {
+          const attribute = morphAttribute[i4];
           const newAttribute = convertBufferAttribute(attribute, indices);
           morphArray.push(newAttribute);
         }
@@ -26577,8 +26595,8 @@ def stream_ref(s, n):
       }
       geometry2.morphTargetsRelative = this.morphTargetsRelative;
       const groups = this.groups;
-      for (let i2 = 0, l3 = groups.length; i2 < l3; i2++) {
-        const group = groups[i2];
+      for (let i4 = 0, l3 = groups.length; i4 < l3; i4++) {
+        const group = groups[i4];
         geometry2.addGroup(group.start, group.count, group.materialIndex);
       }
       return geometry2;
@@ -26622,8 +26640,8 @@ def stream_ref(s, n):
       for (const key in this.morphAttributes) {
         const attributeArray = this.morphAttributes[key];
         const array = [];
-        for (let i2 = 0, il = attributeArray.length; i2 < il; i2++) {
-          const attribute = attributeArray[i2];
+        for (let i4 = 0, il = attributeArray.length; i4 < il; i4++) {
+          const attribute = attributeArray[i4];
           array.push(attribute.toJSON(data.data));
         }
         if (array.length > 0) {
@@ -26670,15 +26688,15 @@ def stream_ref(s, n):
       for (const name in morphAttributes) {
         const array = [];
         const morphAttribute = morphAttributes[name];
-        for (let i2 = 0, l3 = morphAttribute.length; i2 < l3; i2++) {
-          array.push(morphAttribute[i2].clone(data));
+        for (let i4 = 0, l3 = morphAttribute.length; i4 < l3; i4++) {
+          array.push(morphAttribute[i4].clone(data));
         }
         this.morphAttributes[name] = array;
       }
       this.morphTargetsRelative = source.morphTargetsRelative;
       const groups = source.groups;
-      for (let i2 = 0, l3 = groups.length; i2 < l3; i2++) {
-        const group = groups[i2];
+      for (let i4 = 0, l3 = groups.length; i4 < l3; i4++) {
+        const group = groups[i4];
         this.addGroup(group.start, group.count, group.materialIndex);
       }
       const boundingBox = source.boundingBox;
@@ -26725,8 +26743,8 @@ def stream_ref(s, n):
       this.constant = -point.dot(this.normal);
       return this;
     }
-    setFromCoplanarPoints(a5, b2, c3) {
-      const normal = _vector1.subVectors(c3, b2).cross(_vector2.subVectors(a5, b2)).normalize();
+    setFromCoplanarPoints(a5, b2, c4) {
+      const normal = _vector1.subVectors(c4, b2).cross(_vector2.subVectors(a5, b2)).normalize();
       this.setFromNormalAndCoplanarPoint(normal, a5);
       return this;
     }
@@ -27265,10 +27283,10 @@ def stream_ref(s, n):
       const srcPlanes = source.clippingPlanes;
       let dstPlanes = null;
       if (srcPlanes !== null) {
-        const n6 = srcPlanes.length;
-        dstPlanes = new Array(n6);
-        for (let i2 = 0; i2 !== n6; ++i2) {
-          dstPlanes[i2] = srcPlanes[i2].clone();
+        const n5 = srcPlanes.length;
+        dstPlanes = new Array(n5);
+        for (let i4 = 0; i4 !== n5; ++i4) {
+          dstPlanes[i4] = srcPlanes[i4].clone();
         }
       }
       this.clippingPlanes = dstPlanes;
@@ -27358,7 +27376,7 @@ def stream_ref(s, n):
       const a01 = -this.direction.dot(_segDir);
       const b0 = _diff.dot(this.direction);
       const b1 = -_diff.dot(_segDir);
-      const c3 = _diff.lengthSq();
+      const c4 = _diff.lengthSq();
       const det = Math.abs(1 - a01 * a01);
       let s0, s1, sqrDist, extDet;
       if (det > 0) {
@@ -27371,36 +27389,36 @@ def stream_ref(s, n):
               const invDet = 1 / det;
               s0 *= invDet;
               s1 *= invDet;
-              sqrDist = s0 * (s0 + a01 * s1 + 2 * b0) + s1 * (a01 * s0 + s1 + 2 * b1) + c3;
+              sqrDist = s0 * (s0 + a01 * s1 + 2 * b0) + s1 * (a01 * s0 + s1 + 2 * b1) + c4;
             } else {
               s1 = segExtent;
               s0 = Math.max(0, -(a01 * s1 + b0));
-              sqrDist = -s0 * s0 + s1 * (s1 + 2 * b1) + c3;
+              sqrDist = -s0 * s0 + s1 * (s1 + 2 * b1) + c4;
             }
           } else {
             s1 = -segExtent;
             s0 = Math.max(0, -(a01 * s1 + b0));
-            sqrDist = -s0 * s0 + s1 * (s1 + 2 * b1) + c3;
+            sqrDist = -s0 * s0 + s1 * (s1 + 2 * b1) + c4;
           }
         } else {
           if (s1 <= -extDet) {
             s0 = Math.max(0, -(-a01 * segExtent + b0));
             s1 = s0 > 0 ? -segExtent : Math.min(Math.max(-segExtent, -b1), segExtent);
-            sqrDist = -s0 * s0 + s1 * (s1 + 2 * b1) + c3;
+            sqrDist = -s0 * s0 + s1 * (s1 + 2 * b1) + c4;
           } else if (s1 <= extDet) {
             s0 = 0;
             s1 = Math.min(Math.max(-segExtent, -b1), segExtent);
-            sqrDist = s1 * (s1 + 2 * b1) + c3;
+            sqrDist = s1 * (s1 + 2 * b1) + c4;
           } else {
             s0 = Math.max(0, -(a01 * segExtent + b0));
             s1 = s0 > 0 ? segExtent : Math.min(Math.max(-segExtent, -b1), segExtent);
-            sqrDist = -s0 * s0 + s1 * (s1 + 2 * b1) + c3;
+            sqrDist = -s0 * s0 + s1 * (s1 + 2 * b1) + c4;
           }
         }
       } else {
         s1 = a01 > 0 ? -segExtent : segExtent;
         s0 = Math.max(0, -(a01 * s1 + b0));
-        sqrDist = -s0 * s0 + s1 * (s1 + 2 * b1) + c3;
+        sqrDist = -s0 * s0 + s1 * (s1 + 2 * b1) + c4;
       }
       if (optionalPointOnRay) {
         optionalPointOnRay.copy(this.origin).addScaledVector(this.direction, s0);
@@ -27494,7 +27512,7 @@ def stream_ref(s, n):
     intersectsBox(box) {
       return this.intersectBox(box, _vector$7) !== null;
     }
-    intersectTriangle(a5, b2, c3, backfaceCulling, target) {
+    intersectTriangle(a5, b2, c4, backfaceCulling, target) {
       const origin = this.origin;
       const direction = this.direction;
       const dx = direction.x;
@@ -27502,7 +27520,7 @@ def stream_ref(s, n):
       const dz = direction.z;
       const aox = a5.x - origin.x, aoy = a5.y - origin.y, aoz = a5.z - origin.z;
       const box = b2.x - origin.x, boy = b2.y - origin.y, boz = b2.z - origin.z;
-      const cox = c3.x - origin.x, coy = c3.y - origin.y, coz = c3.z - origin.z;
+      const cox = c4.x - origin.x, coy = c4.y - origin.y, coz = c4.z - origin.z;
       const adx = Math.abs(dx), ady = Math.abs(dy), adz = Math.abs(dz);
       let dkx, dky, dkz;
       let akx, aky, akz, bkx, bky, bkz, ckx, cky, ckz;
@@ -27584,17 +27602,17 @@ def stream_ref(s, n):
       const ax = akx - sx * akz, ay = aky - sy * akz;
       const bx = bkx - sx * bkz, by = bky - sy * bkz;
       const cx = ckx - sx * ckz, cy = cky - sy * ckz;
-      const u4 = cx * by - cy * bx;
+      const u5 = cx * by - cy * bx;
       const v2 = ax * cy - ay * cx;
       const w2 = bx * ay - by * ax;
       if (backfaceCulling) {
-        if (u4 < 0 || v2 < 0 || w2 < 0) return null;
+        if (u5 < 0 || v2 < 0 || w2 < 0) return null;
       } else {
-        if ((u4 < 0 || v2 < 0 || w2 < 0) && (u4 > 0 || v2 > 0 || w2 > 0)) return null;
+        if ((u5 < 0 || v2 < 0 || w2 < 0) && (u5 > 0 || v2 > 0 || w2 > 0)) return null;
       }
-      const det = u4 + v2 + w2;
+      const det = u5 + v2 + w2;
       if (det === 0) return null;
-      const tScaled = sz * (u4 * akz + v2 * bkz + w2 * ckz);
+      const tScaled = sz * (u5 * akz + v2 * bkz + w2 * ckz);
       if (det > 0 ? tScaled < 0 : tScaled > 0) return null;
       return this.at(tScaled / det, target);
     }
@@ -27719,9 +27737,9 @@ def stream_ref(s, n):
       const morphInfluences = this.morphTargetInfluences;
       if (morphPosition && morphInfluences) {
         _morphA.set(0, 0, 0);
-        for (let i2 = 0, il = morphPosition.length; i2 < il; i2++) {
-          const influence = morphInfluences[i2];
-          const morphAttribute = morphPosition[i2];
+        for (let i4 = 0, il = morphPosition.length; i4 < il; i4++) {
+          const influence = morphInfluences[i4];
+          const morphAttribute = morphPosition[i4];
           if (influence === 0) continue;
           _tempA.fromBufferAttribute(morphAttribute, index);
           if (morphTargetsRelative) {
@@ -27770,16 +27788,16 @@ def stream_ref(s, n):
       const drawRange = geometry.drawRange;
       if (index !== null) {
         if (Array.isArray(material)) {
-          for (let i2 = 0, il = groups.length; i2 < il; i2++) {
-            const group = groups[i2];
+          for (let i4 = 0, il = groups.length; i4 < il; i4++) {
+            const group = groups[i4];
             const groupMaterial = material[group.materialIndex];
             const start = Math.max(group.start, drawRange.start);
             const end = Math.min(index.count, Math.min(group.start + group.count, drawRange.start + drawRange.count));
             for (let j2 = start, jl = end; j2 < jl; j2 += 3) {
               const a5 = index.getX(j2);
               const b2 = index.getX(j2 + 1);
-              const c3 = index.getX(j2 + 2);
-              intersection = checkGeometryIntersection(this, groupMaterial, raycaster, rayLocalSpace, uv, uv1, normal, a5, b2, c3);
+              const c4 = index.getX(j2 + 2);
+              intersection = checkGeometryIntersection(this, groupMaterial, raycaster, rayLocalSpace, uv, uv1, normal, a5, b2, c4);
               if (intersection) {
                 intersection.faceIndex = Math.floor(j2 / 3);
                 intersection.face.materialIndex = group.materialIndex;
@@ -27790,29 +27808,29 @@ def stream_ref(s, n):
         } else {
           const start = Math.max(0, drawRange.start);
           const end = Math.min(index.count, drawRange.start + drawRange.count);
-          for (let i2 = start, il = end; i2 < il; i2 += 3) {
-            const a5 = index.getX(i2);
-            const b2 = index.getX(i2 + 1);
-            const c3 = index.getX(i2 + 2);
-            intersection = checkGeometryIntersection(this, material, raycaster, rayLocalSpace, uv, uv1, normal, a5, b2, c3);
+          for (let i4 = start, il = end; i4 < il; i4 += 3) {
+            const a5 = index.getX(i4);
+            const b2 = index.getX(i4 + 1);
+            const c4 = index.getX(i4 + 2);
+            intersection = checkGeometryIntersection(this, material, raycaster, rayLocalSpace, uv, uv1, normal, a5, b2, c4);
             if (intersection) {
-              intersection.faceIndex = Math.floor(i2 / 3);
+              intersection.faceIndex = Math.floor(i4 / 3);
               intersects.push(intersection);
             }
           }
         }
       } else if (position !== void 0) {
         if (Array.isArray(material)) {
-          for (let i2 = 0, il = groups.length; i2 < il; i2++) {
-            const group = groups[i2];
+          for (let i4 = 0, il = groups.length; i4 < il; i4++) {
+            const group = groups[i4];
             const groupMaterial = material[group.materialIndex];
             const start = Math.max(group.start, drawRange.start);
             const end = Math.min(position.count, Math.min(group.start + group.count, drawRange.start + drawRange.count));
             for (let j2 = start, jl = end; j2 < jl; j2 += 3) {
               const a5 = j2;
               const b2 = j2 + 1;
-              const c3 = j2 + 2;
-              intersection = checkGeometryIntersection(this, groupMaterial, raycaster, rayLocalSpace, uv, uv1, normal, a5, b2, c3);
+              const c4 = j2 + 2;
+              intersection = checkGeometryIntersection(this, groupMaterial, raycaster, rayLocalSpace, uv, uv1, normal, a5, b2, c4);
               if (intersection) {
                 intersection.faceIndex = Math.floor(j2 / 3);
                 intersection.face.materialIndex = group.materialIndex;
@@ -27823,13 +27841,13 @@ def stream_ref(s, n):
         } else {
           const start = Math.max(0, drawRange.start);
           const end = Math.min(position.count, drawRange.start + drawRange.count);
-          for (let i2 = start, il = end; i2 < il; i2 += 3) {
-            const a5 = i2;
-            const b2 = i2 + 1;
-            const c3 = i2 + 2;
-            intersection = checkGeometryIntersection(this, material, raycaster, rayLocalSpace, uv, uv1, normal, a5, b2, c3);
+          for (let i4 = start, il = end; i4 < il; i4 += 3) {
+            const a5 = i4;
+            const b2 = i4 + 1;
+            const c4 = i4 + 2;
+            intersection = checkGeometryIntersection(this, material, raycaster, rayLocalSpace, uv, uv1, normal, a5, b2, c4);
             if (intersection) {
-              intersection.faceIndex = Math.floor(i2 / 3);
+              intersection.faceIndex = Math.floor(i4 / 3);
               intersects.push(intersection);
             }
           }
@@ -27855,22 +27873,22 @@ def stream_ref(s, n):
       object
     };
   }
-  function checkGeometryIntersection(object, material, raycaster, ray, uv, uv1, normal, a5, b2, c3) {
+  function checkGeometryIntersection(object, material, raycaster, ray, uv, uv1, normal, a5, b2, c4) {
     object.getVertexPosition(a5, _vA);
     object.getVertexPosition(b2, _vB);
-    object.getVertexPosition(c3, _vC);
+    object.getVertexPosition(c4, _vC);
     const intersection = checkIntersection$1(object, material, raycaster, ray, _vA, _vB, _vC, _intersectionPoint);
     if (intersection) {
       const barycoord = new Vector3();
       Triangle.getBarycoord(_intersectionPoint, _vA, _vB, _vC, barycoord);
       if (uv) {
-        intersection.uv = Triangle.getInterpolatedAttribute(uv, a5, b2, c3, barycoord, new Vector2());
+        intersection.uv = Triangle.getInterpolatedAttribute(uv, a5, b2, c4, barycoord, new Vector2());
       }
       if (uv1) {
-        intersection.uv1 = Triangle.getInterpolatedAttribute(uv1, a5, b2, c3, barycoord, new Vector2());
+        intersection.uv1 = Triangle.getInterpolatedAttribute(uv1, a5, b2, c4, barycoord, new Vector2());
       }
       if (normal) {
-        intersection.normal = Triangle.getInterpolatedAttribute(normal, a5, b2, c3, barycoord, new Vector3());
+        intersection.normal = Triangle.getInterpolatedAttribute(normal, a5, b2, c4, barycoord, new Vector3());
         if (intersection.normal.dot(ray.direction) > 0) {
           intersection.normal.multiplyScalar(-1);
         }
@@ -27878,7 +27896,7 @@ def stream_ref(s, n):
       const face = {
         a: a5,
         b: b2,
-        c: c3,
+        c: c4,
         normal: new Vector3(),
         materialIndex: 0
       };
@@ -27920,7 +27938,7 @@ def stream_ref(s, n):
       this.setAttribute("position", new Float32BufferAttribute(vertices, 3));
       this.setAttribute("normal", new Float32BufferAttribute(normals, 3));
       this.setAttribute("uv", new Float32BufferAttribute(uvs, 2));
-      function buildPlane(u4, v2, w2, udir, vdir, width2, height2, depth2, gridX, gridY, materialIndex) {
+      function buildPlane(u5, v2, w2, udir, vdir, width2, height2, depth2, gridX, gridY, materialIndex) {
         const segmentWidth = width2 / gridX;
         const segmentHeight = height2 / gridY;
         const widthHalf = width2 / 2;
@@ -27935,11 +27953,11 @@ def stream_ref(s, n):
           const y2 = iy * segmentHeight - heightHalf;
           for (let ix = 0; ix < gridX1; ix++) {
             const x2 = ix * segmentWidth - widthHalf;
-            vector[u4] = x2 * udir;
+            vector[u5] = x2 * udir;
             vector[v2] = y2 * vdir;
             vector[w2] = depthHalf;
             vertices.push(vector.x, vector.y, vector.z);
-            vector[u4] = 0;
+            vector[u5] = 0;
             vector[v2] = 0;
             vector[w2] = depth2 > 0 ? 1 : -1;
             normals.push(vector.x, vector.y, vector.z);
@@ -27952,10 +27970,10 @@ def stream_ref(s, n):
           for (let ix = 0; ix < gridX; ix++) {
             const a5 = numberOfVertices + ix + gridX1 * iy;
             const b2 = numberOfVertices + ix + gridX1 * (iy + 1);
-            const c3 = numberOfVertices + (ix + 1) + gridX1 * (iy + 1);
+            const c4 = numberOfVertices + (ix + 1) + gridX1 * (iy + 1);
             const d3 = numberOfVertices + (ix + 1) + gridX1 * iy;
             indices.push(a5, b2, d3);
-            indices.push(b2, c3, d3);
+            indices.push(b2, c4, d3);
             groupCount += 6;
           }
         }
@@ -27975,29 +27993,29 @@ def stream_ref(s, n):
   };
   function cloneUniforms(src) {
     const dst = {};
-    for (const u4 in src) {
-      dst[u4] = {};
-      for (const p3 in src[u4]) {
-        const property = src[u4][p3];
+    for (const u5 in src) {
+      dst[u5] = {};
+      for (const p3 in src[u5]) {
+        const property = src[u5][p3];
         if (isThreeObject(property)) {
           if (property.isRenderTargetTexture) {
             warn("UniformsUtils: Textures of render targets cannot be cloned via cloneUniforms() or mergeUniforms().");
-            dst[u4][p3] = null;
+            dst[u5][p3] = null;
           } else {
-            dst[u4][p3] = property.clone();
+            dst[u5][p3] = property.clone();
           }
         } else if (Array.isArray(property)) {
           if (isThreeObject(property[0])) {
             const clonedProperty = [];
-            for (let i2 = 0, l3 = property.length; i2 < l3; i2++) {
-              clonedProperty[i2] = property[i2].clone();
+            for (let i4 = 0, l3 = property.length; i4 < l3; i4++) {
+              clonedProperty[i4] = property[i4].clone();
             }
-            dst[u4][p3] = clonedProperty;
+            dst[u5][p3] = clonedProperty;
           } else {
-            dst[u4][p3] = property.slice();
+            dst[u5][p3] = property.slice();
           }
         } else {
-          dst[u4][p3] = property;
+          dst[u5][p3] = property;
         }
       }
     }
@@ -28005,8 +28023,8 @@ def stream_ref(s, n):
   }
   function mergeUniforms(uniforms) {
     const merged = {};
-    for (let u4 = 0; u4 < uniforms.length; u4++) {
-      const tmp = cloneUniforms(uniforms[u4]);
+    for (let u5 = 0; u5 < uniforms.length; u5++) {
+      const tmp = cloneUniforms(uniforms[u5]);
       for (const p3 in tmp) {
         merged[p3] = tmp[p3];
       }
@@ -28350,8 +28368,8 @@ def stream_ref(s, n):
     }
     copySampleValue_(index) {
       const result = this.resultBuffer, values = this.sampleValues, stride = this.valueSize, offset = index * stride;
-      for (let i2 = 0; i2 !== stride; ++i2) {
-        result[i2] = values[offset + i2];
+      for (let i4 = 0; i4 !== stride; ++i4) {
+        result[i4] = values[offset + i4];
       }
       return result;
     }
@@ -28417,8 +28435,8 @@ def stream_ref(s, n):
       const s0 = (1 + wP) * ppp + (-1.5 - 2 * wP) * pp + (-0.5 + wP) * p3 + 1;
       const s1 = (-1 - wN) * ppp + (1.5 + wN) * pp + 0.5 * p3;
       const sN = wN * ppp - wN * pp;
-      for (let i2 = 0; i2 !== stride; ++i2) {
-        result[i2] = sP * values[oP + i2] + s0 * values[o0 + i2] + s1 * values[o1 + i2] + sN * values[oN + i2];
+      for (let i4 = 0; i4 !== stride; ++i4) {
+        result[i4] = sP * values[oP + i4] + s0 * values[o0 + i4] + s1 * values[o1 + i4] + sN * values[oN + i4];
       }
       return result;
     }
@@ -28429,8 +28447,8 @@ def stream_ref(s, n):
     }
     interpolate_(i1, t0, t6, t1) {
       const result = this.resultBuffer, values = this.sampleValues, stride = this.valueSize, offset1 = i1 * stride, offset0 = offset1 - stride, weight1 = (t6 - t0) / (t1 - t0), weight0 = 1 - weight1;
-      for (let i2 = 0; i2 !== stride; ++i2) {
-        result[i2] = values[offset0 + i2] * weight0 + values[offset1 + i2] * weight1;
+      for (let i4 = 0; i4 !== stride; ++i4) {
+        result[i4] = values[offset0 + i4] * weight0 + values[offset1 + i4] * weight1;
       }
       return result;
     }
@@ -28455,24 +28473,24 @@ def stream_ref(s, n):
       if (!inTangents || !outTangents) {
         const weight1 = (t6 - t0) / (t1 - t0);
         const weight0 = 1 - weight1;
-        for (let i2 = 0; i2 !== stride; ++i2) {
-          result[i2] = values[offset0 + i2] * weight0 + values[offset1 + i2] * weight1;
+        for (let i4 = 0; i4 !== stride; ++i4) {
+          result[i4] = values[offset0 + i4] * weight0 + values[offset1 + i4] * weight1;
         }
         return result;
       }
       const tangentStride = stride * 2;
       const i0 = i1 - 1;
-      for (let i2 = 0; i2 !== stride; ++i2) {
-        const v0 = values[offset0 + i2];
-        const v1 = values[offset1 + i2];
-        const outTangentOffset = i0 * tangentStride + i2 * 2;
+      for (let i4 = 0; i4 !== stride; ++i4) {
+        const v0 = values[offset0 + i4];
+        const v1 = values[offset1 + i4];
+        const outTangentOffset = i0 * tangentStride + i4 * 2;
         const c0x = outTangents[outTangentOffset];
         const c0y = outTangents[outTangentOffset + 1];
-        const inTangentOffset = i1 * tangentStride + i2 * 2;
+        const inTangentOffset = i1 * tangentStride + i4 * 2;
         const c1x = inTangents[inTangentOffset];
         const c1y = inTangents[inTangentOffset + 1];
         const s8 = solveBezierParameter(t6, t0, c0x, c1x, t1);
-        result[i2] = cubicBezier(s8, v0, c0y, c1y, v1);
+        result[i4] = cubicBezier(s8, v0, c0y, c1y, v1);
       }
       return result;
     }
@@ -28487,7 +28505,7 @@ def stream_ref(s, n):
   }
   function solveBezierParameter(x2, x0, x1, x22, x3) {
     let s8 = (x2 - x0) / (x3 - x0);
-    for (let i2 = 0; i2 < 8; i2++) {
+    for (let i4 = 0; i4 < 8; i4++) {
       const error2 = cubicBezier(s8, x0, x1, x22, x3) - x2;
       if (Math.abs(error2) < 1e-10) break;
       const slope = cubicBezierSlope(s8, x0, x1, x22, x3);
@@ -28596,8 +28614,8 @@ def stream_ref(s, n):
     shift(timeOffset) {
       if (timeOffset !== 0) {
         const times = this.times;
-        for (let i2 = 0, n6 = times.length; i2 !== n6; ++i2) {
-          times[i2] += timeOffset;
+        for (let i4 = 0, n5 = times.length; i4 !== n5; ++i4) {
+          times[i4] += timeOffset;
         }
       }
       return this;
@@ -28605,8 +28623,8 @@ def stream_ref(s, n):
     scale(timeScale) {
       if (timeScale !== 1) {
         const times = this.times;
-        for (let i2 = 0, n6 = times.length; i2 !== n6; ++i2) {
-          times[i2] *= timeScale;
+        for (let i4 = 0, n5 = times.length; i4 !== n5; ++i4) {
+          times[i4] *= timeScale;
         }
         if (hasTangents(this.settings)) {
           scaleTangentTimes(this.settings.inTangents, timeScale);
@@ -28649,15 +28667,15 @@ def stream_ref(s, n):
         valid = false;
       }
       let prevTime = null;
-      for (let i2 = 0; i2 !== nKeys; i2++) {
-        const currTime = times[i2];
+      for (let i4 = 0; i4 !== nKeys; i4++) {
+        const currTime = times[i4];
         if (typeof currTime === "number" && isNaN(currTime)) {
-          error("KeyframeTrack: Time is not a valid number.", this, i2, currTime);
+          error("KeyframeTrack: Time is not a valid number.", this, i4, currTime);
           valid = false;
           break;
         }
         if (prevTime !== null && prevTime > currTime) {
-          error("KeyframeTrack: Out of order keys.", this, i2, currTime, prevTime);
+          error("KeyframeTrack: Out of order keys.", this, i4, currTime, prevTime);
           valid = false;
           break;
         }
@@ -28665,10 +28683,10 @@ def stream_ref(s, n):
       }
       if (values !== void 0) {
         if (isTypedArray(values)) {
-          for (let i2 = 0, n6 = values.length; i2 !== n6; ++i2) {
-            const value = values[i2];
+          for (let i4 = 0, n5 = values.length; i4 !== n5; ++i4) {
+            const value = values[i4];
             if (isNaN(value)) {
-              error("KeyframeTrack: Value is not a valid number.", this, i2, value);
+              error("KeyframeTrack: Value is not a valid number.", this, i4, value);
               valid = false;
               break;
             }
@@ -28680,13 +28698,13 @@ def stream_ref(s, n):
     optimize() {
       const times = this.times.slice(), values = this.values.slice(), stride = this.getValueSize(), smoothInterpolation = this.getInterpolation() === InterpolateSmooth, lastIndex = times.length - 1;
       let writeIndex = 1;
-      for (let i2 = 1; i2 < lastIndex; ++i2) {
+      for (let i4 = 1; i4 < lastIndex; ++i4) {
         let keep = false;
-        const time = times[i2];
-        const timeNext = times[i2 + 1];
-        if (time !== timeNext && (i2 !== 1 || time !== times[0])) {
+        const time = times[i4];
+        const timeNext = times[i4 + 1];
+        if (time !== timeNext && (i4 !== 1 || time !== times[0])) {
           if (!smoothInterpolation) {
-            const offset = i2 * stride, offsetP = offset - stride, offsetN = offset + stride;
+            const offset = i4 * stride, offsetP = offset - stride, offsetN = offset + stride;
             for (let j2 = 0; j2 !== stride; ++j2) {
               const value = values[offset + j2];
               if (value !== values[offsetP + j2] || value !== values[offsetN + j2]) {
@@ -28699,9 +28717,9 @@ def stream_ref(s, n):
           }
         }
         if (keep) {
-          if (i2 !== writeIndex) {
-            times[writeIndex] = times[i2];
-            const readOffset = i2 * stride, writeOffset = writeIndex * stride;
+          if (i4 !== writeIndex) {
+            times[writeIndex] = times[i4];
+            const readOffset = i4 * stride, writeOffset = writeIndex * stride;
             for (let j2 = 0; j2 !== stride; ++j2) {
               values[writeOffset + j2] = values[readOffset + j2];
             }
@@ -28741,8 +28759,8 @@ def stream_ref(s, n):
     }
   };
   function scaleTangentTimes(tangents, timeScale) {
-    for (let i2 = 0, n6 = tangents.length; i2 !== n6; i2 += 2) {
-      tangents[i2] *= timeScale;
+    for (let i4 = 0, n5 = tangents.length; i4 !== n5; i4 += 2) {
+      tangents[i4] *= timeScale;
     }
   }
   KeyframeTrack.prototype.ValueTypeName = "";
@@ -28872,9 +28890,9 @@ def stream_ref(s, n):
         return this;
       };
       this.getHandler = function (file) {
-        for (let i2 = 0, l3 = handlers.length; i2 < l3; i2 += 2) {
-          const regex = handlers[i2];
-          const loader = handlers[i2 + 1];
+        for (let i4 = 0, l3 = handlers.length; i4 < l3; i4 += 2) {
+          const regex = handlers[i4];
+          const loader = handlers[i4 + 1];
           if (regex.global) regex.lastIndex = 0;
           if (regex.test(file)) {
             return loader;
@@ -28966,20 +28984,20 @@ def stream_ref(s, n):
     }
     setValue(array, offset) {
       const bindings = this._bindings;
-      for (let i2 = this._targetGroup.nCachedObjects_, n6 = bindings.length; i2 !== n6; ++i2) {
-        bindings[i2].setValue(array, offset);
+      for (let i4 = this._targetGroup.nCachedObjects_, n5 = bindings.length; i4 !== n5; ++i4) {
+        bindings[i4].setValue(array, offset);
       }
     }
     bind() {
       const bindings = this._bindings;
-      for (let i2 = this._targetGroup.nCachedObjects_, n6 = bindings.length; i2 !== n6; ++i2) {
-        bindings[i2].bind();
+      for (let i4 = this._targetGroup.nCachedObjects_, n5 = bindings.length; i4 !== n5; ++i4) {
+        bindings[i4].bind();
       }
     }
     unbind() {
       const bindings = this._bindings;
-      for (let i2 = this._targetGroup.nCachedObjects_, n6 = bindings.length; i2 !== n6; ++i2) {
-        bindings[i2].unbind();
+      for (let i4 = this._targetGroup.nCachedObjects_, n5 = bindings.length; i4 !== n5; ++i4) {
+        bindings[i4].unbind();
       }
     }
   };
@@ -29039,8 +29057,8 @@ def stream_ref(s, n):
       }
       if (root.children) {
         const searchNodeSubtree = function (children) {
-          for (let i2 = 0; i2 < children.length; i2++) {
-            const childNode = children[i2];
+          for (let i4 = 0; i4 < children.length; i4++) {
+            const childNode = children[i4];
             if (childNode.name === nodeName || childNode.uuid === nodeName) {
               return childNode;
             }
@@ -29063,8 +29081,8 @@ def stream_ref(s, n):
     }
     _getValue_array(buffer, offset) {
       const source = this.resolvedProperty;
-      for (let i2 = 0, n6 = source.length; i2 !== n6; ++i2) {
-        buffer[offset++] = source[i2];
+      for (let i4 = 0, n5 = source.length; i4 !== n5; ++i4) {
+        buffer[offset++] = source[i4];
       }
     }
     _getValue_arrayElement(buffer, offset) {
@@ -29086,21 +29104,21 @@ def stream_ref(s, n):
     }
     _setValue_array(buffer, offset) {
       const dest = this.resolvedProperty;
-      for (let i2 = 0, n6 = dest.length; i2 !== n6; ++i2) {
-        dest[i2] = buffer[offset++];
+      for (let i4 = 0, n5 = dest.length; i4 !== n5; ++i4) {
+        dest[i4] = buffer[offset++];
       }
     }
     _setValue_array_setNeedsUpdate(buffer, offset) {
       const dest = this.resolvedProperty;
-      for (let i2 = 0, n6 = dest.length; i2 !== n6; ++i2) {
-        dest[i2] = buffer[offset++];
+      for (let i4 = 0, n5 = dest.length; i4 !== n5; ++i4) {
+        dest[i4] = buffer[offset++];
       }
       this.targetObject.needsUpdate = true;
     }
     _setValue_array_setMatrixWorldNeedsUpdate(buffer, offset) {
       const dest = this.resolvedProperty;
-      for (let i2 = 0, n6 = dest.length; i2 !== n6; ++i2) {
-        dest[i2] = buffer[offset++];
+      for (let i4 = 0, n5 = dest.length; i4 !== n5; ++i4) {
+        dest[i4] = buffer[offset++];
       }
       this.targetObject.matrixWorldNeedsUpdate = true;
     }
@@ -29170,9 +29188,9 @@ def stream_ref(s, n):
               return;
             }
             targetObject = targetObject.skeleton.bones;
-            for (let i2 = 0; i2 < targetObject.length; i2++) {
-              if (targetObject[i2].name === objectIndex) {
-                objectIndex = i2;
+            for (let i4 = 0; i4 < targetObject.length; i4++) {
+              if (targetObject[i4].name === objectIndex) {
+                objectIndex = i4;
                 break;
               }
             }
@@ -29283,8 +29301,8 @@ def stream_ref(s, n):
       return this;
     }
     fromArray(array, offset = 0) {
-      for (let i2 = 0; i2 < 4; i2++) {
-        this.elements[i2] = array[i2 + offset];
+      for (let i4 = 0; i4 < 4; i4++) {
+        this.elements[i4] = array[i4 + offset];
       }
       return this;
     }
@@ -30459,12 +30477,12 @@ def stream_ref(s, n):
     const g2 = C;
     return (C = I[g2], I[g2] = A2, g2);
   }
-  function E2(A2) {
+  function E3(A2) {
     return null == A2;
   }
-  var i = new Float64Array();
+  var i3 = new Float64Array();
   function D() {
-    return (0 === i.byteLength && (i = new Float64Array(A.memory.buffer)), i);
+    return (0 === i3.byteLength && (i3 = new Float64Array(A.memory.buffer)), i3);
   }
   var o4 = new Int32Array();
   function G() {
@@ -30495,9 +30513,9 @@ def stream_ref(s, n):
   function U(A2, I2) {
     return K().subarray(A2 / 4, A2 / 4 + I2);
   }
-  var h2 = new Uint32Array();
+  var h = new Uint32Array();
   function N2() {
-    return (0 === h2.byteLength && (h2 = new Uint32Array(A.memory.buffer)), h2);
+    return (0 === h.byteLength && (h = new Uint32Array(A.memory.buffer)), h);
   }
   var F = 0;
   function q(A2, I2) {
@@ -30532,7 +30550,7 @@ def stream_ref(s, n):
     ForceBased: 1,
     1: "ForceBased"
   }));
-  var c2 = Object.freeze({
+  var c3 = Object.freeze({
     X: 0,
     0: "X",
     Y: 1,
@@ -30705,7 +30723,7 @@ def stream_ref(s, n):
     }
     coRotation(I2) {
       const g2 = A.rawcolliderset_coRotation(this.ptr, I2);
-      return _2.__wrap(g2);
+      return _3.__wrap(g2);
     }
     coSetTranslation(I2, g2, C2, B2) {
       A.rawcolliderset_coSetTranslation(this.ptr, I2, g2, C2, B2);
@@ -30887,24 +30905,24 @@ def stream_ref(s, n):
       a4(g2, QA);
       return 0 !== A.rawcolliderset_coContainsPoint(this.ptr, I2, g2.ptr);
     }
-    coCastShape(I2, g2, C2, B2, Q2, E3, i2, D2) {
-      (a4(g2, QA), a4(C2, IA), a4(B2, QA), a4(Q2, _2), a4(E3, QA));
-      const o5 = A.rawcolliderset_coCastShape(this.ptr, I2, g2.ptr, C2.ptr, B2.ptr, Q2.ptr, E3.ptr, i2, D2);
+    coCastShape(I2, g2, C2, B2, Q2, E4, i4, D2) {
+      (a4(g2, QA), a4(C2, IA), a4(B2, QA), a4(Q2, _3), a4(E4, QA));
+      const o5 = A.rawcolliderset_coCastShape(this.ptr, I2, g2.ptr, C2.ptr, B2.ptr, Q2.ptr, E4.ptr, i4, D2);
       return 0 === o5 ? void 0 : BA.__wrap(o5);
     }
-    coCastCollider(I2, g2, C2, B2, Q2, E3) {
+    coCastCollider(I2, g2, C2, B2, Q2, E4) {
       (a4(g2, QA), a4(B2, QA));
-      const i2 = A.rawcolliderset_coCastCollider(this.ptr, I2, g2.ptr, C2, B2.ptr, Q2, E3);
-      return 0 === i2 ? void 0 : gA.__wrap(i2);
+      const i4 = A.rawcolliderset_coCastCollider(this.ptr, I2, g2.ptr, C2, B2.ptr, Q2, E4);
+      return 0 === i4 ? void 0 : gA.__wrap(i4);
     }
     coIntersectsShape(I2, g2, C2, B2) {
-      (a4(g2, IA), a4(C2, QA), a4(B2, _2));
+      (a4(g2, IA), a4(C2, QA), a4(B2, _3));
       return 0 !== A.rawcolliderset_coIntersectsShape(this.ptr, I2, g2.ptr, C2.ptr, B2.ptr);
     }
     coContactShape(I2, g2, C2, B2, Q2) {
-      (a4(g2, IA), a4(C2, QA), a4(B2, _2));
-      const E3 = A.rawcolliderset_coContactShape(this.ptr, I2, g2.ptr, C2.ptr, B2.ptr, Q2);
-      return 0 === E3 ? void 0 : CA.__wrap(E3);
+      (a4(g2, IA), a4(C2, QA), a4(B2, _3));
+      const E4 = A.rawcolliderset_coContactShape(this.ptr, I2, g2.ptr, C2.ptr, B2.ptr, Q2);
+      return 0 === E4 ? void 0 : CA.__wrap(E4);
     }
     coContactCollider(I2, g2, C2) {
       const B2 = A.rawcolliderset_coContactCollider(this.ptr, I2, g2, C2);
@@ -30925,8 +30943,8 @@ def stream_ref(s, n):
     }
     coCastRayAndGetNormal(I2, g2, C2, B2, Q2) {
       (a4(g2, QA), a4(C2, QA));
-      const E3 = A.rawcolliderset_coCastRayAndGetNormal(this.ptr, I2, g2.ptr, C2.ptr, B2, Q2);
-      return 0 === E3 ? void 0 : u3.__wrap(E3);
+      const E4 = A.rawcolliderset_coCastRayAndGetNormal(this.ptr, I2, g2.ptr, C2.ptr, B2, Q2);
+      return 0 === E4 ? void 0 : u4.__wrap(E4);
     }
     coSetSensor(I2, g2) {
       A.rawcolliderset_coSetSensor(this.ptr, I2, g2);
@@ -30977,7 +30995,7 @@ def stream_ref(s, n):
       A.rawcolliderset_coSetMass(this.ptr, I2, g2);
     }
     coSetMassProperties(I2, g2, C2, B2, Q2) {
-      (a4(C2, QA), a4(B2, QA), a4(Q2, _2), A.rawcolliderset_coSetMassProperties(this.ptr, I2, g2, C2.ptr, B2.ptr, Q2.ptr));
+      (a4(C2, QA), a4(B2, QA), a4(Q2, _3), A.rawcolliderset_coSetMassProperties(this.ptr, I2, g2, C2.ptr, B2.ptr, Q2.ptr));
     }
     constructor() {
       const I2 = A.rawcolliderset_new();
@@ -30989,10 +31007,10 @@ def stream_ref(s, n):
     contains(I2) {
       return 0 !== A.rawcolliderset_contains(this.ptr, I2);
     }
-    createCollider(I2, g2, C2, B2, Q2, E3, i2, o5, w2, k2, S2, M2, K2, y2, J2, U2, h3, N3, F2, q2, R3, s8, c3, Y2) {
+    createCollider(I2, g2, C2, B2, Q2, E4, i4, o5, w2, k2, S2, M2, K2, y2, J2, U2, h2, N3, F2, q2, R3, s8, c4, Y2) {
       try {
         const l3 = A.__wbindgen_add_to_stack_pointer(-16);
-        (a4(g2, IA), a4(C2, QA), a4(B2, _2), a4(i2, QA), a4(o5, QA), a4(w2, _2), a4(Y2, v), A.rawcolliderset_createCollider(l3, this.ptr, I2, g2.ptr, C2.ptr, B2.ptr, Q2, E3, i2.ptr, o5.ptr, w2.ptr, k2, S2, M2, K2, y2, J2, U2, h3, N3, F2, q2, R3, s8, c3, Y2.ptr));
+        (a4(g2, IA), a4(C2, QA), a4(B2, _3), a4(i4, QA), a4(o5, QA), a4(w2, _3), a4(Y2, v), A.rawcolliderset_createCollider(l3, this.ptr, I2, g2.ptr, C2.ptr, B2.ptr, Q2, E4, i4.ptr, o5.ptr, w2.ptr, k2, S2, M2, K2, y2, J2, U2, h2, N3, F2, q2, R3, s8, c4, Y2.ptr));
         var L2 = G()[l3 / 4 + 0], H2 = D()[l3 / 8 + 1];
         return 0 === L2 ? void 0 : H2;
       } finally {
@@ -31128,7 +31146,7 @@ def stream_ref(s, n):
       return QA.__wrap(g2);
     }
   };
-  var e6 = class _e {
+  var e5 = class _e {
     static __wrap(A2) {
       const I2 = Object.create(_e.prototype);
       return (I2.ptr = A2, I2);
@@ -31179,7 +31197,7 @@ def stream_ref(s, n):
       return B(A.rawdebugrenderpipeline_colors(this.ptr));
     }
     render(I2, g2, C2, B2, Q2) {
-      (a4(I2, v), a4(g2, l2), a4(C2, n5), a4(B2, j), a4(Q2, x), A.rawdebugrenderpipeline_render(this.ptr, I2.ptr, g2.ptr, C2.ptr, B2.ptr, Q2.ptr));
+      (a4(I2, v), a4(g2, l2), a4(C2, n4), a4(B2, j), a4(Q2, x), A.rawdebugrenderpipeline_render(this.ptr, I2.ptr, g2.ptr, C2.ptr, B2.ptr, Q2.ptr));
     }
   };
   var d2 = class _d {
@@ -31225,7 +31243,7 @@ def stream_ref(s, n):
     }
     takeImpulseJoints() {
       const I2 = A.rawdeserializedworld_takeImpulseJoints(this.ptr);
-      return 0 === I2 ? void 0 : n5.__wrap(I2);
+      return 0 === I2 ? void 0 : n4.__wrap(I2);
     }
     takeMultibodyJoints() {
       const I2 = A.rawdeserializedworld_takeMultibodyJoints(this.ptr);
@@ -31285,13 +31303,13 @@ def stream_ref(s, n):
       const C2 = A.rawgenericjoint_spherical(I2.ptr, g2.ptr);
       return _O.__wrap(C2);
     }
-    static prismatic(I2, g2, C2, B2, Q2, E3) {
+    static prismatic(I2, g2, C2, B2, Q2, E4) {
       (a4(I2, QA), a4(g2, QA), a4(C2, QA));
-      const i2 = A.rawgenericjoint_prismatic(I2.ptr, g2.ptr, C2.ptr, B2, Q2, E3);
-      return 0 === i2 ? void 0 : _O.__wrap(i2);
+      const i4 = A.rawgenericjoint_prismatic(I2.ptr, g2.ptr, C2.ptr, B2, Q2, E4);
+      return 0 === i4 ? void 0 : _O.__wrap(i4);
     }
     static fixed(I2, g2, C2, B2) {
-      (a4(I2, QA), a4(g2, _2), a4(C2, QA), a4(B2, _2));
+      (a4(I2, QA), a4(g2, _3), a4(C2, QA), a4(B2, _3));
       const Q2 = A.rawgenericjoint_fixed(I2.ptr, g2.ptr, C2.ptr, B2.ptr);
       return _O.__wrap(Q2);
     }
@@ -31301,7 +31319,7 @@ def stream_ref(s, n):
       return 0 === B2 ? void 0 : _O.__wrap(B2);
     }
   };
-  var n5 = class _n {
+  var n4 = class _n {
     static __wrap(A2) {
       const I2 = Object.create(_n.prototype);
       return (I2.ptr = A2, I2);
@@ -31325,11 +31343,11 @@ def stream_ref(s, n):
     }
     jointFrameX1(I2) {
       const g2 = A.rawimpulsejointset_jointFrameX1(this.ptr, I2);
-      return _2.__wrap(g2);
+      return _3.__wrap(g2);
     }
     jointFrameX2(I2) {
       const g2 = A.rawimpulsejointset_jointFrameX2(this.ptr, I2);
-      return _2.__wrap(g2);
+      return _3.__wrap(g2);
     }
     jointAnchor1(I2) {
       const g2 = A.rawimpulsejointset_jointAnchor1(this.ptr, I2);
@@ -31372,8 +31390,8 @@ def stream_ref(s, n):
     jointConfigureMotorPosition(I2, g2, C2, B2, Q2) {
       A.rawimpulsejointset_jointConfigureMotorPosition(this.ptr, I2, g2, C2, B2, Q2);
     }
-    jointConfigureMotor(I2, g2, C2, B2, Q2, E3) {
-      A.rawimpulsejointset_jointConfigureMotor(this.ptr, I2, g2, C2, B2, Q2, E3);
+    jointConfigureMotor(I2, g2, C2, B2, Q2, E4) {
+      A.rawimpulsejointset_jointConfigureMotor(this.ptr, I2, g2, C2, B2, Q2, E4);
     }
     constructor() {
       const I2 = A.rawimpulsejointset_new();
@@ -31604,9 +31622,9 @@ def stream_ref(s, n):
     snapToGroundEnabled() {
       return 0 !== A.rawkinematiccharactercontroller_snapToGroundEnabled(this.ptr);
     }
-    computeColliderMovement(g2, C2, B2, Q2, i2, D2, o5, G2, w2, k2, S2) {
+    computeColliderMovement(g2, C2, B2, Q2, i4, D2, o5, G2, w2, k2, S2) {
       try {
-        (a4(C2, v), a4(B2, l2), a4(Q2, V), a4(D2, QA), A.rawkinematiccharactercontroller_computeColliderMovement(this.ptr, g2, C2.ptr, B2.ptr, Q2.ptr, i2, D2.ptr, o5, !E2(G2), E2(G2) ? 0 : G2, w2, !E2(k2), E2(k2) ? 0 : k2, J(S2)));
+        (a4(C2, v), a4(B2, l2), a4(Q2, V), a4(D2, QA), A.rawkinematiccharactercontroller_computeColliderMovement(this.ptr, g2, C2.ptr, B2.ptr, Q2.ptr, i4, D2.ptr, o5, !E3(G2), E3(G2) ? 0 : G2, w2, !E3(k2), E3(k2) ? 0 : k2, J(S2)));
       } finally {
         I[y++] = void 0;
       }
@@ -31644,11 +31662,11 @@ def stream_ref(s, n):
     }
     jointFrameX1(I2) {
       const g2 = A.rawmultibodyjointset_jointFrameX1(this.ptr, I2);
-      return _2.__wrap(g2);
+      return _3.__wrap(g2);
     }
     jointFrameX2(I2) {
       const g2 = A.rawmultibodyjointset_jointFrameX2(this.ptr, I2);
-      return _2.__wrap(g2);
+      return _3.__wrap(g2);
     }
     jointAnchor1(I2) {
       const g2 = A.rawmultibodyjointset_jointAnchor1(this.ptr, I2);
@@ -31724,7 +31742,7 @@ def stream_ref(s, n):
     }
     contact_pair(I2, g2) {
       const C2 = A.rawnarrowphase_contact_pair(this.ptr, I2, g2);
-      return 0 === C2 ? void 0 : e6.__wrap(C2);
+      return 0 === C2 ? void 0 : e5.__wrap(C2);
     }
     intersections_with(I2, g2) {
       A.rawnarrowphase_intersections_with(this.ptr, I2, Q(g2));
@@ -31750,11 +31768,11 @@ def stream_ref(s, n):
       const I2 = A.rawphysicspipeline_new();
       return _f.__wrap(I2);
     }
-    step(I2, g2, C2, B2, Q2, E3, i2, D2, o5, G2) {
-      (a4(I2, QA), a4(g2, Z), a4(C2, b), a4(B2, Y), a4(Q2, x), a4(E3, v), a4(i2, l2), a4(D2, n5), a4(o5, j), a4(G2, L), A.rawphysicspipeline_step(this.ptr, I2.ptr, g2.ptr, C2.ptr, B2.ptr, Q2.ptr, E3.ptr, i2.ptr, D2.ptr, o5.ptr, G2.ptr));
+    step(I2, g2, C2, B2, Q2, E4, i4, D2, o5, G2) {
+      (a4(I2, QA), a4(g2, Z), a4(C2, b), a4(B2, Y), a4(Q2, x), a4(E4, v), a4(i4, l2), a4(D2, n4), a4(o5, j), a4(G2, L), A.rawphysicspipeline_step(this.ptr, I2.ptr, g2.ptr, C2.ptr, B2.ptr, Q2.ptr, E4.ptr, i4.ptr, D2.ptr, o5.ptr, G2.ptr));
     }
-    stepWithEvents(I2, g2, C2, B2, E3, i2, D2, o5, G2, w2, k2, S2, M2, K2) {
-      (a4(I2, QA), a4(g2, Z), a4(C2, b), a4(B2, Y), a4(E3, x), a4(i2, v), a4(D2, l2), a4(o5, n5), a4(G2, j), a4(w2, L), a4(k2, T), A.rawphysicspipeline_stepWithEvents(this.ptr, I2.ptr, g2.ptr, C2.ptr, B2.ptr, E3.ptr, i2.ptr, D2.ptr, o5.ptr, G2.ptr, w2.ptr, k2.ptr, Q(S2), Q(M2), Q(K2)));
+    stepWithEvents(I2, g2, C2, B2, E4, i4, D2, o5, G2, w2, k2, S2, M2, K2) {
+      (a4(I2, QA), a4(g2, Z), a4(C2, b), a4(B2, Y), a4(E4, x), a4(i4, v), a4(D2, l2), a4(o5, n4), a4(G2, j), a4(w2, L), a4(k2, T), A.rawphysicspipeline_stepWithEvents(this.ptr, I2.ptr, g2.ptr, C2.ptr, B2.ptr, E4.ptr, i4.ptr, D2.ptr, o5.ptr, G2.ptr, w2.ptr, k2.ptr, Q(S2), Q(M2), Q(K2)));
     }
   };
   var m2 = class _m2 {
@@ -31835,78 +31853,78 @@ def stream_ref(s, n):
     update(I2, g2) {
       (a4(I2, v), a4(g2, l2), A.rawquerypipeline_update(this.ptr, I2.ptr, g2.ptr));
     }
-    castRay(g2, C2, B2, Q2, i2, D2, o5, G2, w2, k2, S2) {
+    castRay(g2, C2, B2, Q2, i4, D2, o5, G2, w2, k2, S2) {
       try {
         (a4(g2, v), a4(C2, l2), a4(B2, QA), a4(Q2, QA));
-        const M2 = A.rawquerypipeline_castRay(this.ptr, g2.ptr, C2.ptr, B2.ptr, Q2.ptr, i2, D2, o5, !E2(G2), E2(G2) ? 0 : G2, !E2(w2), E2(w2) ? 0 : w2, !E2(k2), E2(k2) ? 0 : k2, J(S2));
+        const M2 = A.rawquerypipeline_castRay(this.ptr, g2.ptr, C2.ptr, B2.ptr, Q2.ptr, i4, D2, o5, !E3(G2), E3(G2) ? 0 : G2, !E3(w2), E3(w2) ? 0 : w2, !E3(k2), E3(k2) ? 0 : k2, J(S2));
         return 0 === M2 ? void 0 : z.__wrap(M2);
       } finally {
         I[y++] = void 0;
       }
     }
-    castRayAndGetNormal(g2, C2, B2, Q2, i2, D2, o5, G2, w2, k2, S2) {
+    castRayAndGetNormal(g2, C2, B2, Q2, i4, D2, o5, G2, w2, k2, S2) {
       try {
         (a4(g2, v), a4(C2, l2), a4(B2, QA), a4(Q2, QA));
-        const M2 = A.rawquerypipeline_castRayAndGetNormal(this.ptr, g2.ptr, C2.ptr, B2.ptr, Q2.ptr, i2, D2, o5, !E2(G2), E2(G2) ? 0 : G2, !E2(w2), E2(w2) ? 0 : w2, !E2(k2), E2(k2) ? 0 : k2, J(S2));
+        const M2 = A.rawquerypipeline_castRayAndGetNormal(this.ptr, g2.ptr, C2.ptr, B2.ptr, Q2.ptr, i4, D2, o5, !E3(G2), E3(G2) ? 0 : G2, !E3(w2), E3(w2) ? 0 : w2, !E3(k2), E3(k2) ? 0 : k2, J(S2));
         return 0 === M2 ? void 0 : P.__wrap(M2);
       } finally {
         I[y++] = void 0;
       }
     }
-    intersectionsWithRay(g2, C2, B2, Q2, i2, D2, o5, G2, w2, k2, S2, M2) {
+    intersectionsWithRay(g2, C2, B2, Q2, i4, D2, o5, G2, w2, k2, S2, M2) {
       try {
-        (a4(g2, v), a4(C2, l2), a4(B2, QA), a4(Q2, QA), A.rawquerypipeline_intersectionsWithRay(this.ptr, g2.ptr, C2.ptr, B2.ptr, Q2.ptr, i2, D2, J(o5), G2, !E2(w2), E2(w2) ? 0 : w2, !E2(k2), E2(k2) ? 0 : k2, !E2(S2), E2(S2) ? 0 : S2, J(M2)));
+        (a4(g2, v), a4(C2, l2), a4(B2, QA), a4(Q2, QA), A.rawquerypipeline_intersectionsWithRay(this.ptr, g2.ptr, C2.ptr, B2.ptr, Q2.ptr, i4, D2, J(o5), G2, !E3(w2), E3(w2) ? 0 : w2, !E3(k2), E3(k2) ? 0 : k2, !E3(S2), E3(S2) ? 0 : S2, J(M2)));
       } finally {
         (I[y++] = void 0, I[y++] = void 0);
       }
     }
-    intersectionWithShape(g2, C2, B2, Q2, i2, o5, w2, k2, S2, M2) {
+    intersectionWithShape(g2, C2, B2, Q2, i4, o5, w2, k2, S2, M2) {
       try {
-        const h3 = A.__wbindgen_add_to_stack_pointer(-16);
-        (a4(g2, v), a4(C2, l2), a4(B2, QA), a4(Q2, _2), a4(i2, IA), A.rawquerypipeline_intersectionWithShape(h3, this.ptr, g2.ptr, C2.ptr, B2.ptr, Q2.ptr, i2.ptr, o5, !E2(w2), E2(w2) ? 0 : w2, !E2(k2), E2(k2) ? 0 : k2, !E2(S2), E2(S2) ? 0 : S2, J(M2)));
-        var K2 = G()[h3 / 4 + 0], U2 = D()[h3 / 8 + 1];
+        const h2 = A.__wbindgen_add_to_stack_pointer(-16);
+        (a4(g2, v), a4(C2, l2), a4(B2, QA), a4(Q2, _3), a4(i4, IA), A.rawquerypipeline_intersectionWithShape(h2, this.ptr, g2.ptr, C2.ptr, B2.ptr, Q2.ptr, i4.ptr, o5, !E3(w2), E3(w2) ? 0 : w2, !E3(k2), E3(k2) ? 0 : k2, !E3(S2), E3(S2) ? 0 : S2, J(M2)));
+        var K2 = G()[h2 / 4 + 0], U2 = D()[h2 / 8 + 1];
         return 0 === K2 ? void 0 : U2;
       } finally {
         (A.__wbindgen_add_to_stack_pointer(16), I[y++] = void 0);
       }
     }
-    projectPoint(g2, C2, B2, Q2, i2, D2, o5, G2, w2) {
+    projectPoint(g2, C2, B2, Q2, i4, D2, o5, G2, w2) {
       try {
         (a4(g2, v), a4(C2, l2), a4(B2, QA));
-        const k2 = A.rawquerypipeline_projectPoint(this.ptr, g2.ptr, C2.ptr, B2.ptr, Q2, i2, !E2(D2), E2(D2) ? 0 : D2, !E2(o5), E2(o5) ? 0 : o5, !E2(G2), E2(G2) ? 0 : G2, J(w2));
+        const k2 = A.rawquerypipeline_projectPoint(this.ptr, g2.ptr, C2.ptr, B2.ptr, Q2, i4, !E3(D2), E3(D2) ? 0 : D2, !E3(o5), E3(o5) ? 0 : o5, !E3(G2), E3(G2) ? 0 : G2, J(w2));
         return 0 === k2 ? void 0 : m2.__wrap(k2);
       } finally {
         I[y++] = void 0;
       }
     }
-    projectPointAndGetFeature(g2, C2, B2, Q2, i2, D2, o5, G2) {
+    projectPointAndGetFeature(g2, C2, B2, Q2, i4, D2, o5, G2) {
       try {
         (a4(g2, v), a4(C2, l2), a4(B2, QA));
-        const w2 = A.rawquerypipeline_projectPointAndGetFeature(this.ptr, g2.ptr, C2.ptr, B2.ptr, Q2, !E2(i2), E2(i2) ? 0 : i2, !E2(D2), E2(D2) ? 0 : D2, !E2(o5), E2(o5) ? 0 : o5, J(G2));
+        const w2 = A.rawquerypipeline_projectPointAndGetFeature(this.ptr, g2.ptr, C2.ptr, B2.ptr, Q2, !E3(i4), E3(i4) ? 0 : i4, !E3(D2), E3(D2) ? 0 : D2, !E3(o5), E3(o5) ? 0 : o5, J(G2));
         return 0 === w2 ? void 0 : m2.__wrap(w2);
       } finally {
         I[y++] = void 0;
       }
     }
-    intersectionsWithPoint(g2, C2, B2, Q2, i2, D2, o5, G2, w2) {
+    intersectionsWithPoint(g2, C2, B2, Q2, i4, D2, o5, G2, w2) {
       try {
-        (a4(g2, v), a4(C2, l2), a4(B2, QA), A.rawquerypipeline_intersectionsWithPoint(this.ptr, g2.ptr, C2.ptr, B2.ptr, J(Q2), i2, !E2(D2), E2(D2) ? 0 : D2, !E2(o5), E2(o5) ? 0 : o5, !E2(G2), E2(G2) ? 0 : G2, J(w2)));
+        (a4(g2, v), a4(C2, l2), a4(B2, QA), A.rawquerypipeline_intersectionsWithPoint(this.ptr, g2.ptr, C2.ptr, B2.ptr, J(Q2), i4, !E3(D2), E3(D2) ? 0 : D2, !E3(o5), E3(o5) ? 0 : o5, !E3(G2), E3(G2) ? 0 : G2, J(w2)));
       } finally {
         (I[y++] = void 0, I[y++] = void 0);
       }
     }
-    castShape(g2, C2, B2, Q2, i2, D2, o5, G2, w2, k2, S2, M2, K2) {
+    castShape(g2, C2, B2, Q2, i4, D2, o5, G2, w2, k2, S2, M2, K2) {
       try {
-        (a4(g2, v), a4(C2, l2), a4(B2, QA), a4(Q2, _2), a4(i2, QA), a4(D2, IA));
-        const U2 = A.rawquerypipeline_castShape(this.ptr, g2.ptr, C2.ptr, B2.ptr, Q2.ptr, i2.ptr, D2.ptr, o5, G2, w2, !E2(k2), E2(k2) ? 0 : k2, !E2(S2), E2(S2) ? 0 : S2, !E2(M2), E2(M2) ? 0 : M2, J(K2));
+        (a4(g2, v), a4(C2, l2), a4(B2, QA), a4(Q2, _3), a4(i4, QA), a4(D2, IA));
+        const U2 = A.rawquerypipeline_castShape(this.ptr, g2.ptr, C2.ptr, B2.ptr, Q2.ptr, i4.ptr, D2.ptr, o5, G2, w2, !E3(k2), E3(k2) ? 0 : k2, !E3(S2), E3(S2) ? 0 : S2, !E3(M2), E3(M2) ? 0 : M2, J(K2));
         return 0 === U2 ? void 0 : gA.__wrap(U2);
       } finally {
         I[y++] = void 0;
       }
     }
-    intersectionsWithShape(g2, C2, B2, Q2, i2, D2, o5, G2, w2, k2, S2) {
+    intersectionsWithShape(g2, C2, B2, Q2, i4, D2, o5, G2, w2, k2, S2) {
       try {
-        (a4(g2, v), a4(C2, l2), a4(B2, QA), a4(Q2, _2), a4(i2, IA), A.rawquerypipeline_intersectionsWithShape(this.ptr, g2.ptr, C2.ptr, B2.ptr, Q2.ptr, i2.ptr, J(D2), o5, !E2(G2), E2(G2) ? 0 : G2, !E2(w2), E2(w2) ? 0 : w2, !E2(k2), E2(k2) ? 0 : k2, J(S2)));
+        (a4(g2, v), a4(C2, l2), a4(B2, QA), a4(Q2, _3), a4(i4, IA), A.rawquerypipeline_intersectionsWithShape(this.ptr, g2.ptr, C2.ptr, B2.ptr, Q2.ptr, i4.ptr, J(D2), o5, !E3(G2), E3(G2) ? 0 : G2, !E3(w2), E3(w2) ? 0 : w2, !E3(k2), E3(k2) ? 0 : k2, J(S2)));
       } finally {
         (I[y++] = void 0, I[y++] = void 0);
       }
@@ -31976,7 +31994,7 @@ def stream_ref(s, n):
       return A.rawcharactercollision_toi(this.ptr);
     }
   };
-  var u3 = class _u {
+  var u4 = class _u {
     static __wrap(A2) {
       const I2 = Object.create(_u.prototype);
       return (I2.ptr = A2, I2);
@@ -32029,7 +32047,7 @@ def stream_ref(s, n):
     }
     rbRotation(I2) {
       const g2 = A.rawrigidbodyset_rbRotation(this.ptr, I2);
-      return _2.__wrap(g2);
+      return _3.__wrap(g2);
     }
     rbSleep(I2) {
       A.rawrigidbodyset_rbSleep(this.ptr, I2);
@@ -32046,13 +32064,13 @@ def stream_ref(s, n):
     }
     rbNextRotation(I2) {
       const g2 = A.rawrigidbodyset_rbNextRotation(this.ptr, I2);
-      return _2.__wrap(g2);
+      return _3.__wrap(g2);
     }
     rbSetTranslation(I2, g2, C2, B2, Q2) {
       A.rawrigidbodyset_rbSetTranslation(this.ptr, I2, g2, C2, B2, Q2);
     }
-    rbSetRotation(I2, g2, C2, B2, Q2, E3) {
-      A.rawrigidbodyset_rbSetRotation(this.ptr, I2, g2, C2, B2, Q2, E3);
+    rbSetRotation(I2, g2, C2, B2, Q2, E4) {
+      A.rawrigidbodyset_rbSetRotation(this.ptr, I2, g2, C2, B2, Q2, E4);
     }
     rbSetLinvel(I2, g2, C2) {
       (a4(g2, QA), A.rawrigidbodyset_rbSetLinvel(this.ptr, I2, g2.ptr, C2));
@@ -32072,8 +32090,8 @@ def stream_ref(s, n):
     rbSetAdditionalMass(I2, g2, C2) {
       A.rawrigidbodyset_rbSetAdditionalMass(this.ptr, I2, g2, C2);
     }
-    rbSetAdditionalMassProperties(I2, g2, C2, B2, Q2, E3) {
-      (a4(C2, QA), a4(B2, QA), a4(Q2, _2), A.rawrigidbodyset_rbSetAdditionalMassProperties(this.ptr, I2, g2, C2.ptr, B2.ptr, Q2.ptr, E3));
+    rbSetAdditionalMassProperties(I2, g2, C2, B2, Q2, E4) {
+      (a4(C2, QA), a4(B2, QA), a4(Q2, _3), A.rawrigidbodyset_rbSetAdditionalMassProperties(this.ptr, I2, g2, C2.ptr, B2.ptr, Q2.ptr, E4));
     }
     rbLinvel(I2) {
       const g2 = A.rawrigidbodyset_rbLinvel(this.ptr, I2);
@@ -32128,7 +32146,7 @@ def stream_ref(s, n):
     }
     rbPrincipalInertiaLocalFrame(I2) {
       const g2 = A.rawrigidbodyset_rbPrincipalInertiaLocalFrame(this.ptr, I2);
-      return _2.__wrap(g2);
+      return _3.__wrap(g2);
     }
     rbPrincipalInertia(I2) {
       const g2 = A.rawrigidbodyset_rbPrincipalInertia(this.ptr, I2);
@@ -32227,12 +32245,12 @@ def stream_ref(s, n):
       const I2 = A.rawrigidbodyset_new();
       return _v.__wrap(I2);
     }
-    createRigidBody(I2, g2, C2, B2, Q2, E3, i2, D2, o5, G2, w2, k2, S2, M2, K2, y2, J2, U2, h3, N3, F2, q2, R3, s8) {
-      (a4(g2, QA), a4(C2, _2), a4(i2, QA), a4(D2, QA), a4(o5, QA), a4(G2, QA), a4(w2, _2));
-      return A.rawrigidbodyset_createRigidBody(this.ptr, I2, g2.ptr, C2.ptr, B2, Q2, E3, i2.ptr, D2.ptr, o5.ptr, G2.ptr, w2.ptr, k2, S2, M2, K2, y2, J2, U2, h3, N3, F2, q2, R3, s8);
+    createRigidBody(I2, g2, C2, B2, Q2, E4, i4, D2, o5, G2, w2, k2, S2, M2, K2, y2, J2, U2, h2, N3, F2, q2, R3, s8) {
+      (a4(g2, QA), a4(C2, _3), a4(i4, QA), a4(D2, QA), a4(o5, QA), a4(G2, QA), a4(w2, _3));
+      return A.rawrigidbodyset_createRigidBody(this.ptr, I2, g2.ptr, C2.ptr, B2, Q2, E4, i4.ptr, D2.ptr, o5.ptr, G2.ptr, w2.ptr, k2, S2, M2, K2, y2, J2, U2, h2, N3, F2, q2, R3, s8);
     }
     remove(I2, g2, C2, B2, Q2) {
-      (a4(g2, b), a4(C2, l2), a4(B2, n5), a4(Q2, j), A.rawrigidbodyset_remove(this.ptr, I2, g2.ptr, C2.ptr, B2.ptr, Q2.ptr));
+      (a4(g2, b), a4(C2, l2), a4(B2, n4), a4(Q2, j), A.rawrigidbodyset_remove(this.ptr, I2, g2.ptr, C2.ptr, B2.ptr, Q2.ptr));
     }
     len() {
       return A.rawrigidbodyset_len(this.ptr) >>> 0;
@@ -32251,7 +32269,7 @@ def stream_ref(s, n):
       (a4(I2, l2), A.rawrigidbodyset_propagateModifiedBodyPositionsToColliders(this.ptr, I2.ptr));
     }
   };
-  var _2 = class __ {
+  var _3 = class __ {
     static __wrap(A2) {
       const I2 = Object.create(__.prototype);
       return (I2.ptr = A2, I2);
@@ -32319,9 +32337,9 @@ def stream_ref(s, n):
       const I2 = A.rawserializationpipeline_new();
       return _AA.__wrap(I2);
     }
-    serializeAll(I2, g2, C2, Q2, E3, i2, D2, o5, G2) {
-      (a4(I2, QA), a4(g2, Z), a4(C2, b), a4(Q2, Y), a4(E3, x), a4(i2, v), a4(D2, l2), a4(o5, n5), a4(G2, j));
-      return B(A.rawserializationpipeline_serializeAll(this.ptr, I2.ptr, g2.ptr, C2.ptr, Q2.ptr, E3.ptr, i2.ptr, D2.ptr, o5.ptr, G2.ptr));
+    serializeAll(I2, g2, C2, Q2, E4, i4, D2, o5, G2) {
+      (a4(I2, QA), a4(g2, Z), a4(C2, b), a4(Q2, Y), a4(E4, x), a4(i4, v), a4(D2, l2), a4(o5, n4), a4(G2, j));
+      return B(A.rawserializationpipeline_serializeAll(this.ptr, I2.ptr, g2.ptr, C2.ptr, Q2.ptr, E4.ptr, i4.ptr, D2.ptr, o5.ptr, G2.ptr));
     }
     deserializeAll(I2) {
       const g2 = A.rawserializationpipeline_deserializeAll(this.ptr, Q(I2));
@@ -32379,18 +32397,18 @@ def stream_ref(s, n):
       return _IA.__wrap(B2);
     }
     static polyline(I2, g2) {
-      const C2 = q(I2, A.__wbindgen_malloc), B2 = F, Q2 = R2(g2, A.__wbindgen_malloc), E3 = F, i2 = A.rawshape_polyline(C2, B2, Q2, E3);
-      return _IA.__wrap(i2);
+      const C2 = q(I2, A.__wbindgen_malloc), B2 = F, Q2 = R2(g2, A.__wbindgen_malloc), E4 = F, i4 = A.rawshape_polyline(C2, B2, Q2, E4);
+      return _IA.__wrap(i4);
     }
     static trimesh(I2, g2) {
-      const C2 = q(I2, A.__wbindgen_malloc), B2 = F, Q2 = R2(g2, A.__wbindgen_malloc), E3 = F, i2 = A.rawshape_trimesh(C2, B2, Q2, E3);
-      return _IA.__wrap(i2);
+      const C2 = q(I2, A.__wbindgen_malloc), B2 = F, Q2 = R2(g2, A.__wbindgen_malloc), E4 = F, i4 = A.rawshape_trimesh(C2, B2, Q2, E4);
+      return _IA.__wrap(i4);
     }
     static heightfield(I2, g2, C2, B2) {
-      const Q2 = q(C2, A.__wbindgen_malloc), E3 = F;
+      const Q2 = q(C2, A.__wbindgen_malloc), E4 = F;
       a4(B2, QA);
-      const i2 = A.rawshape_heightfield(I2, g2, Q2, E3, B2.ptr);
-      return _IA.__wrap(i2);
+      const i4 = A.rawshape_heightfield(I2, g2, Q2, E4, B2.ptr);
+      return _IA.__wrap(i4);
     }
     static segment(I2, g2) {
       (a4(I2, QA), a4(g2, QA));
@@ -32416,48 +32434,48 @@ def stream_ref(s, n):
       return 0 === Q2 ? void 0 : _IA.__wrap(Q2);
     }
     static convexMesh(I2, g2) {
-      const C2 = q(I2, A.__wbindgen_malloc), B2 = F, Q2 = R2(g2, A.__wbindgen_malloc), E3 = F, i2 = A.rawshape_convexMesh(C2, B2, Q2, E3);
-      return 0 === i2 ? void 0 : _IA.__wrap(i2);
+      const C2 = q(I2, A.__wbindgen_malloc), B2 = F, Q2 = R2(g2, A.__wbindgen_malloc), E4 = F, i4 = A.rawshape_convexMesh(C2, B2, Q2, E4);
+      return 0 === i4 ? void 0 : _IA.__wrap(i4);
     }
     static roundConvexMesh(I2, g2, C2) {
-      const B2 = q(I2, A.__wbindgen_malloc), Q2 = F, E3 = R2(g2, A.__wbindgen_malloc), i2 = F, D2 = A.rawshape_roundConvexMesh(B2, Q2, E3, i2, C2);
+      const B2 = q(I2, A.__wbindgen_malloc), Q2 = F, E4 = R2(g2, A.__wbindgen_malloc), i4 = F, D2 = A.rawshape_roundConvexMesh(B2, Q2, E4, i4, C2);
       return 0 === D2 ? void 0 : _IA.__wrap(D2);
     }
-    castShape(I2, g2, C2, B2, Q2, E3, i2, D2, o5) {
-      (a4(I2, QA), a4(g2, _2), a4(C2, QA), a4(B2, _IA), a4(Q2, QA), a4(E3, _2), a4(i2, QA));
-      const G2 = A.rawshape_castShape(this.ptr, I2.ptr, g2.ptr, C2.ptr, B2.ptr, Q2.ptr, E3.ptr, i2.ptr, D2, o5);
+    castShape(I2, g2, C2, B2, Q2, E4, i4, D2, o5) {
+      (a4(I2, QA), a4(g2, _3), a4(C2, QA), a4(B2, _IA), a4(Q2, QA), a4(E4, _3), a4(i4, QA));
+      const G2 = A.rawshape_castShape(this.ptr, I2.ptr, g2.ptr, C2.ptr, B2.ptr, Q2.ptr, E4.ptr, i4.ptr, D2, o5);
       return 0 === G2 ? void 0 : BA.__wrap(G2);
     }
     intersectsShape(I2, g2, C2, B2, Q2) {
-      (a4(I2, QA), a4(g2, _2), a4(C2, _IA), a4(B2, QA), a4(Q2, _2));
+      (a4(I2, QA), a4(g2, _3), a4(C2, _IA), a4(B2, QA), a4(Q2, _3));
       return 0 !== A.rawshape_intersectsShape(this.ptr, I2.ptr, g2.ptr, C2.ptr, B2.ptr, Q2.ptr);
     }
-    contactShape(I2, g2, C2, B2, Q2, E3) {
-      (a4(I2, QA), a4(g2, _2), a4(C2, _IA), a4(B2, QA), a4(Q2, _2));
-      const i2 = A.rawshape_contactShape(this.ptr, I2.ptr, g2.ptr, C2.ptr, B2.ptr, Q2.ptr, E3);
-      return 0 === i2 ? void 0 : CA.__wrap(i2);
+    contactShape(I2, g2, C2, B2, Q2, E4) {
+      (a4(I2, QA), a4(g2, _3), a4(C2, _IA), a4(B2, QA), a4(Q2, _3));
+      const i4 = A.rawshape_contactShape(this.ptr, I2.ptr, g2.ptr, C2.ptr, B2.ptr, Q2.ptr, E4);
+      return 0 === i4 ? void 0 : CA.__wrap(i4);
     }
     containsPoint(I2, g2, C2) {
-      (a4(I2, QA), a4(g2, _2), a4(C2, QA));
+      (a4(I2, QA), a4(g2, _3), a4(C2, QA));
       return 0 !== A.rawshape_containsPoint(this.ptr, I2.ptr, g2.ptr, C2.ptr);
     }
     projectPoint(I2, g2, C2, B2) {
-      (a4(I2, QA), a4(g2, _2), a4(C2, QA));
+      (a4(I2, QA), a4(g2, _3), a4(C2, QA));
       const Q2 = A.rawshape_projectPoint(this.ptr, I2.ptr, g2.ptr, C2.ptr, B2);
       return X.__wrap(Q2);
     }
     intersectsRay(I2, g2, C2, B2, Q2) {
-      (a4(I2, QA), a4(g2, _2), a4(C2, QA), a4(B2, QA));
+      (a4(I2, QA), a4(g2, _3), a4(C2, QA), a4(B2, QA));
       return 0 !== A.rawshape_intersectsRay(this.ptr, I2.ptr, g2.ptr, C2.ptr, B2.ptr, Q2);
     }
-    castRay(I2, g2, C2, B2, Q2, E3) {
-      (a4(I2, QA), a4(g2, _2), a4(C2, QA), a4(B2, QA));
-      return A.rawshape_castRay(this.ptr, I2.ptr, g2.ptr, C2.ptr, B2.ptr, Q2, E3);
+    castRay(I2, g2, C2, B2, Q2, E4) {
+      (a4(I2, QA), a4(g2, _3), a4(C2, QA), a4(B2, QA));
+      return A.rawshape_castRay(this.ptr, I2.ptr, g2.ptr, C2.ptr, B2.ptr, Q2, E4);
     }
-    castRayAndGetNormal(I2, g2, C2, B2, Q2, E3) {
-      (a4(I2, QA), a4(g2, _2), a4(C2, QA), a4(B2, QA));
-      const i2 = A.rawshape_castRayAndGetNormal(this.ptr, I2.ptr, g2.ptr, C2.ptr, B2.ptr, Q2, E3);
-      return 0 === i2 ? void 0 : u3.__wrap(i2);
+    castRayAndGetNormal(I2, g2, C2, B2, Q2, E4) {
+      (a4(I2, QA), a4(g2, _3), a4(C2, QA), a4(B2, QA));
+      const i4 = A.rawshape_castRayAndGetNormal(this.ptr, I2.ptr, g2.ptr, C2.ptr, B2.ptr, Q2, E4);
+      return 0 === i4 ? void 0 : u4.__wrap(i4);
     }
   };
   var gA = class _gA {
@@ -32639,7 +32657,7 @@ def stream_ref(s, n):
           return Q(A2);
         }, I3.wbg.__wbindgen_number_get = function (A2, I4) {
           const C3 = g(I4), B2 = "number" == typeof C3 ? C3 : void 0;
-          (D()[A2 / 8 + 1] = E2(B2) ? 0 : B2, G()[A2 / 4 + 0] = !E2(B2));
+          (D()[A2 / 8 + 1] = E3(B2) ? 0 : B2, G()[A2 / 4 + 0] = !E3(B2));
         }, I3.wbg.__wbindgen_boolean_get = function (A2) {
           const I4 = g(A2);
           return "boolean" == typeof I4 ? I4 ? 1 : 0 : 2;
@@ -32658,8 +32676,8 @@ def stream_ref(s, n):
             return Q(g(A2).call(g(I4), g(C3), g(B2)));
           }, arguments);
         }, I3.wbg.__wbg_call_e1f72c051cdab859 = function () {
-          return s7(function (A2, I4, C3, B2, E3) {
-            return Q(g(A2).call(g(I4), g(C3), g(B2), g(E3)));
+          return s7(function (A2, I4, C3, B2, E4) {
+            return Q(g(A2).call(g(I4), g(C3), g(B2), g(E4)));
           }, arguments);
         }, I3.wbg.__wbg_bind_10dfe70e95d2a480 = function (A2, I4, C3, B2) {
           return Q(g(A2).bind(g(I4), g(C3), g(B2)));
@@ -32710,7 +32728,7 @@ def stream_ref(s, n):
         });
       })(yield I2, C2);
       return (function (I3, g2) {
-        return (A = I3.exports, EA.__wbindgen_wasm_module = g2, M = new Float32Array(), i = new Float64Array(), o4 = new Int32Array(), h2 = new Uint32Array(), k = new Uint8Array(), A);
+        return (A = I3.exports, EA.__wbindgen_wasm_module = g2, M = new Float32Array(), i3 = new Float64Array(), o4 = new Int32Array(), h = new Uint32Array(), k = new Uint8Array(), A);
       })(w2, a5);
     });
   }
@@ -32753,7 +32771,7 @@ def stream_ref(s, n):
       return (A2.free(), I2);
     }
     static intoRaw(A2) {
-      return new _2(A2.x, A2.y, A2.z, A2.w);
+      return new _3(A2.x, A2.y, A2.z, A2.w);
     }
     static copy(A2, I2) {
       (A2.x = I2.x, A2.y = I2.y, A2.z = I2.z, A2.w = I2.w);
@@ -32985,8 +33003,8 @@ def stream_ref(s, n):
       this.rawSet.rbSetAdditionalMass(this.handle, A2, I2);
     }
     setAdditionalMassProperties(A2, I2, g2, C2, B2) {
-      let Q2 = DA.intoRaw(I2), E3 = DA.intoRaw(g2), i2 = GA.intoRaw(C2);
-      (this.rawSet.rbSetAdditionalMassProperties(this.handle, A2, Q2, E3, i2, B2), Q2.free(), E3.free(), i2.free());
+      let Q2 = DA.intoRaw(I2), E4 = DA.intoRaw(g2), i4 = GA.intoRaw(C2);
+      (this.rawSet.rbSetAdditionalMassProperties(this.handle, A2, Q2, E4, i4, B2), Q2.free(), E4.free(), i4.free());
     }
     setAngularDamping(A2) {
       this.rawSet.rbSetAngularDamping(this.handle, A2);
@@ -33170,8 +33188,8 @@ def stream_ref(s, n):
       this.map.forEach(I2 => I2.finalizeDeserialization(A2));
     }
     createRigidBody(A2, I2) {
-      let g2 = DA.intoRaw(I2.translation), C2 = GA.intoRaw(I2.rotation), B2 = DA.intoRaw(I2.linvel), Q2 = DA.intoRaw(I2.centerOfMass), E3 = DA.intoRaw(I2.angvel), i2 = DA.intoRaw(I2.principalAngularInertia), D2 = GA.intoRaw(I2.angularInertiaLocalFrame), o5 = this.raw.createRigidBody(I2.enabled, g2, C2, I2.gravityScale, I2.mass, I2.massOnly, Q2, B2, E3, i2, D2, I2.translationsEnabledX, I2.translationsEnabledY, I2.translationsEnabledZ, I2.rotationsEnabledX, I2.rotationsEnabledY, I2.rotationsEnabledZ, I2.linearDamping, I2.angularDamping, I2.status, I2.canSleep, I2.sleeping, I2.ccdEnabled, I2.dominanceGroup);
-      (g2.free(), C2.free(), B2.free(), Q2.free(), E3.free(), i2.free(), D2.free());
+      let g2 = DA.intoRaw(I2.translation), C2 = GA.intoRaw(I2.rotation), B2 = DA.intoRaw(I2.linvel), Q2 = DA.intoRaw(I2.centerOfMass), E4 = DA.intoRaw(I2.angvel), i4 = DA.intoRaw(I2.principalAngularInertia), D2 = GA.intoRaw(I2.angularInertiaLocalFrame), o5 = this.raw.createRigidBody(I2.enabled, g2, C2, I2.gravityScale, I2.mass, I2.massOnly, Q2, B2, E4, i4, D2, I2.translationsEnabledX, I2.translationsEnabledY, I2.translationsEnabledZ, I2.rotationsEnabledX, I2.rotationsEnabledY, I2.rotationsEnabledZ, I2.linearDamping, I2.angularDamping, I2.status, I2.canSleep, I2.sleeping, I2.ccdEnabled, I2.dominanceGroup);
+      (g2.free(), C2.free(), B2.free(), Q2.free(), E4.free(), i4.free(), D2.free());
       const G2 = new sA(this.raw, A2, o5);
       return (G2.userData = I2.userData, this.map.set(o5, G2), G2);
     }
@@ -33356,12 +33374,12 @@ def stream_ref(s, n):
   var pA = class extends lA {};
   var eA = class extends tA {
     rawAxis() {
-      return c2.X;
+      return c3.X;
     }
   };
   var rA = class extends tA {
     rawAxis() {
-      return c2.AngX;
+      return c3.AngX;
     }
   };
   var dA = class extends lA {};
@@ -33384,14 +33402,14 @@ def stream_ref(s, n):
       return (C2.anchor1 = A2, C2.anchor2 = I2, C2.axis = g2, C2.jointType = aA.Revolute, C2);
     }
     intoRaw() {
-      let A2, I2, g2 = DA.intoRaw(this.anchor1), C2 = DA.intoRaw(this.anchor2), B2 = false, Q2 = 0, E3 = 0;
+      let A2, I2, g2 = DA.intoRaw(this.anchor1), C2 = DA.intoRaw(this.anchor2), B2 = false, Q2 = 0, E4 = 0;
       switch (this.jointType) {
         case aA.Fixed:
-          let i2 = GA.intoRaw(this.frame1), D2 = GA.intoRaw(this.frame2);
-          (I2 = O2.fixed(g2, i2, C2, D2), i2.free(), D2.free());
+          let i4 = GA.intoRaw(this.frame1), D2 = GA.intoRaw(this.frame2);
+          (I2 = O2.fixed(g2, i4, C2, D2), i4.free(), D2.free());
           break;
         case aA.Prismatic:
-          (A2 = DA.intoRaw(this.axis), this.limitsEnabled && (B2 = true, Q2 = this.limits[0], E3 = this.limits[1]), I2 = O2.prismatic(g2, C2, A2, B2, Q2, E3), A2.free());
+          (A2 = DA.intoRaw(this.axis), this.limitsEnabled && (B2 = true, Q2 = this.limits[0], E4 = this.limits[1]), I2 = O2.prismatic(g2, C2, A2, B2, Q2, E4), A2.free());
           break;
         case aA.Spherical:
           I2 = O2.spherical(g2, C2);
@@ -33404,7 +33422,7 @@ def stream_ref(s, n):
   };
   var OA = class {
     constructor(A2) {
-      (this.raw = A2 || new n5(), this.map = new YA(), A2 && A2.forEachJointHandle(I2 => {
+      (this.raw = A2 || new n4(), this.map = new YA(), A2 && A2.forEachJointHandle(I2 => {
         this.map.set(I2, lA.newTyped(A2, null, I2));
       }));
     }
@@ -33415,10 +33433,10 @@ def stream_ref(s, n):
       this.map.forEach(I2 => I2.finalizeDeserialization(A2));
     }
     createJoint(A2, I2, g2, C2, B2) {
-      const Q2 = I2.intoRaw(), E3 = this.raw.createJoint(Q2, g2, C2, B2);
+      const Q2 = I2.intoRaw(), E4 = this.raw.createJoint(Q2, g2, C2, B2);
       Q2.free();
-      let i2 = lA.newTyped(this.raw, A2, E3);
-      return (this.map.set(E3, i2), i2);
+      let i4 = lA.newTyped(this.raw, A2, E4);
+      return (this.map.set(E4, i4), i4);
     }
     remove(A2, I2) {
       (this.raw.remove(A2, I2), this.unmap(A2));
@@ -33477,12 +33495,12 @@ def stream_ref(s, n):
   var bA = class extends nA {};
   var WA = class extends ZA {
     rawAxis() {
-      return c2.X;
+      return c3.X;
     }
   };
   var jA = class extends ZA {
     rawAxis() {
-      return c2.AngX;
+      return c3.AngX;
     }
   };
   var xA = class extends nA {};
@@ -33498,8 +33516,8 @@ def stream_ref(s, n):
     createJoint(A2, I2, g2, C2) {
       const B2 = A2.intoRaw(), Q2 = this.raw.createJoint(B2, I2, g2, C2);
       B2.free();
-      let E3 = nA.newTyped(this.raw, Q2);
-      return (this.map.set(Q2, E3), E3);
+      let E4 = nA.newTyped(this.raw, Q2);
+      return (this.map.set(Q2, E4), E4);
     }
     remove(A2, I2) {
       (this.raw.remove(A2, I2), this.map.delete(A2));
@@ -33748,7 +33766,7 @@ def stream_ref(s, n):
   var QI = class {
     static fromRaw(A2, I2) {
       const g2 = A2.coShapeType(I2);
-      let C2, B2, Q2, E3, i2, D2, o5;
+      let C2, B2, Q2, E4, i4, D2, o5;
       switch (g2) {
         case JA.Ball:
           return new EI(A2.coRadius(I2));
@@ -33757,11 +33775,11 @@ def stream_ref(s, n):
         case JA.RoundCuboid:
           return (C2 = A2.coHalfExtents(I2), B2 = A2.coRoundRadius(I2), new oI(C2.x, C2.y, C2.z, B2));
         case JA.Capsule:
-          return (i2 = A2.coHalfHeight(I2), D2 = A2.coRadius(I2), new GI(i2, D2));
+          return (i4 = A2.coHalfHeight(I2), D2 = A2.coRadius(I2), new GI(i4, D2));
         case JA.Segment:
           return (Q2 = A2.coVertices(I2), new wI(DA.new(Q2[0], Q2[1], Q2[2]), DA.new(Q2[3], Q2[4], Q2[5])));
         case JA.Polyline:
-          return (Q2 = A2.coVertices(I2), E3 = A2.coIndices(I2), new aI(Q2, E3));
+          return (Q2 = A2.coVertices(I2), E4 = A2.coIndices(I2), new aI(Q2, E4));
         case JA.Triangle:
           return (Q2 = A2.coVertices(I2), new kI(DA.new(Q2[0], Q2[1], Q2[2]), DA.new(Q2[3], Q2[4], Q2[5]), DA.new(Q2[6], Q2[7], Q2[8])));
         case JA.RoundTriangle:
@@ -33769,57 +33787,57 @@ def stream_ref(s, n):
         case JA.HalfSpace:
           return (o5 = DA.fromRaw(A2.coHalfspaceNormal(I2)), new iI(o5));
         case JA.TriMesh:
-          return (Q2 = A2.coVertices(I2), E3 = A2.coIndices(I2), new MI(Q2, E3));
+          return (Q2 = A2.coVertices(I2), E4 = A2.coIndices(I2), new MI(Q2, E4));
         case JA.HeightField:
           const G2 = A2.coHeightfieldScale(I2), w2 = A2.coHeightfieldHeights(I2), k2 = A2.coHeightfieldNRows(I2), S2 = A2.coHeightfieldNCols(I2);
           return new JI(k2, S2, w2, G2);
         case JA.ConvexPolyhedron:
-          return (Q2 = A2.coVertices(I2), E3 = A2.coIndices(I2), new KI(Q2, E3));
+          return (Q2 = A2.coVertices(I2), E4 = A2.coIndices(I2), new KI(Q2, E4));
         case JA.RoundConvexPolyhedron:
-          return (Q2 = A2.coVertices(I2), E3 = A2.coIndices(I2), B2 = A2.coRoundRadius(I2), new yI(Q2, E3, B2));
+          return (Q2 = A2.coVertices(I2), E4 = A2.coIndices(I2), B2 = A2.coRoundRadius(I2), new yI(Q2, E4, B2));
         case JA.Cylinder:
-          return (i2 = A2.coHalfHeight(I2), D2 = A2.coRadius(I2), new UI(i2, D2));
+          return (i4 = A2.coHalfHeight(I2), D2 = A2.coRadius(I2), new UI(i4, D2));
         case JA.RoundCylinder:
-          return (i2 = A2.coHalfHeight(I2), D2 = A2.coRadius(I2), B2 = A2.coRoundRadius(I2), new hI(i2, D2, B2));
+          return (i4 = A2.coHalfHeight(I2), D2 = A2.coRadius(I2), B2 = A2.coRoundRadius(I2), new hI(i4, D2, B2));
         case JA.Cone:
-          return (i2 = A2.coHalfHeight(I2), D2 = A2.coRadius(I2), new NI(i2, D2));
+          return (i4 = A2.coHalfHeight(I2), D2 = A2.coRadius(I2), new NI(i4, D2));
         case JA.RoundCone:
-          return (i2 = A2.coHalfHeight(I2), D2 = A2.coRadius(I2), B2 = A2.coRoundRadius(I2), new FI(i2, D2, B2));
+          return (i4 = A2.coHalfHeight(I2), D2 = A2.coRadius(I2), B2 = A2.coRoundRadius(I2), new FI(i4, D2, B2));
         default:
           throw new Error("unknown shape type: " + g2);
       }
     }
-    castShape(A2, I2, g2, C2, B2, Q2, E3, i2, D2) {
-      let o5 = DA.intoRaw(A2), G2 = GA.intoRaw(I2), w2 = DA.intoRaw(g2), k2 = DA.intoRaw(B2), S2 = GA.intoRaw(Q2), a5 = DA.intoRaw(E3), M2 = this.intoRaw(), K2 = C2.intoRaw(), y2 = CI.fromRaw(null, M2.castShape(o5, G2, w2, K2, k2, S2, a5, i2, D2));
+    castShape(A2, I2, g2, C2, B2, Q2, E4, i4, D2) {
+      let o5 = DA.intoRaw(A2), G2 = GA.intoRaw(I2), w2 = DA.intoRaw(g2), k2 = DA.intoRaw(B2), S2 = GA.intoRaw(Q2), a5 = DA.intoRaw(E4), M2 = this.intoRaw(), K2 = C2.intoRaw(), y2 = CI.fromRaw(null, M2.castShape(o5, G2, w2, K2, k2, S2, a5, i4, D2));
       return (o5.free(), G2.free(), w2.free(), k2.free(), S2.free(), a5.free(), M2.free(), K2.free(), y2);
     }
     intersectsShape(A2, I2, g2, C2, B2) {
-      let Q2 = DA.intoRaw(A2), E3 = GA.intoRaw(I2), i2 = DA.intoRaw(C2), D2 = GA.intoRaw(B2), o5 = this.intoRaw(), G2 = g2.intoRaw(), w2 = o5.intersectsShape(Q2, E3, G2, i2, D2);
-      return (Q2.free(), E3.free(), i2.free(), D2.free(), o5.free(), G2.free(), w2);
+      let Q2 = DA.intoRaw(A2), E4 = GA.intoRaw(I2), i4 = DA.intoRaw(C2), D2 = GA.intoRaw(B2), o5 = this.intoRaw(), G2 = g2.intoRaw(), w2 = o5.intersectsShape(Q2, E4, G2, i4, D2);
+      return (Q2.free(), E4.free(), i4.free(), D2.free(), o5.free(), G2.free(), w2);
     }
     contactShape(A2, I2, g2, C2, B2, Q2) {
-      let E3 = DA.intoRaw(A2), i2 = GA.intoRaw(I2), D2 = DA.intoRaw(C2), o5 = GA.intoRaw(B2), G2 = this.intoRaw(), w2 = g2.intoRaw(), k2 = uA.fromRaw(G2.contactShape(E3, i2, w2, D2, o5, Q2));
-      return (E3.free(), i2.free(), D2.free(), o5.free(), G2.free(), w2.free(), k2);
+      let E4 = DA.intoRaw(A2), i4 = GA.intoRaw(I2), D2 = DA.intoRaw(C2), o5 = GA.intoRaw(B2), G2 = this.intoRaw(), w2 = g2.intoRaw(), k2 = uA.fromRaw(G2.contactShape(E4, i4, w2, D2, o5, Q2));
+      return (E4.free(), i4.free(), D2.free(), o5.free(), G2.free(), w2.free(), k2);
     }
     containsPoint(A2, I2, g2) {
-      let C2 = DA.intoRaw(A2), B2 = GA.intoRaw(I2), Q2 = DA.intoRaw(g2), E3 = this.intoRaw(), i2 = E3.containsPoint(C2, B2, Q2);
-      return (C2.free(), B2.free(), Q2.free(), E3.free(), i2);
+      let C2 = DA.intoRaw(A2), B2 = GA.intoRaw(I2), Q2 = DA.intoRaw(g2), E4 = this.intoRaw(), i4 = E4.containsPoint(C2, B2, Q2);
+      return (C2.free(), B2.free(), Q2.free(), E4.free(), i4);
     }
     projectPoint(A2, I2, g2, C2) {
-      let B2 = DA.intoRaw(A2), Q2 = GA.intoRaw(I2), E3 = DA.intoRaw(g2), i2 = this.intoRaw(), D2 = vA.fromRaw(i2.projectPoint(B2, Q2, E3, C2));
-      return (B2.free(), Q2.free(), E3.free(), i2.free(), D2);
+      let B2 = DA.intoRaw(A2), Q2 = GA.intoRaw(I2), E4 = DA.intoRaw(g2), i4 = this.intoRaw(), D2 = vA.fromRaw(i4.projectPoint(B2, Q2, E4, C2));
+      return (B2.free(), Q2.free(), E4.free(), i4.free(), D2);
     }
     intersectsRay(A2, I2, g2, C2) {
-      let B2 = DA.intoRaw(I2), Q2 = GA.intoRaw(g2), E3 = DA.intoRaw(A2.origin), i2 = DA.intoRaw(A2.dir), D2 = this.intoRaw(), o5 = D2.intersectsRay(B2, Q2, E3, i2, C2);
-      return (B2.free(), Q2.free(), E3.free(), i2.free(), D2.free(), o5);
+      let B2 = DA.intoRaw(I2), Q2 = GA.intoRaw(g2), E4 = DA.intoRaw(A2.origin), i4 = DA.intoRaw(A2.dir), D2 = this.intoRaw(), o5 = D2.intersectsRay(B2, Q2, E4, i4, C2);
+      return (B2.free(), Q2.free(), E4.free(), i4.free(), D2.free(), o5);
     }
     castRay(A2, I2, g2, C2, B2) {
-      let Q2 = DA.intoRaw(I2), E3 = GA.intoRaw(g2), i2 = DA.intoRaw(A2.origin), D2 = DA.intoRaw(A2.dir), o5 = this.intoRaw(), G2 = o5.castRay(Q2, E3, i2, D2, C2, B2);
-      return (Q2.free(), E3.free(), i2.free(), D2.free(), o5.free(), G2);
+      let Q2 = DA.intoRaw(I2), E4 = GA.intoRaw(g2), i4 = DA.intoRaw(A2.origin), D2 = DA.intoRaw(A2.dir), o5 = this.intoRaw(), G2 = o5.castRay(Q2, E4, i4, D2, C2, B2);
+      return (Q2.free(), E4.free(), i4.free(), D2.free(), o5.free(), G2);
     }
     castRayAndGetNormal(A2, I2, g2, C2, B2) {
-      let Q2 = DA.intoRaw(I2), E3 = GA.intoRaw(g2), i2 = DA.intoRaw(A2.origin), D2 = DA.intoRaw(A2.dir), o5 = this.intoRaw(), G2 = AI.fromRaw(o5.castRayAndGetNormal(Q2, E3, i2, D2, C2, B2));
-      return (Q2.free(), E3.free(), i2.free(), D2.free(), o5.free(), G2);
+      let Q2 = DA.intoRaw(I2), E4 = GA.intoRaw(g2), i4 = DA.intoRaw(A2.origin), D2 = DA.intoRaw(A2.dir), o5 = this.intoRaw(), G2 = AI.fromRaw(o5.castRayAndGetNormal(Q2, E4, i4, D2, C2, B2));
+      return (Q2.free(), E4.free(), i4.free(), D2.free(), o5.free(), G2);
     }
   };
   !(function (A2) {
@@ -34062,8 +34080,8 @@ def stream_ref(s, n):
       this.colliderSet.raw.coSetMass(this.handle, A2);
     }
     setMassProperties(A2, I2, g2, C2) {
-      let B2 = DA.intoRaw(I2), Q2 = DA.intoRaw(g2), E3 = GA.intoRaw(C2);
-      (this.colliderSet.raw.coSetMassProperties(this.handle, A2, B2, Q2, E3), B2.free(), Q2.free(), E3.free());
+      let B2 = DA.intoRaw(I2), Q2 = DA.intoRaw(g2), E4 = GA.intoRaw(C2);
+      (this.colliderSet.raw.coSetMassProperties(this.handle, A2, B2, Q2, E4), B2.free(), Q2.free(), E4.free());
     }
     setTranslation(A2) {
       this.colliderSet.raw.coSetTranslation(this.handle, A2.x, A2.y, A2.z);
@@ -34160,21 +34178,21 @@ def stream_ref(s, n):
       let g2 = DA.intoRaw(A2.origin), C2 = DA.intoRaw(A2.dir), B2 = this.colliderSet.raw.coIntersectsRay(this.handle, g2, C2, I2);
       return (g2.free(), C2.free(), B2);
     }
-    castShape(A2, I2, g2, C2, B2, Q2, E3) {
-      let i2 = DA.intoRaw(A2), D2 = DA.intoRaw(g2), o5 = GA.intoRaw(C2), G2 = DA.intoRaw(B2), w2 = I2.intoRaw(), k2 = CI.fromRaw(this.colliderSet, this.colliderSet.raw.coCastShape(this.handle, i2, w2, D2, o5, G2, Q2, E3));
-      return (i2.free(), D2.free(), o5.free(), G2.free(), w2.free(), k2);
+    castShape(A2, I2, g2, C2, B2, Q2, E4) {
+      let i4 = DA.intoRaw(A2), D2 = DA.intoRaw(g2), o5 = GA.intoRaw(C2), G2 = DA.intoRaw(B2), w2 = I2.intoRaw(), k2 = CI.fromRaw(this.colliderSet, this.colliderSet.raw.coCastShape(this.handle, i4, w2, D2, o5, G2, Q2, E4));
+      return (i4.free(), D2.free(), o5.free(), G2.free(), w2.free(), k2);
     }
     castCollider(A2, I2, g2, C2, B2) {
-      let Q2 = DA.intoRaw(A2), E3 = DA.intoRaw(g2), i2 = BI.fromRaw(this.colliderSet, this.colliderSet.raw.coCastCollider(this.handle, Q2, I2.handle, E3, C2, B2));
-      return (Q2.free(), E3.free(), i2);
+      let Q2 = DA.intoRaw(A2), E4 = DA.intoRaw(g2), i4 = BI.fromRaw(this.colliderSet, this.colliderSet.raw.coCastCollider(this.handle, Q2, I2.handle, E4, C2, B2));
+      return (Q2.free(), E4.free(), i4);
     }
     intersectsShape(A2, I2, g2) {
-      let C2 = DA.intoRaw(I2), B2 = GA.intoRaw(g2), Q2 = A2.intoRaw(), E3 = this.colliderSet.raw.coIntersectsShape(this.handle, Q2, C2, B2);
-      return (C2.free(), B2.free(), Q2.free(), E3);
+      let C2 = DA.intoRaw(I2), B2 = GA.intoRaw(g2), Q2 = A2.intoRaw(), E4 = this.colliderSet.raw.coIntersectsShape(this.handle, Q2, C2, B2);
+      return (C2.free(), B2.free(), Q2.free(), E4);
     }
     contactShape(A2, I2, g2, C2) {
-      let B2 = DA.intoRaw(I2), Q2 = GA.intoRaw(g2), E3 = A2.intoRaw(), i2 = uA.fromRaw(this.colliderSet.raw.coContactShape(this.handle, E3, B2, Q2, C2));
-      return (B2.free(), Q2.free(), E3.free(), i2);
+      let B2 = DA.intoRaw(I2), Q2 = GA.intoRaw(g2), E4 = A2.intoRaw(), i4 = uA.fromRaw(this.colliderSet.raw.coContactShape(this.handle, E4, B2, Q2, C2));
+      return (B2.free(), Q2.free(), E4.free(), i4);
     }
     contactCollider(A2, I2) {
       return uA.fromRaw(this.colliderSet.raw.coContactCollider(this.handle, A2.handle, I2));
@@ -34342,8 +34360,8 @@ def stream_ref(s, n):
     createCollider(A2, I2, g2) {
       let C2 = null != g2 && null != g2;
       if (C2 && isNaN(g2)) throw Error("Cannot create a collider with a parent rigid-body handle that is not a number.");
-      let B2 = I2.shape.intoRaw(), Q2 = DA.intoRaw(I2.translation), E3 = GA.intoRaw(I2.rotation), i2 = DA.intoRaw(I2.centerOfMass), D2 = DA.intoRaw(I2.principalAngularInertia), o5 = GA.intoRaw(I2.angularInertiaLocalFrame), G2 = this.raw.createCollider(I2.enabled, B2, Q2, E3, I2.massPropsMode, I2.mass, i2, D2, o5, I2.density, I2.friction, I2.restitution, I2.frictionCombineRule, I2.restitutionCombineRule, I2.isSensor, I2.collisionGroups, I2.solverGroups, I2.activeCollisionTypes, I2.activeHooks, I2.activeEvents, I2.contactForceEventThreshold, C2, C2 ? g2 : 0, A2.raw);
-      (B2.free(), Q2.free(), E3.free(), i2.free(), D2.free(), o5.free());
+      let B2 = I2.shape.intoRaw(), Q2 = DA.intoRaw(I2.translation), E4 = GA.intoRaw(I2.rotation), i4 = DA.intoRaw(I2.centerOfMass), D2 = DA.intoRaw(I2.principalAngularInertia), o5 = GA.intoRaw(I2.angularInertiaLocalFrame), G2 = this.raw.createCollider(I2.enabled, B2, Q2, E4, I2.massPropsMode, I2.mass, i4, D2, o5, I2.density, I2.friction, I2.restitution, I2.frictionCombineRule, I2.restitutionCombineRule, I2.isSensor, I2.collisionGroups, I2.solverGroups, I2.activeCollisionTypes, I2.activeHooks, I2.activeEvents, I2.contactForceEventThreshold, C2, C2 ? g2 : 0, A2.raw);
+      (B2.free(), Q2.free(), E4.free(), i4.free(), D2.free(), o5.free());
       let w2 = C2 ? A2.get(g2) : null, k2 = new qI(this, G2, w2, I2.shape);
       return (this.map.set(G2, k2), k2);
     }
@@ -34376,9 +34394,9 @@ def stream_ref(s, n):
     free() {
       (this.raw && this.raw.free(), this.raw = void 0);
     }
-    step(A2, I2, g2, C2, B2, Q2, E3, i2, D2, o5, G2, w2) {
+    step(A2, I2, g2, C2, B2, Q2, E4, i4, D2, o5, G2, w2) {
       let k2 = DA.intoRaw(A2);
-      (G2 ? this.raw.stepWithEvents(k2, I2.raw, g2.raw, C2.raw, B2.raw, Q2.raw, E3.raw, i2.raw, D2.raw, o5.raw, G2.raw, w2, w2 ? w2.filterContactPair : null, w2 ? w2.filterIntersectionPair : null) : this.raw.step(k2, I2.raw, g2.raw, C2.raw, B2.raw, Q2.raw, E3.raw, i2.raw, D2.raw, o5.raw), k2.free());
+      (G2 ? this.raw.stepWithEvents(k2, I2.raw, g2.raw, C2.raw, B2.raw, Q2.raw, E4.raw, i4.raw, D2.raw, o5.raw, G2.raw, w2, w2 ? w2.filterContactPair : null, w2 ? w2.filterIntersectionPair : null) : this.raw.step(k2, I2.raw, g2.raw, C2.raw, B2.raw, Q2.raw, E4.raw, i4.raw, D2.raw, o5.raw), k2.free());
     }
   };
   !(function (A2) {
@@ -34394,41 +34412,41 @@ def stream_ref(s, n):
     update(A2, I2) {
       this.raw.update(A2.raw, I2.raw);
     }
-    castRay(A2, I2, g2, C2, B2, Q2, E3, i2, D2, o5) {
-      let G2 = DA.intoRaw(g2.origin), w2 = DA.intoRaw(g2.dir), k2 = gI.fromRaw(I2, this.raw.castRay(A2.raw, I2.raw, G2, w2, C2, B2, Q2, E3, i2, D2, o5));
+    castRay(A2, I2, g2, C2, B2, Q2, E4, i4, D2, o5) {
+      let G2 = DA.intoRaw(g2.origin), w2 = DA.intoRaw(g2.dir), k2 = gI.fromRaw(I2, this.raw.castRay(A2.raw, I2.raw, G2, w2, C2, B2, Q2, E4, i4, D2, o5));
       return (G2.free(), w2.free(), k2);
     }
-    castRayAndGetNormal(A2, I2, g2, C2, B2, Q2, E3, i2, D2, o5) {
-      let G2 = DA.intoRaw(g2.origin), w2 = DA.intoRaw(g2.dir), k2 = II.fromRaw(I2, this.raw.castRayAndGetNormal(A2.raw, I2.raw, G2, w2, C2, B2, Q2, E3, i2, D2, o5));
+    castRayAndGetNormal(A2, I2, g2, C2, B2, Q2, E4, i4, D2, o5) {
+      let G2 = DA.intoRaw(g2.origin), w2 = DA.intoRaw(g2.dir), k2 = II.fromRaw(I2, this.raw.castRayAndGetNormal(A2.raw, I2.raw, G2, w2, C2, B2, Q2, E4, i4, D2, o5));
       return (G2.free(), w2.free(), k2);
     }
-    intersectionsWithRay(A2, I2, g2, C2, B2, Q2, E3, i2, D2, o5, G2) {
+    intersectionsWithRay(A2, I2, g2, C2, B2, Q2, E4, i4, D2, o5, G2) {
       let w2 = DA.intoRaw(g2.origin), k2 = DA.intoRaw(g2.dir);
-      (this.raw.intersectionsWithRay(A2.raw, I2.raw, w2, k2, C2, B2, A3 => Q2(II.fromRaw(I2, A3)), E3, i2, D2, o5, G2), w2.free(), k2.free());
+      (this.raw.intersectionsWithRay(A2.raw, I2.raw, w2, k2, C2, B2, A3 => Q2(II.fromRaw(I2, A3)), E4, i4, D2, o5, G2), w2.free(), k2.free());
     }
-    intersectionWithShape(A2, I2, g2, C2, B2, Q2, E3, i2, D2, o5) {
-      let G2 = DA.intoRaw(g2), w2 = GA.intoRaw(C2), k2 = B2.intoRaw(), S2 = this.raw.intersectionWithShape(A2.raw, I2.raw, G2, w2, k2, Q2, E3, i2, D2, o5);
+    intersectionWithShape(A2, I2, g2, C2, B2, Q2, E4, i4, D2, o5) {
+      let G2 = DA.intoRaw(g2), w2 = GA.intoRaw(C2), k2 = B2.intoRaw(), S2 = this.raw.intersectionWithShape(A2.raw, I2.raw, G2, w2, k2, Q2, E4, i4, D2, o5);
       return (G2.free(), w2.free(), k2.free(), S2);
     }
-    projectPoint(A2, I2, g2, C2, B2, Q2, E3, i2, D2) {
-      let o5 = DA.intoRaw(g2), G2 = _A.fromRaw(I2, this.raw.projectPoint(A2.raw, I2.raw, o5, C2, B2, Q2, E3, i2, D2));
+    projectPoint(A2, I2, g2, C2, B2, Q2, E4, i4, D2) {
+      let o5 = DA.intoRaw(g2), G2 = _A.fromRaw(I2, this.raw.projectPoint(A2.raw, I2.raw, o5, C2, B2, Q2, E4, i4, D2));
       return (o5.free(), G2);
     }
-    projectPointAndGetFeature(A2, I2, g2, C2, B2, Q2, E3, i2) {
-      let D2 = DA.intoRaw(g2), o5 = _A.fromRaw(I2, this.raw.projectPointAndGetFeature(A2.raw, I2.raw, D2, C2, B2, Q2, E3, i2));
+    projectPointAndGetFeature(A2, I2, g2, C2, B2, Q2, E4, i4) {
+      let D2 = DA.intoRaw(g2), o5 = _A.fromRaw(I2, this.raw.projectPointAndGetFeature(A2.raw, I2.raw, D2, C2, B2, Q2, E4, i4));
       return (D2.free(), o5);
     }
-    intersectionsWithPoint(A2, I2, g2, C2, B2, Q2, E3, i2, D2) {
+    intersectionsWithPoint(A2, I2, g2, C2, B2, Q2, E4, i4, D2) {
       let o5 = DA.intoRaw(g2);
-      (this.raw.intersectionsWithPoint(A2.raw, I2.raw, o5, C2, B2, Q2, E3, i2, D2), o5.free());
+      (this.raw.intersectionsWithPoint(A2.raw, I2.raw, o5, C2, B2, Q2, E4, i4, D2), o5.free());
     }
-    castShape(A2, I2, g2, C2, B2, Q2, E3, i2, D2, o5, G2, w2, k2) {
-      let S2 = DA.intoRaw(g2), a5 = GA.intoRaw(C2), M2 = DA.intoRaw(B2), K2 = Q2.intoRaw(), y2 = BI.fromRaw(I2, this.raw.castShape(A2.raw, I2.raw, S2, a5, M2, K2, E3, i2, D2, o5, G2, w2, k2));
+    castShape(A2, I2, g2, C2, B2, Q2, E4, i4, D2, o5, G2, w2, k2) {
+      let S2 = DA.intoRaw(g2), a5 = GA.intoRaw(C2), M2 = DA.intoRaw(B2), K2 = Q2.intoRaw(), y2 = BI.fromRaw(I2, this.raw.castShape(A2.raw, I2.raw, S2, a5, M2, K2, E4, i4, D2, o5, G2, w2, k2));
       return (S2.free(), a5.free(), M2.free(), K2.free(), y2);
     }
-    intersectionsWithShape(A2, I2, g2, C2, B2, Q2, E3, i2, D2, o5, G2) {
+    intersectionsWithShape(A2, I2, g2, C2, B2, Q2, E4, i4, D2, o5, G2) {
       let w2 = DA.intoRaw(g2), k2 = GA.intoRaw(C2), S2 = B2.intoRaw();
-      (this.raw.intersectionsWithShape(A2.raw, I2.raw, w2, k2, S2, Q2, E3, i2, D2, o5, G2), w2.free(), k2.free(), S2.free());
+      (this.raw.intersectionsWithShape(A2.raw, I2.raw, w2, k2, S2, Q2, E4, i4, D2, o5, G2), w2.free(), k2.free(), S2.free());
     }
     collidersWithAabbIntersectingAabb(A2, I2, g2) {
       let C2 = DA.intoRaw(A2), B2 = DA.intoRaw(I2);
@@ -34442,9 +34460,9 @@ def stream_ref(s, n):
     free() {
       (this.raw && this.raw.free(), this.raw = void 0);
     }
-    serializeAll(A2, I2, g2, C2, B2, Q2, E3, i2, D2) {
+    serializeAll(A2, I2, g2, C2, B2, Q2, E4, i4, D2) {
       let o5 = DA.intoRaw(A2);
-      const G2 = this.raw.serializeAll(o5, I2.raw, g2.raw, C2.raw, B2.raw, Q2.raw, E3.raw, i2.raw, D2.raw);
+      const G2 = this.raw.serializeAll(o5, I2.raw, g2.raw, C2.raw, B2.raw, Q2.raw, E4.raw, i4.raw, D2.raw);
       return (o5.free(), G2);
     }
     deserializeAll(A2) {
@@ -34570,8 +34588,8 @@ def stream_ref(s, n):
     }
   };
   var eI = class _eI {
-    constructor(A2, I2, g2, C2, B2, Q2, E3, i2, D2, o5, G2, w2, k2, S2) {
-      (this.gravity = A2, this.integrationParameters = new HA(I2), this.islands = new XA(g2), this.broadPhase = new VA(C2), this.narrowPhase = new PA(B2), this.bodies = new LA(Q2), this.colliders = new sI(E3), this.impulseJoints = new OA(i2), this.multibodyJoints = new fA(D2), this.ccdSolver = new mA(o5), this.queryPipeline = new YI(G2), this.physicsPipeline = new cI(w2), this.serializationPipeline = new LI(k2), this.debugRenderPipeline = new lI(S2), this.characterControllers = new Set(), this.impulseJoints.finalizeDeserialization(this.bodies), this.bodies.finalizeDeserialization(this.colliders), this.colliders.finalizeDeserialization(this.bodies));
+    constructor(A2, I2, g2, C2, B2, Q2, E4, i4, D2, o5, G2, w2, k2, S2) {
+      (this.gravity = A2, this.integrationParameters = new HA(I2), this.islands = new XA(g2), this.broadPhase = new VA(C2), this.narrowPhase = new PA(B2), this.bodies = new LA(Q2), this.colliders = new sI(E4), this.impulseJoints = new OA(i4), this.multibodyJoints = new fA(D2), this.ccdSolver = new mA(o5), this.queryPipeline = new YI(G2), this.physicsPipeline = new cI(w2), this.serializationPipeline = new LI(k2), this.debugRenderPipeline = new lI(S2), this.characterControllers = new Set(), this.impulseJoints.finalizeDeserialization(this.bodies), this.bodies.finalizeDeserialization(this.colliders), this.colliders.finalizeDeserialization(this.bodies));
     }
     free() {
       (this.integrationParameters.free(), this.islands.free(), this.broadPhase.free(), this.narrowPhase.free(), this.bodies.free(), this.colliders.free(), this.impulseJoints.free(), this.multibodyJoints.free(), this.ccdSolver.free(), this.queryPipeline.free(), this.physicsPipeline.free(), this.serializationPipeline.free(), this.debugRenderPipeline.free(), this.characterControllers.forEach(A2 => A2.free()), this.integrationParameters = void 0, this.islands = void 0, this.broadPhase = void 0, this.narrowPhase = void 0, this.bodies = void 0, this.colliders = void 0, this.ccdSolver = void 0, this.impulseJoints = void 0, this.multibodyJoints = void 0, this.queryPipeline = void 0, this.physicsPipeline = void 0, this.serializationPipeline = void 0, this.debugRenderPipeline = void 0, this.characterControllers = void 0);
@@ -34674,33 +34692,33 @@ def stream_ref(s, n):
     forEachActiveRigidBody(A2) {
       this.bodies.forEachActiveRigidBody(this.islands, A2);
     }
-    castRay(A2, I2, g2, C2, B2, Q2, E3, i2) {
-      return this.queryPipeline.castRay(this.bodies, this.colliders, A2, I2, g2, C2, B2, Q2 ? Q2.handle : null, E3 ? E3.handle : null, this.colliders.castClosure(i2));
+    castRay(A2, I2, g2, C2, B2, Q2, E4, i4) {
+      return this.queryPipeline.castRay(this.bodies, this.colliders, A2, I2, g2, C2, B2, Q2 ? Q2.handle : null, E4 ? E4.handle : null, this.colliders.castClosure(i4));
     }
-    castRayAndGetNormal(A2, I2, g2, C2, B2, Q2, E3, i2) {
-      return this.queryPipeline.castRayAndGetNormal(this.bodies, this.colliders, A2, I2, g2, C2, B2, Q2 ? Q2.handle : null, E3 ? E3.handle : null, this.colliders.castClosure(i2));
+    castRayAndGetNormal(A2, I2, g2, C2, B2, Q2, E4, i4) {
+      return this.queryPipeline.castRayAndGetNormal(this.bodies, this.colliders, A2, I2, g2, C2, B2, Q2 ? Q2.handle : null, E4 ? E4.handle : null, this.colliders.castClosure(i4));
     }
-    intersectionsWithRay(A2, I2, g2, C2, B2, Q2, E3, i2, D2) {
-      this.queryPipeline.intersectionsWithRay(this.bodies, this.colliders, A2, I2, g2, C2, B2, Q2, E3 ? E3.handle : null, i2 ? i2.handle : null, this.colliders.castClosure(D2));
+    intersectionsWithRay(A2, I2, g2, C2, B2, Q2, E4, i4, D2) {
+      this.queryPipeline.intersectionsWithRay(this.bodies, this.colliders, A2, I2, g2, C2, B2, Q2, E4 ? E4.handle : null, i4 ? i4.handle : null, this.colliders.castClosure(D2));
     }
-    intersectionWithShape(A2, I2, g2, C2, B2, Q2, E3, i2) {
-      let D2 = this.queryPipeline.intersectionWithShape(this.bodies, this.colliders, A2, I2, g2, C2, B2, Q2 ? Q2.handle : null, E3 ? E3.handle : null, this.colliders.castClosure(i2));
+    intersectionWithShape(A2, I2, g2, C2, B2, Q2, E4, i4) {
+      let D2 = this.queryPipeline.intersectionWithShape(this.bodies, this.colliders, A2, I2, g2, C2, B2, Q2 ? Q2.handle : null, E4 ? E4.handle : null, this.colliders.castClosure(i4));
       return null != D2 ? this.colliders.get(D2) : null;
     }
-    projectPoint(A2, I2, g2, C2, B2, Q2, E3) {
-      return this.queryPipeline.projectPoint(this.bodies, this.colliders, A2, I2, g2, C2, B2 ? B2.handle : null, Q2 ? Q2.handle : null, this.colliders.castClosure(E3));
+    projectPoint(A2, I2, g2, C2, B2, Q2, E4) {
+      return this.queryPipeline.projectPoint(this.bodies, this.colliders, A2, I2, g2, C2, B2 ? B2.handle : null, Q2 ? Q2.handle : null, this.colliders.castClosure(E4));
     }
     projectPointAndGetFeature(A2, I2, g2, C2, B2, Q2) {
       return this.queryPipeline.projectPointAndGetFeature(this.bodies, this.colliders, A2, I2, g2, C2 ? C2.handle : null, B2 ? B2.handle : null, this.colliders.castClosure(Q2));
     }
-    intersectionsWithPoint(A2, I2, g2, C2, B2, Q2, E3) {
-      this.queryPipeline.intersectionsWithPoint(this.bodies, this.colliders, A2, this.colliders.castClosure(I2), g2, C2, B2 ? B2.handle : null, Q2 ? Q2.handle : null, this.colliders.castClosure(E3));
+    intersectionsWithPoint(A2, I2, g2, C2, B2, Q2, E4) {
+      this.queryPipeline.intersectionsWithPoint(this.bodies, this.colliders, A2, this.colliders.castClosure(I2), g2, C2, B2 ? B2.handle : null, Q2 ? Q2.handle : null, this.colliders.castClosure(E4));
     }
-    castShape(A2, I2, g2, C2, B2, Q2, E3, i2, D2, o5, G2) {
-      return this.queryPipeline.castShape(this.bodies, this.colliders, A2, I2, g2, C2, B2, Q2, E3, i2, D2 ? D2.handle : null, o5 ? o5.handle : null, this.colliders.castClosure(G2));
+    castShape(A2, I2, g2, C2, B2, Q2, E4, i4, D2, o5, G2) {
+      return this.queryPipeline.castShape(this.bodies, this.colliders, A2, I2, g2, C2, B2, Q2, E4, i4, D2 ? D2.handle : null, o5 ? o5.handle : null, this.colliders.castClosure(G2));
     }
-    intersectionsWithShape(A2, I2, g2, C2, B2, Q2, E3, i2, D2) {
-      this.queryPipeline.intersectionsWithShape(this.bodies, this.colliders, A2, I2, g2, this.colliders.castClosure(C2), B2, Q2, E3 ? E3.handle : null, i2 ? i2.handle : null, this.colliders.castClosure(D2));
+    intersectionsWithShape(A2, I2, g2, C2, B2, Q2, E4, i4, D2) {
+      this.queryPipeline.intersectionsWithShape(this.bodies, this.colliders, A2, I2, g2, this.colliders.castClosure(C2), B2, Q2, E4 ? E4.handle : null, i4 ? i4.handle : null, this.colliders.castClosure(D2));
     }
     collidersWithAabbIntersectingAabb(A2, I2, g2) {
       this.queryPipeline.collidersWithAabbIntersectingAabb(A2, I2, this.colliders.castClosure(g2));
@@ -34766,14 +34784,14 @@ def stream_ref(s, n):
   };
   function TI(A2, I2, g2, C2) {
     return new (g2 || (g2 = Promise))(function (B2, Q2) {
-      function E3(A3) {
+      function E4(A3) {
         try {
           D2(C2.next(A3));
         } catch (A4) {
           Q2(A4);
         }
       }
-      function i2(A3) {
+      function i4(A3) {
         try {
           D2(C2.throw(A3));
         } catch (A4) {
@@ -34784,7 +34802,7 @@ def stream_ref(s, n):
         var I3;
         A3.done ? B2(A3.value) : (I3 = A3.value, I3 instanceof g2 ? I3 : new g2(function (A4) {
           A4(I3);
-        })).then(E3, i2);
+        })).then(E4, i4);
       }
       D2((C2 = C2.apply(A2, I2 || [])).next());
     });
@@ -34800,16 +34818,16 @@ def stream_ref(s, n):
       return 3 * (g2 + C2) / 4 - C2;
     },
     toByteArray: function (A2) {
-      var I2, g2, C2 = fI(A2), B2 = C2[0], Q2 = C2[1], E3 = new bI((function (A3, I3, g3) {
+      var I2, g2, C2 = fI(A2), B2 = C2[0], Q2 = C2[1], E4 = new bI((function (A3, I3, g3) {
         return 3 * (I3 + g3) / 4 - g3;
-      })(0, B2, Q2)), i2 = 0, D2 = Q2 > 0 ? B2 - 4 : B2;
-      for (g2 = 0; g2 < D2; g2 += 4) (I2 = ZI[A2.charCodeAt(g2)] << 18 | ZI[A2.charCodeAt(g2 + 1)] << 12 | ZI[A2.charCodeAt(g2 + 2)] << 6 | ZI[A2.charCodeAt(g2 + 3)], E3[i2++] = I2 >> 16 & 255, E3[i2++] = I2 >> 8 & 255, E3[i2++] = 255 & I2);
-      2 === Q2 && (I2 = ZI[A2.charCodeAt(g2)] << 2 | ZI[A2.charCodeAt(g2 + 1)] >> 4, E3[i2++] = 255 & I2);
-      1 === Q2 && (I2 = ZI[A2.charCodeAt(g2)] << 10 | ZI[A2.charCodeAt(g2 + 1)] << 4 | ZI[A2.charCodeAt(g2 + 2)] >> 2, E3[i2++] = I2 >> 8 & 255, E3[i2++] = 255 & I2);
-      return E3;
+      })(0, B2, Q2)), i4 = 0, D2 = Q2 > 0 ? B2 - 4 : B2;
+      for (g2 = 0; g2 < D2; g2 += 4) (I2 = ZI[A2.charCodeAt(g2)] << 18 | ZI[A2.charCodeAt(g2 + 1)] << 12 | ZI[A2.charCodeAt(g2 + 2)] << 6 | ZI[A2.charCodeAt(g2 + 3)], E4[i4++] = I2 >> 16 & 255, E4[i4++] = I2 >> 8 & 255, E4[i4++] = 255 & I2);
+      2 === Q2 && (I2 = ZI[A2.charCodeAt(g2)] << 2 | ZI[A2.charCodeAt(g2 + 1)] >> 4, E4[i4++] = 255 & I2);
+      1 === Q2 && (I2 = ZI[A2.charCodeAt(g2)] << 10 | ZI[A2.charCodeAt(g2 + 1)] << 4 | ZI[A2.charCodeAt(g2 + 2)] >> 2, E4[i4++] = I2 >> 8 & 255, E4[i4++] = 255 & I2);
+      return E4;
     },
     fromByteArray: function (A2) {
-      for (var I2, g2 = A2.length, C2 = g2 % 3, B2 = [], Q2 = 16383, E3 = 0, i2 = g2 - C2; E3 < i2; E3 += Q2) B2.push(mI(A2, E3, E3 + Q2 > i2 ? i2 : E3 + Q2));
+      for (var I2, g2 = A2.length, C2 = g2 % 3, B2 = [], Q2 = 16383, E4 = 0, i4 = g2 - C2; E4 < i4; E4 += Q2) B2.push(mI(A2, E4, E4 + Q2 > i4 ? i4 : E4 + Q2));
       1 === C2 ? (I2 = A2[g2 - 1], B2.push(nI[I2 >> 2] + nI[I2 << 4 & 63] + "==")) : 2 === C2 && (I2 = (A2[g2 - 2] << 8) + A2[g2 - 1], B2.push(nI[I2 >> 10] + nI[I2 >> 4 & 63] + nI[I2 << 2 & 63] + "="));
       return B2.join("");
     }
@@ -34828,7 +34846,7 @@ def stream_ref(s, n):
     return (-1 === g2 && (g2 = I2), [g2, g2 === I2 ? 0 : 4 - g2 % 4]);
   }
   function mI(A2, I2, g2) {
-    for (var C2, B2, Q2 = [], E3 = I2; E3 < g2; E3 += 3) (C2 = (A2[E3] << 16 & 16711680) + (A2[E3 + 1] << 8 & 65280) + (255 & A2[E3 + 2]), Q2.push(nI[(B2 = C2) >> 18 & 63] + nI[B2 >> 12 & 63] + nI[B2 >> 6 & 63] + nI[63 & B2]));
+    for (var C2, B2, Q2 = [], E4 = I2; E4 < g2; E4 += 3) (C2 = (A2[E4] << 16 & 16711680) + (A2[E4 + 1] << 8 & 65280) + (255 & A2[E4 + 2]), Q2.push(nI[(B2 = C2) >> 18 & 63] + nI[B2 >> 12 & 63] + nI[B2 >> 6 & 63] + nI[63 & B2]));
     return Q2.join("");
   }
   function XI() {
@@ -34998,19 +35016,19 @@ def stream_ref(s, n):
     }
     createRigidBody(rigidBodyDesc) {
       if (this.internals.initialized === false) {
-        throw new e2("Physics engine hasn't been initialized yet");
+        throw new t("Physics engine hasn't been initialized yet");
       }
       return this.internals.world.createRigidBody(rigidBodyDesc);
     }
     createCollider(colliderDesc, rigidBody) {
       if (this.internals.initialized === false) {
-        throw new e2("Physics engine hasn't been initialized yet");
+        throw new t("Physics engine hasn't been initialized yet");
       }
       return this.internals.world.createCollider(colliderDesc, rigidBody);
     }
     castRay(globalPosition, globalDirection, maxDistance, excludeCollider) {
       if (this.internals.initialized === false) {
-        throw new e2("Physics engine hasn't been initialized yet");
+        throw new t("Physics engine hasn't been initialized yet");
       }
       const ray = new this.RAPIER.Ray(globalPosition, globalDirection);
       const result = this.internals.world.castRayAndGetNormal(ray, maxDistance, true, void 0, void 0, excludeCollider);
@@ -35026,7 +35044,7 @@ def stream_ref(s, n):
     }
     step(timing) {
       if (this.internals.initialized === false) {
-        throw new e2("Physics engine hasn't been initialized yet");
+        throw new t("Physics engine hasn't been initialized yet");
       }
       const maxFrameTime = 0.05;
       const frameDuration = timing.frameDuration / 1e3;
@@ -35067,16 +35085,16 @@ def stream_ref(s, n):
           (_a = controller.start) == null ? void 0 : _a.call(controller);
         });
       });
-      this.addEventListener("beforeRender", e7 => {
+      this.addEventListener("beforeRender", e6 => {
         controllers.forEach(controller => {
           var _a;
-          (_a = controller.update) == null ? void 0 : _a.call(controller, e7.frameTimingInfo);
+          (_a = controller.update) == null ? void 0 : _a.call(controller, e6.frameTimingInfo);
         });
       });
-      this.physics.addEventListener("beforePhysicsUpdate", e7 => {
+      this.physics.addEventListener("beforePhysicsUpdate", e6 => {
         controllers.forEach(controller => {
           var _a;
-          (_a = controller.fixedUpdate) == null ? void 0 : _a.call(controller, e7.frameTimingInfo);
+          (_a = controller.fixedUpdate) == null ? void 0 : _a.call(controller, e6.frameTimingInfo);
         });
       });
     }
@@ -35127,12 +35145,12 @@ def stream_ref(s, n):
         const physicsTimingInfo = this.physics.step(frameTimingInfo);
         this.dispatchEvent("beforeRender", new TimeStampedEvent("beforeRender", physicsTimingInfo));
         this.dispatchEvent("afterRender", new TimeStampedEvent("afterRender", physicsTimingInfo));
-      } catch (e7) {
-        console.log("Error caught", e7);
-        if (e7 instanceof Error) {
-          this.robotConsole.log(e7.message, "error");
-        } else if (e7 instanceof ProgramError) {
-          this.robotConsole.log(e7.message, "source");
+      } catch (e6) {
+        console.log("Error caught", e6);
+        if (e6 instanceof Error) {
+          this.robotConsole.log(e6.message, "error");
+        } else if (e6 instanceof ProgramError) {
+          this.robotConsole.log(e6.message, "source");
         } else {
           this.robotConsole.log("An error occurred", "error");
         }
@@ -35172,9 +35190,9 @@ def stream_ref(s, n):
     snapshot() {
       const stride = 8;
       const buffer = new Float32Array(this.nodes.size * stride);
-      let i2 = 0;
+      let i4 = 0;
       for (const [id, node] of this.nodes) {
-        const offset = i2 * stride;
+        const offset = i4 * stride;
         buffer[offset] = id;
         buffer[offset + 1] = node.position.x;
         buffer[offset + 2] = node.position.y;
@@ -35183,7 +35201,7 @@ def stream_ref(s, n):
         buffer[offset + 5] = node.quaternion.y;
         buffer[offset + 6] = node.quaternion.z;
         buffer[offset + 7] = node.quaternion.w;
-        i2 += 1;
+        i4 += 1;
       }
       return buffer;
     }
@@ -35563,7 +35581,7 @@ def stream_ref(s, n):
     }
     getEntity() {
       if (this.chassis === null) {
-        throw new e2("Chassis not initialized");
+        throw new t("Chassis not initialized");
       }
       return this.chassis;
     }
@@ -36016,7 +36034,7 @@ def stream_ref(s, n):
     if (Array.isArray(valueToClone)) {
       const result = new Array(valueToClone.length);
       stack.set(valueToClone, result);
-      for (let i2 = 0; i2 < valueToClone.length; i2++) result[i2] = cloneDeepWithImpl(valueToClone[i2], i2, objectToClone, stack, cloneValue);
+      for (let i4 = 0; i4 < valueToClone.length; i4++) result[i4] = cloneDeepWithImpl(valueToClone[i4], i4, objectToClone, stack, cloneValue);
       if (Object.hasOwn(valueToClone, "index")) result.index = valueToClone.index;
       if (Object.hasOwn(valueToClone, "input")) result.input = valueToClone.input;
       return result;
@@ -36043,7 +36061,7 @@ def stream_ref(s, n):
     if (isTypedArray2(valueToClone)) {
       const result = new (Object.getPrototypeOf(valueToClone).constructor)(valueToClone.length);
       stack.set(valueToClone, result);
-      for (let i2 = 0; i2 < valueToClone.length; i2++) result[i2] = cloneDeepWithImpl(valueToClone[i2], i2, objectToClone, stack, cloneValue);
+      for (let i4 = 0; i4 < valueToClone.length; i4++) result[i4] = cloneDeepWithImpl(valueToClone[i4], i4, objectToClone, stack, cloneValue);
       return result;
     }
     if (valueToClone instanceof ArrayBuffer || typeof SharedArrayBuffer !== "undefined" && valueToClone instanceof SharedArrayBuffer) return valueToClone.slice(0);
@@ -36108,8 +36126,8 @@ def stream_ref(s, n):
   }
   function copyProperties(target, source, objectToClone = target, stack, cloneValue) {
     const keys = [...Object.keys(source), ...getSymbols(source)];
-    for (let i2 = 0; i2 < keys.length; i2++) {
-      const key = keys[i2];
+    for (let i4 = 0; i4 < keys.length; i4++) {
+      const key = keys[i4];
       const descriptor = Object.getOwnPropertyDescriptor(target, key);
       if (descriptor == null || descriptor.writable) target[key] = cloneDeepWithImpl(source[key], key, objectToClone, stack, cloneValue);
     }
@@ -36234,8 +36252,8 @@ def stream_ref(s, n):
     const sources = otherArgs.slice(0, -1);
     const merge3 = otherArgs[otherArgs.length - 1];
     let result = object;
-    for (let i2 = 0; i2 < sources.length; i2++) {
-      const source = sources[i2];
+    for (let i4 = 0; i4 < sources.length; i4++) {
+      const source = sources[i4];
       result = mergeWithDeep(result, source, merge3, new Map());
     }
     return result;
@@ -36247,11 +36265,11 @@ def stream_ref(s, n):
     stack.set(source, target);
     if (Array.isArray(source)) {
       source = source.slice();
-      for (let i2 = 0; i2 < source.length; i2++) if (!((i2 in source))) source[i2] = void 0;
+      for (let i4 = 0; i4 < source.length; i4++) if (!((i4 in source))) source[i4] = void 0;
     }
     const sourceKeys = [...Object.keys(source), ...getSymbols(source)];
-    for (let i2 = 0; i2 < sourceKeys.length; i2++) {
-      const key = sourceKeys[i2];
+    for (let i4 = 0; i4 < sourceKeys.length; i4++) {
+      const key = sourceKeys[i4];
       if (isUnsafeProperty(key)) continue;
       let sourceValue = source[key];
       let targetValue = target[key];
@@ -36261,14 +36279,14 @@ def stream_ref(s, n):
       if (Array.isArray(sourceValue)) if (Array.isArray(targetValue)) {
         const cloned = [];
         const targetKeys = Reflect.ownKeys(targetValue);
-        for (let i3 = 0; i3 < targetKeys.length; i3++) {
-          const targetKey = targetKeys[i3];
+        for (let i5 = 0; i5 < targetKeys.length; i5++) {
+          const targetKey = targetKeys[i5];
           cloned[targetKey] = targetValue[targetKey];
         }
         targetValue = cloned;
       } else if (isArrayLikeObject(targetValue)) {
         const cloned = [];
-        for (let i3 = 0; i3 < targetValue.length; i3++) cloned[i3] = targetValue[i3];
+        for (let i5 = 0; i5 < targetValue.length; i5++) cloned[i5] = targetValue[i5];
         targetValue = cloned;
       } else targetValue = [];
       const merged = merge3(targetValue, sourceValue, key, target, source, stack);
@@ -36296,8 +36314,8 @@ def stream_ref(s, n):
   }
   function merge2(target, source) {
     const sourceKeys = Object.keys(source);
-    for (let i2 = 0; i2 < sourceKeys.length; i2++) {
-      const key = sourceKeys[i2];
+    for (let i4 = 0; i4 < sourceKeys.length; i4++) {
+      const key = sourceKeys[i4];
       if (isUnsafeProperty(key)) continue;
       const sourceValue = source[key];
       const targetValue = target[key];
@@ -36339,7 +36357,7 @@ def stream_ref(s, n):
       this.isStopped = false;
       this.callbackHandler = new CallbackHandler();
       if (pyContext === void 0) {
-        throw new e2("Program: pyContext is required");
+        throw new t("Program: pyContext is required");
       }
       this.config = mergeConfig(defaultProgramConfig, config);
       this.name = program_controller_identifier;
@@ -36373,7 +36391,7 @@ def stream_ref(s, n):
         throw new ProgramError("Error in program execution. Please check your code and try again.");
       }
       if (!this.iterator) {
-        throw new e2("Program not started");
+        throw new t("Program not started");
       }
       if (this.pumpBusy) {
         return;
@@ -36383,12 +36401,12 @@ def stream_ref(s, n):
       this.pumpBusy = true;
       (() => __async(this, null, function* () {
         try {
-          for (let i2 = 0; i2 < stepsPerTick; i2++) {
+          for (let i4 = 0; i4 < stepsPerTick; i4++) {
             const {done} = yield iterator.next();
             if (done) break;
           }
-        } catch (e7) {
-          this.pendingError = e7;
+        } catch (e6) {
+          this.pendingError = e6;
         } finally {
           this.pumpBusy = false;
         }
@@ -36466,7 +36484,7 @@ def stream_ref(s, n):
         }
         try {
           getWorld().robotConsole.log(text, "source");
-        } catch (e7) {}
+        } catch (e6) {}
       }
     });
     const stderrStream = new WritableStream({
@@ -36475,7 +36493,7 @@ def stream_ref(s, n):
         const message = typeof chunk === "string" ? chunk : (_a = chunk == null ? void 0 : chunk.message) != null ? _a : String(chunk);
         try {
           getWorld().robotConsole.log(message, "error");
-        } catch (e7) {}
+        } catch (e6) {}
       }
     });
     const stdinStream = new ReadableStream({
@@ -36522,8 +36540,8 @@ def stream_ref(s, n):
       ev3_pause(duration) {
         const world = getWorld();
         const controllers = world.controllers.controllers;
-        for (let i2 = controllers.length - 1; i2 >= 0; i2--) {
-          const controller = controllers[i2];
+        for (let i4 = controllers.length - 1; i4 >= 0; i4--) {
+          const controller = controllers[i4];
           if (controller.name === program_controller_identifier && !controller.isStopped) {
             controller.pause(duration);
             return;
@@ -36578,10 +36596,10 @@ def stream_ref(s, n):
   var ROBOT_SIMULATION_CONTROL_CHANNEL_ID = "sourceacademy-robot-simulation-control-channel";
   var ROBOT_SIMULATION_STATE_CHANNEL_ID = "sourceacademy-robot-simulation-state-channel";
   var ROBOT_SIMULATION_TAB_NAME = "RobotSimulation";
-  var RobotSimulationModulePlugin = class extends o3 {
+  var RobotSimulationModulePlugin = class extends i2 {
     constructor(conduit, [controlChannel, stateChannel], evaluator, tabLoader) {
       if (!controlChannel || !stateChannel) {
-        throw new e2("Robot simulation control/state channels are required but were not provided.");
+        throw new t("Robot simulation control/state channels are required but were not provided.");
       }
       super(conduit, [controlChannel, stateChannel], evaluator);
       this.id = "robot_simulation";
@@ -36590,7 +36608,7 @@ def stream_ref(s, n):
       this.__tabLoaded = false;
       this.__state = {};
       this.__tabLoader = tabLoader;
-      this.__tabRpc = s4(controlChannel, {
+      this.__tabRpc = s5(controlChannel, {
         $runReplCode: code => {
           try {
             this.__runReplCode(code);
@@ -36627,14 +36645,14 @@ def stream_ref(s, n):
     __getWorldFromContext() {
       const world = this.__state.world;
       if (world === void 0) {
-        throw new e2("World not initialized");
+        throw new t("World not initialized");
       }
       return world;
     }
     __getEv3FromContext() {
       const ev3 = this.__state.ev3;
       if (ev3 === void 0) {
-        throw new e2("ev3 not initialized");
+        throw new t("ev3 not initialized");
       }
       return ev3;
     }
@@ -36790,7 +36808,7 @@ def stream_ref(s, n):
     createPythonCSE(code) {
       return __asyncGenerator(this, null, function* () {
         if (this.__setupProgram !== void 0) {
-          throw new e2("createPythonCSE: a robot runs one program at a time, so it can only be called once per simulation");
+          throw new t("createPythonCSE: a robot runs one program at a time, so it can only be called once per simulation");
         }
         const pyContext = createRobotPythonContext(this.__ev3Fns, () => this.__getWorldFromContext());
         const program = new Program(code.value, void 0, pyContext);
@@ -36808,7 +36826,7 @@ def stream_ref(s, n):
         const worldValue = yield new __await(this.__getOpaque(world));
         worldValue.addController(yield new __await(this.__getOpaque(controller)));
         return {
-          type: E.VOID,
+          type: E2.VOID,
           value: void 0
         };
       });
@@ -36817,7 +36835,7 @@ def stream_ref(s, n):
       return __asyncGenerator(this, null, function* () {
         this.__state[key.value] = yield new __await(this.evaluator.opaque_get(value));
         return {
-          type: E.VOID,
+          type: E2.VOID,
           value: void 0
         };
       });
@@ -36826,21 +36844,21 @@ def stream_ref(s, n):
       return __asyncGenerator(this, null, function* () {
         if (this.__state.world !== void 0) {
           return {
-            type: E.VOID,
+            type: E2.VOID,
             value: void 0
           };
         }
         this.__ensureTabLoaded();
         const result = yield* __yieldStar(this.evaluator.closure_call_unchecked(worldFactory, []));
-        if (result.type !== E.OPAQUE) {
-          throw new e2("init_simulation: the callback must return a World (see createWorld)");
+        if (result.type !== E2.OPAQUE) {
+          throw new t("init_simulation: the callback must return a World (see createWorld)");
         }
         const world = yield new __await(this.evaluator.opaque_get(result));
         this.__hookWorld(world);
         yield new __await(world.init());
         world.start();
         return {
-          type: E.VOID,
+          type: E2.VOID,
           value: void 0
         };
       });
@@ -36849,7 +36867,7 @@ def stream_ref(s, n):
       return __asyncGenerator(this, null, function* () {
         if (this.__state.world !== void 0) {
           return {
-            type: E.VOID,
+            type: E2.VOID,
             value: void 0
           };
         }
@@ -36880,7 +36898,7 @@ def stream_ref(s, n):
         yield new __await(world.init());
         world.start();
         return {
-          type: E.VOID,
+          type: E2.VOID,
           value: void 0
         };
       });
@@ -36899,7 +36917,7 @@ def stream_ref(s, n):
         }, 1, "yellow", "fixed");
         world.addLiveController(wall);
         return {
-          type: E.VOID,
+          type: E2.VOID,
           value: void 0
         };
       });
@@ -36921,7 +36939,7 @@ def stream_ref(s, n):
         });
         world.addLiveController(paper);
         return {
-          type: E.VOID,
+          type: E2.VOID,
           value: void 0
         };
       });
@@ -36940,7 +36958,7 @@ def stream_ref(s, n):
         }, 1, color.value, "fixed");
         world.addLiveController(patch);
         return {
-          type: E.VOID,
+          type: E2.VOID,
           value: void 0
         };
       });
@@ -36982,7 +37000,7 @@ def stream_ref(s, n):
       return __asyncGenerator(this, null, function* () {
         this.__ev3Fns.ev3_runToRelativePosition(yield new __await(this.__getOpaque(motor)), position.value, speed.value);
         return {
-          type: E.VOID,
+          type: E2.VOID,
           value: void 0
         };
       });
@@ -36991,7 +37009,7 @@ def stream_ref(s, n):
       return __asyncGenerator(this, null, function* () {
         this.__ev3Fns.ev3_pause(duration.value);
         return {
-          type: E.VOID,
+          type: E2.VOID,
           value: void 0
         };
       });
@@ -37004,7 +37022,7 @@ def stream_ref(s, n):
     ev3_colorSensorRed(colorSensor) {
       return __asyncGenerator(this, null, function* () {
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: this.__ev3Fns.ev3_colorSensorRed(yield new __await(this.__getOpaque(colorSensor)))
         };
       });
@@ -37012,7 +37030,7 @@ def stream_ref(s, n):
     ev3_colorSensorGreen(colorSensor) {
       return __asyncGenerator(this, null, function* () {
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: this.__ev3Fns.ev3_colorSensorGreen(yield new __await(this.__getOpaque(colorSensor)))
         };
       });
@@ -37020,7 +37038,7 @@ def stream_ref(s, n):
     ev3_colorSensorBlue(colorSensor) {
       return __asyncGenerator(this, null, function* () {
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: this.__ev3Fns.ev3_colorSensorBlue(yield new __await(this.__getOpaque(colorSensor)))
         };
       });
@@ -37033,42 +37051,42 @@ def stream_ref(s, n):
     ev3_ultrasonicSensorDistance(sensor) {
       return __asyncGenerator(this, null, function* () {
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: this.__ev3Fns.ev3_ultrasonicSensorDistance(yield new __await(this.__getOpaque(sensor)))
         };
       });
     }
   };
   RobotSimulationModulePlugin.channelAttach = [ROBOT_SIMULATION_CONTROL_CHANNEL_ID, ROBOT_SIMULATION_STATE_CHANNEL_ID];
-  attachModuleMethod(RobotSimulationModulePlugin, "createCustomPhysics", [E.NUMBER, E.NUMBER], E.OPAQUE);
-  attachModuleMethod(RobotSimulationModulePlugin, "createPhysics", [], E.OPAQUE);
-  attachModuleMethod(RobotSimulationModulePlugin, "createTimer", [], E.OPAQUE);
-  attachModuleMethod(RobotSimulationModulePlugin, "createRobotConsole", [], E.OPAQUE);
-  attachModuleMethod(RobotSimulationModulePlugin, "createWorld", [E.OPAQUE, E.OPAQUE, E.OPAQUE], E.OPAQUE);
-  attachModuleMethod(RobotSimulationModulePlugin, "createCuboid", [E.OPAQUE, E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER, E.CONST_STRING, E.CONST_STRING], E.OPAQUE);
-  attachModuleMethod(RobotSimulationModulePlugin, "createFloor", [E.OPAQUE], E.OPAQUE);
-  attachModuleMethod(RobotSimulationModulePlugin, "createWall", [E.OPAQUE, E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER], E.OPAQUE);
-  attachModuleMethod(RobotSimulationModulePlugin, "createPaper", [E.CONST_STRING, E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER], E.OPAQUE);
-  attachModuleMethod(RobotSimulationModulePlugin, "createEv3", [E.OPAQUE], E.OPAQUE);
-  attachModuleMethod(RobotSimulationModulePlugin, "createPythonCSE", [E.CONST_STRING], E.OPAQUE);
-  attachModuleMethod(RobotSimulationModulePlugin, "addControllerToWorld", [E.OPAQUE, E.OPAQUE], E.VOID);
-  attachModuleMethod(RobotSimulationModulePlugin, "saveToContext", [E.CONST_STRING, E.OPAQUE], E.VOID);
-  attachModuleMethod(RobotSimulationModulePlugin, "init_simulation", [E.CLOSURE], E.VOID);
-  attachModuleMethod(RobotSimulationModulePlugin, "init_default_simulation", [], E.VOID);
-  attachModuleMethod(RobotSimulationModulePlugin, "add_wall", [E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER], E.VOID);
-  attachModuleMethod(RobotSimulationModulePlugin, "add_paper", [E.CONST_STRING, E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER], E.VOID);
-  attachModuleMethod(RobotSimulationModulePlugin, "add_color_patch", [E.CONST_STRING, E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER], E.VOID);
-  attachModuleMethod(RobotSimulationModulePlugin, "ev3_motorA", [], E.OPAQUE);
-  attachModuleMethod(RobotSimulationModulePlugin, "ev3_motorB", [], E.OPAQUE);
-  attachModuleMethod(RobotSimulationModulePlugin, "ev3_motorC", [], E.OPAQUE);
-  attachModuleMethod(RobotSimulationModulePlugin, "ev3_motorD", [], E.OPAQUE);
-  attachModuleMethod(RobotSimulationModulePlugin, "ev3_runToRelativePosition", [E.OPAQUE, E.NUMBER, E.NUMBER], E.VOID);
-  attachModuleMethod(RobotSimulationModulePlugin, "ev3_pause", [E.NUMBER], E.VOID);
-  attachModuleMethod(RobotSimulationModulePlugin, "ev3_colorSensor", [], E.OPAQUE);
-  attachModuleMethod(RobotSimulationModulePlugin, "ev3_colorSensorRed", [E.OPAQUE], E.NUMBER);
-  attachModuleMethod(RobotSimulationModulePlugin, "ev3_colorSensorGreen", [E.OPAQUE], E.NUMBER);
-  attachModuleMethod(RobotSimulationModulePlugin, "ev3_colorSensorBlue", [E.OPAQUE], E.NUMBER);
-  attachModuleMethod(RobotSimulationModulePlugin, "ev3_ultrasonicSensor", [], E.OPAQUE);
-  attachModuleMethod(RobotSimulationModulePlugin, "ev3_ultrasonicSensorDistance", [E.OPAQUE], E.NUMBER);
+  attachModuleMethod(RobotSimulationModulePlugin, "createCustomPhysics", [E2.NUMBER, E2.NUMBER], E2.OPAQUE);
+  attachModuleMethod(RobotSimulationModulePlugin, "createPhysics", [], E2.OPAQUE);
+  attachModuleMethod(RobotSimulationModulePlugin, "createTimer", [], E2.OPAQUE);
+  attachModuleMethod(RobotSimulationModulePlugin, "createRobotConsole", [], E2.OPAQUE);
+  attachModuleMethod(RobotSimulationModulePlugin, "createWorld", [E2.OPAQUE, E2.OPAQUE, E2.OPAQUE], E2.OPAQUE);
+  attachModuleMethod(RobotSimulationModulePlugin, "createCuboid", [E2.OPAQUE, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.CONST_STRING, E2.CONST_STRING], E2.OPAQUE);
+  attachModuleMethod(RobotSimulationModulePlugin, "createFloor", [E2.OPAQUE], E2.OPAQUE);
+  attachModuleMethod(RobotSimulationModulePlugin, "createWall", [E2.OPAQUE, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER], E2.OPAQUE);
+  attachModuleMethod(RobotSimulationModulePlugin, "createPaper", [E2.CONST_STRING, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER], E2.OPAQUE);
+  attachModuleMethod(RobotSimulationModulePlugin, "createEv3", [E2.OPAQUE], E2.OPAQUE);
+  attachModuleMethod(RobotSimulationModulePlugin, "createPythonCSE", [E2.CONST_STRING], E2.OPAQUE);
+  attachModuleMethod(RobotSimulationModulePlugin, "addControllerToWorld", [E2.OPAQUE, E2.OPAQUE], E2.VOID);
+  attachModuleMethod(RobotSimulationModulePlugin, "saveToContext", [E2.CONST_STRING, E2.OPAQUE], E2.VOID);
+  attachModuleMethod(RobotSimulationModulePlugin, "init_simulation", [E2.CLOSURE], E2.VOID);
+  attachModuleMethod(RobotSimulationModulePlugin, "init_default_simulation", [], E2.VOID);
+  attachModuleMethod(RobotSimulationModulePlugin, "add_wall", [E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER], E2.VOID);
+  attachModuleMethod(RobotSimulationModulePlugin, "add_paper", [E2.CONST_STRING, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER], E2.VOID);
+  attachModuleMethod(RobotSimulationModulePlugin, "add_color_patch", [E2.CONST_STRING, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER], E2.VOID);
+  attachModuleMethod(RobotSimulationModulePlugin, "ev3_motorA", [], E2.OPAQUE);
+  attachModuleMethod(RobotSimulationModulePlugin, "ev3_motorB", [], E2.OPAQUE);
+  attachModuleMethod(RobotSimulationModulePlugin, "ev3_motorC", [], E2.OPAQUE);
+  attachModuleMethod(RobotSimulationModulePlugin, "ev3_motorD", [], E2.OPAQUE);
+  attachModuleMethod(RobotSimulationModulePlugin, "ev3_runToRelativePosition", [E2.OPAQUE, E2.NUMBER, E2.NUMBER], E2.VOID);
+  attachModuleMethod(RobotSimulationModulePlugin, "ev3_pause", [E2.NUMBER], E2.VOID);
+  attachModuleMethod(RobotSimulationModulePlugin, "ev3_colorSensor", [], E2.OPAQUE);
+  attachModuleMethod(RobotSimulationModulePlugin, "ev3_colorSensorRed", [E2.OPAQUE], E2.NUMBER);
+  attachModuleMethod(RobotSimulationModulePlugin, "ev3_colorSensorGreen", [E2.OPAQUE], E2.NUMBER);
+  attachModuleMethod(RobotSimulationModulePlugin, "ev3_colorSensorBlue", [E2.OPAQUE], E2.NUMBER);
+  attachModuleMethod(RobotSimulationModulePlugin, "ev3_ultrasonicSensor", [], E2.OPAQUE);
+  attachModuleMethod(RobotSimulationModulePlugin, "ev3_ultrasonicSensorDistance", [E2.OPAQUE], E2.NUMBER);
   return __toCommonJS(index_exports);
 };

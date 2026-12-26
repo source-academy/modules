@@ -51,7 +51,7 @@ export default require => {
   });
   var __decoratorMetadata = (array, target) => __defNormalProp(target, __knownSymbol("metadata"), array[3]);
   var __runInitializers = (array, flags, self, value) => {
-    for (var i = 0, fns = array[flags >> 1], n3 = fns && fns.length; i < n3; i++) flags & 1 ? fns[i].call(self) : value = fns[i].call(self, value);
+    for (var i2 = 0, fns = array[flags >> 1], n3 = fns && fns.length; i2 < n3; i2++) flags & 1 ? fns[i2].call(self) : value = fns[i2].call(self, value);
     return value;
   };
   var __decorateElement = (array, flags, name, decorators, target, extra) => {
@@ -67,7 +67,7 @@ export default require => {
       }
     }, name));
     k ? p2 && k < 4 && __name(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name) : __name(target, name);
-    for (var i = decorators.length - 1; i >= 0; i--) {
+    for (var i2 = decorators.length - 1; i2 >= 0; i2--) {
       ctx = __decoratorContext(k, name, done = {}, array[3], extraInitializers);
       if (k) {
         (ctx.static = s5, ctx.private = p2, access = ctx.access = {
@@ -76,7 +76,7 @@ export default require => {
         if (k ^ 3) access.get = p2 ? x => (k ^ 1 ? __privateGet : __privateMethod)(x, target, k ^ 4 ? extra : desc.get) : x => x[name];
         if (k > 2) access.set = p2 ? (x, y) => __privateSet(x, target, y, k ^ 4 ? extra : desc.set) : (x, y) => x[name] = y;
       }
-      (it = (0, decorators[i])(k ? k < 4 ? p2 ? extra : desc[key] : k > 4 ? void 0 : {
+      (it = (0, decorators[i2])(k ? k < 4 ? p2 ? extra : desc[key] : k > 4 ? void 0 : {
         get: desc.get,
         set: desc.set
       } : target, ctx), done._ = 1);
@@ -95,15 +95,15 @@ export default require => {
       var fulfilled = value => {
         try {
           step(generator.next(value));
-        } catch (e7) {
-          reject(e7);
+        } catch (e5) {
+          reject(e5);
         }
       };
       var rejected = value => {
         try {
           step(generator.throw(value));
-        } catch (e7) {
-          reject(e7);
+        } catch (e5) {
+          reject(e5);
         }
       };
       var step = x => x.done ? resolve(x.value) : Promise.resolve(x.value).then(fulfilled, rejected);
@@ -124,9 +124,9 @@ export default require => {
         } : y, yes, no) : yes({
           value: y,
           done
-        })).catch(e7 => resume("throw", e7, yes, no));
-      } catch (e7) {
-        no(e7);
+        })).catch(e5 => resume("throw", e5, yes, no));
+      } catch (e5) {
+        no(e5);
       }
     }, method = (k, call, wait, clear) => it[k] = x => (call = new Promise((yes, no, run) => (run = () => resume(k, x, yes, no), q ? q.then(run) : run())), clear = () => q === wait && (q = 0), q = wait = call.then(clear, clear), call), q, it = {};
     return (generator = generator.apply(__this, __arguments), it[__knownSymbol("asyncIterator")] = () => it, method("next"), method("throw"), method("return"), it);
@@ -135,13 +135,13 @@ export default require => {
   __export(index_exports, {
     default: () => MidiModulePlugin
   });
-  function n(n3, r2) {
-    const t5 = {
+  function n(n3, r4) {
+    const t6 = {
       args: n3,
-      returnType: r2
+      returnType: r4
     };
-    return function (n4, r3) {
-      n4.signature = t5;
+    return function (n4, r5) {
+      n4.signature = t6;
     };
   }
   var _;
@@ -149,15 +149,15 @@ export default require => {
     (_2.UNKNOWN = "__unknown", _2.INTERNAL = "__internal", _2.EVALUATOR = "__evaluator", _2.EVALUATOR_SYNTAX = "__evaluator_syntax", _2.EVALUATOR_TYPE = "__evaluator_type", _2.EVALUATOR_RUNTIME = "__evaluator_runtime");
   })(_ || (_ = {}));
   var o = class extends Error {
-    constructor(r2) {
-      super(r2);
+    constructor(r4) {
+      super(r4);
       __publicField(this, "name", "ConductorError");
       __publicField(this, "errorType", _.UNKNOWN);
     }
   };
   var s = class extends o {
-    constructor(r2) {
-      super(r2);
+    constructor(r4) {
+      super(r4);
       __publicField(this, "name", "ConductorInternalError");
       __publicField(this, "errorType", _.INTERNAL);
     }
@@ -167,148 +167,152 @@ export default require => {
     (R2[R2.CALL = 0] = "CALL", R2[R2.RETURN = 1] = "RETURN", R2[R2.RETURN_ERR = 2] = "RETURN_ERR");
   })(R || (R = {}));
   var O;
-  !(function (O2) {
-    (O2[O2.PROTOCOL_VERSION = 0] = "PROTOCOL_VERSION", O2[O2.PROTOCOL_MIN_VERSION = 0] = "PROTOCOL_MIN_VERSION", O2[O2.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
-  })(O || (O = {}));
-  var o2 = class {
-    constructor(t5, o5, s5) {
+  var E;
+  (!(function (O2) {
+    (O2[O2.PROTOCOL_VERSION = 1] = "PROTOCOL_VERSION", O2[O2.PROTOCOL_MIN_VERSION = 1] = "PROTOCOL_MIN_VERSION", O2[O2.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
+  })(O || (O = {})), (function (O2) {
+    (O2[O2.HELLO = 0] = "HELLO", O2[O2.ABORT = 1] = "ABORT", O2[O2.ENTRY = 2] = "ENTRY");
+  })(E || (E = {})));
+  var i = class {
+    constructor(t6, i2, s5) {
       __publicField(this, "exports", []);
       __publicField(this, "exportedNames", []);
+      __publicField(this, "t");
       __publicField(this, "evaluator");
       this.evaluator = s5;
     }
     initialise() {
+      var _a2;
+      return ((_a2 = this.t) != null ? _a2 : this.t = this.i(), this.t);
+    }
+    i() {
       return __async(this, null, function* () {
-        for (const o5 of this.exportedNames) {
-          const s5 = this[o5];
-          if (!s5.signature || "function" != typeof s5 || "string" != typeof o5) throw new s(`'${String(o5)}' is not an exportable method`);
-          const r2 = s5.bind(this);
-          (r2.signature = s5.signature, s5.sync && (r2.sync = s5.sync.bind(this)));
-          const i = yield this.evaluator.closure_make(s5.signature, r2);
+        for (const i2 of this.exportedNames) {
+          const s5 = this[i2];
+          if (!s5.signature || "function" != typeof s5 || "string" != typeof i2) throw new s(`'${String(i2)}' is not an exportable method`);
+          const o4 = s5.bind(this);
+          (o4.signature = s5.signature, s5.sync && (o4.sync = s5.sync.bind(this)));
+          const r4 = yield this.evaluator.closure_make(s5.signature, o4);
           this.exports.push({
-            symbol: o5,
-            value: i,
+            symbol: i2,
+            value: r4,
             signature: s5.signature
           });
         }
       });
     }
   };
-  __publicField(o2, "channelAttach");
-  var E;
-  !(function (E2) {
-    (E2[E2.VOID = 0] = "VOID", E2[E2.BOOLEAN = 1] = "BOOLEAN", E2[E2.NUMBER = 2] = "NUMBER", E2[E2.CONST_STRING = 3] = "CONST_STRING", E2[E2.EMPTY_LIST = 4] = "EMPTY_LIST", E2[E2.PAIR = 5] = "PAIR", E2[E2.ARRAY = 6] = "ARRAY", E2[E2.CLOSURE = 7] = "CLOSURE", E2[E2.OPAQUE = 8] = "OPAQUE", E2[E2.LIST = 9] = "LIST", E2[E2.ANY = 10] = "ANY", E2[E2.INTEGER = 11] = "INTEGER");
-  })(E || (E = {}));
-  var a;
-  !(function (a3) {
-    (a3[a3.HELLO = 0] = "HELLO", a3[a3.ABORT = 1] = "ABORT", a3[a3.ENTRY = 2] = "ENTRY");
-  })(a || (a = {}));
+  __publicField(i, "channelAttach");
+  var E2;
+  !(function (E3) {
+    (E3[E3.VOID = 0] = "VOID", E3[E3.BOOLEAN = 1] = "BOOLEAN", E3[E3.NUMBER = 2] = "NUMBER", E3[E3.CONST_STRING = 3] = "CONST_STRING", E3[E3.EMPTY_LIST = 4] = "EMPTY_LIST", E3[E3.PAIR = 5] = "PAIR", E3[E3.ARRAY = 6] = "ARRAY", E3[E3.CLOSURE = 7] = "CLOSURE", E3[E3.OPAQUE = 8] = "OPAQUE", E3[E3.LIST = 9] = "LIST", E3[E3.ANY = 10] = "ANY", E3[E3.INTEGER = 11] = "INTEGER");
+  })(E2 || (E2 = {}));
   var N;
   !(function (N2) {
     (N2[N2.ONLINE = 0] = "ONLINE", N2[N2.EVAL_READY = 1] = "EVAL_READY", N2[N2.RUNNING = 2] = "RUNNING", N2[N2.WAITING = 3] = "WAITING", N2[N2.BREAKPOINT = 4] = "BREAKPOINT", N2[N2.STOPPED = 5] = "STOPPED", N2[N2.ERROR = 6] = "ERROR");
   })(N || (N = {}));
-  var e2 = {
-    [E.VOID]: false,
-    [E.BOOLEAN]: false,
-    [E.NUMBER]: false,
-    [E.CONST_STRING]: false,
-    [E.EMPTY_LIST]: true,
-    [E.PAIR]: true,
-    [E.ARRAY]: true,
-    [E.CLOSURE]: true,
-    [E.OPAQUE]: true,
-    [E.LIST]: true,
-    [E.ANY]: false,
-    [E.INTEGER]: false
+  var t2 = {
+    [E2.VOID]: false,
+    [E2.BOOLEAN]: false,
+    [E2.NUMBER]: false,
+    [E2.CONST_STRING]: false,
+    [E2.EMPTY_LIST]: true,
+    [E2.PAIR]: true,
+    [E2.ARRAY]: true,
+    [E2.CLOSURE]: true,
+    [E2.OPAQUE]: true,
+    [E2.LIST]: true,
+    [E2.ANY]: false,
+    [E2.INTEGER]: false
   };
-  function t2(t5 = null) {
+  function t3(t6 = null) {
     return {
-      type: E.EMPTY_LIST,
-      value: t5
+      type: E2.EMPTY_LIST,
+      value: t6
     };
   }
   function scaleToConductorList(evaluator, scale) {
     return __async(this, null, function* () {
-      if (scale === null) return t2();
+      if (scale === null) return t3();
       const [head, tail] = scale;
       return evaluator.pair_make({
-        type: E.NUMBER,
+        type: E2.NUMBER,
         value: head
       }, yield scaleToConductorList(evaluator, tail));
     });
   }
-  var s3 = class extends o {
-    constructor(r2, o5, s5, e7) {
-      super(`${void 0 !== o5 ? `${e7 ? e7 + ":" : ""}${o5}${void 0 !== s5 ? ":" + s5 : ""}: ` : ""}${r2}`);
+  var s2 = class extends o {
+    constructor(r4, o4, s5, e5) {
+      super(`${void 0 !== o4 ? `${e5 ? e5 + ":" : ""}${o4}${void 0 !== s5 ? ":" + s5 : ""}: ` : ""}${r4}`);
       __publicField(this, "name", "EvaluatorError");
       __publicField(this, "errorType", _.EVALUATOR);
       __publicField(this, "rawMessage");
       __publicField(this, "line");
       __publicField(this, "column");
       __publicField(this, "fileName");
-      (this.rawMessage = r2, this.line = o5, this.column = s5, this.fileName = e7);
+      (this.rawMessage = r4, this.line = o4, this.column = s5, this.fileName = e5);
     }
   };
-  function e4(r2) {
-    const t5 = (function (r3) {
+  function e2(r4) {
+    const t6 = (function (r5) {
       var _a2;
-      if ("string" == typeof r3) return JSON.stringify(r3);
-      if ("number" == typeof r3 || "boolean" == typeof r3) return String(r3);
-      if (null === r3) return "null";
-      if (void 0 === r3) return "undefined";
-      if ("bigint" == typeof r3) return `${r3}n`;
-      if ("symbol" == typeof r3) return r3.toString();
-      if ("function" == typeof r3) return r3.name ? `function ${r3.name}` : "anonymous function";
+      if ("string" == typeof r5) return JSON.stringify(r5);
+      if ("number" == typeof r5 || "boolean" == typeof r5) return String(r5);
+      if (null === r5) return "null";
+      if (void 0 === r5) return "undefined";
+      if ("bigint" == typeof r5) return `${r5}n`;
+      if ("symbol" == typeof r5) return r5.toString();
+      if ("function" == typeof r5) return r5.name ? `function ${r5.name}` : "anonymous function";
       try {
-        return (_a2 = JSON.stringify(r3)) != null ? _a2 : Object.prototype.toString.call(r3);
-      } catch (e7) {
+        return (_a2 = JSON.stringify(r5)) != null ? _a2 : Object.prototype.toString.call(r5);
+      } catch (e5) {
         try {
-          return String(r3);
-        } catch (e8) {
-          return Object.prototype.toString.call(r3);
+          return String(r5);
+        } catch (e6) {
+          return Object.prototype.toString.call(r5);
         }
       }
-    })(r2);
-    return t5.length > 100 ? `${t5.slice(0, 100)}...` : t5;
+    })(r4);
+    return t6.length > 100 ? `${t6.slice(0, 100)}...` : t6;
   }
-  var n2 = class extends s3 {
-    constructor(r2, t5, n3, o5, u3, a3, i) {
-      super(`${r2}: Expected ${n3}${t5 ? ` for ${t5}` : ""}, got ${e4(o5)}.`, u3, a3, i);
+  var n2 = class extends s2 {
+    constructor(r4, t6, n3, o4, u3, a2, i2) {
+      super(`${r4}: Expected ${n3}${t6 ? ` for ${t6}` : ""}, got ${e2(o4)}.`, u3, a2, i2);
       __publicField(this, "name", "EvaluatorParameterTypeError");
       __publicField(this, "errorType", _.EVALUATOR_TYPE);
       __publicField(this, "funcName");
       __publicField(this, "paramName");
       __publicField(this, "expected");
       __publicField(this, "actual");
-      (this.funcName = r2, this.paramName = t5, this.expected = n3, this.actual = o5);
+      (this.funcName = r4, this.paramName = t6, this.expected = n3, this.actual = o4);
     }
   };
   var u = class extends n2 {
-    constructor(r2, t5, e7, n3, o5, u3, a3) {
-      super(e7, n3, (function (r3) {
-        if ("string" == typeof r3) return r3;
-        const {min: t6, max: e8, integer: n4 = true} = r3, o6 = n4 ? "integer" : "number";
-        return void 0 !== t6 && void 0 !== e8 ? `${o6} \u2208 [${t6}, ${e8}]` : void 0 !== t6 ? `${o6} \u2265 ${t6}` : void 0 !== e8 ? `${o6} \u2264 ${e8}` : o6;
-      })(t5), r2, o5, u3, a3);
+    constructor(r4, t6, e5, n3, o4, u3, a2) {
+      super(e5, n3, (function (r5) {
+        if ("string" == typeof r5) return r5;
+        const {min: t7, max: e6, integer: n4 = true} = r5, o5 = n4 ? "integer" : "number";
+        return void 0 !== t7 && void 0 !== e6 ? `${o5} \u2208 [${t7}, ${e6}]` : void 0 !== t7 ? `${o5} \u2265 ${t7}` : void 0 !== e6 ? `${o5} \u2264 ${e6}` : o5;
+      })(t6), r4, o4, u3, a2);
       __publicField(this, "name", "EvaluatorNumberRangeError");
     }
   };
-  var e5 = class extends s3 {
+  var t4 = class extends s2 {
     constructor() {
       super(...arguments);
       __publicField(this, "name", "EvaluatorRuntimeError");
       __publicField(this, "errorType", _.EVALUATOR_RUNTIME);
     }
   };
-  function p(r2, o5, t5, n3 = true) {
-    return "number" == typeof r2 && !Number.isNaN(r2) && (!(n3 && !Number.isInteger(r2)) && (!(void 0 !== o5 && r2 < o5) && !(void 0 !== t5 && r2 > t5)));
+  function p(r4, o4, t6, n3 = true) {
+    return "number" == typeof r4 && !Number.isNaN(r4) && (!(n3 && !Number.isInteger(r4)) && (!(void 0 !== o4 && r4 < o4) && !(void 0 !== t6 && r4 > t6)));
   }
-  function l(o5, t5, n3, e7, i = true, u3) {
-    if (!p(o5, n3, e7, i)) throw new u(o5, {
+  function l(o4, t6, n3, e5, i2 = true, u3) {
+    if (!p(o4, n3, e5, i2)) throw new u(o4, {
       min: n3,
-      max: e7,
-      integer: i
-    }, t5, u3);
+      max: e5,
+      integer: i2
+    }, t6, u3);
   }
   function parseNoteWithOctave(note) {
     if (typeof note !== "string") return null;
@@ -333,7 +337,7 @@ export default require => {
   function noteToValues(note, func_name) {
     const res = parseNoteWithOctave(note);
     if (res === null) {
-      throw new e5(`${func_name}: Invalid Note with Octave: ${note}`);
+      throw new t4(`${func_name}: Invalid Note with Octave: ${note}`);
     }
     return res;
   }
@@ -367,15 +371,15 @@ export default require => {
       case 11:
         return "B";
       default:
-        throw new e5(`${func_name}: Invalid MIDI note value ${midiNote}`);
+        throw new t4(`${func_name}: Invalid MIDI note value ${midiNote}`);
     }
   }
   var major_intervals = [2, 2, 1, 2, 2, 2, 1];
   function make_from_major_scale(root, mode) {
     let output = [root + 12, null];
     let note = root + 12;
-    for (let i = major_intervals.length - 1; i >= 0; i--) {
-      const interval = major_intervals[(mode - 1 + i) % major_intervals.length];
+    for (let i2 = major_intervals.length - 1; i2 >= 0; i2--) {
+      const interval = major_intervals[(mode - 1 + i2) % major_intervals.length];
       note -= interval;
       output = [note, output];
     }
@@ -504,7 +508,7 @@ export default require => {
   var FLAT = "b";
   var NATURAL = "\u266E";
   var _locrian_scale_dec, _aeolian_scale_dec, _minor_scale_dec, _mixolydian_scale_dec, _lydian_scale_dec, _phrygian_scale_dec, _dorian_scale_dec, _ionian_scale_dec, _major_scale_dec, _key_signature_to_key_dec, _get_accidental_dec, _get_note_name_dec, _get_octave_dec, _add_octave_to_note_dec, _is_note_with_octave_dec, _letter_name_to_frequency_dec, _midi_note_to_frequency_dec, _midi_note_to_letter_name_dec, _letter_name_to_midi_note_dec, _a, _init;
-  var MidiModulePlugin = class extends (_a = o2, _letter_name_to_midi_note_dec = [n([E.CONST_STRING], E.NUMBER)], _midi_note_to_letter_name_dec = [n([E.NUMBER, E.CONST_STRING], E.CONST_STRING)], _midi_note_to_frequency_dec = [n([E.NUMBER], E.NUMBER)], _letter_name_to_frequency_dec = [n([E.CONST_STRING], E.NUMBER)], _is_note_with_octave_dec = [n([E.ANY], E.BOOLEAN)], _add_octave_to_note_dec = [n([E.CONST_STRING, E.NUMBER], E.CONST_STRING)], _get_octave_dec = [n([E.CONST_STRING], E.NUMBER)], _get_note_name_dec = [n([E.CONST_STRING], E.CONST_STRING)], _get_accidental_dec = [n([E.CONST_STRING], E.CONST_STRING)], _key_signature_to_key_dec = [n([E.CONST_STRING, E.NUMBER], E.CONST_STRING)], _major_scale_dec = [n([E.NUMBER], E.LIST)], _ionian_scale_dec = [n([E.NUMBER], E.LIST)], _dorian_scale_dec = [n([E.NUMBER], E.LIST)], _phrygian_scale_dec = [n([E.NUMBER], E.LIST)], _lydian_scale_dec = [n([E.NUMBER], E.LIST)], _mixolydian_scale_dec = [n([E.NUMBER], E.LIST)], _minor_scale_dec = [n([E.NUMBER], E.LIST)], _aeolian_scale_dec = [n([E.NUMBER], E.LIST)], _locrian_scale_dec = [n([E.NUMBER], E.LIST)], _a) {
+  var MidiModulePlugin = class extends (_a = i, _letter_name_to_midi_note_dec = [n([E2.CONST_STRING], E2.NUMBER)], _midi_note_to_letter_name_dec = [n([E2.NUMBER, E2.CONST_STRING], E2.CONST_STRING)], _midi_note_to_frequency_dec = [n([E2.NUMBER], E2.NUMBER)], _letter_name_to_frequency_dec = [n([E2.CONST_STRING], E2.NUMBER)], _is_note_with_octave_dec = [n([E2.ANY], E2.BOOLEAN)], _add_octave_to_note_dec = [n([E2.CONST_STRING, E2.NUMBER], E2.CONST_STRING)], _get_octave_dec = [n([E2.CONST_STRING], E2.NUMBER)], _get_note_name_dec = [n([E2.CONST_STRING], E2.CONST_STRING)], _get_accidental_dec = [n([E2.CONST_STRING], E2.CONST_STRING)], _key_signature_to_key_dec = [n([E2.CONST_STRING, E2.NUMBER], E2.CONST_STRING)], _major_scale_dec = [n([E2.NUMBER], E2.LIST)], _ionian_scale_dec = [n([E2.NUMBER], E2.LIST)], _dorian_scale_dec = [n([E2.NUMBER], E2.LIST)], _phrygian_scale_dec = [n([E2.NUMBER], E2.LIST)], _lydian_scale_dec = [n([E2.NUMBER], E2.LIST)], _mixolydian_scale_dec = [n([E2.NUMBER], E2.LIST)], _minor_scale_dec = [n([E2.NUMBER], E2.LIST)], _aeolian_scale_dec = [n([E2.NUMBER], E2.LIST)], _locrian_scale_dec = [n([E2.NUMBER], E2.LIST)], _a) {
     constructor(conduit, channels, evaluator) {
       super(conduit, channels, evaluator);
       __runInitializers(_init, 5, this);
@@ -513,19 +517,19 @@ export default require => {
       this.exports.push({
         symbol: "SHARP",
         value: {
-          type: E.CONST_STRING,
+          type: E2.CONST_STRING,
           value: SHARP
         }
       }, {
         symbol: "FLAT",
         value: {
-          type: E.CONST_STRING,
+          type: E2.CONST_STRING,
           value: FLAT
         }
       }, {
         symbol: "NATURAL",
         value: {
-          type: E.CONST_STRING,
+          type: E2.CONST_STRING,
           value: NATURAL
         }
       });
@@ -533,7 +537,7 @@ export default require => {
     letter_name_to_midi_note(note) {
       return __asyncGenerator(this, null, function* () {
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: letter_name_to_midi_note(note.value)
         };
       });
@@ -541,7 +545,7 @@ export default require => {
     midi_note_to_letter_name(note, accidental) {
       return __asyncGenerator(this, null, function* () {
         return {
-          type: E.CONST_STRING,
+          type: E2.CONST_STRING,
           value: midi_note_to_letter_name(note.value, accidental.value)
         };
       });
@@ -549,7 +553,7 @@ export default require => {
     midi_note_to_frequency(note) {
       return __asyncGenerator(this, null, function* () {
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: midi_note_to_frequency(note.value)
         };
       });
@@ -557,7 +561,7 @@ export default require => {
     letter_name_to_frequency(note) {
       return __asyncGenerator(this, null, function* () {
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: letter_name_to_frequency(note.value)
         };
       });
@@ -565,7 +569,7 @@ export default require => {
     is_note_with_octave(value) {
       return __asyncGenerator(this, null, function* () {
         return {
-          type: E.BOOLEAN,
+          type: E2.BOOLEAN,
           value: is_note_with_octave(value == null ? void 0 : value.value)
         };
       });
@@ -573,7 +577,7 @@ export default require => {
     add_octave_to_note(note, octave) {
       return __asyncGenerator(this, null, function* () {
         return {
-          type: E.CONST_STRING,
+          type: E2.CONST_STRING,
           value: add_octave_to_note(note.value, octave.value)
         };
       });
@@ -581,7 +585,7 @@ export default require => {
     get_octave(note) {
       return __asyncGenerator(this, null, function* () {
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: get_octave(note.value)
         };
       });
@@ -589,7 +593,7 @@ export default require => {
     get_note_name(note) {
       return __asyncGenerator(this, null, function* () {
         return {
-          type: E.CONST_STRING,
+          type: E2.CONST_STRING,
           value: get_note_name(note.value)
         };
       });
@@ -597,7 +601,7 @@ export default require => {
     get_accidental(note) {
       return __asyncGenerator(this, null, function* () {
         return {
-          type: E.CONST_STRING,
+          type: E2.CONST_STRING,
           value: get_accidental(note.value)
         };
       });
@@ -605,7 +609,7 @@ export default require => {
     key_signature_to_key(accidental, numAccidentals) {
       return __asyncGenerator(this, null, function* () {
         return {
-          type: E.CONST_STRING,
+          type: E2.CONST_STRING,
           value: key_signature_to_key(accidental.value, numAccidentals.value)
         };
       });

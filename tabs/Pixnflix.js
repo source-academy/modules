@@ -11,15 +11,15 @@ export default require => {
     writable: true,
     value
   }) : obj[key] = value;
-  var __spreadValues = (a2, b) => {
-    for (var prop in b || (b = {})) if (__hasOwnProp.call(b, prop)) __defNormalProp(a2, prop, b[prop]);
+  var __spreadValues = (a3, b) => {
+    for (var prop in b || (b = {})) if (__hasOwnProp.call(b, prop)) __defNormalProp(a3, prop, b[prop]);
     if (__getOwnPropSymbols) for (var prop of __getOwnPropSymbols(b)) {
-      if (__propIsEnum.call(b, prop)) __defNormalProp(a2, prop, b[prop]);
+      if (__propIsEnum.call(b, prop)) __defNormalProp(a3, prop, b[prop]);
     }
-    return a2;
+    return a3;
   };
   var __require = (x => typeof require !== "undefined" ? require : typeof Proxy !== "undefined" ? new Proxy(x, {
-    get: (a2, b) => (typeof require !== "undefined" ? require : a2)[b]
+    get: (a3, b) => (typeof require !== "undefined" ? require : a3)[b]
   }) : x)(function (x) {
     if (typeof require !== "undefined") return require.apply(this, arguments);
     throw Error('Dynamic require of "' + x + '" is not supported');
@@ -48,15 +48,15 @@ export default require => {
       var fulfilled = value => {
         try {
           step(generator.next(value));
-        } catch (e2) {
-          reject(e2);
+        } catch (e) {
+          reject(e);
         }
       };
       var rejected = value => {
         try {
           step(generator.throw(value));
-        } catch (e2) {
-          reject(e2);
+        } catch (e) {
+          reject(e);
         }
       };
       var step = x => x.done ? resolve(x.value) : Promise.resolve(x.value).then(fulfilled, rejected);
@@ -87,91 +87,108 @@ export default require => {
     (R2[R2.CALL = 0] = "CALL", R2[R2.RETURN = 1] = "RETURN", R2[R2.RETURN_ERR = 2] = "RETURN_ERR");
   })(R || (R = {}));
   var t = class {
-    constructor(s4, t2, r2) {
+    constructor(s5, t3, r2) {
       __publicField(this, "type", R.CALL);
       __publicField(this, "data");
       this.data = {
-        fn: s4,
-        args: t2,
+        fn: s5,
+        args: t3,
         invokeId: r2
       };
     }
   };
   var r = class {
-    constructor(s4, t2) {
+    constructor(s5, t3) {
       __publicField(this, "type", R.RETURN_ERR);
       __publicField(this, "data");
       this.data = {
-        invokeId: s4,
-        err: t2
+        invokeId: s5,
+        err: t3
       };
     }
   };
   var a = class {
-    constructor(s4, t2) {
+    constructor(s5, t3) {
       __publicField(this, "type", R.RETURN);
       __publicField(this, "data");
       this.data = {
-        invokeId: s4,
-        res: t2
+        invokeId: s5,
+        res: t3
       };
     }
   };
-  function s(s4, o2) {
-    const c = [];
-    let a2 = 0;
-    return (s4.subscribe(n3 => __async(null, null, function* () {
-      var _a, _b, _c, _d;
-      switch (n3.type) {
+  function s(s5, o3) {
+    var _a;
+    const c2 = new Map();
+    let a3;
+    (_a = s5.onClose) == null ? void 0 : _a.call(s5, e => {
+      a3 = e;
+      for (const [, t3] of c2.values()) t3(e);
+      c2.clear();
+    });
+    let i2 = 0;
+    return (s5.subscribe(n2 => __async(null, null, function* () {
+      var _a2, _b;
+      switch (n2.type) {
         case R.CALL:
           {
-            const {fn: r2, args: c2, invokeId: a3} = n3.data;
+            const {fn: r2, args: c3, invokeId: i3} = n2.data;
             try {
-              const t2 = yield o2[r2](...c2);
-              a3 > 0 && s4.send(new a(a3, t2));
-            } catch (e2) {
-              a3 > 0 && s4.send(new r(a3, e2));
+              const t3 = yield o3[r2](...c3);
+              i3 > 0 && !a3 && s5.send(new a(i3, t3));
+            } catch (e) {
+              i3 > 0 && !a3 && s5.send(new r(i3, e));
             }
             break;
           }
         case R.RETURN:
           {
-            const {invokeId: e2, res: t2} = n3.data;
-            ((_b = (_a = c[e2]) == null ? void 0 : _a[0]) == null ? void 0 : _b.call(_a, t2), delete c[e2]);
+            const {invokeId: e, res: t3} = n2.data;
+            ((_a2 = c2.get(e)) == null ? void 0 : _a2[0](t3), c2.delete(e));
             break;
           }
         case R.RETURN_ERR:
           {
-            const {invokeId: e2, err: t2} = n3.data;
-            ((_d = (_c = c[e2]) == null ? void 0 : _c[1]) == null ? void 0 : _d.call(_c, t2), delete c[e2]);
+            const {invokeId: e, err: t3} = n2.data;
+            ((_b = c2.get(e)) == null ? void 0 : _b[1](t3), c2.delete(e));
             break;
           }
       }
     })), new Proxy({}, {
-      get(e2, t2, r2) {
-        const o3 = Reflect.get(e2, t2, r2);
-        if (o3) return o3;
-        const i = "string" == typeof t2 && "$" === t2.charAt(0) ? (...e3) => {
-          s4.send(new t(t2, e3, 0));
-        } : (...e3) => {
-          const r3 = ++a2;
-          return (s4.send(new t(t2, e3, r3)), new Promise((e4, t3) => {
-            c[r3] = [e4, t3];
-          }));
+      get(e, t3, r2) {
+        const o4 = Reflect.get(e, t3, r2);
+        if (o4) return o4;
+        const f = "string" == typeof t3 && "$" === t3.charAt(0) ? (...e2) => {
+          s5.send(new t(t3, e2, 0));
+        } : (...e2) => {
+          const r3 = ++i2;
+          return new Promise((o5, i3) => {
+            if (a3) i3(a3); else {
+              c2.set(r3, [o5, i3]);
+              try {
+                s5.send(new t(t3, e2, r3));
+              } catch (e3) {
+                (c2.delete(r3), i3(e3));
+              }
+            }
+          });
         };
-        return (Reflect.set(e2, t2, i, r2), i);
+        return (Reflect.set(e, t3, f, r2), f);
       }
     }));
   }
-  function n(n3) {}
+  function n(n2) {}
   var _;
-  !(function (_2) {
-    (_2.UNKNOWN = "__unknown", _2.INTERNAL = "__internal", _2.EVALUATOR = "__evaluator", _2.EVALUATOR_SYNTAX = "__evaluator_syntax", _2.EVALUATOR_TYPE = "__evaluator_type", _2.EVALUATOR_RUNTIME = "__evaluator_runtime");
+  !(function (_3) {
+    (_3.UNKNOWN = "__unknown", _3.INTERNAL = "__internal", _3.EVALUATOR = "__evaluator", _3.EVALUATOR_SYNTAX = "__evaluator_syntax", _3.EVALUATOR_TYPE = "__evaluator_type", _3.EVALUATOR_RUNTIME = "__evaluator_runtime");
   })(_ || (_ = {}));
   var O;
-  !(function (O2) {
-    (O2[O2.PROTOCOL_VERSION = 0] = "PROTOCOL_VERSION", O2[O2.PROTOCOL_MIN_VERSION = 0] = "PROTOCOL_MIN_VERSION", O2[O2.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
-  })(O || (O = {}));
+  var E;
+  (!(function (O2) {
+    (O2[O2.PROTOCOL_VERSION = 1] = "PROTOCOL_VERSION", O2[O2.PROTOCOL_MIN_VERSION = 1] = "PROTOCOL_MIN_VERSION", O2[O2.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
+  })(O || (O = {})), (function (O2) {
+    (O2[O2.HELLO = 0] = "HELLO", O2[O2.ABORT = 1] = "ABORT", O2[O2.ENTRY = 2] = "ENTRY");
+  })(E || (E = {})));
   var import_react = __require("react");
   var import_jsx_runtime = __require("react/jsx-runtime");
   var PIX_N_FLIX_TAB_ID = "pix_n_flix";
@@ -324,12 +341,12 @@ export default require => {
       stream == null ? void 0 : stream.getTracks().forEach(track => track.stop());
       if (this.__video) this.__video.srcObject = null;
     }
-    __setAspectRatioDimensions(w, h2) {
+    __setAspectRatioDimensions(w, h) {
       this.__intrinsicWidth = w;
-      this.__intrinsicHeight = h2;
-      const scale = Math.min(this.__state.width / w, this.__state.height / h2);
+      this.__intrinsicHeight = h;
+      const scale = Math.min(this.__state.width / w, this.__state.height / h);
       this.__displayWidth = scale * w;
-      this.__displayHeight = scale * h2;
+      this.__displayHeight = scale * h;
     }
     __startCapture() {
       if (this.__requestId !== void 0) return;
@@ -481,8 +498,8 @@ export default require => {
     $keepAspectRatio(keep) {
       this.__keepAspectRatio = keep;
     }
-    $setLoopCount(n3) {
-      this.__loopCount = n3;
+    $setLoopCount(n2) {
+      this.__loopCount = n2;
     }
     $pauseAt(pauseTimeMs) {
       setTimeout(() => this.__pause(), pauseTimeMs);
@@ -529,21 +546,21 @@ export default require => {
     const displayOptions = mode === 1 || mode === 0;
     const videoIsActive = mode === 0;
     const isAccepting = mode === 2;
-    const handleDrop = e2 => {
-      e2.preventDefault();
-      const file = e2.dataTransfer.files[0];
+    const handleDrop = e => {
+      e.preventDefault();
+      const file = e.dataTransfer.files[0];
       if (file) plugin.__handleFileDrop(file);
     };
-    const handleDragOver = e2 => e2.preventDefault();
-    const handleFileUpload = e2 => {
+    const handleDragOver = e => e.preventDefault();
+    const handleFileUpload = e => {
       var _a;
-      e2.preventDefault();
-      const file = (_a = e2.target.files) == null ? void 0 : _a[0];
+      e.preventDefault();
+      const file = (_a = e.target.files) == null ? void 0 : _a[0];
       if (file) plugin.__handleFileDrop(file);
     };
-    const handleVolumeChange = e2 => {
-      e2.preventDefault();
-      plugin.$updateVolume(parseFloat(e2.target.value));
+    const handleVolumeChange = e => {
+      e.preventDefault();
+      plugin.$updateVolume(parseFloat(e.target.value));
     };
     return (0, import_jsx_runtime.jsxs)("div", {
       className: "sa-video",

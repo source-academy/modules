@@ -15,16 +15,16 @@ export default require => {
     writable: true,
     value
   }) : obj[key] = value;
-  var __spreadValues = (a2, b) => {
-    for (var prop in b || (b = {})) if (__hasOwnProp.call(b, prop)) __defNormalProp(a2, prop, b[prop]);
+  var __spreadValues = (a3, b) => {
+    for (var prop in b || (b = {})) if (__hasOwnProp.call(b, prop)) __defNormalProp(a3, prop, b[prop]);
     if (__getOwnPropSymbols) for (var prop of __getOwnPropSymbols(b)) {
-      if (__propIsEnum.call(b, prop)) __defNormalProp(a2, prop, b[prop]);
+      if (__propIsEnum.call(b, prop)) __defNormalProp(a3, prop, b[prop]);
     }
-    return a2;
+    return a3;
   };
-  var __spreadProps = (a2, b) => __defProps(a2, __getOwnPropDescs(b));
+  var __spreadProps = (a3, b) => __defProps(a3, __getOwnPropDescs(b));
   var __require = (x => typeof require !== "undefined" ? require : typeof Proxy !== "undefined" ? new Proxy(x, {
-    get: (a2, b) => (typeof require !== "undefined" ? require : a2)[b]
+    get: (a3, b) => (typeof require !== "undefined" ? require : a3)[b]
   }) : x)(function (x) {
     if (typeof require !== "undefined") return require.apply(this, arguments);
     throw Error('Dynamic require of "' + x + '" is not supported');
@@ -33,8 +33,8 @@ export default require => {
     if (err) throw err[0];
     try {
       return (fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res);
-    } catch (e2) {
-      throw (err = [e2], e2);
+    } catch (e) {
+      throw (err = [e], e);
     }
   };
   var __commonJS = (cb, mod) => function __require2() {
@@ -42,8 +42,8 @@ export default require => {
       return (mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = {
         exports: {}
       }).exports, mod), mod.exports);
-    } catch (e2) {
-      throw (mod = 0, e2);
+    } catch (e) {
+      throw (mod = 0, e);
     }
   };
   var __export = (target, all) => {
@@ -242,9 +242,9 @@ export default require => {
               }, {
                 regex: /\$\{[\dA-Z_a-z]+/,
                 onMatch: function (str, state, stack) {
-                  var t2 = TabstopToken(str.substr(1));
-                  stack.unshift(t2[0]);
-                  return t2;
+                  var t3 = TabstopToken(str.substr(1));
+                  stack.unshift(t3[0]);
+                  return t3;
                 },
                 next: "snippetVar"
               }, {
@@ -381,23 +381,23 @@ export default require => {
               _self.variables.__ = [].slice.call(arguments);
               var fmtParts = _self.resolveVariables(fmtTokens, editor);
               var gChangeCase = "E";
-              for (var i = 0; i < fmtParts.length; i++) {
-                var ch2 = fmtParts[i];
+              for (var i2 = 0; i2 < fmtParts.length; i2++) {
+                var ch2 = fmtParts[i2];
                 if (typeof ch2 == "object") {
-                  fmtParts[i] = "";
+                  fmtParts[i2] = "";
                   if (ch2.changeCase && ch2.local) {
-                    var next = fmtParts[i + 1];
+                    var next = fmtParts[i2 + 1];
                     if (next && typeof next == "string") {
-                      if (ch2.changeCase == "u") fmtParts[i] = next[0].toUpperCase(); else fmtParts[i] = next[0].toLowerCase();
-                      fmtParts[i + 1] = next.substr(1);
+                      if (ch2.changeCase == "u") fmtParts[i2] = next[0].toUpperCase(); else fmtParts[i2] = next[0].toLowerCase();
+                      fmtParts[i2 + 1] = next.substr(1);
                     }
                   } else if (ch2.changeCase) {
                     gChangeCase = ch2.changeCase;
                   }
                 } else if (gChangeCase == "U") {
-                  fmtParts[i] = ch2.toUpperCase();
+                  fmtParts[i2] = ch2.toUpperCase();
                 } else if (gChangeCase == "L") {
-                  fmtParts[i] = ch2.toLowerCase();
+                  fmtParts[i2] = ch2.toLowerCase();
                 }
               }
               _self.variables.__ = oldArgs;
@@ -414,8 +414,8 @@ export default require => {
             var result = [];
             var indentation = "";
             var afterNewLine = true;
-            for (var i = 0; i < snippet.length; i++) {
-              var ch = snippet[i];
+            for (var i2 = 0; i2 < snippet.length; i2++) {
+              var ch = snippet[i2];
               if (typeof ch == "string") {
                 result.push(ch);
                 if (ch == "\n") {
@@ -430,10 +430,10 @@ export default require => {
               if (!ch) continue;
               afterNewLine = false;
               if (ch.fmtString) {
-                var j = snippet.indexOf(ch, i + 1);
+                var j = snippet.indexOf(ch, i2 + 1);
                 if (j == -1) j = snippet.length;
-                ch.fmt = snippet.slice(i + 1, j);
-                i = j;
+                ch.fmt = snippet.slice(i2 + 1, j);
+                i2 = j;
               }
               if (ch.text) {
                 var value = this.getVariableValue(editor, ch.text, indentation) + "";
@@ -454,8 +454,8 @@ export default require => {
               }
             }
             function gotoNext(ch2) {
-              var i1 = snippet.indexOf(ch2, i + 1);
-              if (i1 != -1) i = i1;
+              var i1 = snippet.indexOf(ch2, i2 + 1);
+              if (i1 != -1) i2 = i1;
             }
             return result;
           };
@@ -492,8 +492,8 @@ export default require => {
             scope = scope.split("/").pop();
             if (scope === "html" || scope === "php") {
               if (scope === "php" && !editor.session.$mode.inlinePhp) scope = "html";
-              var c = editor.getCursorPosition();
-              var state = editor.session.getState(c.row);
+              var c2 = editor.getCursorPosition();
+              var state = editor.session.getState(c2.row);
               if (typeof state === "object") {
                 state = state[0];
               }
@@ -545,16 +545,16 @@ export default require => {
             return true;
           };
           SnippetManager2.prototype.findMatchingSnippet = function (snippetList, before, after) {
-            for (var i = snippetList.length; i--; ) {
-              var s4 = snippetList[i];
-              if (s4.startRe && !s4.startRe.test(before)) continue;
-              if (s4.endRe && !s4.endRe.test(after)) continue;
-              if (!s4.startRe && !s4.endRe) continue;
-              s4.matchBefore = s4.startRe ? s4.startRe.exec(before) : [""];
-              s4.matchAfter = s4.endRe ? s4.endRe.exec(after) : [""];
-              s4.replaceBefore = s4.triggerRe ? s4.triggerRe.exec(before)[0] : "";
-              s4.replaceAfter = s4.endTriggerRe ? s4.endTriggerRe.exec(after)[0] : "";
-              return s4;
+            for (var i2 = snippetList.length; i2--; ) {
+              var s5 = snippetList[i2];
+              if (s5.startRe && !s5.startRe.test(before)) continue;
+              if (s5.endRe && !s5.endRe.test(after)) continue;
+              if (!s5.startRe && !s5.endRe) continue;
+              s5.matchBefore = s5.startRe ? s5.startRe.exec(before) : [""];
+              s5.matchAfter = s5.endRe ? s5.endRe.exec(after) : [""];
+              s5.replaceBefore = s5.triggerRe ? s5.triggerRe.exec(before)[0] : "";
+              s5.replaceAfter = s5.endTriggerRe ? s5.endTriggerRe.exec(after)[0] : "";
+              return s5;
             }
           };
           SnippetManager2.prototype.register = function (snippets, scope) {
@@ -578,31 +578,31 @@ export default require => {
               }
               return new RegExp(re);
             }
-            function addSnippet(s4) {
-              if (!s4.scope) s4.scope = scope || "_";
-              scope = s4.scope;
+            function addSnippet(s5) {
+              if (!s5.scope) s5.scope = scope || "_";
+              scope = s5.scope;
               if (!snippetMap[scope]) {
                 snippetMap[scope] = [];
                 snippetNameMap[scope] = {};
               }
               var map = snippetNameMap[scope];
-              if (s4.name) {
-                var old = map[s4.name];
+              if (s5.name) {
+                var old = map[s5.name];
                 if (old) self.unregister(old);
-                map[s4.name] = s4;
+                map[s5.name] = s5;
               }
-              snippetMap[scope].push(s4);
-              if (s4.prefix) s4.tabTrigger = s4.prefix;
-              if (!s4.content && s4.body) s4.content = Array.isArray(s4.body) ? s4.body.join("\n") : s4.body;
-              if (s4.tabTrigger && !s4.trigger) {
-                if (!s4.guard && (/^\w/).test(s4.tabTrigger)) s4.guard = "\\b";
-                s4.trigger = lang.escapeRegExp(s4.tabTrigger);
+              snippetMap[scope].push(s5);
+              if (s5.prefix) s5.tabTrigger = s5.prefix;
+              if (!s5.content && s5.body) s5.content = Array.isArray(s5.body) ? s5.body.join("\n") : s5.body;
+              if (s5.tabTrigger && !s5.trigger) {
+                if (!s5.guard && (/^\w/).test(s5.tabTrigger)) s5.guard = "\\b";
+                s5.trigger = lang.escapeRegExp(s5.tabTrigger);
               }
-              if (!s4.trigger && !s4.guard && !s4.endTrigger && !s4.endGuard) return;
-              s4.startRe = guardedRegexp(s4.trigger, s4.guard, true);
-              s4.triggerRe = new RegExp(s4.trigger);
-              s4.endRe = guardedRegexp(s4.endTrigger, s4.endGuard, true);
-              s4.endTriggerRe = new RegExp(s4.endTrigger);
+              if (!s5.trigger && !s5.guard && !s5.endTrigger && !s5.endGuard) return;
+              s5.startRe = guardedRegexp(s5.trigger, s5.guard, true);
+              s5.triggerRe = new RegExp(s5.trigger);
+              s5.endRe = guardedRegexp(s5.endTrigger, s5.endGuard, true);
+              s5.endTriggerRe = new RegExp(s5.endTrigger);
             }
             if (Array.isArray(snippets)) {
               snippets.forEach(addSnippet);
@@ -618,13 +618,13 @@ export default require => {
           SnippetManager2.prototype.unregister = function (snippets, scope) {
             var snippetMap = this.snippetMap;
             var snippetNameMap = this.snippetNameMap;
-            function removeSnippet(s4) {
-              var nameMap = snippetNameMap[s4.scope || scope];
-              if (nameMap && nameMap[s4.name]) {
-                delete nameMap[s4.name];
-                var map = snippetMap[s4.scope || scope];
-                var i = map && map.indexOf(s4);
-                if (i >= 0) map.splice(i, 1);
+            function removeSnippet(s5) {
+              var nameMap = snippetNameMap[s5.scope || scope];
+              if (nameMap && nameMap[s5.name]) {
+                delete nameMap[s5.name];
+                var map = snippetMap[s5.scope || scope];
+                var i2 = map && map.indexOf(s5);
+                if (i2 >= 0) map.splice(i2, 1);
               }
             }
             if (snippets.content) removeSnippet(snippets); else if (Array.isArray(snippets)) snippets.forEach(removeSnippet);
@@ -639,7 +639,7 @@ export default require => {
                 try {
                   snippet = JSON.parse(m[1]);
                   list.push(snippet);
-                } catch (e2) {}
+                } catch (e) {}
               }
               if (m[4]) {
                 snippet.content = m[4].replace(/^\t/gm, "");
@@ -694,7 +694,7 @@ export default require => {
             return x;
           });
           var tabstops = [];
-          tokens.forEach(function (p2, i2) {
+          tokens.forEach(function (p2, i3) {
             if (typeof p2 != "object") return;
             var id2 = p2.tabstopId;
             var ts2 = tabstops[id2];
@@ -707,11 +707,11 @@ export default require => {
             if (ts2.indexOf(p2) !== -1) return;
             if (p2.choices && !ts2.choices) ts2.choices = p2.choices;
             ts2.push(p2);
-            var i12 = tokens.indexOf(p2, i2 + 1);
+            var i12 = tokens.indexOf(p2, i3 + 1);
             if (i12 === -1) return;
-            var value2 = tokens.slice(i2 + 1, i12);
-            var isNested = value2.some(function (t2) {
-              return typeof t2 === "object";
+            var value2 = tokens.slice(i3 + 1, i12);
+            var isNested = value2.some(function (t3) {
+              return typeof t3 === "object";
             });
             if (isNested && !ts2.value) {
               ts2.value = value2;
@@ -725,25 +725,25 @@ export default require => {
           var expanding = {};
           function copyValue(val) {
             var copy = [];
-            for (var i2 = 0; i2 < val.length; i2++) {
-              var p2 = val[i2];
+            for (var i3 = 0; i3 < val.length; i3++) {
+              var p2 = val[i3];
               if (typeof p2 == "object") {
                 if (expanding[p2.tabstopId]) continue;
-                var j = val.lastIndexOf(p2, i2 - 1);
+                var j = val.lastIndexOf(p2, i3 - 1);
                 p2 = copy[j] || ({
                   tabstopId: p2.tabstopId
                 });
               }
-              copy[i2] = p2;
+              copy[i3] = p2;
             }
             return copy;
           }
-          for (var i = 0; i < tokens.length; i++) {
-            var p = tokens[i];
+          for (var i2 = 0; i2 < tokens.length; i2++) {
+            var p = tokens[i2];
             if (typeof p != "object") continue;
             var id = p.tabstopId;
             var ts = tabstops[id];
-            var i1 = tokens.indexOf(p, i + 1);
+            var i1 = tokens.indexOf(p, i2 + 1);
             if (expanding[id]) {
               if (expanding[id] === p) {
                 delete expanding[id];
@@ -756,24 +756,24 @@ export default require => {
             expanding[id] = p;
             var value = ts.value;
             if (typeof value !== "string") value = copyValue(value); else if (p.fmt) value = this.tmStrFormat(value, p, editor);
-            tokens.splice.apply(tokens, [i + 1, Math.max(0, i1 - i)].concat(value, p));
+            tokens.splice.apply(tokens, [i2 + 1, Math.max(0, i1 - i2)].concat(value, p));
             if (ts.indexOf(p) === -1) ts.push(p);
           }
           var row = 0, column = 0;
           var text = "";
-          tokens.forEach(function (t2) {
-            if (typeof t2 === "string") {
-              var lines = t2.split("\n");
+          tokens.forEach(function (t3) {
+            if (typeof t3 === "string") {
+              var lines = t3.split("\n");
               if (lines.length > 1) {
                 column = lines[lines.length - 1].length;
                 row += lines.length - 1;
-              } else column += t2.length;
-              text += t2;
-            } else if (t2) {
-              if (!t2.start) t2.start = {
+              } else column += t3.length;
+              text += t3;
+            } else if (t3) {
+              if (!t3.start) t3.start = {
                 row,
                 column
-              }; else t2.end = {
+              }; else t3.end = {
                 row,
                 column
               };
@@ -828,8 +828,8 @@ export default require => {
             var selectedTabstop = this.selectedTabstop || ({});
             var parents = selectedTabstop.parents || ({});
             var tabstops = this.tabstops.slice();
-            for (var i = 0; i < tabstops.length; i++) {
-              var ts = tabstops[i];
+            for (var i2 = 0; i2 < tabstops.length; i2++) {
+              var ts = tabstops[i2];
               var active = ts == selectedTabstop || parents[ts.index];
               ts.rangeList.$bias = active ? 0 : 1;
               if (delta.action == "remove" && ts !== selectedTabstop) {
@@ -852,8 +852,8 @@ export default require => {
             this.$inChange = true;
             var session = this.session;
             var text = session.getTextRange(ts.firstNonLinked);
-            for (var i = 0; i < ts.length; i++) {
-              var range = ts[i];
+            for (var i2 = 0; i2 < ts.length; i2++) {
+              var range = ts[i2];
               if (!range.linked) continue;
               var original = range.original;
               var fmt = exports2.snippetManager.tmStrFormat(text, original, this.editor);
@@ -861,18 +861,18 @@ export default require => {
             }
             this.$inChange = false;
           };
-          TabstopManager2.prototype.onAfterExec = function (e2) {
-            if (e2.command && !e2.command.readOnly) this.updateLinkedFields();
+          TabstopManager2.prototype.onAfterExec = function (e) {
+            if (e.command && !e.command.readOnly) this.updateLinkedFields();
           };
           TabstopManager2.prototype.onChangeSelection = function () {
             if (!this.editor) return;
             var lead = this.editor.selection.lead;
             var anchor = this.editor.selection.anchor;
             var isEmpty = this.editor.selection.isEmpty();
-            for (var i = 0; i < this.ranges.length; i++) {
-              if (this.ranges[i].linked) continue;
-              var containsLead = this.ranges[i].contains(lead.row, lead.column);
-              var containsAnchor = isEmpty || this.ranges[i].contains(anchor.row, anchor.column);
+            for (var i2 = 0; i2 < this.ranges.length; i2++) {
+              if (this.ranges[i2].linked) continue;
+              var containsLead = this.ranges[i2].contains(lead.row, lead.column);
+              var containsAnchor = isEmpty || this.ranges[i2].contains(anchor.row, anchor.column);
               if (containsLead && containsAnchor) return;
             }
             this.detach();
@@ -904,9 +904,9 @@ export default require => {
             if (!this.editor.inVirtualSelectionMode) {
               var sel = this.editor.multiSelect;
               sel.toSingleRange(range);
-              for (var i = 0; i < ts.length; i++) {
-                if (ts.hasLinkedRanges && ts[i].linked) continue;
-                sel.addRange(ts[i].clone(), true);
+              for (var i2 = 0; i2 < ts.length; i2++) {
+                if (ts.hasLinkedRanges && ts[i2].linked) continue;
+                sel.addRange(ts[i2].clone(), true);
               }
             } else {
               this.editor.selection.fromOrientedRange(range);
@@ -926,22 +926,22 @@ export default require => {
               tabstops[0] = [p];
               tabstops[0].index = 0;
             }
-            var i = this.index;
-            var arg = [i + 1, 0];
+            var i2 = this.index;
+            var arg = [i2 + 1, 0];
             var ranges = this.ranges;
             var snippetId = this.snippetId = (this.snippetId || 0) + 1;
             tabstops.forEach(function (ts, index) {
               var dest = this.$openTabstops[index] || ts;
               dest.snippetId = snippetId;
-              for (var i2 = 0; i2 < ts.length; i2++) {
-                var p2 = ts[i2];
+              for (var i3 = 0; i3 < ts.length; i3++) {
+                var p2 = ts[i3];
                 var range = Range.fromPoints(p2.start, p2.end || p2.start);
                 movePoint(range.start, start);
                 movePoint(range.end, start);
                 range.original = p2;
                 range.tabstop = dest;
                 ranges.push(range);
-                if (dest != ts) dest.unshift(range); else dest[i2] = range;
+                if (dest != ts) dest.unshift(range); else dest[i3] = range;
                 if (p2.fmtString || dest.firstNonLinked && useLink) {
                   range.linked = true;
                   dest.hasLinkedRanges = true;
@@ -986,16 +986,16 @@ export default require => {
             }, this);
           };
           TabstopManager2.prototype.removeRange = function (range) {
-            var i = range.tabstop.indexOf(range);
-            if (i != -1) range.tabstop.splice(i, 1);
-            i = this.ranges.indexOf(range);
-            if (i != -1) this.ranges.splice(i, 1);
-            i = range.tabstop.rangeList.ranges.indexOf(range);
-            if (i != -1) range.tabstop.splice(i, 1);
+            var i2 = range.tabstop.indexOf(range);
+            if (i2 != -1) range.tabstop.splice(i2, 1);
+            i2 = this.ranges.indexOf(range);
+            if (i2 != -1) this.ranges.splice(i2, 1);
+            i2 = range.tabstop.rangeList.ranges.indexOf(range);
+            if (i2 != -1) range.tabstop.splice(i2, 1);
             this.session.removeMarker(range.markerId);
             if (!range.tabstop.length) {
-              i = this.tabstops.indexOf(range.tabstop);
-              if (i != -1) this.tabstops.splice(i, 1);
+              i2 = this.tabstops.indexOf(range.tabstop);
+              if (i2 != -1) this.tabstops.splice(i2, 1);
               if (!this.tabstops.length) this.detach();
             }
           };
@@ -1090,11 +1090,11 @@ export default require => {
             popup.setHighlightActiveLine(false);
             popup.session.highlight("");
             popup.session.$searchHighlight.clazz = "ace_highlight-marker";
-            popup.on("mousedown", function (e2) {
-              var pos = e2.getDocumentPosition();
+            popup.on("mousedown", function (e) {
+              var pos = e.getDocumentPosition();
               popup.selection.moveToPosition(pos);
               selectionMarker.start.row = selectionMarker.end.row = pos.row;
-              e2.stop();
+              e.stop();
             });
             var lastMouseEvent;
             var hoverMarker = new Range(-1, 0, -1, Infinity);
@@ -1109,15 +1109,15 @@ export default require => {
               }
             };
             popup.setSelectOnHover(false);
-            popup.on("mousemove", function (e2) {
+            popup.on("mousemove", function (e) {
               if (!lastMouseEvent) {
-                lastMouseEvent = e2;
+                lastMouseEvent = e;
                 return;
               }
-              if (lastMouseEvent.x == e2.x && lastMouseEvent.y == e2.y) {
+              if (lastMouseEvent.x == e.x && lastMouseEvent.y == e.y) {
                 return;
               }
-              lastMouseEvent = e2;
+              lastMouseEvent = e;
               lastMouseEvent.scrollTop = popup.renderer.scrollTop;
               popup.isMouseOver = true;
               var row = lastMouseEvent.getDocumentPosition().row;
@@ -1135,9 +1135,9 @@ export default require => {
               }
             });
             popup.renderer.on("afterRender", function () {
-              var t2 = popup.renderer.$textLayer;
-              for (var row = t2.config.firstRow, l = t2.config.lastRow; row <= l; row++) {
-                var popupRowElement = t2.element.childNodes[row - t2.config.firstRow];
+              var t3 = popup.renderer.$textLayer;
+              for (var row = t3.config.firstRow, l = t3.config.lastRow; row <= l; row++) {
+                var popupRowElement = t3.element.childNodes[row - t3.config.firstRow];
                 popupRowElement.setAttribute("role", optionAriaRole);
                 popupRowElement.setAttribute("aria-roledescription", nls("autocomplete.popup.item.aria-roledescription", "item"));
                 popupRowElement.setAttribute("aria-setsize", popup.data.length);
@@ -1156,8 +1156,8 @@ export default require => {
             });
             popup.renderer.on("afterRender", function () {
               var row = popup.getRow();
-              var t2 = popup.renderer.$textLayer;
-              var selected = t2.element.childNodes[row - t2.config.firstRow];
+              var t3 = popup.renderer.$textLayer;
+              var selected = t3.element.childNodes[row - t3.config.firstRow];
               var el2 = document.activeElement;
               if (selected !== popup.selectedNode && popup.selectedNode) {
                 dom.removeCssClass(popup.selectedNode, "ace_selected");
@@ -1170,7 +1170,7 @@ export default require => {
                 var ariaId = getAriaId(row);
                 dom.addCssClass(selected, "ace_selected");
                 selected.id = ariaId;
-                t2.element.setAttribute("aria-activedescendant", ariaId);
+                t3.element.setAttribute("aria-activedescendant", ariaId);
                 el2.setAttribute("aria-activedescendant", ariaId);
                 selected.setAttribute(ariaActiveState, "true");
               }
@@ -1197,8 +1197,8 @@ export default require => {
             popup.session.doc.getLength = function () {
               return popup.data.length;
             };
-            popup.session.doc.getLine = function (i) {
-              var data = popup.data[i];
+            popup.session.doc.getLine = function (i2) {
+              var data = popup.data[i2];
               if (typeof data == "string") return data;
               return data && data.value || "";
             };
@@ -1221,10 +1221,10 @@ export default require => {
               var filterText = (popup.filterText || "").toLowerCase();
               var lastIndex = 0;
               var lastI = 0;
-              for (var i = 0; i <= filterText.length; i++) {
-                if (i != lastI && (data.matchMask & 1 << i || i == filterText.length)) {
-                  var sub = filterText.slice(lastI, i);
-                  lastI = i;
+              for (var i2 = 0; i2 <= filterText.length; i2++) {
+                if (i2 != lastI && (data.matchMask & 1 << i2 || i2 == filterText.length)) {
+                  var sub = filterText.slice(lastI, i2);
+                  lastI = i2;
                   var index = lower.indexOf(sub, lastIndex);
                   if (index == -1) continue;
                   addToken(caption.slice(lastIndex, index), "");
@@ -1411,8 +1411,8 @@ export default require => {
               this.popup = this.editor.completer.popup;
               this.popup.renderer.on("afterRender", (function () {
                 var row = this.popup.getRow();
-                var t2 = this.popup.renderer.$textLayer;
-                var selected = t2.element.childNodes[row - t2.config.firstRow];
+                var t3 = this.popup.renderer.$textLayer;
+                var selected = t3.element.childNodes[row - t3.config.firstRow];
                 if (selected) {
                   var idString = "doc-tooltip ";
                   for (var lineIndex = 0; lineIndex < this._lines.length; lineIndex++) {
@@ -1514,8 +1514,8 @@ export default require => {
           var completed = 0;
           var arLength = array.length;
           if (arLength === 0) callback();
-          for (var i = 0; i < arLength; i++) {
-            fn(array[i], function (result, err) {
+          for (var i2 = 0; i2 < arLength; i2++) {
+            fn(array[i2], function (result, err) {
               completed++;
               if (completed === arLength) callback(result, err);
             });
@@ -1525,16 +1525,16 @@ export default require => {
         exports2.retrievePrecedingIdentifier = function (text, pos, regex) {
           regex = regex || ID_REGEX;
           var buf = [];
-          for (var i = pos - 1; i >= 0; i--) {
-            if (regex.test(text[i])) buf.push(text[i]); else break;
+          for (var i2 = pos - 1; i2 >= 0; i2--) {
+            if (regex.test(text[i2])) buf.push(text[i2]); else break;
           }
           return buf.reverse().join("");
         };
         exports2.retrieveFollowingIdentifier = function (text, pos, regex) {
           regex = regex || ID_REGEX;
           var buf = [];
-          for (var i = pos; i < text.length; i++) {
-            if (regex.test(text[i])) buf.push(text[i]); else break;
+          for (var i2 = pos; i2 < text.length; i2++) {
+            if (regex.test(text[i2])) buf.push(text[i2]); else break;
           }
           return buf;
         };
@@ -1573,7 +1573,7 @@ export default require => {
         var config = require2("./config");
         var event = require2("./lib/event");
         var preventParentScroll = require2("./lib/scroll").preventParentScroll;
-        var destroyCompleter = function (e2, editor) {
+        var destroyCompleter = function (e, editor) {
           editor.completer && editor.completer.destroy();
         };
         var Autocomplete = (function () {
@@ -1623,9 +1623,9 @@ export default require => {
           });
           Autocomplete2.prototype.$init = function () {
             this.popup = new AcePopup(this.parentNode || document.body || document.documentElement);
-            this.popup.on("click", (function (e2) {
+            this.popup.on("click", (function (e) {
               this.insertMatch();
-              e2.stop();
+              e.stop();
             }).bind(this));
             this.popup.focus = this.editor.focus.bind(this.editor);
             this.popup.on("show", this.$onPopupShow.bind(this));
@@ -1688,8 +1688,8 @@ export default require => {
           Autocomplete2.prototype.$onPopupRender = function () {
             var inlineEnabled = this.inlineRenderer && this.inlineEnabled;
             if (this.completions && this.completions.filtered && this.completions.filtered.length > 0) {
-              for (var i = this.popup.getFirstVisibleRow(); i <= this.popup.getLastVisibleRow(); i++) {
-                var completion = this.popup.getData(i);
+              for (var i2 = this.popup.getFirstVisibleRow(); i2 <= this.popup.getLastVisibleRow(); i2++) {
+                var completion = this.popup.getData(i2);
                 if (completion && (!inlineEnabled || completion.hideInlinePreview)) {
                   this.$seen(completion);
                 }
@@ -1828,29 +1828,29 @@ export default require => {
             this.completionProvider = this.completions = this.base = null;
             this.unObserveLayoutChanges();
           };
-          Autocomplete2.prototype.changeListener = function (e2) {
+          Autocomplete2.prototype.changeListener = function (e) {
             var cursor = this.editor.selection.lead;
             if (cursor.row != this.base.row || cursor.column < this.base.column) {
               this.detach();
             }
             if (this.activated) this.changeTimer.schedule(); else this.detach();
           };
-          Autocomplete2.prototype.blurListener = function (e2) {
+          Autocomplete2.prototype.blurListener = function (e) {
             var el = document.activeElement;
             var text = this.editor.textInput.getElement();
-            var fromTooltip = e2.relatedTarget && this.tooltipNode && this.tooltipNode.contains(e2.relatedTarget);
+            var fromTooltip = e.relatedTarget && this.tooltipNode && this.tooltipNode.contains(e.relatedTarget);
             var container = this.popup && this.popup.container;
-            if (el != text && el.parentNode != container && !fromTooltip && el != this.tooltipNode && e2.relatedTarget != text) {
+            if (el != text && el.parentNode != container && !fromTooltip && el != this.tooltipNode && e.relatedTarget != text) {
               this.detach();
             }
           };
-          Autocomplete2.prototype.mousedownListener = function (e2) {
+          Autocomplete2.prototype.mousedownListener = function (e) {
             this.detach();
           };
-          Autocomplete2.prototype.mousewheelListener = function (e2) {
+          Autocomplete2.prototype.mousewheelListener = function (e) {
             if (this.popup && !this.popup.isMouseOver) this.detach();
           };
-          Autocomplete2.prototype.mouseOutListener = function (e2) {
+          Autocomplete2.prototype.mouseOutListener = function (e) {
             if (this.popup.isOpen) this.$updatePopupPosition();
           };
           Autocomplete2.prototype.goTo = function (where) {
@@ -1963,8 +1963,8 @@ export default require => {
             var doc = null;
             if (!selected || !this.editor || !this.popup.isOpen) return this.hideDocTooltip();
             var completersLength = this.editor.completers.length;
-            for (var i = 0; i < completersLength; i++) {
-              var completer = this.editor.completers[i];
+            for (var i2 = 0; i2 < completersLength; i2++) {
+              var completer = this.editor.completers[i2];
               if (completer.getDocTooltip && selected.completerId === completer.id) {
                 doc = completer.getDocTooltip(selected);
                 break;
@@ -2049,15 +2049,15 @@ export default require => {
             this.tooltipNode = null;
             if (el.parentNode) el.parentNode.removeChild(el);
           };
-          Autocomplete2.prototype.onTooltipClick = function (e2) {
-            var a2 = e2.target;
-            while (a2 && a2 != this.tooltipNode) {
-              if (a2.nodeName == "A" && a2.href) {
-                a2.rel = "noreferrer";
-                a2.target = "_blank";
+          Autocomplete2.prototype.onTooltipClick = function (e) {
+            var a3 = e.target;
+            while (a3 && a3 != this.tooltipNode) {
+              if (a3.nodeName == "A" && a3.href) {
+                a3.rel = "noreferrer";
+                a3.target = "_blank";
                 break;
               }
-              a2 = a2.parentNode;
+              a3 = a3.parentNode;
             }
           };
           Autocomplete2.prototype.destroy = function () {
@@ -2180,7 +2180,7 @@ export default require => {
                 } else {
                   ranges = [editor.getSelectionRange()];
                 }
-                for (var i = 0, range; range = ranges[i]; i++) {
+                for (var i2 = 0, range; range = ranges[i2]; i2++) {
                   range.start.column -= replaceBefore;
                   range.end.column += replaceAfter;
                   editor.session.remove(range);
@@ -2212,7 +2212,7 @@ export default require => {
             var matches = [];
             this.completers = editor.completers;
             var total = editor.completers.length;
-            editor.completers.forEach(function (completer, i) {
+            editor.completers.forEach(function (completer, i2) {
               completer.getCompletions(editor, session, pos, prefix, function (err, results) {
                 if (completer.hideInlinePreview) results = results.map(function (result) {
                   return Object.assign(result, {
@@ -2286,8 +2286,8 @@ export default require => {
             if (str.length > this.filterText && str.lastIndexOf(this.filterText, 0) === 0) var matches = this.filtered; else var matches = this.all;
             this.filterText = str;
             matches = this.filterCompletions(matches, this.filterText);
-            matches = matches.sort(function (a2, b) {
-              return b.exactMatch - a2.exactMatch || b.$score - a2.$score || (a2.caption || a2.value).localeCompare(b.caption || b.value);
+            matches = matches.sort(function (a3, b) {
+              return b.exactMatch - a3.exactMatch || b.$score - a3.$score || (a3.caption || a3.value).localeCompare(b.caption || b.value);
             });
             var prev = null;
             matches = matches.filter(function (item) {
@@ -2302,7 +2302,7 @@ export default require => {
             var results = [];
             var upper = needle.toUpperCase();
             var lower = needle.toLowerCase();
-            loop: for (var i = 0, item; item = items[i]; i++) {
+            loop: for (var i2 = 0, item; item = items[i2]; i2++) {
               if (item.skipFilter) {
                 item.$score = item.score;
                 results.push(item);
@@ -2323,8 +2323,8 @@ export default require => {
                 } else {
                   for (var j = 0; j < needle.length; j++) {
                     var i1 = caption.indexOf(lower[j], lastIndex + 1);
-                    var i2 = caption.indexOf(upper[j], lastIndex + 1);
-                    index = i1 >= 0 ? i2 < 0 || i1 < i2 ? i1 : i2 : i2;
+                    var i22 = caption.indexOf(upper[j], lastIndex + 1);
+                    index = i1 >= 0 ? i22 < 0 || i1 < i22 ? i1 : i22 : i22;
                     if (index < 0) continue loop;
                     distance = index - lastIndex - 1;
                     if (distance > 0) {
@@ -2363,8 +2363,8 @@ export default require => {
               return marker.range.contains(pos.row, pos.column);
             });
           };
-          MarkerGroup2.prototype.markersComparator = function (a2, b) {
-            return a2.range.start.row - b.range.start.row;
+          MarkerGroup2.prototype.markersComparator = function (a3, b) {
+            return a3.range.start.row - b.range.start.row;
           };
           MarkerGroup2.prototype.setMarkers = function (markers) {
             this.markers = markers.sort(this.markersComparator).slice(0, this.MAX_MARKERS);
@@ -2376,8 +2376,8 @@ export default require => {
             var foldLine;
             var markersOnOneLine = 0;
             var lastRow = 0;
-            for (var i = 0; i < this.markers.length; i++) {
-              var marker = this.markers[i];
+            for (var i2 = 0; i2 < this.markers.length; i2++) {
+              var marker = this.markers[i2];
               if (marker.range.end.row < visibleRangeStartRow) continue;
               if (marker.range.start.row > visibleRangeEndRow) continue;
               if (marker.range.start.row === lastRow) {
@@ -2482,9 +2482,9 @@ export default require => {
         };
         var transformSnippetTooltip = function (str) {
           var record = {};
-          return str.replace(/\${(\d+)(:(.*?))?}/g, function (_2, p1, p2, p3) {
+          return str.replace(/\${(\d+)(:(.*?))?}/g, function (_3, p1, p2, p3) {
             return record[p1] = p3 || "";
-          }).replace(/\$(\d+?)/g, function (_2, p1) {
+          }).replace(/\$(\d+?)/g, function (_3, p1) {
             return record[p1];
           });
         };
@@ -2497,14 +2497,14 @@ export default require => {
             var completions = [];
             scopes.forEach(function (scope) {
               var snippets = snippetMap[scope] || [];
-              for (var i = snippets.length; i--; ) {
-                var s4 = snippets[i];
-                var caption = s4.name || s4.tabTrigger;
+              for (var i2 = snippets.length; i2--; ) {
+                var s5 = snippets[i2];
+                var caption = s5.name || s5.tabTrigger;
                 if (!caption) continue;
                 completions.push({
                   caption,
-                  snippet: s4.content,
-                  meta: s4.tabTrigger && !s4.name ? s4.tabTrigger + "\u21E5 " : "snippet",
+                  snippet: s5.content,
+                  meta: s5.tabTrigger && !s5.name ? s5.tabTrigger + "\u21E5 " : "snippet",
                   completerId: snippetCompleter.id
                 });
               }
@@ -2536,7 +2536,7 @@ export default require => {
           },
           bindKey: "Tab"
         };
-        var onChangeMode = function (e2, editor) {
+        var onChangeMode = function (e, editor) {
           loadSnippetsForMode(editor.session.$mode);
         };
         var loadSnippetsForMode = function (mode) {
@@ -2562,18 +2562,18 @@ export default require => {
             }
           });
         };
-        var doLiveAutocomplete = function (e2) {
-          var editor = e2.editor;
+        var doLiveAutocomplete = function (e) {
+          var editor = e.editor;
           var hasCompleter = editor.completer && editor.completer.activated;
-          if (e2.command.name === "backspace") {
+          if (e.command.name === "backspace") {
             if (hasCompleter && !util.getCompletionPrefix(editor)) editor.completer.detach();
-          } else if (e2.command.name === "insertstring" && !hasCompleter) {
-            lastExecEvent = e2;
-            var delay = e2.editor.$liveAutocompletionDelay;
+          } else if (e.command.name === "insertstring" && !hasCompleter) {
+            lastExecEvent = e;
+            var delay = e.editor.$liveAutocompletionDelay;
             if (delay) {
               liveAutocompleteTimer.delay(delay);
             } else {
-              showLiveAutocomplete(e2);
+              showLiveAutocomplete(e);
             }
           }
         };
@@ -2581,10 +2581,10 @@ export default require => {
         var liveAutocompleteTimer = lang.delayedCall(function () {
           showLiveAutocomplete(lastExecEvent);
         }, 0);
-        var showLiveAutocomplete = function (e2) {
-          var editor = e2.editor;
+        var showLiveAutocomplete = function (e) {
+          var editor = e.editor;
           var prefix = util.getCompletionPrefix(editor);
-          var previousChar = e2.args;
+          var previousChar = e.args;
           var triggerAutocomplete = util.triggerAutocomplete(editor, previousChar);
           if (prefix && prefix.length >= editor.$liveAutocompletionThreshold || triggerAutocomplete) {
             var completer = Autocomplete.for(editor);
@@ -3464,22 +3464,22 @@ export default require => {
           this._getFirstTagInLine = function (session, row) {
             var tokens = session.getTokens(row);
             var tag = new Tag();
-            for (var i = 0; i < tokens.length; i++) {
-              var token = tokens[i];
+            for (var i2 = 0; i2 < tokens.length; i2++) {
+              var token = tokens[i2];
               if (is(token, "tag-open")) {
                 tag.end.column = tag.start.column + token.value.length;
                 tag.closing = is(token, "end-tag-open");
-                token = tokens[++i];
+                token = tokens[++i2];
                 if (!token) return null;
                 tag.tagName = token.value;
                 if (token.value === "") {
-                  token = tokens[++i];
+                  token = tokens[++i2];
                   if (!token) return null;
                   tag.tagName = token.value;
                 }
                 tag.end.column += token.value.length;
-                for (i++; i < tokens.length; i++) {
-                  token = tokens[i];
+                for (i2++; i2 < tokens.length; i2++) {
+                  token = tokens[i2];
                   tag.end.column += token.value.length;
                   if (is(token, "tag-close")) {
                     tag.selfClosing = token.value == "/>";
@@ -3498,14 +3498,14 @@ export default require => {
           this._findEndTagInLine = function (session, row, tagName, startColumn) {
             var tokens = session.getTokens(row);
             var column = 0;
-            for (var i = 0; i < tokens.length; i++) {
-              var token = tokens[i];
+            for (var i2 = 0; i2 < tokens.length; i2++) {
+              var token = tokens[i2];
               column += token.value.length;
               if (column < startColumn - 1) continue;
               if (is(token, "end-tag-open")) {
-                token = tokens[i + 1];
+                token = tokens[i2 + 1];
                 if (is(token, "tag-name") && token.value === "") {
-                  token = tokens[i + 2];
+                  token = tokens[i2 + 2];
                 }
                 if (token && token.value == tagName) return true;
               }
@@ -3560,9 +3560,9 @@ export default require => {
             if (this.startRegionRe.test(line)) return this.getCommentRegionBlock(session, line, row);
             var match = line.match(this.foldingStartMarker);
             if (match) {
-              var i = match.index;
-              if (match[1]) return this.openingBracketBlock(session, match[1], row, i);
-              var range = session.getCommentFoldRange(row, i + match[0].length, 1);
+              var i2 = match.index;
+              if (match[1]) return this.openingBracketBlock(session, match[1], row, i2);
+              var range = session.getCommentFoldRange(row, i2 + match[0].length, 1);
               if (range && !range.isMultiLine()) {
                 if (forceMultiline) {
                   range = this.getSectionRange(session, row);
@@ -3573,9 +3573,9 @@ export default require => {
             if (foldStyle === "markbegin") return;
             var match = line.match(this.foldingStopMarker);
             if (match) {
-              var i = match.index + match[0].length;
-              if (match[1]) return this.closingBracketBlock(session, match[1], row, i);
-              return session.getCommentFoldRange(row, i, -1);
+              var i2 = match.index + match[0].length;
+              if (match[1]) return this.closingBracketBlock(session, match[1], row, i2);
+              return session.getCommentFoldRange(row, i2, -1);
             }
           };
           this.getSectionRange = function (session, row) {
@@ -3778,21 +3778,26 @@ export default require => {
   })(R || (R = {}));
   init_define_process();
   init_define_process();
-  function n(n3) {}
+  function n(n2) {}
   init_define_process();
   init_define_process();
   init_define_process();
   init_define_process();
   init_define_process();
   var _;
-  !(function (_2) {
-    (_2.UNKNOWN = "__unknown", _2.INTERNAL = "__internal", _2.EVALUATOR = "__evaluator", _2.EVALUATOR_SYNTAX = "__evaluator_syntax", _2.EVALUATOR_TYPE = "__evaluator_type", _2.EVALUATOR_RUNTIME = "__evaluator_runtime");
+  !(function (_3) {
+    (_3.UNKNOWN = "__unknown", _3.INTERNAL = "__internal", _3.EVALUATOR = "__evaluator", _3.EVALUATOR_SYNTAX = "__evaluator_syntax", _3.EVALUATOR_TYPE = "__evaluator_type", _3.EVALUATOR_RUNTIME = "__evaluator_runtime");
   })(_ || (_ = {}));
   init_define_process();
+  init_define_process();
   var O;
-  !(function (O2) {
-    (O2[O2.PROTOCOL_VERSION = 0] = "PROTOCOL_VERSION", O2[O2.PROTOCOL_MIN_VERSION = 0] = "PROTOCOL_MIN_VERSION", O2[O2.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
-  })(O || (O = {}));
+  var E;
+  (!(function (O2) {
+    (O2[O2.PROTOCOL_VERSION = 1] = "PROTOCOL_VERSION", O2[O2.PROTOCOL_MIN_VERSION = 1] = "PROTOCOL_MIN_VERSION", O2[O2.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
+  })(O || (O = {})), (function (O2) {
+    (O2[O2.HELLO = 0] = "HELLO", O2[O2.ABORT = 1] = "ABORT", O2[O2.ENTRY = 2] = "ENTRY");
+  })(E || (E = {})));
+  init_define_process();
   init_define_process();
   init_define_process();
   function debounce(func, debounceMs, {signal, edges} = {}) {
@@ -3958,14 +3963,14 @@ export default require => {
     var _a;
     try {
       return (_a = localStorage.getItem(SAVED_CODE_STORAGE_KEY)) != null ? _a : "";
-    } catch (e2) {
+    } catch (e) {
       return "";
     }
   }
   var saveProgramText = throttle(text => {
     try {
       localStorage.setItem(SAVED_CODE_STORAGE_KEY, text);
-    } catch (e2) {}
+    } catch (e) {}
   }, 100);
   var ReplTabPlugin = class {
     constructor(_conduit, [channel], tabService) {
@@ -4072,11 +4077,11 @@ export default require => {
     const editorInstanceRef = (0, import_react.useRef)(null);
     const isDraggingRef = (0, import_react.useRef)(false);
     (0, import_react.useEffect)(() => {
-      const onMouseMove = e2 => {
+      const onMouseMove = e => {
         var _a;
         if (!isDraggingRef.current || !editorAreaRef.current) return;
         const rect = editorAreaRef.current.getBoundingClientRect();
-        const height = Math.max(e2.clientY - rect.top - BOX_PADDING_VALUE * 2, MINIMUM_EDITOR_HEIGHT);
+        const height = Math.max(e.clientY - rect.top - BOX_PADDING_VALUE * 2, MINIMUM_EDITOR_HEIGHT);
         setEditorHeight(height);
         (_a = editorInstanceRef.current) == null ? void 0 : _a.resize();
       };
@@ -4111,9 +4116,9 @@ export default require => {
           border: "2px solid #6f8194"
         },
         children: (0, import_jsx_runtime2.jsx)(import_react_ace.default, {
-          ref: e2 => {
+          ref: e => {
             var _a;
-            editorInstanceRef.current = (_a = e2 == null ? void 0 : e2.editor) != null ? _a : null;
+            editorInstanceRef.current = (_a = e == null ? void 0 : e.editor) != null ? _a : null;
           },
           style: __spreadValues({
             width: "100%",
@@ -4130,8 +4135,8 @@ export default require => {
           value: state.programText
         })
       }), (0, import_jsx_runtime2.jsx)("div", {
-        onMouseDown: e2 => {
-          e2.preventDefault();
+        onMouseDown: e => {
+          e.preventDefault();
           isDraggingRef.current = true;
         },
         style: {

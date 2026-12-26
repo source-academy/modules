@@ -50,7 +50,7 @@ export default require => {
   });
   var __decoratorMetadata = (array, target) => __defNormalProp(target, __knownSymbol("metadata"), array[3]);
   var __runInitializers = (array, flags, self, value) => {
-    for (var i = 0, fns = array[flags >> 1], n5 = fns && fns.length; i < n5; i++) flags & 1 ? fns[i].call(self) : value = fns[i].call(self, value);
+    for (var i3 = 0, fns = array[flags >> 1], n4 = fns && fns.length; i3 < n4; i3++) flags & 1 ? fns[i3].call(self) : value = fns[i3].call(self, value);
     return value;
   };
   var __decorateElement = (array, flags, name, decorators, target, extra) => {
@@ -66,7 +66,7 @@ export default require => {
       }
     }, name));
     k ? p2 && k < 4 && __name(extra, (k > 2 ? "set " : k > 1 ? "get " : "") + name) : __name(target, name);
-    for (var i = decorators.length - 1; i >= 0; i--) {
+    for (var i3 = decorators.length - 1; i3 >= 0; i3--) {
       ctx = __decoratorContext(k, name, done = {}, array[3], extraInitializers);
       if (k) {
         (ctx.static = s7, ctx.private = p2, access = ctx.access = {
@@ -75,7 +75,7 @@ export default require => {
         if (k ^ 3) access.get = p2 ? x => (k ^ 1 ? __privateGet : __privateMethod)(x, target, k ^ 4 ? extra : desc.get) : x => x[name];
         if (k > 2) access.set = p2 ? (x, y) => __privateSet(x, target, y, k ^ 4 ? extra : desc.set) : (x, y) => x[name] = y;
       }
-      (it = (0, decorators[i])(k ? k < 4 ? p2 ? extra : desc[key] : k > 4 ? void 0 : {
+      (it = (0, decorators[i3])(k ? k < 4 ? p2 ? extra : desc[key] : k > 4 ? void 0 : {
         get: desc.get,
         set: desc.set
       } : target, ctx), done._ = 1);
@@ -94,15 +94,15 @@ export default require => {
       var fulfilled = value => {
         try {
           step(generator.next(value));
-        } catch (e6) {
-          reject(e6);
+        } catch (e5) {
+          reject(e5);
         }
       };
       var rejected = value => {
         try {
           step(generator.throw(value));
-        } catch (e6) {
-          reject(e6);
+        } catch (e5) {
+          reject(e5);
         }
       };
       var step = x => x.done ? resolve(x.value) : Promise.resolve(x.value).then(fulfilled, rejected);
@@ -123,9 +123,9 @@ export default require => {
         } : y, yes, no) : yes({
           value: y,
           done
-        })).catch(e6 => resume("throw", e6, yes, no));
-      } catch (e6) {
-        no(e6);
+        })).catch(e5 => resume("throw", e5, yes, no));
+      } catch (e5) {
+        no(e5);
       }
     }, method = (k, call, wait, clear) => it[k] = x => (call = new Promise((yes, no, run) => (run = () => resume(k, x, yes, no), q ? q.then(run) : run())), clear = () => q === wait && (q = 0), q = wait = call.then(clear, clear), call), q, it = {};
     return (generator = generator.apply(__this, __arguments), it[__knownSymbol("asyncIterator")] = () => it, method("next"), method("throw"), method("return"), it);
@@ -135,8 +135,8 @@ export default require => {
     default: () => PixNFlixModulePlugin
   });
   var _;
-  !(function (_2) {
-    (_2.UNKNOWN = "__unknown", _2.INTERNAL = "__internal", _2.EVALUATOR = "__evaluator", _2.EVALUATOR_SYNTAX = "__evaluator_syntax", _2.EVALUATOR_TYPE = "__evaluator_type", _2.EVALUATOR_RUNTIME = "__evaluator_runtime");
+  !(function (_3) {
+    (_3.UNKNOWN = "__unknown", _3.INTERNAL = "__internal", _3.EVALUATOR = "__evaluator", _3.EVALUATOR_SYNTAX = "__evaluator_syntax", _3.EVALUATOR_TYPE = "__evaluator_type", _3.EVALUATOR_RUNTIME = "__evaluator_runtime");
   })(_ || (_ = {}));
   var o = class extends Error {
     constructor(r3) {
@@ -153,15 +153,15 @@ export default require => {
     }
   };
   var s2 = class extends o {
-    constructor(r3, o4, s7, e6) {
-      super(`${void 0 !== o4 ? `${e6 ? e6 + ":" : ""}${o4}${void 0 !== s7 ? ":" + s7 : ""}: ` : ""}${r3}`);
+    constructor(r3, o4, s7, e5) {
+      super(`${void 0 !== o4 ? `${e5 ? e5 + ":" : ""}${o4}${void 0 !== s7 ? ":" + s7 : ""}: ` : ""}${r3}`);
       __publicField(this, "name", "EvaluatorError");
       __publicField(this, "errorType", _.EVALUATOR);
       __publicField(this, "rawMessage");
       __publicField(this, "line");
       __publicField(this, "column");
       __publicField(this, "fileName");
-      (this.rawMessage = r3, this.line = o4, this.column = s7, this.fileName = e6);
+      (this.rawMessage = r3, this.line = o4, this.column = s7, this.fileName = e5);
     }
   };
   function e(r3) {
@@ -176,10 +176,10 @@ export default require => {
       if ("function" == typeof r4) return r4.name ? `function ${r4.name}` : "anonymous function";
       try {
         return (_a2 = JSON.stringify(r4)) != null ? _a2 : Object.prototype.toString.call(r4);
-      } catch (e6) {
+      } catch (e5) {
         try {
           return String(r4);
-        } catch (e7) {
+        } catch (e6) {
           return Object.prototype.toString.call(r4);
         }
       }
@@ -187,28 +187,28 @@ export default require => {
     return t5.length > 100 ? `${t5.slice(0, 100)}...` : t5;
   }
   var n = class extends s2 {
-    constructor(r3, t5, n5, o4, u3, a4, i) {
-      super(`${r3}: Expected ${n5}${t5 ? ` for ${t5}` : ""}, got ${e(o4)}.`, u3, a4, i);
+    constructor(r3, t5, n4, o4, u4, a4, i3) {
+      super(`${r3}: Expected ${n4}${t5 ? ` for ${t5}` : ""}, got ${e(o4)}.`, u4, a4, i3);
       __publicField(this, "name", "EvaluatorParameterTypeError");
       __publicField(this, "errorType", _.EVALUATOR_TYPE);
       __publicField(this, "funcName");
       __publicField(this, "paramName");
       __publicField(this, "expected");
       __publicField(this, "actual");
-      (this.funcName = r3, this.paramName = t5, this.expected = n5, this.actual = o4);
+      (this.funcName = r3, this.paramName = t5, this.expected = n4, this.actual = o4);
     }
   };
   var u = class extends n {
-    constructor(r3, t5, e6, n5, o4, u3, a4) {
-      super(e6, n5, (function (r4) {
+    constructor(r3, t5, e5, n4, o4, u4, a4) {
+      super(e5, n4, (function (r4) {
         if ("string" == typeof r4) return r4;
-        const {min: t6, max: e7, integer: n6 = true} = r4, o5 = n6 ? "integer" : "number";
-        return void 0 !== t6 && void 0 !== e7 ? `${o5} \u2208 [${t6}, ${e7}]` : void 0 !== t6 ? `${o5} \u2265 ${t6}` : void 0 !== e7 ? `${o5} \u2264 ${e7}` : o5;
-      })(t5), r3, o4, u3, a4);
+        const {min: t6, max: e6, integer: n5 = true} = r4, o5 = n5 ? "integer" : "number";
+        return void 0 !== t6 && void 0 !== e6 ? `${o5} \u2208 [${t6}, ${e6}]` : void 0 !== t6 ? `${o5} \u2265 ${t6}` : void 0 !== e6 ? `${o5} \u2264 ${e6}` : o5;
+      })(t5), r3, o4, u4, a4);
       __publicField(this, "name", "EvaluatorNumberRangeError");
     }
   };
-  var e2 = class extends s2 {
+  var t = class extends s2 {
     constructor() {
       super(...arguments);
       __publicField(this, "name", "EvaluatorRuntimeError");
@@ -250,98 +250,116 @@ export default require => {
       };
     }
   };
-  function s4(s7, o4) {
-    const c2 = [];
-    let a4 = 0;
-    return (s7.subscribe(n5 => __async(null, null, function* () {
-      var _a2, _b, _c, _d;
-      switch (n5.type) {
+  function s5(s7, o4) {
+    var _a2;
+    const c3 = new Map();
+    let a4;
+    (_a2 = s7.onClose) == null ? void 0 : _a2.call(s7, e5 => {
+      a4 = e5;
+      for (const [, t5] of c3.values()) t5(e5);
+      c3.clear();
+    });
+    let i3 = 0;
+    return (s7.subscribe(n4 => __async(null, null, function* () {
+      var _a3, _b;
+      switch (n4.type) {
         case R.CALL:
           {
-            const {fn: r3, args: c3, invokeId: a5} = n5.data;
+            const {fn: r3, args: c4, invokeId: i4} = n4.data;
             try {
-              const t5 = yield o4[r3](...c3);
-              a5 > 0 && s7.send(new a2(a5, t5));
-            } catch (e6) {
-              a5 > 0 && s7.send(new r2(a5, e6));
+              const t5 = yield o4[r3](...c4);
+              i4 > 0 && !a4 && s7.send(new a2(i4, t5));
+            } catch (e5) {
+              i4 > 0 && !a4 && s7.send(new r2(i4, e5));
             }
             break;
           }
         case R.RETURN:
           {
-            const {invokeId: e6, res: t5} = n5.data;
-            ((_b = (_a2 = c2[e6]) == null ? void 0 : _a2[0]) == null ? void 0 : _b.call(_a2, t5), delete c2[e6]);
+            const {invokeId: e5, res: t5} = n4.data;
+            ((_a3 = c3.get(e5)) == null ? void 0 : _a3[0](t5), c3.delete(e5));
             break;
           }
         case R.RETURN_ERR:
           {
-            const {invokeId: e6, err: t5} = n5.data;
-            ((_d = (_c = c2[e6]) == null ? void 0 : _c[1]) == null ? void 0 : _d.call(_c, t5), delete c2[e6]);
+            const {invokeId: e5, err: t5} = n4.data;
+            ((_b = c3.get(e5)) == null ? void 0 : _b[1](t5), c3.delete(e5));
             break;
           }
       }
     })), new Proxy({}, {
-      get(e6, t5, r3) {
-        const o5 = Reflect.get(e6, t5, r3);
+      get(e5, t5, r3) {
+        const o5 = Reflect.get(e5, t5, r3);
         if (o5) return o5;
-        const i = "string" == typeof t5 && "$" === t5.charAt(0) ? (...e7) => {
-          s7.send(new t3(t5, e7, 0));
-        } : (...e7) => {
-          const r4 = ++a4;
-          return (s7.send(new t3(t5, e7, r4)), new Promise((e8, t6) => {
-            c2[r4] = [e8, t6];
-          }));
+        const f2 = "string" == typeof t5 && "$" === t5.charAt(0) ? (...e6) => {
+          s7.send(new t3(t5, e6, 0));
+        } : (...e6) => {
+          const r4 = ++i3;
+          return new Promise((o6, i4) => {
+            if (a4) i4(a4); else {
+              c3.set(r4, [o6, i4]);
+              try {
+                s7.send(new t3(t5, e6, r4));
+              } catch (e7) {
+                (c3.delete(r4), i4(e7));
+              }
+            }
+          });
         };
-        return (Reflect.set(e6, t5, i, r3), i);
+        return (Reflect.set(e5, t5, f2, r3), f2);
       }
     }));
   }
   var O;
-  !(function (O2) {
-    (O2[O2.PROTOCOL_VERSION = 0] = "PROTOCOL_VERSION", O2[O2.PROTOCOL_MIN_VERSION = 0] = "PROTOCOL_MIN_VERSION", O2[O2.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
-  })(O || (O = {}));
-  function n4(n5, r3) {
+  var E;
+  (!(function (O2) {
+    (O2[O2.PROTOCOL_VERSION = 1] = "PROTOCOL_VERSION", O2[O2.PROTOCOL_MIN_VERSION = 1] = "PROTOCOL_MIN_VERSION", O2[O2.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
+  })(O || (O = {})), (function (O2) {
+    (O2[O2.HELLO = 0] = "HELLO", O2[O2.ABORT = 1] = "ABORT", O2[O2.ENTRY = 2] = "ENTRY");
+  })(E || (E = {})));
+  function n3(n4, r3) {
     const t5 = {
-      args: n5,
+      args: n4,
       returnType: r3
     };
-    return function (n6, r4) {
-      n6.signature = t5;
+    return function (n5, r4) {
+      n5.signature = t5;
     };
   }
-  var o3 = class {
-    constructor(t5, o4, s7) {
+  var i2 = class {
+    constructor(t5, i3, s7) {
       __publicField(this, "exports", []);
       __publicField(this, "exportedNames", []);
+      __publicField(this, "t");
       __publicField(this, "evaluator");
       this.evaluator = s7;
     }
     initialise() {
+      var _a2;
+      return ((_a2 = this.t) != null ? _a2 : this.t = this.i(), this.t);
+    }
+    i() {
       return __async(this, null, function* () {
-        for (const o4 of this.exportedNames) {
-          const s7 = this[o4];
-          if (!s7.signature || "function" != typeof s7 || "string" != typeof o4) throw new s(`'${String(o4)}' is not an exportable method`);
-          const r3 = s7.bind(this);
-          (r3.signature = s7.signature, s7.sync && (r3.sync = s7.sync.bind(this)));
-          const i = yield this.evaluator.closure_make(s7.signature, r3);
+        for (const i3 of this.exportedNames) {
+          const s7 = this[i3];
+          if (!s7.signature || "function" != typeof s7 || "string" != typeof i3) throw new s(`'${String(i3)}' is not an exportable method`);
+          const o4 = s7.bind(this);
+          (o4.signature = s7.signature, s7.sync && (o4.sync = s7.sync.bind(this)));
+          const r3 = yield this.evaluator.closure_make(s7.signature, o4);
           this.exports.push({
-            symbol: o4,
-            value: i,
+            symbol: i3,
+            value: r3,
             signature: s7.signature
           });
         }
       });
     }
   };
-  __publicField(o3, "channelAttach");
-  var E;
-  !(function (E2) {
-    (E2[E2.VOID = 0] = "VOID", E2[E2.BOOLEAN = 1] = "BOOLEAN", E2[E2.NUMBER = 2] = "NUMBER", E2[E2.CONST_STRING = 3] = "CONST_STRING", E2[E2.EMPTY_LIST = 4] = "EMPTY_LIST", E2[E2.PAIR = 5] = "PAIR", E2[E2.ARRAY = 6] = "ARRAY", E2[E2.CLOSURE = 7] = "CLOSURE", E2[E2.OPAQUE = 8] = "OPAQUE", E2[E2.LIST = 9] = "LIST", E2[E2.ANY = 10] = "ANY", E2[E2.INTEGER = 11] = "INTEGER");
-  })(E || (E = {}));
-  var a3;
-  !(function (a4) {
-    (a4[a4.HELLO = 0] = "HELLO", a4[a4.ABORT = 1] = "ABORT", a4[a4.ENTRY = 2] = "ENTRY");
-  })(a3 || (a3 = {}));
+  __publicField(i2, "channelAttach");
+  var E2;
+  !(function (E3) {
+    (E3[E3.VOID = 0] = "VOID", E3[E3.BOOLEAN = 1] = "BOOLEAN", E3[E3.NUMBER = 2] = "NUMBER", E3[E3.CONST_STRING = 3] = "CONST_STRING", E3[E3.EMPTY_LIST = 4] = "EMPTY_LIST", E3[E3.PAIR = 5] = "PAIR", E3[E3.ARRAY = 6] = "ARRAY", E3[E3.CLOSURE = 7] = "CLOSURE", E3[E3.OPAQUE = 8] = "OPAQUE", E3[E3.LIST = 9] = "LIST", E3[E3.ANY = 10] = "ANY", E3[E3.INTEGER = 11] = "INTEGER");
+  })(E2 || (E2 = {}));
   var N;
   !(function (N2) {
     (N2[N2.ONLINE = 0] = "ONLINE", N2[N2.EVAL_READY = 1] = "EVAL_READY", N2[N2.RUNNING = 2] = "RUNNING", N2[N2.WAITING = 3] = "WAITING", N2[N2.BREAKPOINT = 4] = "BREAKPOINT", N2[N2.STOPPED = 5] = "STOPPED", N2[N2.ERROR = 6] = "ERROR");
@@ -356,8 +374,8 @@ export default require => {
   var MIN_FPS = 1;
   function makeImageBuffer(width, height) {
     const view = new Uint8ClampedArray(width * height * 4);
-    for (let i = 3; i < view.length; i += 4) {
-      view[i] = 255;
+    for (let i3 = 3; i3 < view.length; i3 += 4) {
+      view[i3] = 255;
     }
     return {
       view,
@@ -418,7 +436,7 @@ export default require => {
     };
   }
   var _stop_dec, _set_loop_count_dec, _keep_aspect_ratio_dec, _get_video_time_dec, _use_video_url_dec, _use_image_url_dec, _use_local_file_dec, _set_volume_dec, _set_fps_dec, _set_dimensions_dec, _pause_at_dec, _compose_filter_dec, _reset_filter_dec, _install_filter_dec, _copy_image_dec, _image_height_dec, _image_width_dec, _set_rgba_dec, _alpha_of_dec, _blue_of_dec, _green_of_dec, _red_of_dec, _get_pixel_dec, _set_pixel_value_dec, _get_pixel_value_dec, _a, _init;
-  var _PixNFlixModulePlugin = class _PixNFlixModulePlugin extends (_a = o3, _get_pixel_value_dec = [n4([E.OPAQUE, E.NUMBER, E.NUMBER, E.NUMBER], E.NUMBER)], _set_pixel_value_dec = [n4([E.OPAQUE, E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER], E.VOID)], _get_pixel_dec = [n4([E.OPAQUE, E.NUMBER, E.NUMBER], E.OPAQUE)], _red_of_dec = [n4([E.OPAQUE], E.NUMBER)], _green_of_dec = [n4([E.OPAQUE], E.NUMBER)], _blue_of_dec = [n4([E.OPAQUE], E.NUMBER)], _alpha_of_dec = [n4([E.OPAQUE], E.NUMBER)], _set_rgba_dec = [n4([E.OPAQUE, E.NUMBER, E.NUMBER, E.NUMBER, E.NUMBER], E.VOID)], _image_width_dec = [n4([], E.NUMBER)], _image_height_dec = [n4([], E.NUMBER)], _copy_image_dec = [n4([E.OPAQUE, E.OPAQUE], E.VOID)], _install_filter_dec = [n4([E.CLOSURE], E.VOID)], _reset_filter_dec = [n4([], E.VOID)], _compose_filter_dec = [n4([E.CLOSURE, E.CLOSURE], E.CLOSURE)], _pause_at_dec = [n4([E.NUMBER], E.VOID)], _set_dimensions_dec = [n4([E.NUMBER, E.NUMBER], E.VOID)], _set_fps_dec = [n4([E.NUMBER], E.VOID)], _set_volume_dec = [n4([E.NUMBER], E.VOID)], _use_local_file_dec = [n4([], E.VOID)], _use_image_url_dec = [n4([E.CONST_STRING], E.VOID)], _use_video_url_dec = [n4([E.CONST_STRING], E.VOID)], _get_video_time_dec = [n4([], E.NUMBER)], _keep_aspect_ratio_dec = [n4([E.BOOLEAN], E.VOID)], _set_loop_count_dec = [n4([E.NUMBER], E.VOID)], _stop_dec = [n4([], E.VOID)], _a) {
+  var _PixNFlixModulePlugin = class _PixNFlixModulePlugin extends (_a = i2, _get_pixel_value_dec = [n3([E2.OPAQUE, E2.NUMBER, E2.NUMBER, E2.NUMBER], E2.NUMBER)], _set_pixel_value_dec = [n3([E2.OPAQUE, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER], E2.VOID)], _get_pixel_dec = [n3([E2.OPAQUE, E2.NUMBER, E2.NUMBER], E2.OPAQUE)], _red_of_dec = [n3([E2.OPAQUE], E2.NUMBER)], _green_of_dec = [n3([E2.OPAQUE], E2.NUMBER)], _blue_of_dec = [n3([E2.OPAQUE], E2.NUMBER)], _alpha_of_dec = [n3([E2.OPAQUE], E2.NUMBER)], _set_rgba_dec = [n3([E2.OPAQUE, E2.NUMBER, E2.NUMBER, E2.NUMBER, E2.NUMBER], E2.VOID)], _image_width_dec = [n3([], E2.NUMBER)], _image_height_dec = [n3([], E2.NUMBER)], _copy_image_dec = [n3([E2.OPAQUE, E2.OPAQUE], E2.VOID)], _install_filter_dec = [n3([E2.CLOSURE], E2.VOID)], _reset_filter_dec = [n3([], E2.VOID)], _compose_filter_dec = [n3([E2.CLOSURE, E2.CLOSURE], E2.CLOSURE)], _pause_at_dec = [n3([E2.NUMBER], E2.VOID)], _set_dimensions_dec = [n3([E2.NUMBER, E2.NUMBER], E2.VOID)], _set_fps_dec = [n3([E2.NUMBER], E2.VOID)], _set_volume_dec = [n3([E2.NUMBER], E2.VOID)], _use_local_file_dec = [n3([], E2.VOID)], _use_image_url_dec = [n3([E2.CONST_STRING], E2.VOID)], _use_video_url_dec = [n3([E2.CONST_STRING], E2.VOID)], _get_video_time_dec = [n3([], E2.NUMBER)], _keep_aspect_ratio_dec = [n3([E2.BOOLEAN], E2.VOID)], _set_loop_count_dec = [n3([E2.NUMBER], E2.VOID)], _stop_dec = [n3([], E2.VOID)], _a) {
     constructor(conduit, [controlChannel, frameChannel], evaluator, tabLoader) {
       super(conduit, [controlChannel, frameChannel], evaluator);
       __runInitializers(_init, 5, this);
@@ -437,12 +455,12 @@ export default require => {
         throw new Error("Pix n Flix control/frame channels are required but were not provided.");
       }
       this.__tabLoader = tabLoader;
-      this.__tabRpc = s4(controlChannel, {});
+      this.__tabRpc = s5(controlChannel, {});
       this.__frameChannel = frameChannel;
       this.__frameChannel.subscribe(message => {
         if (message.kind === "captured-frame") {
-          this.__handleCapturedFrame(message).catch(e6 => {
-            console.error("pix_n_flix: frame handling failed:", e6);
+          this.__handleCapturedFrame(message).catch(e5 => {
+            console.error("pix_n_flix: frame handling failed:", e5);
           });
         }
       });
@@ -466,10 +484,10 @@ export default require => {
       this.__streaming = false;
       (_b = (_a2 = this.evaluator).endPendingWork) == null ? void 0 : _b.call(_a2);
     }
-    __reportFilterError(e6) {
+    __reportFilterError(e5) {
       var _a2, _b;
-      const detail = e6 instanceof Error ? `${e6.name}: ${e6.message}` : String(e6);
-      (_b = (_a2 = this.evaluator.conductor) == null ? void 0 : _a2.sendError) == null ? void 0 : _b.call(_a2, new e2(`Your installed filter threw an error and has been reset to the default (copy) filter: ${detail}`));
+      const detail = e5 instanceof Error ? `${e5.name}: ${e5.message}` : String(e5);
+      (_b = (_a2 = this.evaluator.conductor) == null ? void 0 : _a2.sendError) == null ? void 0 : _b.call(_a2, new t(`Your installed filter threw an error and has been reset to the default (copy) filter: ${detail}`));
     }
     __registerBuffer(buffer) {
       return this.evaluator.opaque_make(buffer).then(typed => {
@@ -519,9 +537,9 @@ export default require => {
           } else {
             yield callFilterClosure(this.evaluator, this.__filter, srcHandle, destHandle);
           }
-        } catch (e6) {
-          console.error("pix_n_flix filter error, resetting to the default filter:", e6);
-          this.__reportFilterError(e6);
+        } catch (e5) {
+          console.error("pix_n_flix filter error, resetting to the default filter:", e5);
+          this.__reportFilterError(e5);
           this.__filter = void 0;
           copyImageBuffer(srcBuffer, destBuffer);
         } finally {
@@ -540,7 +558,7 @@ export default require => {
         const buffer = yield new __await(this.__getBuffer(source, "get_pixel_value"));
         assertPixelCoordinates(buffer, x.value, y.value, p2.value, "get_pixel_value");
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: readChannel(buffer, x.value, y.value, p2.value)
         };
       });
@@ -551,7 +569,7 @@ export default require => {
         assertPixelCoordinates(buffer, x.value, y.value, p2.value, "set_pixel_value");
         writeChannel(buffer, x.value, y.value, p2.value, v.value, "set_pixel_value", "v");
         return {
-          type: E.VOID,
+          type: E2.VOID,
           value: void 0
         };
       });
@@ -561,7 +579,7 @@ export default require => {
         const buffer = yield new __await(this.__getBuffer(image, "get_pixel"));
         assertPixelCoordinates(buffer, x.value, y.value, 0, "get_pixel");
         return {
-          type: E.OPAQUE,
+          type: E2.OPAQUE,
           value: packPixelRef(image.value, x.value, y.value)
         };
       });
@@ -570,7 +588,7 @@ export default require => {
       return __asyncGenerator(this, null, function* () {
         const {buffer, x, y} = this.__resolvePixelRef(pixel, "red_of");
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: readChannel(buffer, x, y, 0)
         };
       });
@@ -579,7 +597,7 @@ export default require => {
       return __asyncGenerator(this, null, function* () {
         const {buffer, x, y} = this.__resolvePixelRef(pixel, "green_of");
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: readChannel(buffer, x, y, 1)
         };
       });
@@ -588,7 +606,7 @@ export default require => {
       return __asyncGenerator(this, null, function* () {
         const {buffer, x, y} = this.__resolvePixelRef(pixel, "blue_of");
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: readChannel(buffer, x, y, 2)
         };
       });
@@ -597,7 +615,7 @@ export default require => {
       return __asyncGenerator(this, null, function* () {
         const {buffer, x, y} = this.__resolvePixelRef(pixel, "alpha_of");
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: readChannel(buffer, x, y, 3)
         };
       });
@@ -610,7 +628,7 @@ export default require => {
         writeChannel(buffer, x, y, 2, b.value, "set_rgba", "b");
         writeChannel(buffer, x, y, 3, a4.value, "set_rgba", "a");
         return {
-          type: E.VOID,
+          type: E2.VOID,
           value: void 0
         };
       });
@@ -618,7 +636,7 @@ export default require => {
     image_width() {
       return __asyncGenerator(this, null, function* () {
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: this.__width
         };
       });
@@ -626,7 +644,7 @@ export default require => {
     image_height() {
       return __asyncGenerator(this, null, function* () {
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value: this.__height
         };
       });
@@ -637,7 +655,7 @@ export default require => {
         const destBuffer = yield new __await(this.__getBuffer(dest, "copy_image"));
         copyImageBuffer(srcBuffer, destBuffer);
         return {
-          type: E.VOID,
+          type: E2.VOID,
           value: void 0
         };
       });
@@ -648,7 +666,7 @@ export default require => {
         this.__filter = filter;
         this.__beginStreaming();
         return {
-          type: E.VOID,
+          type: E2.VOID,
           value: void 0
         };
       });
@@ -658,7 +676,7 @@ export default require => {
         this.__ensureTabLoaded();
         this.__filter = void 0;
         return {
-          type: E.VOID,
+          type: E2.VOID,
           value: void 0
         };
       });
@@ -670,8 +688,8 @@ export default require => {
         const unregisterBuffer = this.__unregisterBuffer.bind(this);
         const getBuffer = this.__getBuffer.bind(this);
         return evaluator.closure_make({
-          returnType: E.VOID,
-          args: [E.OPAQUE, E.OPAQUE]
+          returnType: E2.VOID,
+          args: [E2.OPAQUE, E2.OPAQUE]
         }, function (src, dest) {
           return __asyncGenerator(this, null, function* () {
             const srcBuffer = yield new __await(getBuffer(src, "compose_filter"));
@@ -684,7 +702,7 @@ export default require => {
               unregisterBuffer(tempHandle);
             }
             return {
-              type: E.VOID,
+              type: E2.VOID,
               value: void 0
             };
           });
@@ -695,11 +713,11 @@ export default require => {
       return __asyncGenerator(this, null, function* () {
         this.__ensureTabLoaded();
         if (pause_time.value < 0) {
-          throw new e2("pause_at: pause_time must be non-negative.");
+          throw new t("pause_at: pause_time must be non-negative.");
         }
         this.__tabRpc.$pauseAt(pause_time.value);
         return {
-          type: E.VOID,
+          type: E2.VOID,
           value: void 0
         };
       });
@@ -713,7 +731,7 @@ export default require => {
         this.__height = height.value;
         yield new __await(this.__tabRpc.updateDimensions(width.value, height.value));
         return {
-          type: E.VOID,
+          type: E2.VOID,
           value: void 0
         };
       });
@@ -724,7 +742,7 @@ export default require => {
         assertInRange(fps.value, MIN_FPS, MAX_FPS, "set_fps", "fps");
         this.__tabRpc.$updateFPS(fps.value);
         return {
-          type: E.VOID,
+          type: E2.VOID,
           value: void 0
         };
       });
@@ -735,7 +753,7 @@ export default require => {
         const clamped = Math.max(0, Math.min(100, volume.value)) / 100;
         this.__tabRpc.$updateVolume(clamped);
         return {
-          type: E.VOID,
+          type: E2.VOID,
           value: void 0
         };
       });
@@ -745,7 +763,7 @@ export default require => {
         this.__ensureTabLoaded();
         yield new __await(this.__tabRpc.useLocalFile());
         return {
-          type: E.VOID,
+          type: E2.VOID,
           value: void 0
         };
       });
@@ -755,7 +773,7 @@ export default require => {
         this.__ensureTabLoaded();
         yield new __await(this.__tabRpc.useImageUrl(url.value));
         return {
-          type: E.VOID,
+          type: E2.VOID,
           value: void 0
         };
       });
@@ -765,7 +783,7 @@ export default require => {
         this.__ensureTabLoaded();
         yield new __await(this.__tabRpc.useVideoUrl(url.value));
         return {
-          type: E.VOID,
+          type: E2.VOID,
           value: void 0
         };
       });
@@ -775,7 +793,7 @@ export default require => {
         this.__ensureTabLoaded();
         const value = yield new __await(this.__tabRpc.getVideoTime());
         return {
-          type: E.NUMBER,
+          type: E2.NUMBER,
           value
         };
       });
@@ -785,20 +803,20 @@ export default require => {
         this.__ensureTabLoaded();
         this.__tabRpc.$keepAspectRatio(keep.value);
         return {
-          type: E.VOID,
+          type: E2.VOID,
           value: void 0
         };
       });
     }
-    set_loop_count(n5) {
+    set_loop_count(n4) {
       return __asyncGenerator(this, null, function* () {
         this.__ensureTabLoaded();
-        if (n5.value !== Infinity && !Number.isInteger(n5.value)) {
-          throw new n("set_loop_count", "n", "an integer, or Infinity to loop forever", n5.value);
+        if (n4.value !== Infinity && !Number.isInteger(n4.value)) {
+          throw new n("set_loop_count", "n", "an integer, or Infinity to loop forever", n4.value);
         }
-        this.__tabRpc.$setLoopCount(n5.value === Infinity ? -1 : n5.value);
+        this.__tabRpc.$setLoopCount(n4.value === Infinity ? -1 : n4.value);
         return {
-          type: E.VOID,
+          type: E2.VOID,
           value: void 0
         };
       });
@@ -808,7 +826,7 @@ export default require => {
         this.__tabRpc.$stopStreaming();
         this.__endStreaming();
         return {
-          type: E.VOID,
+          type: E2.VOID,
           value: void 0
         };
       });
@@ -848,7 +866,7 @@ export default require => {
       if (!buffer) return void 0;
       assertPixelCoordinates(buffer, x.value, y.value, p2.value, "get_pixel_value");
       return {
-        type: E.NUMBER,
+        type: E2.NUMBER,
         value: readChannel(buffer, x.value, y.value, p2.value)
       };
     }
@@ -860,7 +878,7 @@ export default require => {
       assertPixelCoordinates(buffer, x.value, y.value, p2.value, "set_pixel_value");
       writeChannel(buffer, x.value, y.value, p2.value, v.value, "set_pixel_value", "v");
       return {
-        type: E.VOID,
+        type: E2.VOID,
         value: void 0
       };
     }
@@ -868,7 +886,7 @@ export default require => {
   Object.assign(_PixNFlixModulePlugin.prototype.image_width, {
     sync() {
       return {
-        type: E.NUMBER,
+        type: E2.NUMBER,
         value: this.__width
       };
     }
@@ -876,7 +894,7 @@ export default require => {
   Object.assign(_PixNFlixModulePlugin.prototype.image_height, {
     sync() {
       return {
-        type: E.NUMBER,
+        type: E2.NUMBER,
         value: this.__height
       };
     }
@@ -888,7 +906,7 @@ export default require => {
       if (!srcBuffer || !destBuffer) return void 0;
       copyImageBuffer(srcBuffer, destBuffer);
       return {
-        type: E.VOID,
+        type: E2.VOID,
         value: void 0
       };
     }
@@ -899,7 +917,7 @@ export default require => {
       if (!buffer) return void 0;
       assertPixelCoordinates(buffer, x.value, y.value, 0, "get_pixel");
       return {
-        type: E.OPAQUE,
+        type: E2.OPAQUE,
         value: packPixelRef(image.value, x.value, y.value)
       };
     }
@@ -910,7 +928,7 @@ export default require => {
       const buffer = this.__buffers.get(imageId);
       if (!buffer) return void 0;
       return {
-        type: E.NUMBER,
+        type: E2.NUMBER,
         value: readChannel(buffer, x, y, 0)
       };
     }
@@ -921,7 +939,7 @@ export default require => {
       const buffer = this.__buffers.get(imageId);
       if (!buffer) return void 0;
       return {
-        type: E.NUMBER,
+        type: E2.NUMBER,
         value: readChannel(buffer, x, y, 1)
       };
     }
@@ -932,7 +950,7 @@ export default require => {
       const buffer = this.__buffers.get(imageId);
       if (!buffer) return void 0;
       return {
-        type: E.NUMBER,
+        type: E2.NUMBER,
         value: readChannel(buffer, x, y, 2)
       };
     }
@@ -943,7 +961,7 @@ export default require => {
       const buffer = this.__buffers.get(imageId);
       if (!buffer) return void 0;
       return {
-        type: E.NUMBER,
+        type: E2.NUMBER,
         value: readChannel(buffer, x, y, 3)
       };
     }
@@ -958,7 +976,7 @@ export default require => {
       writeChannel(buffer, x, y, 2, b.value, "set_rgba", "b");
       writeChannel(buffer, x, y, 3, a4.value, "set_rgba", "a");
       return {
-        type: E.VOID,
+        type: E2.VOID,
         value: void 0
       };
     }

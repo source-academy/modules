@@ -15,16 +15,16 @@ export default require => {
     writable: true,
     value
   }) : obj[key] = value;
-  var __spreadValues = (a3, b) => {
-    for (var prop in b || (b = {})) if (__hasOwnProp.call(b, prop)) __defNormalProp(a3, prop, b[prop]);
+  var __spreadValues = (a4, b) => {
+    for (var prop in b || (b = {})) if (__hasOwnProp.call(b, prop)) __defNormalProp(a4, prop, b[prop]);
     if (__getOwnPropSymbols) for (var prop of __getOwnPropSymbols(b)) {
-      if (__propIsEnum.call(b, prop)) __defNormalProp(a3, prop, b[prop]);
+      if (__propIsEnum.call(b, prop)) __defNormalProp(a4, prop, b[prop]);
     }
-    return a3;
+    return a4;
   };
-  var __spreadProps = (a3, b) => __defProps(a3, __getOwnPropDescs(b));
+  var __spreadProps = (a4, b) => __defProps(a4, __getOwnPropDescs(b));
   var __require = (x => typeof require !== "undefined" ? require : typeof Proxy !== "undefined" ? new Proxy(x, {
-    get: (a3, b) => (typeof require !== "undefined" ? require : a3)[b]
+    get: (a4, b) => (typeof require !== "undefined" ? require : a4)[b]
   }) : x)(function (x) {
     if (typeof require !== "undefined") return require.apply(this, arguments);
     throw Error('Dynamic require of "' + x + '" is not supported');
@@ -33,8 +33,8 @@ export default require => {
     if (err) throw err[0];
     try {
       return (fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res);
-    } catch (e5) {
-      throw (err = [e5], e5);
+    } catch (e4) {
+      throw (err = [e4], e4);
     }
   };
   var __commonJS = (cb, mod) => function __require2() {
@@ -42,8 +42,8 @@ export default require => {
       return (mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = {
         exports: {}
       }).exports, mod), mod.exports);
-    } catch (e5) {
-      throw (mod = 0, e5);
+    } catch (e4) {
+      throw (mod = 0, e4);
     }
   };
   var __export = (target, all) => {
@@ -74,15 +74,15 @@ export default require => {
       var fulfilled = value => {
         try {
           step(generator.next(value));
-        } catch (e5) {
-          reject(e5);
+        } catch (e4) {
+          reject(e4);
         }
       };
       var rejected = value => {
         try {
           step(generator.throw(value));
-        } catch (e5) {
-          reject(e5);
+        } catch (e4) {
+          reject(e4);
         }
       };
       var step = x => x.done ? resolve(x.value) : Promise.resolve(x.value).then(fulfilled, rejected);
@@ -96,69 +96,69 @@ export default require => {
     "../../../node_modules/file-saver/dist/FileSaver.min.js"(exports, module) {
       "use strict";
       init_define_process();
-      (function (a3, b) {
+      (function (a4, b) {
         if ("function" == typeof define && define.amd) define([], b); else if ("undefined" != typeof exports) b(); else {
-          (b(), a3.FileSaver = ({
+          (b(), a4.FileSaver = ({
             exports: {}
           }).exports);
         }
       })(exports, function () {
         "use strict";
-        function b(a4, b2) {
+        function b(a5, b2) {
           return ("undefined" == typeof b2 ? b2 = {
             autoBom: false
           } : "object" != typeof b2 && (console.warn("Deprecated: Expected third argument to be a object"), b2 = {
             autoBom: !b2
-          }), b2.autoBom && (/^\s*(?:text\/\S*|application\/xml|\S*\/\S*\+xml)\s*;.*charset\s*=\s*utf-8/i).test(a4.type) ? new Blob(["\uFEFF", a4], {
-            type: a4.type
-          }) : a4);
+          }), b2.autoBom && (/^\s*(?:text\/\S*|application\/xml|\S*\/\S*\+xml)\s*;.*charset\s*=\s*utf-8/i).test(a5.type) ? new Blob(["\uFEFF", a5], {
+            type: a5.type
+          }) : a5);
         }
-        function c2(a4, b2, c3) {
+        function c3(a5, b2, c4) {
           var d3 = new XMLHttpRequest();
-          (d3.open("GET", a4), d3.responseType = "blob", d3.onload = function () {
-            g(d3.response, b2, c3);
+          (d3.open("GET", a5), d3.responseType = "blob", d3.onload = function () {
+            g(d3.response, b2, c4);
           }, d3.onerror = function () {
             console.error("could not download file");
           }, d3.send());
         }
-        function d2(a4) {
+        function d2(a5) {
           var b2 = new XMLHttpRequest();
-          b2.open("HEAD", a4, false);
+          b2.open("HEAD", a5, false);
           try {
             b2.send();
-          } catch (a5) {}
+          } catch (a6) {}
           return 200 <= b2.status && 299 >= b2.status;
         }
-        function e5(a4) {
+        function e4(a5) {
           try {
-            a4.dispatchEvent(new MouseEvent("click"));
-          } catch (c3) {
+            a5.dispatchEvent(new MouseEvent("click"));
+          } catch (c4) {
             var b2 = document.createEvent("MouseEvents");
-            (b2.initMouseEvent("click", true, true, window, 0, 0, 0, 80, 20, false, false, false, false, 0, null), a4.dispatchEvent(b2));
+            (b2.initMouseEvent("click", true, true, window, 0, 0, 0, 80, 20, false, false, false, false, 0, null), a5.dispatchEvent(b2));
           }
         }
-        var f2 = "object" == typeof window && window.window === window ? window : "object" == typeof self && self.self === self ? self : "object" == typeof globalThis && globalThis.global === globalThis ? globalThis : void 0, a3 = f2.navigator && (/Macintosh/).test(navigator.userAgent) && (/AppleWebKit/).test(navigator.userAgent) && !(/Safari/).test(navigator.userAgent), g = f2.saveAs || ("object" != typeof window || window !== f2 ? function () {} : ("download" in HTMLAnchorElement.prototype) && !a3 ? function (b2, g2, h2) {
-          var i = f2.URL || f2.webkitURL, j = document.createElement("a");
-          (g2 = g2 || b2.name || "download", j.download = g2, j.rel = "noopener", "string" == typeof b2 ? (j.href = b2, j.origin === location.origin ? e5(j) : d2(j.href) ? c2(b2, g2, h2) : e5(j, j.target = "_blank")) : (j.href = i.createObjectURL(b2), setTimeout(function () {
-            i.revokeObjectURL(j.href);
+        var f2 = "object" == typeof window && window.window === window ? window : "object" == typeof self && self.self === self ? self : "object" == typeof globalThis && globalThis.global === globalThis ? globalThis : void 0, a4 = f2.navigator && (/Macintosh/).test(navigator.userAgent) && (/AppleWebKit/).test(navigator.userAgent) && !(/Safari/).test(navigator.userAgent), g = f2.saveAs || ("object" != typeof window || window !== f2 ? function () {} : ("download" in HTMLAnchorElement.prototype) && !a4 ? function (b2, g2, h) {
+          var i2 = f2.URL || f2.webkitURL, j = document.createElement("a");
+          (g2 = g2 || b2.name || "download", j.download = g2, j.rel = "noopener", "string" == typeof b2 ? (j.href = b2, j.origin === location.origin ? e4(j) : d2(j.href) ? c3(b2, g2, h) : e4(j, j.target = "_blank")) : (j.href = i2.createObjectURL(b2), setTimeout(function () {
+            i2.revokeObjectURL(j.href);
           }, 4e4), setTimeout(function () {
-            e5(j);
+            e4(j);
           }, 0)));
-        } : ("msSaveOrOpenBlob" in navigator) ? function (f3, g2, h2) {
-          if ((g2 = g2 || f3.name || "download", "string" != typeof f3)) navigator.msSaveOrOpenBlob(b(f3, h2), g2); else if (d2(f3)) c2(f3, g2, h2); else {
-            var i = document.createElement("a");
-            (i.href = f3, i.target = "_blank", setTimeout(function () {
-              e5(i);
+        } : ("msSaveOrOpenBlob" in navigator) ? function (f3, g2, h) {
+          if ((g2 = g2 || f3.name || "download", "string" != typeof f3)) navigator.msSaveOrOpenBlob(b(f3, h), g2); else if (d2(f3)) c3(f3, g2, h); else {
+            var i2 = document.createElement("a");
+            (i2.href = f3, i2.target = "_blank", setTimeout(function () {
+              e4(i2);
             }));
           }
-        } : function (b2, d3, e6, g2) {
-          if ((g2 = g2 || open("", "_blank"), g2 && (g2.document.title = g2.document.body.innerText = "downloading..."), "string" == typeof b2)) return c2(b2, d3, e6);
-          var h2 = "application/octet-stream" === b2.type, i = (/constructor/i).test(f2.HTMLElement) || f2.safari, j = (/CriOS\/[\d]+/).test(navigator.userAgent);
-          if ((j || h2 && i || a3) && "undefined" != typeof FileReader) {
+        } : function (b2, d3, e5, g2) {
+          if ((g2 = g2 || open("", "_blank"), g2 && (g2.document.title = g2.document.body.innerText = "downloading..."), "string" == typeof b2)) return c3(b2, d3, e5);
+          var h = "application/octet-stream" === b2.type, i2 = (/constructor/i).test(f2.HTMLElement) || f2.safari, j = (/CriOS\/[\d]+/).test(navigator.userAgent);
+          if ((j || h && i2 || a4) && "undefined" != typeof FileReader) {
             var k = new FileReader();
             (k.onloadend = function () {
-              var a4 = k.result;
-              (a4 = j ? a4 : a4.replace(/^data:[^;]*;/, "data:attachment/file;"), g2 ? g2.location.href = a4 : location = a4, g2 = null);
+              var a5 = k.result;
+              (a5 = j ? a5 : a5.replace(/^data:[^;]*;/, "data:attachment/file;"), g2 ? g2.location.href = a5 : location = a5, g2 = null);
             }, k.readAsDataURL(b2));
           } else {
             var l2 = f2.URL || f2.webkitURL, m2 = l2.createObjectURL(b2);
@@ -234,8 +234,8 @@ export default require => {
       };
       function str2ab(str) {
         var array = new Uint8Array(str.length);
-        for (var i = 0; i < str.length; i++) {
-          array[i] = str.charCodeAt(i);
+        for (var i2 = 0; i2 < str.length; i2++) {
+          array[i2] = str.charCodeAt(i2);
         }
         return array.buffer;
       }
@@ -246,11 +246,11 @@ export default require => {
         var meta = uri.substring(5, firstComma).split(";");
         var base64 = false;
         var charset = "US-ASCII";
-        for (var i = 0; i < meta.length; i++) {
-          if ("base64" == meta[i]) {
+        for (var i2 = 0; i2 < meta.length; i2++) {
+          if ("base64" == meta[i2]) {
             base64 = true;
-          } else if (0 == meta[i].indexOf("charset=")) {
-            charset = meta[i].substring(8);
+          } else if (0 == meta[i2].indexOf("charset=")) {
+            charset = meta[i2].substring(8);
           }
         }
         var data = unescape(uri.substring(firstComma + 1));
@@ -304,7 +304,7 @@ export default require => {
         if (Array.isArray(data) && (data[0] && typeof data[0][0] === "number")) {
           var dim = data[0].length;
           var length = data.length * dim;
-          var i, j, k, l2;
+          var i2, j, k, l2;
           if (!output || typeof output === "string") {
             output = new (dtype(output || "float32"))(length + offset);
           }
@@ -312,9 +312,9 @@ export default require => {
           if (length !== dstLength) {
             throw new Error("source length " + length + " (" + dim + "x" + data.length + ") does not match destination length " + dstLength);
           }
-          for ((i = 0, k = offset); i < data.length; i++) {
+          for ((i2 = 0, k = offset); i2 < data.length; i2++) {
             for (j = 0; j < dim; j++) {
-              output[k++] = data[i][j] === null ? NaN : data[i][j];
+              output[k++] = data[i2][j] === null ? NaN : data[i2][j];
             }
           }
         } else {
@@ -322,8 +322,8 @@ export default require => {
             var Ctor = dtype(output || "float32");
             if (Array.isArray(data) || output === "array") {
               output = new Ctor(data.length + offset);
-              for ((i = 0, k = offset, l2 = output.length); k < l2; (k++, i++)) {
-                output[k] = data[i] === null ? NaN : data[i];
+              for ((i2 = 0, k = offset, l2 = output.length); k < l2; (k++, i2++)) {
+                output[k] = data[i2] === null ? NaN : data[i2];
               }
             } else {
               if (offset === 0) {
@@ -364,8 +364,8 @@ export default require => {
           return result;
         }
         if (Array.isArray(arg)) {
-          for (var i = 0; i < arg.length; i++) {
-            if (arg[i].length != null) {
+          for (var i2 = 0; i2 < arg.length; i2++) {
+            if (arg[i2].length != null) {
               arg = flat(arg);
               break;
             }
@@ -666,10 +666,10 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec3/add.js"(exports, module) {
       "use strict";
       init_define_process();
-      var add = (out, a3, b) => {
-        out[0] = a3[0] + b[0];
-        out[1] = a3[1] + b[1];
-        out[2] = a3[2] + b[2];
+      var add = (out, a4, b) => {
+        out[0] = a4[0] + b[0];
+        out[1] = a4[1] + b[1];
+        out[2] = a4[2] + b[2];
         return out;
       };
       module.exports = add;
@@ -679,7 +679,7 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec3/dot.js"(exports, module) {
       "use strict";
       init_define_process();
-      var dot = (a3, b) => a3[0] * b[0] + a3[1] * b[1] + a3[2] * b[2];
+      var dot = (a4, b) => a4[0] * b[0] + a4[1] * b[1] + a4[2] * b[2];
       module.exports = dot;
     }
   });
@@ -688,17 +688,17 @@ export default require => {
       "use strict";
       init_define_process();
       var dot = require_dot();
-      var angle = (a3, b) => {
-        const ax = a3[0];
-        const ay = a3[1];
-        const az = a3[2];
+      var angle = (a4, b) => {
+        const ax = a4[0];
+        const ay = a4[1];
+        const az = a4[2];
         const bx = b[0];
         const by = b[1];
         const bz = b[2];
         const mag1 = Math.sqrt(ax * ax + ay * ay + az * az);
         const mag2 = Math.sqrt(bx * bx + by * by + bz * bz);
         const mag = mag1 * mag2;
-        const cosine = mag && dot(a3, b) / mag;
+        const cosine = mag && dot(a4, b) / mag;
         return Math.acos(Math.min(Math.max(cosine, -1), 1));
       };
       module.exports = angle;
@@ -744,10 +744,10 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec3/cross.js"(exports, module) {
       "use strict";
       init_define_process();
-      var cross = (out, a3, b) => {
-        const ax = a3[0];
-        const ay = a3[1];
-        const az = a3[2];
+      var cross = (out, a4, b) => {
+        const ax = a4[0];
+        const ay = a4[1];
+        const az = a4[2];
         const bx = b[0];
         const by = b[1];
         const bz = b[2];
@@ -763,10 +763,10 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec3/distance.js"(exports, module) {
       "use strict";
       init_define_process();
-      var distance = (a3, b) => {
-        const x = b[0] - a3[0];
-        const y = b[1] - a3[1];
-        const z = b[2] - a3[2];
+      var distance = (a4, b) => {
+        const x = b[0] - a4[0];
+        const y = b[1] - a4[1];
+        const z = b[2] - a4[2];
         return Math.sqrt(x * x + y * y + z * z);
       };
       module.exports = distance;
@@ -776,10 +776,10 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec3/divide.js"(exports, module) {
       "use strict";
       init_define_process();
-      var divide = (out, a3, b) => {
-        out[0] = a3[0] / b[0];
-        out[1] = a3[1] / b[1];
-        out[2] = a3[2] / b[2];
+      var divide = (out, a4, b) => {
+        out[0] = a4[0] / b[0];
+        out[1] = a4[1] / b[1];
+        out[2] = a4[2] / b[2];
         return out;
       };
       module.exports = divide;
@@ -789,7 +789,7 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec3/equals.js"(exports, module) {
       "use strict";
       init_define_process();
-      var equals = (a3, b) => a3[0] === b[0] && a3[1] === b[1] && a3[2] === b[2];
+      var equals = (a4, b) => a4[0] === b[0] && a4[1] === b[1] && a4[2] === b[2];
       module.exports = equals;
     }
   });
@@ -851,10 +851,10 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec3/lerp.js"(exports, module) {
       "use strict";
       init_define_process();
-      var lerp = (out, a3, b, t4) => {
-        out[0] = a3[0] + t4 * (b[0] - a3[0]);
-        out[1] = a3[1] + t4 * (b[1] - a3[1]);
-        out[2] = a3[2] + t4 * (b[2] - a3[2]);
+      var lerp = (out, a4, b, t5) => {
+        out[0] = a4[0] + t5 * (b[0] - a4[0]);
+        out[1] = a4[1] + t5 * (b[1] - a4[1]);
+        out[2] = a4[2] + t5 * (b[2] - a4[2]);
         return out;
       };
       module.exports = lerp;
@@ -864,10 +864,10 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec3/max.js"(exports, module) {
       "use strict";
       init_define_process();
-      var max = (out, a3, b) => {
-        out[0] = Math.max(a3[0], b[0]);
-        out[1] = Math.max(a3[1], b[1]);
-        out[2] = Math.max(a3[2], b[2]);
+      var max = (out, a4, b) => {
+        out[0] = Math.max(a4[0], b[0]);
+        out[1] = Math.max(a4[1], b[1]);
+        out[2] = Math.max(a4[2], b[2]);
         return out;
       };
       module.exports = max;
@@ -877,10 +877,10 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec3/min.js"(exports, module) {
       "use strict";
       init_define_process();
-      var min = (out, a3, b) => {
-        out[0] = Math.min(a3[0], b[0]);
-        out[1] = Math.min(a3[1], b[1]);
-        out[2] = Math.min(a3[2], b[2]);
+      var min = (out, a4, b) => {
+        out[0] = Math.min(a4[0], b[0]);
+        out[1] = Math.min(a4[1], b[1]);
+        out[2] = Math.min(a4[2], b[2]);
         return out;
       };
       module.exports = min;
@@ -890,10 +890,10 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec3/multiply.js"(exports, module) {
       "use strict";
       init_define_process();
-      var multiply = (out, a3, b) => {
-        out[0] = a3[0] * b[0];
-        out[1] = a3[1] * b[1];
-        out[2] = a3[2] * b[2];
+      var multiply = (out, a4, b) => {
+        out[0] = a4[0] * b[0];
+        out[1] = a4[1] * b[1];
+        out[2] = a4[2] * b[2];
         return out;
       };
       module.exports = multiply;
@@ -1040,10 +1040,10 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec3/squaredDistance.js"(exports, module) {
       "use strict";
       init_define_process();
-      var squaredDistance = (a3, b) => {
-        const x = b[0] - a3[0];
-        const y = b[1] - a3[1];
-        const z = b[2] - a3[2];
+      var squaredDistance = (a4, b) => {
+        const x = b[0] - a4[0];
+        const y = b[1] - a4[1];
+        const z = b[2] - a4[2];
         return x * x + y * y + z * z;
       };
       module.exports = squaredDistance;
@@ -1066,10 +1066,10 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec3/subtract.js"(exports, module) {
       "use strict";
       init_define_process();
-      var subtract = (out, a3, b) => {
-        out[0] = a3[0] - b[0];
-        out[1] = a3[1] - b[1];
-        out[2] = a3[2] - b[2];
+      var subtract = (out, a4, b) => {
+        out[0] = a4[0] - b[0];
+        out[1] = a4[1] - b[1];
+        out[2] = a4[2] - b[2];
         return out;
       };
       module.exports = subtract;
@@ -1165,9 +1165,9 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec2/add.js"(exports, module) {
       "use strict";
       init_define_process();
-      var add = (out, a3, b) => {
-        out[0] = a3[0] + b[0];
-        out[1] = a3[1] + b[1];
+      var add = (out, a4, b) => {
+        out[0] = a4[0] + b[0];
+        out[1] = a4[1] + b[1];
         return out;
       };
       module.exports = add;
@@ -1235,10 +1235,10 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec2/cross.js"(exports, module) {
       "use strict";
       init_define_process();
-      var cross = (out, a3, b) => {
+      var cross = (out, a4, b) => {
         out[0] = 0;
         out[1] = 0;
-        out[2] = a3[0] * b[1] - a3[1] * b[0];
+        out[2] = a4[0] * b[1] - a4[1] * b[0];
         return out;
       };
       module.exports = cross;
@@ -1248,9 +1248,9 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec2/distance.js"(exports, module) {
       "use strict";
       init_define_process();
-      var distance = (a3, b) => {
-        const x = b[0] - a3[0];
-        const y = b[1] - a3[1];
+      var distance = (a4, b) => {
+        const x = b[0] - a4[0];
+        const y = b[1] - a4[1];
         return Math.sqrt(x * x + y * y);
       };
       module.exports = distance;
@@ -1260,9 +1260,9 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec2/divide.js"(exports, module) {
       "use strict";
       init_define_process();
-      var divide = (out, a3, b) => {
-        out[0] = a3[0] / b[0];
-        out[1] = a3[1] / b[1];
+      var divide = (out, a4, b) => {
+        out[0] = a4[0] / b[0];
+        out[1] = a4[1] / b[1];
         return out;
       };
       module.exports = divide;
@@ -1272,7 +1272,7 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec2/dot.js"(exports, module) {
       "use strict";
       init_define_process();
-      var dot = (a3, b) => a3[0] * b[0] + a3[1] * b[1];
+      var dot = (a4, b) => a4[0] * b[0] + a4[1] * b[1];
       module.exports = dot;
     }
   });
@@ -1280,7 +1280,7 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec2/equals.js"(exports, module) {
       "use strict";
       init_define_process();
-      var equals = (a3, b) => a3[0] === b[0] && a3[1] === b[1];
+      var equals = (a4, b) => a4[0] === b[0] && a4[1] === b[1];
       module.exports = equals;
     }
   });
@@ -1303,7 +1303,7 @@ export default require => {
       "use strict";
       init_define_process();
       var {NEPS} = require_constants();
-      var rezero = n4 => Math.abs(n4) < NEPS ? 0 : n4;
+      var rezero = n3 => Math.abs(n3) < NEPS ? 0 : n3;
       var sin = radians => rezero(Math.sin(radians));
       var cos = radians => rezero(Math.cos(radians));
       module.exports = {
@@ -1372,11 +1372,11 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec2/lerp.js"(exports, module) {
       "use strict";
       init_define_process();
-      var lerp = (out, a3, b, t4) => {
-        const ax = a3[0];
-        const ay = a3[1];
-        out[0] = ax + t4 * (b[0] - ax);
-        out[1] = ay + t4 * (b[1] - ay);
+      var lerp = (out, a4, b, t5) => {
+        const ax = a4[0];
+        const ay = a4[1];
+        out[0] = ax + t5 * (b[0] - ax);
+        out[1] = ay + t5 * (b[1] - ay);
         return out;
       };
       module.exports = lerp;
@@ -1386,9 +1386,9 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec2/max.js"(exports, module) {
       "use strict";
       init_define_process();
-      var max = (out, a3, b) => {
-        out[0] = Math.max(a3[0], b[0]);
-        out[1] = Math.max(a3[1], b[1]);
+      var max = (out, a4, b) => {
+        out[0] = Math.max(a4[0], b[0]);
+        out[1] = Math.max(a4[1], b[1]);
         return out;
       };
       module.exports = max;
@@ -1398,9 +1398,9 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec2/min.js"(exports, module) {
       "use strict";
       init_define_process();
-      var min = (out, a3, b) => {
-        out[0] = Math.min(a3[0], b[0]);
-        out[1] = Math.min(a3[1], b[1]);
+      var min = (out, a4, b) => {
+        out[0] = Math.min(a4[0], b[0]);
+        out[1] = Math.min(a4[1], b[1]);
         return out;
       };
       module.exports = min;
@@ -1410,9 +1410,9 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec2/multiply.js"(exports, module) {
       "use strict";
       init_define_process();
-      var multiply = (out, a3, b) => {
-        out[0] = a3[0] * b[0];
-        out[1] = a3[1] * b[1];
+      var multiply = (out, a4, b) => {
+        out[0] = a4[0] * b[0];
+        out[1] = a4[1] * b[1];
         return out;
       };
       module.exports = multiply;
@@ -1437,10 +1437,10 @@ export default require => {
       var rotate2 = (out, vector, origin, radians) => {
         const x = vector[0] - origin[0];
         const y = vector[1] - origin[1];
-        const c2 = Math.cos(radians);
-        const s6 = Math.sin(radians);
-        out[0] = x * c2 - y * s6 + origin[0];
-        out[1] = x * s6 + y * c2 + origin[1];
+        const c3 = Math.cos(radians);
+        const s7 = Math.sin(radians);
+        out[0] = x * c3 - y * s7 + origin[0];
+        out[1] = x * s7 + y * c3 + origin[1];
         return out;
       };
       module.exports = rotate2;
@@ -1502,9 +1502,9 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec2/squaredDistance.js"(exports, module) {
       "use strict";
       init_define_process();
-      var squaredDistance = (a3, b) => {
-        const x = b[0] - a3[0];
-        const y = b[1] - a3[1];
+      var squaredDistance = (a4, b) => {
+        const x = b[0] - a4[0];
+        const y = b[1] - a4[1];
         return x * x + y * y;
       };
       module.exports = squaredDistance;
@@ -1526,9 +1526,9 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec2/subtract.js"(exports, module) {
       "use strict";
       init_define_process();
-      var subtract = (out, a3, b) => {
-        out[0] = a3[0] - b[0];
-        out[1] = a3[1] - b[1];
+      var subtract = (out, a4, b) => {
+        out[0] = a4[0] - b[0];
+        out[1] = a4[1] - b[1];
         return out;
       };
       module.exports = subtract;
@@ -1609,23 +1609,23 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/mat4/add.js"(exports, module) {
       "use strict";
       init_define_process();
-      var add = (out, a3, b) => {
-        out[0] = a3[0] + b[0];
-        out[1] = a3[1] + b[1];
-        out[2] = a3[2] + b[2];
-        out[3] = a3[3] + b[3];
-        out[4] = a3[4] + b[4];
-        out[5] = a3[5] + b[5];
-        out[6] = a3[6] + b[6];
-        out[7] = a3[7] + b[7];
-        out[8] = a3[8] + b[8];
-        out[9] = a3[9] + b[9];
-        out[10] = a3[10] + b[10];
-        out[11] = a3[11] + b[11];
-        out[12] = a3[12] + b[12];
-        out[13] = a3[13] + b[13];
-        out[14] = a3[14] + b[14];
-        out[15] = a3[15] + b[15];
+      var add = (out, a4, b) => {
+        out[0] = a4[0] + b[0];
+        out[1] = a4[1] + b[1];
+        out[2] = a4[2] + b[2];
+        out[3] = a4[3] + b[3];
+        out[4] = a4[4] + b[4];
+        out[5] = a4[5] + b[5];
+        out[6] = a4[6] + b[6];
+        out[7] = a4[7] + b[7];
+        out[8] = a4[8] + b[8];
+        out[9] = a4[9] + b[9];
+        out[10] = a4[10] + b[10];
+        out[11] = a4[11] + b[11];
+        out[12] = a4[12] + b[12];
+        out[13] = a4[13] + b[13];
+        out[14] = a4[14] + b[14];
+        out[15] = a4[15] + b[15];
         return out;
       };
       module.exports = add;
@@ -1756,7 +1756,7 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/mat4/equals.js"(exports, module) {
       "use strict";
       init_define_process();
-      var equals = (a3, b) => a3[0] === b[0] && a3[1] === b[1] && a3[2] === b[2] && a3[3] === b[3] && a3[4] === b[4] && a3[5] === b[5] && a3[6] === b[6] && a3[7] === b[7] && a3[8] === b[8] && a3[9] === b[9] && a3[10] === b[10] && a3[11] === b[11] && a3[12] === b[12] && a3[13] === b[13] && a3[14] === b[14] && a3[15] === b[15];
+      var equals = (a4, b) => a4[0] === b[0] && a4[1] === b[1] && a4[2] === b[2] && a4[3] === b[3] && a4[4] === b[4] && a4[5] === b[5] && a4[6] === b[6] && a4[7] === b[7] && a4[8] === b[8] && a4[9] === b[9] && a4[10] === b[10] && a4[11] === b[11] && a4[12] === b[12] && a4[13] === b[13] && a4[14] === b[14] && a4[15] === b[15];
       module.exports = equals;
     }
   });
@@ -1803,20 +1803,20 @@ export default require => {
         x *= len;
         y *= len;
         z *= len;
-        const s6 = sin(rad);
-        const c2 = cos(rad);
-        const t4 = 1 - c2;
-        out[0] = x * x * t4 + c2;
-        out[1] = y * x * t4 + z * s6;
-        out[2] = z * x * t4 - y * s6;
+        const s7 = sin(rad);
+        const c3 = cos(rad);
+        const t5 = 1 - c3;
+        out[0] = x * x * t5 + c3;
+        out[1] = y * x * t5 + z * s7;
+        out[2] = z * x * t5 - y * s7;
         out[3] = 0;
-        out[4] = x * y * t4 - z * s6;
-        out[5] = y * y * t4 + c2;
-        out[6] = z * y * t4 + x * s6;
+        out[4] = x * y * t5 - z * s7;
+        out[5] = y * y * t5 + c3;
+        out[6] = z * y * t5 + x * s7;
         out[7] = 0;
-        out[8] = x * z * t4 + y * s6;
-        out[9] = y * z * t4 - x * s6;
-        out[10] = z * z * t4 + c2;
+        out[8] = x * z * t5 + y * s7;
+        out[9] = y * z * t5 - x * s7;
+        out[10] = z * z * t5 + c3;
         out[11] = 0;
         out[12] = 0;
         out[13] = 0;
@@ -1980,19 +1980,19 @@ export default require => {
       init_define_process();
       var {sin, cos} = require_trigonometry();
       var fromXRotation = (out, radians) => {
-        const s6 = sin(radians);
-        const c2 = cos(radians);
+        const s7 = sin(radians);
+        const c3 = cos(radians);
         out[0] = 1;
         out[1] = 0;
         out[2] = 0;
         out[3] = 0;
         out[4] = 0;
-        out[5] = c2;
-        out[6] = s6;
+        out[5] = c3;
+        out[6] = s7;
         out[7] = 0;
         out[8] = 0;
-        out[9] = -s6;
-        out[10] = c2;
+        out[9] = -s7;
+        out[10] = c3;
         out[11] = 0;
         out[12] = 0;
         out[13] = 0;
@@ -2009,19 +2009,19 @@ export default require => {
       init_define_process();
       var {sin, cos} = require_trigonometry();
       var fromYRotation = (out, radians) => {
-        const s6 = sin(radians);
-        const c2 = cos(radians);
-        out[0] = c2;
+        const s7 = sin(radians);
+        const c3 = cos(radians);
+        out[0] = c3;
         out[1] = 0;
-        out[2] = -s6;
+        out[2] = -s7;
         out[3] = 0;
         out[4] = 0;
         out[5] = 1;
         out[6] = 0;
         out[7] = 0;
-        out[8] = s6;
+        out[8] = s7;
         out[9] = 0;
-        out[10] = c2;
+        out[10] = c3;
         out[11] = 0;
         out[12] = 0;
         out[13] = 0;
@@ -2038,14 +2038,14 @@ export default require => {
       init_define_process();
       var {sin, cos} = require_trigonometry();
       var fromZRotation = (out, radians) => {
-        const s6 = sin(radians);
-        const c2 = cos(radians);
-        out[0] = c2;
-        out[1] = s6;
+        const s7 = sin(radians);
+        const c3 = cos(radians);
+        out[0] = c3;
+        out[1] = s7;
         out[2] = 0;
         out[3] = 0;
-        out[4] = -s6;
-        out[5] = c2;
+        out[4] = -s7;
+        out[5] = c3;
         out[6] = 0;
         out[7] = 0;
         out[8] = 0;
@@ -2123,23 +2123,23 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/mat4/multiply.js"(exports, module) {
       "use strict";
       init_define_process();
-      var multiply = (out, a3, b) => {
-        const a00 = a3[0];
-        const a01 = a3[1];
-        const a02 = a3[2];
-        const a03 = a3[3];
-        const a10 = a3[4];
-        const a11 = a3[5];
-        const a12 = a3[6];
-        const a13 = a3[7];
-        const a20 = a3[8];
-        const a21 = a3[9];
-        const a22 = a3[10];
-        const a23 = a3[11];
-        const a30 = a3[12];
-        const a31 = a3[13];
-        const a32 = a3[14];
-        const a33 = a3[15];
+      var multiply = (out, a4, b) => {
+        const a00 = a4[0];
+        const a01 = a4[1];
+        const a02 = a4[2];
+        const a03 = a4[3];
+        const a10 = a4[4];
+        const a11 = a4[5];
+        const a12 = a4[6];
+        const a13 = a4[7];
+        const a20 = a4[8];
+        const a21 = a4[9];
+        const a22 = a4[10];
+        const a23 = a4[11];
+        const a30 = a4[12];
+        const a31 = a4[13];
+        const a32 = a4[14];
+        const a33 = a4[15];
         let b0 = b[0];
         let b1 = b[1];
         let b2 = b[2];
@@ -2194,9 +2194,9 @@ export default require => {
         x *= len;
         y *= len;
         z *= len;
-        const s6 = sin(radians);
-        const c2 = cos(radians);
-        const t4 = 1 - c2;
+        const s7 = sin(radians);
+        const c3 = cos(radians);
+        const t5 = 1 - c3;
         const a00 = matrix[0];
         const a01 = matrix[1];
         const a02 = matrix[2];
@@ -2209,15 +2209,15 @@ export default require => {
         const a21 = matrix[9];
         const a22 = matrix[10];
         const a23 = matrix[11];
-        const b00 = x * x * t4 + c2;
-        const b01 = y * x * t4 + z * s6;
-        const b02 = z * x * t4 - y * s6;
-        const b10 = x * y * t4 - z * s6;
-        const b11 = y * y * t4 + c2;
-        const b12 = z * y * t4 + x * s6;
-        const b20 = x * z * t4 + y * s6;
-        const b21 = y * z * t4 - x * s6;
-        const b22 = z * z * t4 + c2;
+        const b00 = x * x * t5 + c3;
+        const b01 = y * x * t5 + z * s7;
+        const b02 = z * x * t5 - y * s7;
+        const b10 = x * y * t5 - z * s7;
+        const b11 = y * y * t5 + c3;
+        const b12 = z * y * t5 + x * s7;
+        const b20 = x * z * t5 + y * s7;
+        const b21 = y * z * t5 - x * s7;
+        const b22 = z * z * t5 + c3;
         out[0] = a00 * b00 + a10 * b01 + a20 * b02;
         out[1] = a01 * b00 + a11 * b01 + a21 * b02;
         out[2] = a02 * b00 + a12 * b01 + a22 * b02;
@@ -2247,8 +2247,8 @@ export default require => {
       init_define_process();
       var {sin, cos} = require_trigonometry();
       var rotateX = (out, matrix, radians) => {
-        const s6 = sin(radians);
-        const c2 = cos(radians);
+        const s7 = sin(radians);
+        const c3 = cos(radians);
         const a10 = matrix[4];
         const a11 = matrix[5];
         const a12 = matrix[6];
@@ -2267,14 +2267,14 @@ export default require => {
           out[14] = matrix[14];
           out[15] = matrix[15];
         }
-        out[4] = a10 * c2 + a20 * s6;
-        out[5] = a11 * c2 + a21 * s6;
-        out[6] = a12 * c2 + a22 * s6;
-        out[7] = a13 * c2 + a23 * s6;
-        out[8] = a20 * c2 - a10 * s6;
-        out[9] = a21 * c2 - a11 * s6;
-        out[10] = a22 * c2 - a12 * s6;
-        out[11] = a23 * c2 - a13 * s6;
+        out[4] = a10 * c3 + a20 * s7;
+        out[5] = a11 * c3 + a21 * s7;
+        out[6] = a12 * c3 + a22 * s7;
+        out[7] = a13 * c3 + a23 * s7;
+        out[8] = a20 * c3 - a10 * s7;
+        out[9] = a21 * c3 - a11 * s7;
+        out[10] = a22 * c3 - a12 * s7;
+        out[11] = a23 * c3 - a13 * s7;
         return out;
       };
       module.exports = rotateX;
@@ -2286,8 +2286,8 @@ export default require => {
       init_define_process();
       var {sin, cos} = require_trigonometry();
       var rotateY = (out, matrix, radians) => {
-        const s6 = sin(radians);
-        const c2 = cos(radians);
+        const s7 = sin(radians);
+        const c3 = cos(radians);
         const a00 = matrix[0];
         const a01 = matrix[1];
         const a02 = matrix[2];
@@ -2306,14 +2306,14 @@ export default require => {
           out[14] = matrix[14];
           out[15] = matrix[15];
         }
-        out[0] = a00 * c2 - a20 * s6;
-        out[1] = a01 * c2 - a21 * s6;
-        out[2] = a02 * c2 - a22 * s6;
-        out[3] = a03 * c2 - a23 * s6;
-        out[8] = a00 * s6 + a20 * c2;
-        out[9] = a01 * s6 + a21 * c2;
-        out[10] = a02 * s6 + a22 * c2;
-        out[11] = a03 * s6 + a23 * c2;
+        out[0] = a00 * c3 - a20 * s7;
+        out[1] = a01 * c3 - a21 * s7;
+        out[2] = a02 * c3 - a22 * s7;
+        out[3] = a03 * c3 - a23 * s7;
+        out[8] = a00 * s7 + a20 * c3;
+        out[9] = a01 * s7 + a21 * c3;
+        out[10] = a02 * s7 + a22 * c3;
+        out[11] = a03 * s7 + a23 * c3;
         return out;
       };
       module.exports = rotateY;
@@ -2325,8 +2325,8 @@ export default require => {
       init_define_process();
       var {sin, cos} = require_trigonometry();
       var rotateZ = (out, matrix, radians) => {
-        const s6 = sin(radians);
-        const c2 = cos(radians);
+        const s7 = sin(radians);
+        const c3 = cos(radians);
         const a00 = matrix[0];
         const a01 = matrix[1];
         const a02 = matrix[2];
@@ -2345,14 +2345,14 @@ export default require => {
           out[14] = matrix[14];
           out[15] = matrix[15];
         }
-        out[0] = a00 * c2 + a10 * s6;
-        out[1] = a01 * c2 + a11 * s6;
-        out[2] = a02 * c2 + a12 * s6;
-        out[3] = a03 * c2 + a13 * s6;
-        out[4] = a10 * c2 - a00 * s6;
-        out[5] = a11 * c2 - a01 * s6;
-        out[6] = a12 * c2 - a02 * s6;
-        out[7] = a13 * c2 - a03 * s6;
+        out[0] = a00 * c3 + a10 * s7;
+        out[1] = a01 * c3 + a11 * s7;
+        out[2] = a02 * c3 + a12 * s7;
+        out[3] = a03 * c3 + a13 * s7;
+        out[4] = a10 * c3 - a00 * s7;
+        out[5] = a11 * c3 - a01 * s7;
+        out[6] = a12 * c3 - a02 * s7;
+        out[7] = a13 * c3 - a03 * s7;
         return out;
       };
       module.exports = rotateZ;
@@ -2391,23 +2391,23 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/mat4/subtract.js"(exports, module) {
       "use strict";
       init_define_process();
-      var subtract = (out, a3, b) => {
-        out[0] = a3[0] - b[0];
-        out[1] = a3[1] - b[1];
-        out[2] = a3[2] - b[2];
-        out[3] = a3[3] - b[3];
-        out[4] = a3[4] - b[4];
-        out[5] = a3[5] - b[5];
-        out[6] = a3[6] - b[6];
-        out[7] = a3[7] - b[7];
-        out[8] = a3[8] - b[8];
-        out[9] = a3[9] - b[9];
-        out[10] = a3[10] - b[10];
-        out[11] = a3[11] - b[11];
-        out[12] = a3[12] - b[12];
-        out[13] = a3[13] - b[13];
-        out[14] = a3[14] - b[14];
-        out[15] = a3[15] - b[15];
+      var subtract = (out, a4, b) => {
+        out[0] = a4[0] - b[0];
+        out[1] = a4[1] - b[1];
+        out[2] = a4[2] - b[2];
+        out[3] = a4[3] - b[3];
+        out[4] = a4[4] - b[4];
+        out[5] = a4[5] - b[5];
+        out[6] = a4[6] - b[6];
+        out[7] = a4[7] - b[7];
+        out[8] = a4[8] - b[8];
+        out[9] = a4[9] - b[9];
+        out[10] = a4[10] - b[10];
+        out[11] = a4[11] - b[11];
+        out[12] = a4[12] - b[12];
+        out[13] = a4[13] - b[13];
+        out[14] = a4[14] - b[14];
+        out[15] = a4[15] - b[15];
         return out;
       };
       module.exports = subtract;
@@ -2417,7 +2417,7 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/mat4/toString.js"(exports, module) {
       "use strict";
       init_define_process();
-      var toString = mat => mat.map(n4 => n4.toFixed(7)).toString();
+      var toString = mat => mat.map(n3 => n3.toFixed(7)).toString();
       module.exports = toString;
     }
   });
@@ -2552,8 +2552,8 @@ export default require => {
         if (vec2.equals(points[0], points[length - 1])) --length;
         const sides = [];
         let prevpoint = points[length - 1];
-        for (let i = 0; i < length; i++) {
-          const point = points[i];
+        for (let i2 = 0; i2 < length; i2++) {
+          const point = points[i2];
           sides.push([vec2.clone(prevpoint), vec2.clone(point)]);
           prevpoint = point;
         }
@@ -2573,9 +2573,9 @@ export default require => {
         if (data[0] !== 0) throw new Error("invalid compact binary data");
         const created = create();
         created.transforms = mat4.clone(data.slice(1, 17));
-        for (let i = 21; i < data.length; i += 4) {
-          const point0 = vec2.fromValues(data[i + 0], data[i + 1]);
-          const point1 = vec2.fromValues(data[i + 2], data[i + 3]);
+        for (let i2 = 21; i2 < data.length; i2 += 4) {
+          const point0 = vec2.fromValues(data[i2 + 0], data[i2 + 1]);
+          const point1 = vec2.fromValues(data[i2 + 2], data[i2 + 3]);
           created.sides.push([point0, point1]);
         }
         if (data[17] >= 0) {
@@ -2805,10 +2805,10 @@ export default require => {
         compacted[18] = color[1];
         compacted[19] = color[2];
         compacted[20] = color[3];
-        for (let i = 0; i < sides.length; i++) {
-          const ci = i * 4 + 21;
-          const point0 = sides[i][0];
-          const point1 = sides[i][1];
+        for (let i2 = 0; i2 < sides.length; i2++) {
+          const ci = i2 * 4 + 21;
+          const point0 = sides[i2][0];
+          const point1 = sides[i2][1];
           compacted[ci + 0] = point0[0];
           compacted[ci + 1] = point0[1];
           compacted[ci + 2] = point1[0];
@@ -3010,7 +3010,7 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec4/equals.js"(exports, module) {
       "use strict";
       init_define_process();
-      var equals = (a3, b) => a3[0] === b[0] && a3[1] === b[1] && a3[2] === b[2] && a3[3] === b[3];
+      var equals = (a4, b) => a4[0] === b[0] && a4[1] === b[1] && a4[2] === b[2] && a4[3] === b[3];
       module.exports = equals;
     }
   });
@@ -3034,11 +3034,11 @@ export default require => {
       init_define_process();
       var vec32 = require_vec3();
       var fromNormalAndPoint = (out, normal, point) => {
-        const u3 = vec32.normalize(vec32.create(), normal);
-        const w = vec32.dot(point, u3);
-        out[0] = u3[0];
-        out[1] = u3[1];
-        out[2] = u3[2];
+        const u4 = vec32.normalize(vec32.create(), normal);
+        const w = vec32.dot(point, u4);
+        out[0] = u4[0];
+        out[1] = u4[1];
+        out[2] = u4[2];
         out[3] = w;
         return out;
       };
@@ -3071,11 +3071,11 @@ export default require => {
         const ba = vec32.create();
         const ca = vec32.create();
         const vertexNormal = index => {
-          const a3 = vertices[index];
+          const a4 = vertices[index];
           const b = vertices[(index + 1) % len];
-          const c2 = vertices[(index + 2) % len];
-          vec32.subtract(ba, b, a3);
-          vec32.subtract(ca, c2, a3);
+          const c3 = vertices[(index + 2) % len];
+          vec32.subtract(ba, b, a4);
+          vec32.subtract(ca, c3, a4);
           vec32.cross(ba, ba, ca);
           vec32.normalize(ba, ba);
           return ba;
@@ -3086,8 +3086,8 @@ export default require => {
         if (len === 3) {
           vec32.copy(out, vertexNormal(0));
         } else {
-          vertices.forEach((v, i) => {
-            vec32.add(out, out, vertexNormal(i));
+          vertices.forEach((v, i2) => {
+            vec32.add(out, out, vertexNormal(i2));
           });
           vec32.normalize(out, out);
         }
@@ -3103,9 +3103,9 @@ export default require => {
       init_define_process();
       var {EPS} = require_constants();
       var vec32 = require_vec3();
-      var fromPointsRandom = (out, a3, b, c2) => {
-        let ba = vec32.subtract(vec32.create(), b, a3);
-        let ca = vec32.subtract(vec32.create(), c2, a3);
+      var fromPointsRandom = (out, a4, b, c3) => {
+        let ba = vec32.subtract(vec32.create(), b, a4);
+        let ca = vec32.subtract(vec32.create(), c3, a4);
         if (vec32.length(ba) < EPS) {
           ba = vec32.orthogonal(ba, ca);
         }
@@ -3118,7 +3118,7 @@ export default require => {
           normal = vec32.cross(normal, ba, ca);
         }
         normal = vec32.normalize(normal, normal);
-        const w = vec32.dot(normal, a3);
+        const w = vec32.dot(normal, a4);
         out[0] = normal[0];
         out[1] = normal[1];
         out[2] = normal[2];
@@ -3134,10 +3134,10 @@ export default require => {
       init_define_process();
       var vec32 = require_vec3();
       var projectionOfPoint = (plane, point) => {
-        const a3 = point[0] * plane[0] + point[1] * plane[1] + point[2] * plane[2] - plane[3];
-        const x = point[0] - a3 * plane[0];
-        const y = point[1] - a3 * plane[1];
-        const z = point[2] - a3 * plane[2];
+        const a4 = point[0] * plane[0] + point[1] * plane[1] + point[2] * plane[2] - plane[3];
+        const x = point[0] - a4 * plane[0];
+        const y = point[1] - a4 * plane[1];
+        const z = point[2] - a4 * plane[2];
         return vec32.fromValues(x, y, z);
       };
       module.exports = projectionOfPoint;
@@ -3171,11 +3171,11 @@ export default require => {
       var transform = (out, plane, matrix) => {
         const ismirror = mat4.isMirroring(matrix);
         const r3 = vec32.orthogonal(vec32.create(), plane);
-        const u3 = vec32.cross(r3, plane, r3);
-        const v = vec32.cross(vec32.create(), plane, u3);
+        const u4 = vec32.cross(r3, plane, r3);
+        const v = vec32.cross(vec32.create(), plane, u4);
         let point1 = vec32.fromScalar(vec32.create(), plane[3]);
         vec32.multiply(point1, point1, plane);
-        let point2 = vec32.add(vec32.create(), point1, u3);
+        let point2 = vec32.add(vec32.create(), point1, u4);
         let point3 = vec32.add(vec32.create(), point1, v);
         point1 = vec32.transform(point1, point1, matrix);
         point2 = vec32.transform(point2, point2, matrix);
@@ -3260,8 +3260,8 @@ export default require => {
           const normal = plane.fromPoints(plane.create(), ...vertices);
           let prevprevpos = vertices[numvertices - 2];
           let prevpos = vertices[numvertices - 1];
-          for (let i = 0; i < numvertices; i++) {
-            const pos = vertices[i];
+          for (let i2 = 0; i2 < numvertices; i2++) {
+            const pos = vertices[i2];
             if (!isConvexPoint(prevprevpos, prevpos, pos, normal)) {
               return false;
             }
@@ -3299,8 +3299,8 @@ export default require => {
       init_define_process();
       var plane = require_plane2();
       var measureArea = polygon => {
-        const n4 = polygon.vertices.length;
-        if (n4 < 3) {
+        const n3 = polygon.vertices.length;
+        if (n3 < 3) {
           return 0;
         }
         const vertices = polygon.vertices;
@@ -3318,36 +3318,36 @@ export default require => {
           coord = 2;
         }
         let area = 0;
-        let h2 = 0;
-        let i = 1;
+        let h = 0;
+        let i2 = 1;
         let j = 2;
         switch (coord) {
           case 1:
-            for (i = 1; i < n4; i++) {
-              h2 = i - 1;
-              j = (i + 1) % n4;
-              area += vertices[i][1] * (vertices[j][2] - vertices[h2][2]);
+            for (i2 = 1; i2 < n3; i2++) {
+              h = i2 - 1;
+              j = (i2 + 1) % n3;
+              area += vertices[i2][1] * (vertices[j][2] - vertices[h][2]);
             }
-            area += vertices[0][1] * (vertices[1][2] - vertices[n4 - 1][2]);
+            area += vertices[0][1] * (vertices[1][2] - vertices[n3 - 1][2]);
             area /= 2 * normal[0];
             break;
           case 2:
-            for (i = 1; i < n4; i++) {
-              h2 = i - 1;
-              j = (i + 1) % n4;
-              area += vertices[i][2] * (vertices[j][0] - vertices[h2][0]);
+            for (i2 = 1; i2 < n3; i2++) {
+              h = i2 - 1;
+              j = (i2 + 1) % n3;
+              area += vertices[i2][2] * (vertices[j][0] - vertices[h][0]);
             }
-            area += vertices[0][2] * (vertices[1][0] - vertices[n4 - 1][0]);
+            area += vertices[0][2] * (vertices[1][0] - vertices[n3 - 1][0]);
             area /= 2 * normal[1];
             break;
           case 3:
           default:
-            for (i = 1; i < n4; i++) {
-              h2 = i - 1;
-              j = (i + 1) % n4;
-              area += vertices[i][0] * (vertices[j][1] - vertices[h2][1]);
+            for (i2 = 1; i2 < n3; i2++) {
+              h = i2 - 1;
+              j = (i2 + 1) % n3;
+              area += vertices[i2][0] * (vertices[j][1] - vertices[h][1]);
             }
-            area += vertices[0][0] * (vertices[1][1] - vertices[n4 - 1][1]);
+            area += vertices[0][0] * (vertices[1][1] - vertices[n3 - 1][1]);
             area /= 2 * normal[2];
             break;
         }
@@ -3366,9 +3366,9 @@ export default require => {
         const numvertices = vertices.length;
         const min = numvertices === 0 ? vec32.create() : vec32.clone(vertices[0]);
         const max = vec32.clone(min);
-        for (let i = 1; i < numvertices; i++) {
-          vec32.min(min, min, vertices[i]);
-          vec32.max(max, max, vertices[i]);
+        for (let i2 = 1; i2 < numvertices; i2++) {
+          vec32.min(min, min, vertices[i2]);
+          vec32.max(max, max, vertices[i2]);
         }
         return [min, max];
       };
@@ -3379,7 +3379,7 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec4/dot.js"(exports, module) {
       "use strict";
       init_define_process();
-      var dot = (a3, b) => a3[0] * b[0] + a3[1] * b[1] + a3[2] * b[2] + a3[3] * b[3];
+      var dot = (a4, b) => a4[0] * b[0] + a4[1] * b[1] + a4[2] * b[2] + a4[3] * b[3];
       module.exports = dot;
     }
   });
@@ -3484,8 +3484,8 @@ export default require => {
         let signedVolume = 0;
         const vertices = polygon.vertices;
         const cross = vec32.create();
-        for (let i = 0; i < vertices.length - 2; i++) {
-          vec32.cross(cross, vertices[i + 1], vertices[i + 2]);
+        for (let i2 = 0; i2 < vertices.length - 2; i2++) {
+          vec32.cross(cross, vertices[i2 + 1], vertices[i2 + 2]);
           signedVolume += vec32.dot(vertices[0], cross);
         }
         signedVolume /= 6;
@@ -3559,9 +3559,9 @@ export default require => {
         if (measureArea(object) <= 0) {
           throw new Error("poly3 area must be greater than zero");
         }
-        for (let i = 0; i < object.vertices.length; i++) {
-          if (vec32.equals(object.vertices[i], object.vertices[(i + 1) % object.vertices.length])) {
-            throw new Error(`poly3 duplicate vertex ${object.vertices[i]}`);
+        for (let i2 = 0; i2 < object.vertices.length; i2++) {
+          if (vec32.equals(object.vertices[i2], object.vertices[(i2 + 1) % object.vertices.length])) {
+            throw new Error(`poly3 duplicate vertex ${object.vertices[i2]}`);
           }
         }
         if (!isConvex(object)) {
@@ -3648,7 +3648,7 @@ export default require => {
           const verticesPerPolygon = data[ci];
           ci++;
           const vertices = [];
-          for (let i = 0; i < verticesPerPolygon; i++) {
+          for (let i2 = 0; i2 < verticesPerPolygon; i2++) {
             vertices.push(vec32.fromValues(data[vi], data[vi + 1], data[vi + 2]));
             vi += 3;
           }
@@ -3800,8 +3800,8 @@ export default require => {
           const points = poly3.toPoints(polygon);
           compacted[ci] = points.length;
           ci++;
-          for (let i = 0; i < points.length; i++) {
-            const point = points[i];
+          for (let i2 = 0; i2 < points.length; i2++) {
+            const point = points[i2];
             compacted[vi + 0] = point[0];
             compacted[vi + 1] = point[1];
             compacted[vi + 2] = point[2];
@@ -3846,9 +3846,9 @@ export default require => {
       var validateManifold = object => {
         const edgeCount = new Map();
         object.polygons.forEach(({vertices}) => {
-          vertices.forEach((v, i) => {
+          vertices.forEach((v, i2) => {
             const v1 = `${v}`;
-            const v2 = `${vertices[(i + 1) % vertices.length]}`;
+            const v2 = `${vertices[(i2 + 1) % vertices.length]}`;
             const edge = `${v1}/${v2}`;
             const count = edgeCount.has(edge) ? edgeCount.get(edge) : 0;
             edgeCount.set(edge, count + 1);
@@ -4099,11 +4099,11 @@ ${nonManifold.join("\n")}`);
       var concat = (...paths) => {
         let isClosed = false;
         let newpoints = [];
-        paths.forEach((path, i) => {
+        paths.forEach((path, i2) => {
           const tmp = toPoints(path).slice();
           if (newpoints.length > 0 && tmp.length > 0 && equals(tmp[0], newpoints[newpoints.length - 1])) tmp.shift();
           if (tmp.length > 0 && isClosed) {
-            throw new Error(`Cannot concatenate to a closed path; check the ${i}th path`);
+            throw new Error(`Cannot concatenate to a closed path; check the ${i2}th path`);
           }
           isClosed = path.isClosed;
           newpoints = newpoints.concat(tmp);
@@ -4169,29 +4169,29 @@ ${nonManifold.join("\n")}`);
         const bezierOrder = controlPoints.length - 1;
         const factorials = [];
         let fact = 1;
-        for (let i = 0; i <= bezierOrder; ++i) {
-          if (i > 0) fact *= i;
+        for (let i2 = 0; i2 <= bezierOrder; ++i2) {
+          if (i2 > 0) fact *= i2;
           factorials.push(fact);
         }
         const binomials = [];
-        for (let i = 0; i <= bezierOrder; ++i) {
-          const binomial = factorials[bezierOrder] / (factorials[i] * factorials[bezierOrder - i]);
+        for (let i2 = 0; i2 <= bezierOrder; ++i2) {
+          const binomial = factorials[bezierOrder] / (factorials[i2] * factorials[bezierOrder - i2]);
           binomials.push(binomial);
         }
         const v0 = vec2.create();
         const v1 = vec2.create();
         const v3 = vec32.create();
-        const getPointForT = t4 => {
+        const getPointForT = t5 => {
           let tk = 1;
-          let oneMinusTNMinusK = Math.pow(1 - t4, bezierOrder);
-          const invOneMinusT = t4 !== 1 ? 1 / (1 - t4) : 1;
+          let oneMinusTNMinusK = Math.pow(1 - t5, bezierOrder);
+          const invOneMinusT = t5 !== 1 ? 1 / (1 - t5) : 1;
           const point = vec2.create();
           for (let k = 0; k <= bezierOrder; ++k) {
             if (k === bezierOrder) oneMinusTNMinusK = 1;
             const bernsteinCoefficient = binomials[k] * tk * oneMinusTNMinusK;
             const derivativePoint = vec2.scale(v0, controlPoints[k], bernsteinCoefficient);
             vec2.add(point, point, derivativePoint);
-            tk *= t4;
+            tk *= t5;
             oneMinusTNMinusK *= invOneMinusT;
           }
           return point;
@@ -4199,11 +4199,11 @@ ${nonManifold.join("\n")}`);
         const newpoints = [];
         const newpointsT = [];
         const numsteps = bezierOrder + 1;
-        for (let i = 0; i < numsteps; ++i) {
-          const t4 = i / (numsteps - 1);
-          const point = getPointForT(t4);
+        for (let i2 = 0; i2 < numsteps; ++i2) {
+          const t5 = i2 / (numsteps - 1);
+          const point = getPointForT(t5);
           newpoints.push(point);
-          newpointsT.push(t4);
+          newpointsT.push(t5);
         }
         let subdivideBase = 1;
         const maxangle = Math.PI * 2 / segments;
@@ -4243,21 +4243,21 @@ ${nonManifold.join("\n")}`);
       init_define_process();
       var vec2 = require_vec2();
       var toPoints = require_toPoints4();
-      var equals = (a3, b) => {
-        if (a3.isClosed !== b.isClosed) {
+      var equals = (a4, b) => {
+        if (a4.isClosed !== b.isClosed) {
           return false;
         }
-        if (a3.points.length !== b.points.length) {
+        if (a4.points.length !== b.points.length) {
           return false;
         }
-        const apoints = toPoints(a3);
+        const apoints = toPoints(a4);
         const bpoints = toPoints(b);
         const length = apoints.length;
         let offset = 0;
         do {
           let unequal = false;
-          for (let i = 0; i < length; i++) {
-            if (!vec2.equals(apoints[i], bpoints[(i + offset) % length])) {
+          for (let i2 = 0; i2 < length; i2++) {
+            if (!vec2.equals(apoints[i2], bpoints[(i2 + offset) % length])) {
               unequal = true;
               break;
             }
@@ -4265,7 +4265,7 @@ ${nonManifold.join("\n")}`);
           if (unequal === false) {
             return true;
           }
-          if (!a3.isClosed) {
+          if (!a4.isClosed) {
             return false;
           }
         } while (++offset < length);
@@ -4286,8 +4286,8 @@ ${nonManifold.join("\n")}`);
         const created = create();
         created.transforms = mat4.clone(data.slice(1, 17));
         created.isClosed = !!data[17];
-        for (let i = 22; i < data.length; i += 2) {
-          const point = vec2.fromValues(data[i], data[i + 1]);
+        for (let i2 = 22; i2 < data.length; i2 += 2) {
+          const point = vec2.fromValues(data[i2], data[i2 + 1]);
           created.points.push(point);
         }
         if (data[18] >= 0) {
@@ -4414,9 +4414,9 @@ ${nonManifold.join("\n")}`);
           throw new Error("invalid path2 structure");
         }
         if (object.points.length > 1) {
-          for (let i = 0; i < object.points.length; i++) {
-            if (vec2.equals(object.points[i], object.points[(i + 1) % object.points.length])) {
-              throw new Error(`path2 duplicate points ${object.points[i]}`);
+          for (let i2 = 0; i2 < object.points.length; i2++) {
+            if (vec2.equals(object.points[i2], object.points[(i2 + 1) % object.points.length])) {
+              throw new Error(`path2 duplicate points ${object.points[i2]}`);
             }
           }
         }
@@ -4579,24 +4579,24 @@ ${nonManifold.join("\n")}`);
       "use strict";
       init_define_process();
       module.exports = clone;
-      function clone(a3) {
+      function clone(a4) {
         var out = new Float32Array(16);
-        out[0] = a3[0];
-        out[1] = a3[1];
-        out[2] = a3[2];
-        out[3] = a3[3];
-        out[4] = a3[4];
-        out[5] = a3[5];
-        out[6] = a3[6];
-        out[7] = a3[7];
-        out[8] = a3[8];
-        out[9] = a3[9];
-        out[10] = a3[10];
-        out[11] = a3[11];
-        out[12] = a3[12];
-        out[13] = a3[13];
-        out[14] = a3[14];
-        out[15] = a3[15];
+        out[0] = a4[0];
+        out[1] = a4[1];
+        out[2] = a4[2];
+        out[3] = a4[3];
+        out[4] = a4[4];
+        out[5] = a4[5];
+        out[6] = a4[6];
+        out[7] = a4[7];
+        out[8] = a4[8];
+        out[9] = a4[9];
+        out[10] = a4[10];
+        out[11] = a4[11];
+        out[12] = a4[12];
+        out[13] = a4[13];
+        out[14] = a4[14];
+        out[15] = a4[15];
         return out;
       }
     }
@@ -4606,23 +4606,23 @@ ${nonManifold.join("\n")}`);
       "use strict";
       init_define_process();
       module.exports = copy;
-      function copy(out, a3) {
-        out[0] = a3[0];
-        out[1] = a3[1];
-        out[2] = a3[2];
-        out[3] = a3[3];
-        out[4] = a3[4];
-        out[5] = a3[5];
-        out[6] = a3[6];
-        out[7] = a3[7];
-        out[8] = a3[8];
-        out[9] = a3[9];
-        out[10] = a3[10];
-        out[11] = a3[11];
-        out[12] = a3[12];
-        out[13] = a3[13];
-        out[14] = a3[14];
-        out[15] = a3[15];
+      function copy(out, a4) {
+        out[0] = a4[0];
+        out[1] = a4[1];
+        out[2] = a4[2];
+        out[3] = a4[3];
+        out[4] = a4[4];
+        out[5] = a4[5];
+        out[6] = a4[6];
+        out[7] = a4[7];
+        out[8] = a4[8];
+        out[9] = a4[9];
+        out[10] = a4[10];
+        out[11] = a4[11];
+        out[12] = a4[12];
+        out[13] = a4[13];
+        out[14] = a4[14];
+        out[15] = a4[15];
         return out;
       }
     }
@@ -4658,38 +4658,38 @@ ${nonManifold.join("\n")}`);
       "use strict";
       init_define_process();
       module.exports = transpose;
-      function transpose(out, a3) {
-        if (out === a3) {
-          var a01 = a3[1], a02 = a3[2], a03 = a3[3], a12 = a3[6], a13 = a3[7], a23 = a3[11];
-          out[1] = a3[4];
-          out[2] = a3[8];
-          out[3] = a3[12];
+      function transpose(out, a4) {
+        if (out === a4) {
+          var a01 = a4[1], a02 = a4[2], a03 = a4[3], a12 = a4[6], a13 = a4[7], a23 = a4[11];
+          out[1] = a4[4];
+          out[2] = a4[8];
+          out[3] = a4[12];
           out[4] = a01;
-          out[6] = a3[9];
-          out[7] = a3[13];
+          out[6] = a4[9];
+          out[7] = a4[13];
           out[8] = a02;
           out[9] = a12;
-          out[11] = a3[14];
+          out[11] = a4[14];
           out[12] = a03;
           out[13] = a13;
           out[14] = a23;
         } else {
-          out[0] = a3[0];
-          out[1] = a3[4];
-          out[2] = a3[8];
-          out[3] = a3[12];
-          out[4] = a3[1];
-          out[5] = a3[5];
-          out[6] = a3[9];
-          out[7] = a3[13];
-          out[8] = a3[2];
-          out[9] = a3[6];
-          out[10] = a3[10];
-          out[11] = a3[14];
-          out[12] = a3[3];
-          out[13] = a3[7];
-          out[14] = a3[11];
-          out[15] = a3[15];
+          out[0] = a4[0];
+          out[1] = a4[4];
+          out[2] = a4[8];
+          out[3] = a4[12];
+          out[4] = a4[1];
+          out[5] = a4[5];
+          out[6] = a4[9];
+          out[7] = a4[13];
+          out[8] = a4[2];
+          out[9] = a4[6];
+          out[10] = a4[10];
+          out[11] = a4[14];
+          out[12] = a4[3];
+          out[13] = a4[7];
+          out[14] = a4[11];
+          out[15] = a4[15];
         }
         return out;
       }
@@ -4700,8 +4700,8 @@ ${nonManifold.join("\n")}`);
       "use strict";
       init_define_process();
       module.exports = invert;
-      function invert(out, a3) {
-        var a00 = a3[0], a01 = a3[1], a02 = a3[2], a03 = a3[3], a10 = a3[4], a11 = a3[5], a12 = a3[6], a13 = a3[7], a20 = a3[8], a21 = a3[9], a22 = a3[10], a23 = a3[11], a30 = a3[12], a31 = a3[13], a32 = a3[14], a33 = a3[15], b00 = a00 * a11 - a01 * a10, b01 = a00 * a12 - a02 * a10, b02 = a00 * a13 - a03 * a10, b03 = a01 * a12 - a02 * a11, b04 = a01 * a13 - a03 * a11, b05 = a02 * a13 - a03 * a12, b06 = a20 * a31 - a21 * a30, b07 = a20 * a32 - a22 * a30, b08 = a20 * a33 - a23 * a30, b09 = a21 * a32 - a22 * a31, b10 = a21 * a33 - a23 * a31, b11 = a22 * a33 - a23 * a32, det = b00 * b11 - b01 * b10 + b02 * b09 + b03 * b08 - b04 * b07 + b05 * b06;
+      function invert(out, a4) {
+        var a00 = a4[0], a01 = a4[1], a02 = a4[2], a03 = a4[3], a10 = a4[4], a11 = a4[5], a12 = a4[6], a13 = a4[7], a20 = a4[8], a21 = a4[9], a22 = a4[10], a23 = a4[11], a30 = a4[12], a31 = a4[13], a32 = a4[14], a33 = a4[15], b00 = a00 * a11 - a01 * a10, b01 = a00 * a12 - a02 * a10, b02 = a00 * a13 - a03 * a10, b03 = a01 * a12 - a02 * a11, b04 = a01 * a13 - a03 * a11, b05 = a02 * a13 - a03 * a12, b06 = a20 * a31 - a21 * a30, b07 = a20 * a32 - a22 * a30, b08 = a20 * a33 - a23 * a30, b09 = a21 * a32 - a22 * a31, b10 = a21 * a33 - a23 * a31, b11 = a22 * a33 - a23 * a32, det = b00 * b11 - b01 * b10 + b02 * b09 + b03 * b08 - b04 * b07 + b05 * b06;
         if (!det) {
           return null;
         }
@@ -4731,8 +4731,8 @@ ${nonManifold.join("\n")}`);
       "use strict";
       init_define_process();
       module.exports = adjoint;
-      function adjoint(out, a3) {
-        var a00 = a3[0], a01 = a3[1], a02 = a3[2], a03 = a3[3], a10 = a3[4], a11 = a3[5], a12 = a3[6], a13 = a3[7], a20 = a3[8], a21 = a3[9], a22 = a3[10], a23 = a3[11], a30 = a3[12], a31 = a3[13], a32 = a3[14], a33 = a3[15];
+      function adjoint(out, a4) {
+        var a00 = a4[0], a01 = a4[1], a02 = a4[2], a03 = a4[3], a10 = a4[4], a11 = a4[5], a12 = a4[6], a13 = a4[7], a20 = a4[8], a21 = a4[9], a22 = a4[10], a23 = a4[11], a30 = a4[12], a31 = a4[13], a32 = a4[14], a33 = a4[15];
         out[0] = a11 * (a22 * a33 - a23 * a32) - a21 * (a12 * a33 - a13 * a32) + a31 * (a12 * a23 - a13 * a22);
         out[1] = -(a01 * (a22 * a33 - a23 * a32) - a21 * (a02 * a33 - a03 * a32) + a31 * (a02 * a23 - a03 * a22));
         out[2] = a01 * (a12 * a33 - a13 * a32) - a11 * (a02 * a33 - a03 * a32) + a31 * (a02 * a13 - a03 * a12);
@@ -4758,8 +4758,8 @@ ${nonManifold.join("\n")}`);
       "use strict";
       init_define_process();
       module.exports = determinant;
-      function determinant(a3) {
-        var a00 = a3[0], a01 = a3[1], a02 = a3[2], a03 = a3[3], a10 = a3[4], a11 = a3[5], a12 = a3[6], a13 = a3[7], a20 = a3[8], a21 = a3[9], a22 = a3[10], a23 = a3[11], a30 = a3[12], a31 = a3[13], a32 = a3[14], a33 = a3[15], b00 = a00 * a11 - a01 * a10, b01 = a00 * a12 - a02 * a10, b02 = a00 * a13 - a03 * a10, b03 = a01 * a12 - a02 * a11, b04 = a01 * a13 - a03 * a11, b05 = a02 * a13 - a03 * a12, b06 = a20 * a31 - a21 * a30, b07 = a20 * a32 - a22 * a30, b08 = a20 * a33 - a23 * a30, b09 = a21 * a32 - a22 * a31, b10 = a21 * a33 - a23 * a31, b11 = a22 * a33 - a23 * a32;
+      function determinant(a4) {
+        var a00 = a4[0], a01 = a4[1], a02 = a4[2], a03 = a4[3], a10 = a4[4], a11 = a4[5], a12 = a4[6], a13 = a4[7], a20 = a4[8], a21 = a4[9], a22 = a4[10], a23 = a4[11], a30 = a4[12], a31 = a4[13], a32 = a4[14], a33 = a4[15], b00 = a00 * a11 - a01 * a10, b01 = a00 * a12 - a02 * a10, b02 = a00 * a13 - a03 * a10, b03 = a01 * a12 - a02 * a11, b04 = a01 * a13 - a03 * a11, b05 = a02 * a13 - a03 * a12, b06 = a20 * a31 - a21 * a30, b07 = a20 * a32 - a22 * a30, b08 = a20 * a33 - a23 * a30, b09 = a21 * a32 - a22 * a31, b10 = a21 * a33 - a23 * a31, b11 = a22 * a33 - a23 * a32;
         return b00 * b11 - b01 * b10 + b02 * b09 + b03 * b08 - b04 * b07 + b05 * b06;
       }
     }
@@ -4769,8 +4769,8 @@ ${nonManifold.join("\n")}`);
       "use strict";
       init_define_process();
       module.exports = multiply;
-      function multiply(out, a3, b) {
-        var a00 = a3[0], a01 = a3[1], a02 = a3[2], a03 = a3[3], a10 = a3[4], a11 = a3[5], a12 = a3[6], a13 = a3[7], a20 = a3[8], a21 = a3[9], a22 = a3[10], a23 = a3[11], a30 = a3[12], a31 = a3[13], a32 = a3[14], a33 = a3[15];
+      function multiply(out, a4, b) {
+        var a00 = a4[0], a01 = a4[1], a02 = a4[2], a03 = a4[3], a10 = a4[4], a11 = a4[5], a12 = a4[6], a13 = a4[7], a20 = a4[8], a21 = a4[9], a22 = a4[10], a23 = a4[11], a30 = a4[12], a31 = a4[13], a32 = a4[14], a33 = a4[15];
         var b0 = b[0], b1 = b[1], b2 = b[2], b3 = b[3];
         out[0] = b0 * a00 + b1 * a10 + b2 * a20 + b3 * a30;
         out[1] = b0 * a01 + b1 * a11 + b2 * a21 + b3 * a31;
@@ -4809,26 +4809,26 @@ ${nonManifold.join("\n")}`);
       "use strict";
       init_define_process();
       module.exports = translate;
-      function translate(out, a3, v) {
+      function translate(out, a4, v) {
         var x = v[0], y = v[1], z = v[2], a00, a01, a02, a03, a10, a11, a12, a13, a20, a21, a22, a23;
-        if (a3 === out) {
-          out[12] = a3[0] * x + a3[4] * y + a3[8] * z + a3[12];
-          out[13] = a3[1] * x + a3[5] * y + a3[9] * z + a3[13];
-          out[14] = a3[2] * x + a3[6] * y + a3[10] * z + a3[14];
-          out[15] = a3[3] * x + a3[7] * y + a3[11] * z + a3[15];
+        if (a4 === out) {
+          out[12] = a4[0] * x + a4[4] * y + a4[8] * z + a4[12];
+          out[13] = a4[1] * x + a4[5] * y + a4[9] * z + a4[13];
+          out[14] = a4[2] * x + a4[6] * y + a4[10] * z + a4[14];
+          out[15] = a4[3] * x + a4[7] * y + a4[11] * z + a4[15];
         } else {
-          a00 = a3[0];
-          a01 = a3[1];
-          a02 = a3[2];
-          a03 = a3[3];
-          a10 = a3[4];
-          a11 = a3[5];
-          a12 = a3[6];
-          a13 = a3[7];
-          a20 = a3[8];
-          a21 = a3[9];
-          a22 = a3[10];
-          a23 = a3[11];
+          a00 = a4[0];
+          a01 = a4[1];
+          a02 = a4[2];
+          a03 = a4[3];
+          a10 = a4[4];
+          a11 = a4[5];
+          a12 = a4[6];
+          a13 = a4[7];
+          a20 = a4[8];
+          a21 = a4[9];
+          a22 = a4[10];
+          a23 = a4[11];
           out[0] = a00;
           out[1] = a01;
           out[2] = a02;
@@ -4841,10 +4841,10 @@ ${nonManifold.join("\n")}`);
           out[9] = a21;
           out[10] = a22;
           out[11] = a23;
-          out[12] = a00 * x + a10 * y + a20 * z + a3[12];
-          out[13] = a01 * x + a11 * y + a21 * z + a3[13];
-          out[14] = a02 * x + a12 * y + a22 * z + a3[14];
-          out[15] = a03 * x + a13 * y + a23 * z + a3[15];
+          out[12] = a00 * x + a10 * y + a20 * z + a4[12];
+          out[13] = a01 * x + a11 * y + a21 * z + a4[13];
+          out[14] = a02 * x + a12 * y + a22 * z + a4[14];
+          out[15] = a03 * x + a13 * y + a23 * z + a4[15];
         }
         return out;
       }
@@ -4855,24 +4855,24 @@ ${nonManifold.join("\n")}`);
       "use strict";
       init_define_process();
       module.exports = scale;
-      function scale(out, a3, v) {
+      function scale(out, a4, v) {
         var x = v[0], y = v[1], z = v[2];
-        out[0] = a3[0] * x;
-        out[1] = a3[1] * x;
-        out[2] = a3[2] * x;
-        out[3] = a3[3] * x;
-        out[4] = a3[4] * y;
-        out[5] = a3[5] * y;
-        out[6] = a3[6] * y;
-        out[7] = a3[7] * y;
-        out[8] = a3[8] * z;
-        out[9] = a3[9] * z;
-        out[10] = a3[10] * z;
-        out[11] = a3[11] * z;
-        out[12] = a3[12];
-        out[13] = a3[13];
-        out[14] = a3[14];
-        out[15] = a3[15];
+        out[0] = a4[0] * x;
+        out[1] = a4[1] * x;
+        out[2] = a4[2] * x;
+        out[3] = a4[3] * x;
+        out[4] = a4[4] * y;
+        out[5] = a4[5] * y;
+        out[6] = a4[6] * y;
+        out[7] = a4[7] * y;
+        out[8] = a4[8] * z;
+        out[9] = a4[9] * z;
+        out[10] = a4[10] * z;
+        out[11] = a4[11] * z;
+        out[12] = a4[12];
+        out[13] = a4[13];
+        out[14] = a4[14];
+        out[15] = a4[15];
         return out;
       }
     }
@@ -4882,8 +4882,8 @@ ${nonManifold.join("\n")}`);
       "use strict";
       init_define_process();
       module.exports = rotate2;
-      function rotate2(out, a3, rad, axis) {
-        var x = axis[0], y = axis[1], z = axis[2], len = Math.sqrt(x * x + y * y + z * z), s6, c2, t4, a00, a01, a02, a03, a10, a11, a12, a13, a20, a21, a22, a23, b00, b01, b02, b10, b11, b12, b20, b21, b22;
+      function rotate2(out, a4, rad, axis) {
+        var x = axis[0], y = axis[1], z = axis[2], len = Math.sqrt(x * x + y * y + z * z), s7, c3, t5, a00, a01, a02, a03, a10, a11, a12, a13, a20, a21, a22, a23, b00, b01, b02, b10, b11, b12, b20, b21, b22;
         if (Math.abs(len) < 1e-6) {
           return null;
         }
@@ -4891,30 +4891,30 @@ ${nonManifold.join("\n")}`);
         x *= len;
         y *= len;
         z *= len;
-        s6 = Math.sin(rad);
-        c2 = Math.cos(rad);
-        t4 = 1 - c2;
-        a00 = a3[0];
-        a01 = a3[1];
-        a02 = a3[2];
-        a03 = a3[3];
-        a10 = a3[4];
-        a11 = a3[5];
-        a12 = a3[6];
-        a13 = a3[7];
-        a20 = a3[8];
-        a21 = a3[9];
-        a22 = a3[10];
-        a23 = a3[11];
-        b00 = x * x * t4 + c2;
-        b01 = y * x * t4 + z * s6;
-        b02 = z * x * t4 - y * s6;
-        b10 = x * y * t4 - z * s6;
-        b11 = y * y * t4 + c2;
-        b12 = z * y * t4 + x * s6;
-        b20 = x * z * t4 + y * s6;
-        b21 = y * z * t4 - x * s6;
-        b22 = z * z * t4 + c2;
+        s7 = Math.sin(rad);
+        c3 = Math.cos(rad);
+        t5 = 1 - c3;
+        a00 = a4[0];
+        a01 = a4[1];
+        a02 = a4[2];
+        a03 = a4[3];
+        a10 = a4[4];
+        a11 = a4[5];
+        a12 = a4[6];
+        a13 = a4[7];
+        a20 = a4[8];
+        a21 = a4[9];
+        a22 = a4[10];
+        a23 = a4[11];
+        b00 = x * x * t5 + c3;
+        b01 = y * x * t5 + z * s7;
+        b02 = z * x * t5 - y * s7;
+        b10 = x * y * t5 - z * s7;
+        b11 = y * y * t5 + c3;
+        b12 = z * y * t5 + x * s7;
+        b20 = x * z * t5 + y * s7;
+        b21 = y * z * t5 - x * s7;
+        b22 = z * z * t5 + c3;
         out[0] = a00 * b00 + a10 * b01 + a20 * b02;
         out[1] = a01 * b00 + a11 * b01 + a21 * b02;
         out[2] = a02 * b00 + a12 * b01 + a22 * b02;
@@ -4927,11 +4927,11 @@ ${nonManifold.join("\n")}`);
         out[9] = a01 * b20 + a11 * b21 + a21 * b22;
         out[10] = a02 * b20 + a12 * b21 + a22 * b22;
         out[11] = a03 * b20 + a13 * b21 + a23 * b22;
-        if (a3 !== out) {
-          out[12] = a3[12];
-          out[13] = a3[13];
-          out[14] = a3[14];
-          out[15] = a3[15];
+        if (a4 !== out) {
+          out[12] = a4[12];
+          out[13] = a4[13];
+          out[14] = a4[14];
+          out[15] = a4[15];
         }
         return out;
       }
@@ -4942,26 +4942,26 @@ ${nonManifold.join("\n")}`);
       "use strict";
       init_define_process();
       module.exports = rotateX;
-      function rotateX(out, a3, rad) {
-        var s6 = Math.sin(rad), c2 = Math.cos(rad), a10 = a3[4], a11 = a3[5], a12 = a3[6], a13 = a3[7], a20 = a3[8], a21 = a3[9], a22 = a3[10], a23 = a3[11];
-        if (a3 !== out) {
-          out[0] = a3[0];
-          out[1] = a3[1];
-          out[2] = a3[2];
-          out[3] = a3[3];
-          out[12] = a3[12];
-          out[13] = a3[13];
-          out[14] = a3[14];
-          out[15] = a3[15];
+      function rotateX(out, a4, rad) {
+        var s7 = Math.sin(rad), c3 = Math.cos(rad), a10 = a4[4], a11 = a4[5], a12 = a4[6], a13 = a4[7], a20 = a4[8], a21 = a4[9], a22 = a4[10], a23 = a4[11];
+        if (a4 !== out) {
+          out[0] = a4[0];
+          out[1] = a4[1];
+          out[2] = a4[2];
+          out[3] = a4[3];
+          out[12] = a4[12];
+          out[13] = a4[13];
+          out[14] = a4[14];
+          out[15] = a4[15];
         }
-        out[4] = a10 * c2 + a20 * s6;
-        out[5] = a11 * c2 + a21 * s6;
-        out[6] = a12 * c2 + a22 * s6;
-        out[7] = a13 * c2 + a23 * s6;
-        out[8] = a20 * c2 - a10 * s6;
-        out[9] = a21 * c2 - a11 * s6;
-        out[10] = a22 * c2 - a12 * s6;
-        out[11] = a23 * c2 - a13 * s6;
+        out[4] = a10 * c3 + a20 * s7;
+        out[5] = a11 * c3 + a21 * s7;
+        out[6] = a12 * c3 + a22 * s7;
+        out[7] = a13 * c3 + a23 * s7;
+        out[8] = a20 * c3 - a10 * s7;
+        out[9] = a21 * c3 - a11 * s7;
+        out[10] = a22 * c3 - a12 * s7;
+        out[11] = a23 * c3 - a13 * s7;
         return out;
       }
     }
@@ -4971,26 +4971,26 @@ ${nonManifold.join("\n")}`);
       "use strict";
       init_define_process();
       module.exports = rotateY;
-      function rotateY(out, a3, rad) {
-        var s6 = Math.sin(rad), c2 = Math.cos(rad), a00 = a3[0], a01 = a3[1], a02 = a3[2], a03 = a3[3], a20 = a3[8], a21 = a3[9], a22 = a3[10], a23 = a3[11];
-        if (a3 !== out) {
-          out[4] = a3[4];
-          out[5] = a3[5];
-          out[6] = a3[6];
-          out[7] = a3[7];
-          out[12] = a3[12];
-          out[13] = a3[13];
-          out[14] = a3[14];
-          out[15] = a3[15];
+      function rotateY(out, a4, rad) {
+        var s7 = Math.sin(rad), c3 = Math.cos(rad), a00 = a4[0], a01 = a4[1], a02 = a4[2], a03 = a4[3], a20 = a4[8], a21 = a4[9], a22 = a4[10], a23 = a4[11];
+        if (a4 !== out) {
+          out[4] = a4[4];
+          out[5] = a4[5];
+          out[6] = a4[6];
+          out[7] = a4[7];
+          out[12] = a4[12];
+          out[13] = a4[13];
+          out[14] = a4[14];
+          out[15] = a4[15];
         }
-        out[0] = a00 * c2 - a20 * s6;
-        out[1] = a01 * c2 - a21 * s6;
-        out[2] = a02 * c2 - a22 * s6;
-        out[3] = a03 * c2 - a23 * s6;
-        out[8] = a00 * s6 + a20 * c2;
-        out[9] = a01 * s6 + a21 * c2;
-        out[10] = a02 * s6 + a22 * c2;
-        out[11] = a03 * s6 + a23 * c2;
+        out[0] = a00 * c3 - a20 * s7;
+        out[1] = a01 * c3 - a21 * s7;
+        out[2] = a02 * c3 - a22 * s7;
+        out[3] = a03 * c3 - a23 * s7;
+        out[8] = a00 * s7 + a20 * c3;
+        out[9] = a01 * s7 + a21 * c3;
+        out[10] = a02 * s7 + a22 * c3;
+        out[11] = a03 * s7 + a23 * c3;
         return out;
       }
     }
@@ -5000,26 +5000,26 @@ ${nonManifold.join("\n")}`);
       "use strict";
       init_define_process();
       module.exports = rotateZ;
-      function rotateZ(out, a3, rad) {
-        var s6 = Math.sin(rad), c2 = Math.cos(rad), a00 = a3[0], a01 = a3[1], a02 = a3[2], a03 = a3[3], a10 = a3[4], a11 = a3[5], a12 = a3[6], a13 = a3[7];
-        if (a3 !== out) {
-          out[8] = a3[8];
-          out[9] = a3[9];
-          out[10] = a3[10];
-          out[11] = a3[11];
-          out[12] = a3[12];
-          out[13] = a3[13];
-          out[14] = a3[14];
-          out[15] = a3[15];
+      function rotateZ(out, a4, rad) {
+        var s7 = Math.sin(rad), c3 = Math.cos(rad), a00 = a4[0], a01 = a4[1], a02 = a4[2], a03 = a4[3], a10 = a4[4], a11 = a4[5], a12 = a4[6], a13 = a4[7];
+        if (a4 !== out) {
+          out[8] = a4[8];
+          out[9] = a4[9];
+          out[10] = a4[10];
+          out[11] = a4[11];
+          out[12] = a4[12];
+          out[13] = a4[13];
+          out[14] = a4[14];
+          out[15] = a4[15];
         }
-        out[0] = a00 * c2 + a10 * s6;
-        out[1] = a01 * c2 + a11 * s6;
-        out[2] = a02 * c2 + a12 * s6;
-        out[3] = a03 * c2 + a13 * s6;
-        out[4] = a10 * c2 - a00 * s6;
-        out[5] = a11 * c2 - a01 * s6;
-        out[6] = a12 * c2 - a02 * s6;
-        out[7] = a13 * c2 - a03 * s6;
+        out[0] = a00 * c3 + a10 * s7;
+        out[1] = a01 * c3 + a11 * s7;
+        out[2] = a02 * c3 + a12 * s7;
+        out[3] = a03 * c3 + a13 * s7;
+        out[4] = a10 * c3 - a00 * s7;
+        out[5] = a11 * c3 - a01 * s7;
+        out[6] = a12 * c3 - a02 * s7;
+        out[7] = a13 * c3 - a03 * s7;
         return out;
       }
     }
@@ -5030,7 +5030,7 @@ ${nonManifold.join("\n")}`);
       init_define_process();
       module.exports = fromRotation;
       function fromRotation(out, rad, axis) {
-        var s6, c2, t4;
+        var s7, c3, t5;
         var x = axis[0];
         var y = axis[1];
         var z = axis[2];
@@ -5042,20 +5042,20 @@ ${nonManifold.join("\n")}`);
         x *= len;
         y *= len;
         z *= len;
-        s6 = Math.sin(rad);
-        c2 = Math.cos(rad);
-        t4 = 1 - c2;
-        out[0] = x * x * t4 + c2;
-        out[1] = y * x * t4 + z * s6;
-        out[2] = z * x * t4 - y * s6;
+        s7 = Math.sin(rad);
+        c3 = Math.cos(rad);
+        t5 = 1 - c3;
+        out[0] = x * x * t5 + c3;
+        out[1] = y * x * t5 + z * s7;
+        out[2] = z * x * t5 - y * s7;
         out[3] = 0;
-        out[4] = x * y * t4 - z * s6;
-        out[5] = y * y * t4 + c2;
-        out[6] = z * y * t4 + x * s6;
+        out[4] = x * y * t5 - z * s7;
+        out[5] = y * y * t5 + c3;
+        out[6] = z * y * t5 + x * s7;
         out[7] = 0;
-        out[8] = x * z * t4 + y * s6;
-        out[9] = y * z * t4 - x * s6;
-        out[10] = z * z * t4 + c2;
+        out[8] = x * z * t5 + y * s7;
+        out[9] = y * z * t5 - x * s7;
+        out[10] = z * z * t5 + c3;
         out[11] = 0;
         out[12] = 0;
         out[13] = 0;
@@ -5150,18 +5150,18 @@ ${nonManifold.join("\n")}`);
       init_define_process();
       module.exports = fromXRotation;
       function fromXRotation(out, rad) {
-        var s6 = Math.sin(rad), c2 = Math.cos(rad);
+        var s7 = Math.sin(rad), c3 = Math.cos(rad);
         out[0] = 1;
         out[1] = 0;
         out[2] = 0;
         out[3] = 0;
         out[4] = 0;
-        out[5] = c2;
-        out[6] = s6;
+        out[5] = c3;
+        out[6] = s7;
         out[7] = 0;
         out[8] = 0;
-        out[9] = -s6;
-        out[10] = c2;
+        out[9] = -s7;
+        out[10] = c3;
         out[11] = 0;
         out[12] = 0;
         out[13] = 0;
@@ -5177,18 +5177,18 @@ ${nonManifold.join("\n")}`);
       init_define_process();
       module.exports = fromYRotation;
       function fromYRotation(out, rad) {
-        var s6 = Math.sin(rad), c2 = Math.cos(rad);
-        out[0] = c2;
+        var s7 = Math.sin(rad), c3 = Math.cos(rad);
+        out[0] = c3;
         out[1] = 0;
-        out[2] = -s6;
+        out[2] = -s7;
         out[3] = 0;
         out[4] = 0;
         out[5] = 1;
         out[6] = 0;
         out[7] = 0;
-        out[8] = s6;
+        out[8] = s7;
         out[9] = 0;
-        out[10] = c2;
+        out[10] = c3;
         out[11] = 0;
         out[12] = 0;
         out[13] = 0;
@@ -5204,13 +5204,13 @@ ${nonManifold.join("\n")}`);
       init_define_process();
       module.exports = fromZRotation;
       function fromZRotation(out, rad) {
-        var s6 = Math.sin(rad), c2 = Math.cos(rad);
-        out[0] = c2;
-        out[1] = s6;
+        var s7 = Math.sin(rad), c3 = Math.cos(rad);
+        out[0] = c3;
+        out[1] = s7;
         out[2] = 0;
         out[3] = 0;
-        out[4] = -s6;
-        out[5] = c2;
+        out[4] = -s7;
+        out[5] = c3;
         out[6] = 0;
         out[7] = 0;
         out[8] = 0;
@@ -5431,8 +5431,8 @@ ${nonManifold.join("\n")}`);
       "use strict";
       init_define_process();
       module.exports = str;
-      function str(a3) {
-        return "mat4(" + a3[0] + ", " + a3[1] + ", " + a3[2] + ", " + a3[3] + ", " + a3[4] + ", " + a3[5] + ", " + a3[6] + ", " + a3[7] + ", " + a3[8] + ", " + a3[9] + ", " + a3[10] + ", " + a3[11] + ", " + a3[12] + ", " + a3[13] + ", " + a3[14] + ", " + a3[15] + ")";
+      function str(a4) {
+        return "mat4(" + a4[0] + ", " + a4[1] + ", " + a4[2] + ", " + a4[3] + ", " + a4[4] + ", " + a4[5] + ", " + a4[6] + ", " + a4[7] + ", " + a4[8] + ", " + a4[9] + ", " + a4[10] + ", " + a4[11] + ", " + a4[12] + ", " + a4[13] + ", " + a4[14] + ", " + a4[15] + ")";
       }
     }
   });
@@ -5544,8 +5544,8 @@ ${nonManifold.join("\n")}`);
         };
         var extend = function (base, opts) {
           var keys = Object.keys(opts);
-          for (var i = 0; i < keys.length; ++i) {
-            base[keys[i]] = opts[keys[i]];
+          for (var i2 = 0; i2 < keys.length; ++i2) {
+            base[keys[i2]] = opts[keys[i2]];
           }
           return base;
         };
@@ -5623,9 +5623,9 @@ ${nonManifold.join("\n")}`);
             }
           });
         }
-        function leftPad(str, n4) {
+        function leftPad(str, n3) {
           str = str + "";
-          while (str.length < n4) {
+          while (str.length < n3) {
             str = " " + str;
           }
           return str;
@@ -5682,8 +5682,8 @@ ${nonManifold.join("\n")}`);
           };
           files.unknown.name = files[0].name = command || guessCommand();
           files.unknown.lines.push(new ShaderLine(0, ""));
-          for (var i = 0; i < lines2.length; ++i) {
-            var line2 = lines2[i];
+          for (var i2 = 0; i2 < lines2.length; ++i2) {
+            var line2 = lines2[i2];
             var parts = (/^\s*#\s*(\w+)\s+(.+)\s*$/).exec(line2);
             if (parts) {
               switch (parts[1]) {
@@ -5836,8 +5836,8 @@ ${nonManifold.join("\n")}`);
           opts._fragId = id(opts.static.frag);
           opts._vertId = id(opts.static.vert);
           function addProps(dict, set) {
-            Object.keys(set).forEach(function (u3) {
-              dict[stringStore.id(u3)] = true;
+            Object.keys(set).forEach(function (u4) {
+              dict[stringStore.id(u4)] = true;
             });
           }
           var uniformSet = opts._uniformSet = {};
@@ -5912,20 +5912,20 @@ ${nonManifold.join("\n")}`);
           return !(v & v - 1) && !!v;
         }
         function checkTexture2D(info, mipData, limits) {
-          var i;
+          var i2;
           var w = mipData.width;
-          var h2 = mipData.height;
-          var c2 = mipData.channels;
-          check(w > 0 && w <= limits.maxTextureSize && h2 > 0 && h2 <= limits.maxTextureSize, "invalid texture shape");
+          var h = mipData.height;
+          var c3 = mipData.channels;
+          check(w > 0 && w <= limits.maxTextureSize && h > 0 && h <= limits.maxTextureSize, "invalid texture shape");
           if (info.wrapS !== GL_CLAMP_TO_EDGE || info.wrapT !== GL_CLAMP_TO_EDGE) {
-            check(isPow2(w) && isPow2(h2), "incompatible wrap mode for texture, both width and height must be power of 2");
+            check(isPow2(w) && isPow2(h), "incompatible wrap mode for texture, both width and height must be power of 2");
           }
           if (mipData.mipmask === 1) {
-            if (w !== 1 && h2 !== 1) {
+            if (w !== 1 && h !== 1) {
               check(info.minFilter !== GL_NEAREST_MIPMAP_NEAREST && info.minFilter !== GL_NEAREST_MIPMAP_LINEAR && info.minFilter !== GL_LINEAR_MIPMAP_NEAREST && info.minFilter !== GL_LINEAR_MIPMAP_LINEAR, "min filter requires mipmap");
             }
           } else {
-            check(isPow2(w) && isPow2(h2), "texture must be a square power of 2 to support mipmapping");
+            check(isPow2(w) && isPow2(h), "texture must be a square power of 2 to support mipmapping");
             check(mipData.mipmask === (w << 1) - 1, "missing or incomplete mipmap data");
           }
           if (mipData.type === GL_FLOAT) {
@@ -5935,20 +5935,20 @@ ${nonManifold.join("\n")}`);
             check(!info.genMipmaps, "mipmap generation not supported with float textures");
           }
           var mipimages = mipData.images;
-          for (i = 0; i < 16; ++i) {
-            if (mipimages[i]) {
-              var mw = w >> i;
-              var mh = h2 >> i;
-              check(mipData.mipmask & 1 << i, "missing mipmap data");
-              var img = mipimages[i];
+          for (i2 = 0; i2 < 16; ++i2) {
+            if (mipimages[i2]) {
+              var mw = w >> i2;
+              var mh = h >> i2;
+              check(mipData.mipmask & 1 << i2, "missing mipmap data");
+              var img = mipimages[i2];
               check(img.width === mw && img.height === mh, "invalid shape for mip images");
               check(img.format === mipData.format && img.internalformat === mipData.internalformat && img.type === mipData.type, "incompatible type for mip image");
               if (img.compressed) {} else if (img.data) {
-                var rowSize = Math.ceil(pixelSize(img.type, c2) * mw / img.unpackAlignment) * img.unpackAlignment;
+                var rowSize = Math.ceil(pixelSize(img.type, c3) * mw / img.unpackAlignment) * img.unpackAlignment;
                 check(img.data.byteLength === rowSize * mh, "invalid data for image, buffer size is inconsistent with image format");
               } else if (img.element) {} else if (img.copy) {}
             } else if (!info.genMipmaps) {
-              check((mipData.mipmask & 1 << i) === 0, "extra mipmap data");
+              check((mipData.mipmask & 1 << i2) === 0, "extra mipmap data");
             }
           }
           if (mipData.compressed) {
@@ -5957,14 +5957,14 @@ ${nonManifold.join("\n")}`);
         }
         function checkTextureCube(texture, info, faces, limits) {
           var w = texture.width;
-          var h2 = texture.height;
-          var c2 = texture.channels;
-          check(w > 0 && w <= limits.maxTextureSize && h2 > 0 && h2 <= limits.maxTextureSize, "invalid texture shape");
-          check(w === h2, "cube map must be square");
+          var h = texture.height;
+          var c3 = texture.channels;
+          check(w > 0 && w <= limits.maxTextureSize && h > 0 && h <= limits.maxTextureSize, "invalid texture shape");
+          check(w === h, "cube map must be square");
           check(info.wrapS === GL_CLAMP_TO_EDGE && info.wrapT === GL_CLAMP_TO_EDGE, "wrap mode not supported by cube map");
-          for (var i = 0; i < faces.length; ++i) {
-            var face = faces[i];
-            check(face.width === w && face.height === h2, "inconsistent cube map face shape");
+          for (var i2 = 0; i2 < faces.length; ++i2) {
+            var face = faces[i2];
+            check(face.width === w && face.height === h, "inconsistent cube map face shape");
             if (info.genMipmaps) {
               check(!face.compressed, "can not generate mipmap for compressed textures");
               check(face.mipmask === 1, "can not specify mipmaps and generate mipmaps");
@@ -5974,12 +5974,12 @@ ${nonManifold.join("\n")}`);
               var img = mipmaps[j];
               if (img) {
                 var mw = w >> j;
-                var mh = h2 >> j;
+                var mh = h >> j;
                 check(face.mipmask & 1 << j, "missing mipmap data");
                 check(img.width === mw && img.height === mh, "invalid shape for mip images");
                 check(img.format === texture.format && img.internalformat === texture.internalformat && img.type === texture.type, "incompatible type for mip image");
                 if (img.compressed) {} else if (img.data) {
-                  check(img.data.byteLength === mw * mh * Math.max(pixelSize(img.type, c2), img.unpackAlignment), "invalid data for image, buffer size is inconsistent with image format");
+                  check(img.data.byteLength === mw * mh * Math.max(pixelSize(img.type, c3), img.unpackAlignment), "invalid data for image, buffer size is inconsistent with image format");
                 } else if (img.element) {} else if (img.copy) {}
               }
             }
@@ -6038,8 +6038,8 @@ ${nonManifold.join("\n")}`);
             return ['"' + escapeStr(str) + '"'];
           }
           var result = [];
-          for (var i = 0; i < subparts.length; ++i) {
-            result = result.concat(splitParts(subparts[i]));
+          for (var i2 = 0; i2 < subparts.length; ++i2) {
+            result = result.concat(splitParts(subparts[i2]));
           }
           return result;
         }
@@ -6058,8 +6058,8 @@ ${nonManifold.join("\n")}`);
           } else if (typeof x === "number" || typeof x === "boolean") {
             return new DynamicVariable(DYN_CONSTANT, x);
           } else if (Array.isArray(x)) {
-            return new DynamicVariable(DYN_ARRAY, x.map(function (y, i) {
-              return unbox(y, path + "[" + i + "]");
+            return new DynamicVariable(DYN_ARRAY, x.map(function (y, i2) {
+              return unbox(y, path + "[" + i2 + "]");
             }));
           } else if (x instanceof DynamicVariable) {
             return x;
@@ -6129,14 +6129,14 @@ ${nonManifold.join("\n")}`);
           }
           function resize() {
             var w = window.innerWidth;
-            var h2 = window.innerHeight;
+            var h = window.innerHeight;
             if (element !== document.body) {
               var bounds = canvas.getBoundingClientRect();
               w = bounds.right - bounds.left;
-              h2 = bounds.bottom - bounds.top;
+              h = bounds.bottom - bounds.top;
             }
             canvas.width = pixelRatio * w;
-            canvas.height = pixelRatio * h2;
+            canvas.height = pixelRatio * h;
           }
           var resizeObserver;
           if (element !== document.body && typeof ResizeObserver === "function") {
@@ -6165,7 +6165,7 @@ ${nonManifold.join("\n")}`);
           function get(name) {
             try {
               return canvas.getContext(name, contextAttributes);
-            } catch (e5) {
+            } catch (e4) {
               return null;
             }
           }
@@ -6294,11 +6294,11 @@ ${nonManifold.join("\n")}`);
             var ext;
             try {
               ext = extensions[name2] = gl.getExtension(name2);
-            } catch (e5) {}
+            } catch (e4) {}
             return !!ext;
           }
-          for (var i = 0; i < config.extensions.length; ++i) {
-            var name = config.extensions[i];
+          for (var i2 = 0; i2 < config.extensions.length; ++i2) {
+            var name = config.extensions[i2];
             if (!tryLoadExtension(name)) {
               config.onDestroy();
               config.onDone('"' + name + '" extension is not supported by the current WebGL context, try upgrading your system or a different browser');
@@ -6317,10 +6317,10 @@ ${nonManifold.join("\n")}`);
             }
           };
         }
-        function loop(n4, f2) {
-          var result = Array(n4);
-          for (var i = 0; i < n4; ++i) {
-            result[i] = f2(i);
+        function loop(n3, f2) {
+          var result = Array(n3);
+          for (var i2 = 0; i2 < n3; ++i2) {
+            result[i2] = f2(i2);
           }
           return result;
         }
@@ -6332,9 +6332,9 @@ ${nonManifold.join("\n")}`);
         var GL_UNSIGNED_INT$1 = 5125;
         var GL_FLOAT$2 = 5126;
         function nextPow16(v) {
-          for (var i = 16; i <= 1 << 28; i *= 16) {
-            if (v <= i) {
-              return i;
+          for (var i2 = 16; i2 <= 1 << 28; i2 *= 16) {
+            if (v <= i2) {
+              return i2;
             }
           }
           return 0;
@@ -6358,8 +6358,8 @@ ${nonManifold.join("\n")}`);
           var bufferPool = loop(8, function () {
             return [];
           });
-          function alloc(n4) {
-            var sz = nextPow16(n4);
+          function alloc(n3) {
+            var sz = nextPow16(n3);
             var bin = bufferPool[log2(sz) >> 2];
             if (bin.length > 0) {
               return bin.pop();
@@ -6369,35 +6369,35 @@ ${nonManifold.join("\n")}`);
           function free(buf) {
             bufferPool[log2(buf.byteLength) >> 2].push(buf);
           }
-          function allocType(type, n4) {
+          function allocType(type, n3) {
             var result = null;
             switch (type) {
               case GL_BYTE$1:
-                result = new Int8Array(alloc(n4), 0, n4);
+                result = new Int8Array(alloc(n3), 0, n3);
                 break;
               case GL_UNSIGNED_BYTE$2:
-                result = new Uint8Array(alloc(n4), 0, n4);
+                result = new Uint8Array(alloc(n3), 0, n3);
                 break;
               case GL_SHORT$1:
-                result = new Int16Array(alloc(2 * n4), 0, n4);
+                result = new Int16Array(alloc(2 * n3), 0, n3);
                 break;
               case GL_UNSIGNED_SHORT$1:
-                result = new Uint16Array(alloc(2 * n4), 0, n4);
+                result = new Uint16Array(alloc(2 * n3), 0, n3);
                 break;
               case GL_INT$1:
-                result = new Int32Array(alloc(4 * n4), 0, n4);
+                result = new Int32Array(alloc(4 * n3), 0, n3);
                 break;
               case GL_UNSIGNED_INT$1:
-                result = new Uint32Array(alloc(4 * n4), 0, n4);
+                result = new Uint32Array(alloc(4 * n3), 0, n3);
                 break;
               case GL_FLOAT$2:
-                result = new Float32Array(alloc(4 * n4), 0, n4);
+                result = new Float32Array(alloc(4 * n3), 0, n3);
                 break;
               default:
                 return null;
             }
-            if (result.length !== n4) {
-              return result.subarray(0, n4);
+            if (result.length !== n3) {
+              return result.subarray(0, n3);
             }
             return result;
           }
@@ -6543,14 +6543,14 @@ ${nonManifold.join("\n")}`);
           flatten: flattenArray
         };
         function flatten1D(array, nx, out) {
-          for (var i = 0; i < nx; ++i) {
-            out[i] = array[i];
+          for (var i2 = 0; i2 < nx; ++i2) {
+            out[i2] = array[i2];
           }
         }
         function flatten2D(array, nx, ny, out) {
           var ptr = 0;
-          for (var i = 0; i < nx; ++i) {
-            var row = array[i];
+          for (var i2 = 0; i2 < nx; ++i2) {
+            var row = array[i2];
             for (var j = 0; j < ny; ++j) {
               out[ptr++] = row[j];
             }
@@ -6558,8 +6558,8 @@ ${nonManifold.join("\n")}`);
         }
         function flatten3D(array, nx, ny, nz, out, ptr_) {
           var ptr = ptr_;
-          for (var i = 0; i < nx; ++i) {
-            var row = array[i];
+          for (var i2 = 0; i2 < nx; ++i2) {
+            var row = array[i2];
             for (var j = 0; j < ny; ++j) {
               var col = row[j];
               for (var k = 0; k < nz; ++k) {
@@ -6570,21 +6570,21 @@ ${nonManifold.join("\n")}`);
         }
         function flattenRec(array, shape, level, out, ptr) {
           var stride = 1;
-          for (var i = level + 1; i < shape.length; ++i) {
-            stride *= shape[i];
+          for (var i2 = level + 1; i2 < shape.length; ++i2) {
+            stride *= shape[i2];
           }
-          var n4 = shape[level];
+          var n3 = shape[level];
           if (shape.length - level === 4) {
             var nx = shape[level + 1];
             var ny = shape[level + 2];
             var nz = shape[level + 3];
-            for (i = 0; i < n4; ++i) {
-              flatten3D(array[i], nx, ny, nz, out, ptr);
+            for (i2 = 0; i2 < n3; ++i2) {
+              flatten3D(array[i2], nx, ny, nz, out, ptr);
               ptr += stride;
             }
           } else {
-            for (i = 0; i < n4; ++i) {
-              flattenRec(array[i], shape, level + 1, out, ptr);
+            for (i2 = 0; i2 < n3; ++i2) {
+              flattenRec(array[i2], shape, level + 1, out, ptr);
               ptr += stride;
             }
           }
@@ -6592,8 +6592,8 @@ ${nonManifold.join("\n")}`);
         function flattenArray(array, shape, type, out_) {
           var sz = 1;
           if (shape.length) {
-            for (var i = 0; i < shape.length; ++i) {
-              sz *= shape[i];
+            for (var i2 = 0; i2 < shape.length; ++i2) {
+              sz *= shape[i2];
             }
           } else {
             sz = 0;
@@ -6678,15 +6678,15 @@ ${nonManifold.join("\n")}`);
           return arrayTypes[Object.prototype.toString.call(data)] | 0;
         }
         function copyArray(out, inp) {
-          for (var i = 0; i < inp.length; ++i) {
-            out[i] = inp[i];
+          for (var i2 = 0; i2 < inp.length; ++i2) {
+            out[i2] = inp[i2];
           }
         }
         function transpose(result, data, shapeX, shapeY, strideX, strideY, offset) {
           var ptr = 0;
-          for (var i = 0; i < shapeX; ++i) {
+          for (var i2 = 0; i2 < shapeX; ++i2) {
             for (var j = 0; j < shapeY; ++j) {
-              result[ptr++] = data[strideX * i + strideY * j + offset];
+              result[ptr++] = data[strideX * i2 + strideY * j + offset];
             }
           }
         }
@@ -6741,8 +6741,8 @@ ${nonManifold.join("\n")}`);
                 if (Array.isArray(data[0])) {
                   shape = arrayShape(data);
                   var dim = 1;
-                  for (var i = 1; i < shape.length; ++i) {
-                    dim *= shape[i];
+                  for (var i2 = 1; i2 < shape.length; ++i2) {
+                    dim *= shape[i2];
                   }
                   buffer.dimension = dim;
                   flatData = arrayFlatten(data, shape, buffer.dtype);
@@ -7211,35 +7211,35 @@ ${nonManifold.join("\n")}`);
         var GL_UNSIGNED_SHORT$4 = 5123;
         function convertToHalfFloat(array) {
           var ushorts = pool.allocType(GL_UNSIGNED_SHORT$4, array.length);
-          for (var i = 0; i < array.length; ++i) {
-            if (isNaN(array[i])) {
-              ushorts[i] = 65535;
-            } else if (array[i] === Infinity) {
-              ushorts[i] = 31744;
-            } else if (array[i] === -Infinity) {
-              ushorts[i] = 64512;
+          for (var i2 = 0; i2 < array.length; ++i2) {
+            if (isNaN(array[i2])) {
+              ushorts[i2] = 65535;
+            } else if (array[i2] === Infinity) {
+              ushorts[i2] = 31744;
+            } else if (array[i2] === -Infinity) {
+              ushorts[i2] = 64512;
             } else {
-              FLOAT[0] = array[i];
+              FLOAT[0] = array[i2];
               var x = INT[0];
               var sgn = x >>> 31 << 15;
               var exp = (x << 1 >>> 24) - 127;
               var frac = x >> 13 & (1 << 10) - 1;
               if (exp < -24) {
-                ushorts[i] = sgn;
+                ushorts[i2] = sgn;
               } else if (exp < -14) {
-                var s6 = -14 - exp;
-                ushorts[i] = sgn + (frac + (1 << 10) >> s6);
+                var s7 = -14 - exp;
+                ushorts[i2] = sgn + (frac + (1 << 10) >> s7);
               } else if (exp > 15) {
-                ushorts[i] = sgn + 31744;
+                ushorts[i2] = sgn + 31744;
               } else {
-                ushorts[i] = sgn + (exp + 15 << 10) + frac;
+                ushorts[i2] = sgn + (exp + 15 << 10) + frac;
               }
             }
           }
           return ushorts;
         }
-        function isArrayLike(s6) {
-          return Array.isArray(s6) || isTypedArray(s6);
+        function isArrayLike(s7) {
+          return Array.isArray(s7) || isTypedArray(s7);
         }
         var isPow2$1 = function (v) {
           return !(v & v - 1) && !!v;
@@ -7393,13 +7393,13 @@ ${nonManifold.join("\n")}`);
           return arrayTypes[Object.prototype.toString.call(data)] | 0;
         }
         function convertData(result, data) {
-          var n4 = data.length;
+          var n3 = data.length;
           switch (result.type) {
             case GL_UNSIGNED_BYTE$5:
             case GL_UNSIGNED_SHORT$3:
             case GL_UNSIGNED_INT$3:
             case GL_FLOAT$4:
-              var converted = pool.allocType(result.type, n4);
+              var converted = pool.allocType(result.type, n3);
               converted.set(data);
               result.data = converted;
               break;
@@ -7410,8 +7410,8 @@ ${nonManifold.join("\n")}`);
               check$1.raise("unsupported texture type, must specify a typed array");
           }
         }
-        function preConvert(image, n4) {
-          return pool.allocType(image.type === GL_HALF_FLOAT_OES$1 ? GL_FLOAT$4 : image.type, n4);
+        function preConvert(image, n3) {
+          return pool.allocType(image.type === GL_HALF_FLOAT_OES$1 ? GL_FLOAT$4 : image.type, n3);
         }
         function postConvert(image, data) {
           if (image.type === GL_HALF_FLOAT_OES$1) {
@@ -7423,40 +7423,40 @@ ${nonManifold.join("\n")}`);
         }
         function transposeData(image, array, strideX, strideY, strideC, offset) {
           var w = image.width;
-          var h2 = image.height;
-          var c2 = image.channels;
-          var n4 = w * h2 * c2;
-          var data = preConvert(image, n4);
+          var h = image.height;
+          var c3 = image.channels;
+          var n3 = w * h * c3;
+          var data = preConvert(image, n3);
           var p2 = 0;
-          for (var i = 0; i < h2; ++i) {
+          for (var i2 = 0; i2 < h; ++i2) {
             for (var j = 0; j < w; ++j) {
-              for (var k = 0; k < c2; ++k) {
-                data[p2++] = array[strideX * j + strideY * i + strideC * k + offset];
+              for (var k = 0; k < c3; ++k) {
+                data[p2++] = array[strideX * j + strideY * i2 + strideC * k + offset];
               }
             }
           }
           postConvert(image, data);
         }
         function getTextureSize(format, type, width, height, isMipmap, isCube) {
-          var s6;
+          var s7;
           if (typeof FORMAT_SIZES_SPECIAL[format] !== "undefined") {
-            s6 = FORMAT_SIZES_SPECIAL[format];
+            s7 = FORMAT_SIZES_SPECIAL[format];
           } else {
-            s6 = FORMAT_CHANNELS[format] * TYPE_SIZES[type];
+            s7 = FORMAT_CHANNELS[format] * TYPE_SIZES[type];
           }
           if (isCube) {
-            s6 *= 6;
+            s7 *= 6;
           }
           if (isMipmap) {
             var total = 0;
             var w = width;
             while (w >= 1) {
-              total += s6 * w * w;
+              total += s7 * w * w;
               w /= 2;
             }
             return total;
           } else {
-            return s6 * width * height;
+            return s7 * width * height;
           }
         }
         function createTextureSet(gl, extensions, limits, reglPoll, contextState, stats2, config) {
@@ -7650,23 +7650,23 @@ ${nonManifold.join("\n")}`);
               flags.type = textureTypes[type];
             }
             var w = flags.width;
-            var h2 = flags.height;
-            var c2 = flags.channels;
+            var h = flags.height;
+            var c3 = flags.channels;
             var hasChannels = false;
             if (("shape" in options)) {
               check$1(Array.isArray(options.shape) && options.shape.length >= 2, "shape must be an array");
               w = options.shape[0];
-              h2 = options.shape[1];
+              h = options.shape[1];
               if (options.shape.length === 3) {
-                c2 = options.shape[2];
-                check$1(c2 > 0 && c2 <= 4, "invalid number of channels");
+                c3 = options.shape[2];
+                check$1(c3 > 0 && c3 <= 4, "invalid number of channels");
                 hasChannels = true;
               }
               check$1(w >= 0 && w <= limits.maxTextureSize, "invalid width");
-              check$1(h2 >= 0 && h2 <= limits.maxTextureSize, "invalid height");
+              check$1(h >= 0 && h <= limits.maxTextureSize, "invalid height");
             } else {
               if (("radius" in options)) {
-                w = h2 = options.radius;
+                w = h = options.radius;
                 check$1(w >= 0 && w <= limits.maxTextureSize, "invalid radius");
               }
               if (("width" in options)) {
@@ -7674,18 +7674,18 @@ ${nonManifold.join("\n")}`);
                 check$1(w >= 0 && w <= limits.maxTextureSize, "invalid width");
               }
               if (("height" in options)) {
-                h2 = options.height;
-                check$1(h2 >= 0 && h2 <= limits.maxTextureSize, "invalid height");
+                h = options.height;
+                check$1(h >= 0 && h <= limits.maxTextureSize, "invalid height");
               }
               if (("channels" in options)) {
-                c2 = options.channels;
-                check$1(c2 > 0 && c2 <= 4, "invalid number of channels");
+                c3 = options.channels;
+                check$1(c3 > 0 && c3 <= 4, "invalid number of channels");
                 hasChannels = true;
               }
             }
             flags.width = w | 0;
-            flags.height = h2 | 0;
-            flags.channels = c2 | 0;
+            flags.height = h | 0;
+            flags.channels = c3 | 0;
             var hasFormat = false;
             if (("format" in options)) {
               var formatStr = options.format;
@@ -7822,26 +7822,26 @@ ${nonManifold.join("\n")}`);
               image.channels = 4;
             } else if (isRectArray(data)) {
               var w = image.width || data[0].length;
-              var h2 = image.height || data.length;
-              var c2 = image.channels;
+              var h = image.height || data.length;
+              var c3 = image.channels;
               if (isArrayLike(data[0][0])) {
-                c2 = c2 || data[0][0].length;
+                c3 = c3 || data[0][0].length;
               } else {
-                c2 = c2 || 1;
+                c3 = c3 || 1;
               }
               var arrayShape2 = flattenUtils.shape(data);
-              var n4 = 1;
+              var n3 = 1;
               for (var dd = 0; dd < arrayShape2.length; ++dd) {
-                n4 *= arrayShape2[dd];
+                n3 *= arrayShape2[dd];
               }
-              var allocData = preConvert(image, n4);
+              var allocData = preConvert(image, n3);
               flattenUtils.flatten(data, arrayShape2, "", allocData);
               postConvert(image, allocData);
               image.alignment = 1;
               image.width = w;
-              image.height = h2;
-              image.channels = c2;
-              image.format = image.internalformat = CHANNELS_FORMAT[c2];
+              image.height = h;
+              image.channels = c3;
+              image.format = image.internalformat = CHANNELS_FORMAT[c3];
               image.needsFree = true;
             }
             if (image.type === GL_FLOAT$4) {
@@ -7926,13 +7926,13 @@ ${nonManifold.join("\n")}`);
               parseFlags(mipmap, options);
               if (Array.isArray(options.mipmap)) {
                 var mipData = options.mipmap;
-                for (var i = 0; i < mipData.length; ++i) {
-                  imgData = mipmap.images[i] = allocImage();
+                for (var i2 = 0; i2 < mipData.length; ++i2) {
+                  imgData = mipmap.images[i2] = allocImage();
                   copyFlags(imgData, mipmap);
-                  imgData.width >>= i;
-                  imgData.height >>= i;
-                  parseImage(imgData, mipData[i]);
-                  mipmap.mipmask |= 1 << i;
+                  imgData.width >>= i2;
+                  imgData.height >>= i2;
+                  parseImage(imgData, mipData[i2]);
+                  mipmap.mipmask |= 1 << i2;
                 }
               } else {
                 imgData = mipmap.images[0] = allocImage();
@@ -7948,11 +7948,11 @@ ${nonManifold.join("\n")}`);
           }
           function setMipMap(mipmap, target) {
             var images = mipmap.images;
-            for (var i = 0; i < images.length; ++i) {
-              if (!images[i]) {
+            for (var i2 = 0; i2 < images.length; ++i2) {
+              if (!images[i2]) {
                 return;
               }
-              setImage(images[i], target, i);
+              setImage(images[i2], target, i2);
             }
           }
           var mipPool = [];
@@ -7960,18 +7960,18 @@ ${nonManifold.join("\n")}`);
             var result = mipPool.pop() || new MipMap();
             TexFlags.call(result);
             result.mipmask = 0;
-            for (var i = 0; i < 16; ++i) {
-              result.images[i] = null;
+            for (var i2 = 0; i2 < 16; ++i2) {
+              result.images[i2] = null;
             }
             return result;
           }
           function freeMipMap(mipmap) {
             var images = mipmap.images;
-            for (var i = 0; i < images.length; ++i) {
-              if (images[i]) {
-                freeImage(images[i]);
+            for (var i2 = 0; i2 < images.length; ++i2) {
+              if (images[i2]) {
+                freeImage(images[i2]);
               }
-              images[i] = null;
+              images[i2] = null;
             }
             mipPool.push(mipmap);
           }
@@ -8127,16 +8127,16 @@ ${nonManifold.join("\n")}`);
               texture.bindCount += 1;
               var unit = texture.unit;
               if (unit < 0) {
-                for (var i = 0; i < numTexUnits; ++i) {
-                  var other = textureUnits[i];
+                for (var i2 = 0; i2 < numTexUnits; ++i2) {
+                  var other = textureUnits[i2];
                   if (other) {
                     if (other.bindCount > 0) {
                       continue;
                     }
                     other.unit = -1;
                   }
-                  textureUnits[i] = texture;
-                  unit = i;
+                  textureUnits[i2] = texture;
+                  unit = i2;
                   break;
                 }
                 if (unit >= numTexUnits) {
@@ -8160,24 +8160,24 @@ ${nonManifold.join("\n")}`);
               }
             }
           });
-          function createTexture2D(a3, b) {
+          function createTexture2D(a4, b) {
             var texture = new REGLTexture(GL_TEXTURE_2D$1);
             textureSet[texture.id] = texture;
             stats2.textureCount++;
-            function reglTexture2D(a4, b2) {
+            function reglTexture2D(a5, b2) {
               var texInfo = texture.texInfo;
               TexInfo.call(texInfo);
               var mipData = allocMipMap();
-              if (typeof a4 === "number") {
+              if (typeof a5 === "number") {
                 if (typeof b2 === "number") {
-                  parseMipMapFromShape(mipData, a4 | 0, b2 | 0);
+                  parseMipMapFromShape(mipData, a5 | 0, b2 | 0);
                 } else {
-                  parseMipMapFromShape(mipData, a4 | 0, a4 | 0);
+                  parseMipMapFromShape(mipData, a5 | 0, a5 | 0);
                 }
-              } else if (a4) {
-                check$1.type(a4, "object", "invalid arguments to regl.texture");
-                parseTexInfo(texInfo, a4);
-                parseMipMapFromObject(mipData, a4);
+              } else if (a5) {
+                check$1.type(a5, "object", "invalid arguments to regl.texture");
+                parseTexInfo(texInfo, a5);
+                parseMipMapFromObject(mipData, a5);
               } else {
                 parseMipMapFromShape(mipData, 1, 1);
               }
@@ -8230,26 +8230,26 @@ ${nonManifold.join("\n")}`);
             }
             function resize(w_, h_) {
               var w = w_ | 0;
-              var h2 = h_ | 0 || w;
-              if (w === texture.width && h2 === texture.height) {
+              var h = h_ | 0 || w;
+              if (w === texture.width && h === texture.height) {
                 return reglTexture2D;
               }
               reglTexture2D.width = texture.width = w;
-              reglTexture2D.height = texture.height = h2;
+              reglTexture2D.height = texture.height = h;
               tempBind(texture);
-              for (var i = 0; texture.mipmask >> i; ++i) {
-                var _w = w >> i;
-                var _h = h2 >> i;
+              for (var i2 = 0; texture.mipmask >> i2; ++i2) {
+                var _w = w >> i2;
+                var _h = h >> i2;
                 if (!_w || !_h) break;
-                gl.texImage2D(GL_TEXTURE_2D$1, i, texture.format, _w, _h, 0, texture.format, texture.type, null);
+                gl.texImage2D(GL_TEXTURE_2D$1, i2, texture.format, _w, _h, 0, texture.format, texture.type, null);
               }
               tempRestore();
               if (config.profile) {
-                texture.stats.size = getTextureSize(texture.internalformat, texture.type, w, h2, false, false);
+                texture.stats.size = getTextureSize(texture.internalformat, texture.type, w, h, false, false);
               }
               return reglTexture2D;
             }
-            reglTexture2D(a3, b);
+            reglTexture2D(a4, b);
             reglTexture2D.subimage = subimage;
             reglTexture2D.resize = resize;
             reglTexture2D._reglType = "texture2d";
@@ -8262,29 +8262,29 @@ ${nonManifold.join("\n")}`);
             };
             return reglTexture2D;
           }
-          function createTextureCube(a0, a1, a22, a3, a4, a5) {
+          function createTextureCube(a0, a1, a22, a32, a4, a5) {
             var texture = new REGLTexture(GL_TEXTURE_CUBE_MAP$1);
             textureSet[texture.id] = texture;
             stats2.cubeCount++;
             var faces = new Array(6);
-            function reglTextureCube(a02, a12, a23, a32, a42, a52) {
-              var i;
+            function reglTextureCube(a02, a12, a23, a33, a42, a52) {
+              var i2;
               var texInfo = texture.texInfo;
               TexInfo.call(texInfo);
-              for (i = 0; i < 6; ++i) {
-                faces[i] = allocMipMap();
+              for (i2 = 0; i2 < 6; ++i2) {
+                faces[i2] = allocMipMap();
               }
               if (typeof a02 === "number" || !a02) {
-                var s6 = a02 | 0 || 1;
-                for (i = 0; i < 6; ++i) {
-                  parseMipMapFromShape(faces[i], s6, s6);
+                var s7 = a02 | 0 || 1;
+                for (i2 = 0; i2 < 6; ++i2) {
+                  parseMipMapFromShape(faces[i2], s7, s7);
                 }
               } else if (typeof a02 === "object") {
                 if (a12) {
                   parseMipMapFromObject(faces[0], a02);
                   parseMipMapFromObject(faces[1], a12);
                   parseMipMapFromObject(faces[2], a23);
-                  parseMipMapFromObject(faces[3], a32);
+                  parseMipMapFromObject(faces[3], a33);
                   parseMipMapFromObject(faces[4], a42);
                   parseMipMapFromObject(faces[5], a52);
                 } else {
@@ -8293,14 +8293,14 @@ ${nonManifold.join("\n")}`);
                   if (("faces" in a02)) {
                     var faceInput = a02.faces;
                     check$1(Array.isArray(faceInput) && faceInput.length === 6, "cube faces must be a length 6 array");
-                    for (i = 0; i < 6; ++i) {
-                      check$1(typeof faceInput[i] === "object" && !!faceInput[i], "invalid input for cube map face");
-                      copyFlags(faces[i], texture);
-                      parseMipMapFromObject(faces[i], faceInput[i]);
+                    for (i2 = 0; i2 < 6; ++i2) {
+                      check$1(typeof faceInput[i2] === "object" && !!faceInput[i2], "invalid input for cube map face");
+                      copyFlags(faces[i2], texture);
+                      parseMipMapFromObject(faces[i2], faceInput[i2]);
                     }
                   } else {
-                    for (i = 0; i < 6; ++i) {
-                      parseMipMapFromObject(faces[i], a02);
+                    for (i2 = 0; i2 < 6; ++i2) {
+                      parseMipMapFromObject(faces[i2], a02);
                     }
                   }
                 }
@@ -8323,8 +8323,8 @@ ${nonManifold.join("\n")}`);
               reglTextureCube.width = faces[0].width;
               reglTextureCube.height = faces[0].height;
               tempBind(texture);
-              for (i = 0; i < 6; ++i) {
-                setMipMap(faces[i], GL_TEXTURE_CUBE_MAP_POSITIVE_X$1 + i);
+              for (i2 = 0; i2 < 6; ++i2) {
+                setMipMap(faces[i2], GL_TEXTURE_CUBE_MAP_POSITIVE_X$1 + i2);
               }
               setTexInfo(texInfo, GL_TEXTURE_CUBE_MAP$1);
               tempRestore();
@@ -8337,8 +8337,8 @@ ${nonManifold.join("\n")}`);
               reglTextureCube.min = minFiltersInvert[texInfo.minFilter];
               reglTextureCube.wrapS = wrapModesInvert[texInfo.wrapS];
               reglTextureCube.wrapT = wrapModesInvert[texInfo.wrapT];
-              for (i = 0; i < 6; ++i) {
-                freeMipMap(faces[i]);
+              for (i2 = 0; i2 < 6; ++i2) {
+                freeMipMap(faces[i2]);
               }
               return reglTextureCube;
             }
@@ -8373,9 +8373,9 @@ ${nonManifold.join("\n")}`);
               reglTextureCube.width = texture.width = radius;
               reglTextureCube.height = texture.height = radius;
               tempBind(texture);
-              for (var i = 0; i < 6; ++i) {
+              for (var i2 = 0; i2 < 6; ++i2) {
                 for (var j = 0; texture.mipmask >> j; ++j) {
-                  gl.texImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_X$1 + i, j, texture.format, radius >> j, radius >> j, 0, texture.format, texture.type, null);
+                  gl.texImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_X$1 + i2, j, texture.format, radius >> j, radius >> j, 0, texture.format, texture.type, null);
                 }
               }
               tempRestore();
@@ -8384,7 +8384,7 @@ ${nonManifold.join("\n")}`);
               }
               return reglTextureCube;
             }
-            reglTextureCube(a0, a1, a22, a3, a4, a5);
+            reglTextureCube(a0, a1, a22, a32, a4, a5);
             reglTextureCube.subimage = subimage;
             reglTextureCube.resize = resize;
             reglTextureCube._reglType = "textureCube";
@@ -8398,10 +8398,10 @@ ${nonManifold.join("\n")}`);
             return reglTextureCube;
           }
           function destroyTextures() {
-            for (var i = 0; i < numTexUnits; ++i) {
-              gl.activeTexture(GL_TEXTURE0$1 + i);
+            for (var i2 = 0; i2 < numTexUnits; ++i2) {
+              gl.activeTexture(GL_TEXTURE0$1 + i2);
               gl.bindTexture(GL_TEXTURE_2D$1, null);
-              textureUnits[i] = null;
+              textureUnits[i2] = null;
             }
             values(textureSet).forEach(destroy);
             stats2.cubeCount = 0;
@@ -8417,26 +8417,26 @@ ${nonManifold.join("\n")}`);
             };
           }
           function restoreTextures() {
-            for (var i = 0; i < numTexUnits; ++i) {
-              var tex = textureUnits[i];
+            for (var i2 = 0; i2 < numTexUnits; ++i2) {
+              var tex = textureUnits[i2];
               if (tex) {
                 tex.bindCount = 0;
                 tex.unit = -1;
-                textureUnits[i] = null;
+                textureUnits[i2] = null;
               }
             }
             values(textureSet).forEach(function (texture) {
               texture.texture = gl.createTexture();
               gl.bindTexture(texture.target, texture.texture);
-              for (var i2 = 0; i2 < 32; ++i2) {
-                if ((texture.mipmask & 1 << i2) === 0) {
+              for (var i3 = 0; i3 < 32; ++i3) {
+                if ((texture.mipmask & 1 << i3) === 0) {
                   continue;
                 }
                 if (texture.target === GL_TEXTURE_2D$1) {
-                  gl.texImage2D(GL_TEXTURE_2D$1, i2, texture.internalformat, texture.width >> i2, texture.height >> i2, 0, texture.internalformat, texture.type, null);
+                  gl.texImage2D(GL_TEXTURE_2D$1, i3, texture.internalformat, texture.width >> i3, texture.height >> i3, 0, texture.internalformat, texture.type, null);
                 } else {
                   for (var j = 0; j < 6; ++j) {
-                    gl.texImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_X$1 + j, i2, texture.internalformat, texture.width >> i2, texture.height >> i2, 0, texture.internalformat, texture.type, null);
+                    gl.texImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_X$1 + j, i3, texture.internalformat, texture.width >> i3, texture.height >> i3, 0, texture.internalformat, texture.type, null);
                   }
                 }
               }
@@ -8444,14 +8444,14 @@ ${nonManifold.join("\n")}`);
             });
           }
           function refreshTextures() {
-            for (var i = 0; i < numTexUnits; ++i) {
-              var tex = textureUnits[i];
+            for (var i2 = 0; i2 < numTexUnits; ++i2) {
+              var tex = textureUnits[i2];
               if (tex) {
                 tex.bindCount = 0;
                 tex.unit = -1;
-                textureUnits[i] = null;
+                textureUnits[i2] = null;
               }
-              gl.activeTexture(GL_TEXTURE0$1 + i);
+              gl.activeTexture(GL_TEXTURE0$1 + i2);
               gl.bindTexture(GL_TEXTURE_2D$1, null);
               gl.bindTexture(GL_TEXTURE_CUBE_MAP$1, null);
             }
@@ -8546,57 +8546,57 @@ ${nonManifold.join("\n")}`);
             delete renderbufferSet[rb.id];
             stats2.renderbufferCount--;
           }
-          function createRenderbuffer(a3, b) {
+          function createRenderbuffer(a4, b) {
             var renderbuffer = new REGLRenderbuffer(gl.createRenderbuffer());
             renderbufferSet[renderbuffer.id] = renderbuffer;
             stats2.renderbufferCount++;
-            function reglRenderbuffer(a4, b2) {
+            function reglRenderbuffer(a5, b2) {
               var w = 0;
-              var h2 = 0;
+              var h = 0;
               var format = GL_RGBA4$1;
-              if (typeof a4 === "object" && a4) {
-                var options = a4;
+              if (typeof a5 === "object" && a5) {
+                var options = a5;
                 if (("shape" in options)) {
                   var shape = options.shape;
                   check$1(Array.isArray(shape) && shape.length >= 2, "invalid renderbuffer shape");
                   w = shape[0] | 0;
-                  h2 = shape[1] | 0;
+                  h = shape[1] | 0;
                 } else {
                   if (("radius" in options)) {
-                    w = h2 = options.radius | 0;
+                    w = h = options.radius | 0;
                   }
                   if (("width" in options)) {
                     w = options.width | 0;
                   }
                   if (("height" in options)) {
-                    h2 = options.height | 0;
+                    h = options.height | 0;
                   }
                 }
                 if (("format" in options)) {
                   check$1.parameter(options.format, formatTypes, "invalid renderbuffer format");
                   format = formatTypes[options.format];
                 }
-              } else if (typeof a4 === "number") {
-                w = a4 | 0;
+              } else if (typeof a5 === "number") {
+                w = a5 | 0;
                 if (typeof b2 === "number") {
-                  h2 = b2 | 0;
+                  h = b2 | 0;
                 } else {
-                  h2 = w;
+                  h = w;
                 }
-              } else if (!a4) {
-                w = h2 = 1;
+              } else if (!a5) {
+                w = h = 1;
               } else {
                 check$1.raise("invalid arguments to renderbuffer constructor");
               }
-              check$1(w > 0 && h2 > 0 && w <= limits.maxRenderbufferSize && h2 <= limits.maxRenderbufferSize, "invalid renderbuffer size");
-              if (w === renderbuffer.width && h2 === renderbuffer.height && format === renderbuffer.format) {
+              check$1(w > 0 && h > 0 && w <= limits.maxRenderbufferSize && h <= limits.maxRenderbufferSize, "invalid renderbuffer size");
+              if (w === renderbuffer.width && h === renderbuffer.height && format === renderbuffer.format) {
                 return;
               }
               reglRenderbuffer.width = renderbuffer.width = w;
-              reglRenderbuffer.height = renderbuffer.height = h2;
+              reglRenderbuffer.height = renderbuffer.height = h;
               renderbuffer.format = format;
               gl.bindRenderbuffer(GL_RENDERBUFFER, renderbuffer.renderbuffer);
-              gl.renderbufferStorage(GL_RENDERBUFFER, format, w, h2);
+              gl.renderbufferStorage(GL_RENDERBUFFER, format, w, h);
               check$1(gl.getError() === 0, "invalid render buffer format");
               if (config.profile) {
                 renderbuffer.stats.size = getRenderbufferSize(renderbuffer.format, renderbuffer.width, renderbuffer.height);
@@ -8606,22 +8606,22 @@ ${nonManifold.join("\n")}`);
             }
             function resize(w_, h_) {
               var w = w_ | 0;
-              var h2 = h_ | 0 || w;
-              if (w === renderbuffer.width && h2 === renderbuffer.height) {
+              var h = h_ | 0 || w;
+              if (w === renderbuffer.width && h === renderbuffer.height) {
                 return reglRenderbuffer;
               }
-              check$1(w > 0 && h2 > 0 && w <= limits.maxRenderbufferSize && h2 <= limits.maxRenderbufferSize, "invalid renderbuffer size");
+              check$1(w > 0 && h > 0 && w <= limits.maxRenderbufferSize && h <= limits.maxRenderbufferSize, "invalid renderbuffer size");
               reglRenderbuffer.width = renderbuffer.width = w;
-              reglRenderbuffer.height = renderbuffer.height = h2;
+              reglRenderbuffer.height = renderbuffer.height = h;
               gl.bindRenderbuffer(GL_RENDERBUFFER, renderbuffer.renderbuffer);
-              gl.renderbufferStorage(GL_RENDERBUFFER, renderbuffer.format, w, h2);
+              gl.renderbufferStorage(GL_RENDERBUFFER, renderbuffer.format, w, h);
               check$1(gl.getError() === 0, "invalid render buffer format");
               if (config.profile) {
                 renderbuffer.stats.size = getRenderbufferSize(renderbuffer.format, renderbuffer.width, renderbuffer.height);
               }
               return reglRenderbuffer;
             }
-            reglRenderbuffer(a3, b);
+            reglRenderbuffer(a4, b);
             reglRenderbuffer.resize = resize;
             reglRenderbuffer._reglType = "renderbuffer";
             reglRenderbuffer._renderbuffer = renderbuffer;
@@ -8732,16 +8732,16 @@ ${nonManifold.join("\n")}`);
             this.texture = texture;
             this.renderbuffer = renderbuffer;
             var w = 0;
-            var h2 = 0;
+            var h = 0;
             if (texture) {
               w = texture.width;
-              h2 = texture.height;
+              h = texture.height;
             } else if (renderbuffer) {
               w = renderbuffer.width;
-              h2 = renderbuffer.height;
+              h = renderbuffer.height;
             }
             this.width = w;
-            this.height = h2;
+            this.height = h;
           }
           function decRef(attachment) {
             if (attachment) {
@@ -8828,15 +8828,15 @@ ${nonManifold.join("\n")}`);
           function unwrapAttachment(attachment) {
             return attachment && (attachment.texture || attachment.renderbuffer);
           }
-          function resizeAttachment(attachment, w, h2) {
+          function resizeAttachment(attachment, w, h) {
             if (attachment) {
               if (attachment.texture) {
-                attachment.texture.resize(w, h2);
+                attachment.texture.resize(w, h);
               } else if (attachment.renderbuffer) {
-                attachment.renderbuffer.resize(w, h2);
+                attachment.renderbuffer.resize(w, h);
               }
               attachment.width = w;
-              attachment.height = h2;
+              attachment.height = h;
             }
           }
           var framebufferCount = 0;
@@ -8867,14 +8867,14 @@ ${nonManifold.join("\n")}`);
             delete framebufferSet[framebuffer.id];
           }
           function updateFramebuffer(framebuffer) {
-            var i;
+            var i2;
             gl.bindFramebuffer(GL_FRAMEBUFFER$1, framebuffer.framebuffer);
             var colorAttachments = framebuffer.colorAttachments;
-            for (i = 0; i < colorAttachments.length; ++i) {
-              attach(GL_COLOR_ATTACHMENT0$1 + i, colorAttachments[i]);
+            for (i2 = 0; i2 < colorAttachments.length; ++i2) {
+              attach(GL_COLOR_ATTACHMENT0$1 + i2, colorAttachments[i2]);
             }
-            for (i = colorAttachments.length; i < limits.maxColorAttachments; ++i) {
-              gl.framebufferTexture2D(GL_FRAMEBUFFER$1, GL_COLOR_ATTACHMENT0$1 + i, GL_TEXTURE_2D$2, null, 0);
+            for (i2 = colorAttachments.length; i2 < limits.maxColorAttachments; ++i2) {
+              gl.framebufferTexture2D(GL_FRAMEBUFFER$1, GL_COLOR_ATTACHMENT0$1 + i2, GL_TEXTURE_2D$2, null, 0);
             }
             gl.framebufferTexture2D(GL_FRAMEBUFFER$1, GL_DEPTH_STENCIL_ATTACHMENT, GL_TEXTURE_2D$2, null, 0);
             gl.framebufferTexture2D(GL_FRAMEBUFFER$1, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D$2, null, 0);
@@ -8893,8 +8893,8 @@ ${nonManifold.join("\n")}`);
           function createFBO(a0, a1) {
             var framebuffer = new REGLFramebuffer();
             stats2.framebufferCount++;
-            function reglFramebuffer(a3, b) {
-              var i;
+            function reglFramebuffer(a4, b) {
+              var i2;
               check$1(framebufferState.next !== framebuffer, "can not update framebuffer which is currently in use");
               var width = 0;
               var height = 0;
@@ -8909,14 +8909,14 @@ ${nonManifold.join("\n")}`);
               var stencilBuffer = null;
               var depthStencilBuffer = null;
               var depthStencilTexture = false;
-              if (typeof a3 === "number") {
-                width = a3 | 0;
+              if (typeof a4 === "number") {
+                width = a4 | 0;
                 height = b | 0 || width;
-              } else if (!a3) {
+              } else if (!a4) {
                 width = height = 1;
               } else {
-                check$1.type(a3, "object", "invalid arguments for framebuffer");
-                var options = a3;
+                check$1.type(a4, "object", "invalid arguments for framebuffer");
+                var options = a4;
                 if (("shape" in options)) {
                   var shape = options.shape;
                   check$1(Array.isArray(shape) && shape.length >= 2, "invalid shape for framebuffer");
@@ -9021,8 +9021,8 @@ ${nonManifold.join("\n")}`);
                 colorAttachments = [parseAttachment(colorBuffer)];
               } else {
                 colorAttachments = new Array(colorCount);
-                for (i = 0; i < colorCount; ++i) {
-                  colorAttachments[i] = allocAttachment(width, height, colorTexture, colorFormat, colorType);
+                for (i2 = 0; i2 < colorCount; ++i2) {
+                  colorAttachments[i2] = allocAttachment(width, height, colorTexture, colorFormat, colorType);
                 }
               }
               check$1(extensions.webgl_draw_buffers || colorAttachments.length <= 1, "you must enable the WEBGL_draw_buffers extension in order to use multiple color buffers.");
@@ -9046,11 +9046,11 @@ ${nonManifold.join("\n")}`);
               }
               check$1(!!depthBuffer + !!stencilBuffer + !!depthStencilBuffer <= 1, "invalid framebuffer configuration, can specify exactly one depth/stencil attachment");
               var commonColorAttachmentSize = null;
-              for (i = 0; i < colorAttachments.length; ++i) {
-                incRefAndCheckShape(colorAttachments[i], width, height);
-                check$1(!colorAttachments[i] || colorAttachments[i].texture && colorTextureFormatEnums.indexOf(colorAttachments[i].texture._texture.format) >= 0 || colorAttachments[i].renderbuffer && colorRenderbufferFormatEnums.indexOf(colorAttachments[i].renderbuffer._renderbuffer.format) >= 0, "framebuffer color attachment " + i + " is invalid");
-                if (colorAttachments[i] && colorAttachments[i].texture) {
-                  var colorAttachmentSize = textureFormatChannels[colorAttachments[i].texture._texture.format] * textureTypeSizes[colorAttachments[i].texture._texture.type];
+              for (i2 = 0; i2 < colorAttachments.length; ++i2) {
+                incRefAndCheckShape(colorAttachments[i2], width, height);
+                check$1(!colorAttachments[i2] || colorAttachments[i2].texture && colorTextureFormatEnums.indexOf(colorAttachments[i2].texture._texture.format) >= 0 || colorAttachments[i2].renderbuffer && colorRenderbufferFormatEnums.indexOf(colorAttachments[i2].renderbuffer._renderbuffer.format) >= 0, "framebuffer color attachment " + i2 + " is invalid");
+                if (colorAttachments[i2] && colorAttachments[i2].texture) {
+                  var colorAttachmentSize = textureFormatChannels[colorAttachments[i2].texture._texture.format] * textureTypeSizes[colorAttachments[i2].texture._texture.type];
                   if (commonColorAttachmentSize === null) {
                     commonColorAttachmentSize = colorAttachmentSize;
                   } else {
@@ -9083,19 +9083,19 @@ ${nonManifold.join("\n")}`);
             function resize(w_, h_) {
               check$1(framebufferState.next !== framebuffer, "can not resize a framebuffer which is currently in use");
               var w = Math.max(w_ | 0, 1);
-              var h2 = Math.max(h_ | 0 || w, 1);
-              if (w === framebuffer.width && h2 === framebuffer.height) {
+              var h = Math.max(h_ | 0 || w, 1);
+              if (w === framebuffer.width && h === framebuffer.height) {
                 return reglFramebuffer;
               }
               var colorAttachments = framebuffer.colorAttachments;
-              for (var i = 0; i < colorAttachments.length; ++i) {
-                resizeAttachment(colorAttachments[i], w, h2);
+              for (var i2 = 0; i2 < colorAttachments.length; ++i2) {
+                resizeAttachment(colorAttachments[i2], w, h);
               }
-              resizeAttachment(framebuffer.depthAttachment, w, h2);
-              resizeAttachment(framebuffer.stencilAttachment, w, h2);
-              resizeAttachment(framebuffer.depthStencilAttachment, w, h2);
+              resizeAttachment(framebuffer.depthAttachment, w, h);
+              resizeAttachment(framebuffer.stencilAttachment, w, h);
+              resizeAttachment(framebuffer.depthStencilAttachment, w, h);
               framebuffer.width = reglFramebuffer.width = w;
-              framebuffer.height = reglFramebuffer.height = h2;
+              framebuffer.height = reglFramebuffer.height = h;
               updateFramebuffer(framebuffer);
               return reglFramebuffer;
             }
@@ -9117,8 +9117,8 @@ ${nonManifold.join("\n")}`);
           }
           function createCubeFBO(options) {
             var faces = Array(6);
-            function reglFramebufferCube(a3) {
-              var i;
+            function reglFramebufferCube(a4) {
+              var i2;
               check$1(faces.indexOf(framebufferState.next) < 0, "can not update framebuffer which is currently in use");
               var params = {
                 color: null
@@ -9128,13 +9128,13 @@ ${nonManifold.join("\n")}`);
               var colorFormat = "rgba";
               var colorType = "uint8";
               var colorCount = 1;
-              if (typeof a3 === "number") {
-                radius = a3 | 0;
-              } else if (!a3) {
+              if (typeof a4 === "number") {
+                radius = a4 | 0;
+              } else if (!a4) {
                 radius = 1;
               } else {
-                check$1.type(a3, "object", "invalid arguments for framebuffer");
-                var options2 = a3;
+                check$1.type(a4, "object", "invalid arguments for framebuffer");
+                var options2 = a4;
                 if (("shape" in options2)) {
                   var shape = options2.shape;
                   check$1(Array.isArray(shape) && shape.length >= 2, "invalid shape for framebuffer");
@@ -9187,8 +9187,8 @@ ${nonManifold.join("\n")}`);
               if (colorBuffer) {
                 if (Array.isArray(colorBuffer)) {
                   colorCubes = [];
-                  for (i = 0; i < colorBuffer.length; ++i) {
-                    colorCubes[i] = colorBuffer[i];
+                  for (i2 = 0; i2 < colorBuffer.length; ++i2) {
+                    colorCubes[i2] = colorBuffer[i2];
                   }
                 } else {
                   colorCubes = [colorBuffer];
@@ -9200,34 +9200,34 @@ ${nonManifold.join("\n")}`);
                   format: colorFormat,
                   type: colorType
                 };
-                for (i = 0; i < colorCount; ++i) {
-                  colorCubes[i] = textureState.createCube(cubeMapParams);
+                for (i2 = 0; i2 < colorCount; ++i2) {
+                  colorCubes[i2] = textureState.createCube(cubeMapParams);
                 }
               }
               params.color = Array(colorCubes.length);
-              for (i = 0; i < colorCubes.length; ++i) {
-                var cube = colorCubes[i];
+              for (i2 = 0; i2 < colorCubes.length; ++i2) {
+                var cube = colorCubes[i2];
                 check$1(typeof cube === "function" && cube._reglType === "textureCube", "invalid cube map");
                 radius = radius || cube.width;
                 check$1(cube.width === radius && cube.height === radius, "invalid cube map shape");
-                params.color[i] = {
+                params.color[i2] = {
                   target: GL_TEXTURE_CUBE_MAP_POSITIVE_X$2,
-                  data: colorCubes[i]
+                  data: colorCubes[i2]
                 };
               }
-              for (i = 0; i < 6; ++i) {
+              for (i2 = 0; i2 < 6; ++i2) {
                 for (var j = 0; j < colorCubes.length; ++j) {
-                  params.color[j].target = GL_TEXTURE_CUBE_MAP_POSITIVE_X$2 + i;
+                  params.color[j].target = GL_TEXTURE_CUBE_MAP_POSITIVE_X$2 + i2;
                 }
-                if (i > 0) {
+                if (i2 > 0) {
                   params.depth = faces[0].depth;
                   params.stencil = faces[0].stencil;
                   params.depthStencil = faces[0].depthStencil;
                 }
-                if (faces[i]) {
-                  faces[i](params);
+                if (faces[i2]) {
+                  faces[i2](params);
                 } else {
-                  faces[i] = createFBO(params);
+                  faces[i2] = createFBO(params);
                 }
               }
               return extend(reglFramebufferCube, {
@@ -9237,18 +9237,18 @@ ${nonManifold.join("\n")}`);
               });
             }
             function resize(radius_) {
-              var i;
+              var i2;
               var radius = radius_ | 0;
               check$1(radius > 0 && radius <= limits.maxCubeMapSize, "invalid radius for cube fbo");
               if (radius === reglFramebufferCube.width) {
                 return reglFramebufferCube;
               }
               var colors = reglFramebufferCube.color;
-              for (i = 0; i < colors.length; ++i) {
-                colors[i].resize(radius);
+              for (i2 = 0; i2 < colors.length; ++i2) {
+                colors[i2].resize(radius);
               }
-              for (i = 0; i < 6; ++i) {
-                faces[i].resize(radius);
+              for (i2 = 0; i2 < 6; ++i2) {
+                faces[i2].resize(radius);
               }
               reglFramebufferCube.width = reglFramebufferCube.height = radius;
               return reglFramebufferCube;
@@ -9313,8 +9313,8 @@ ${nonManifold.join("\n")}`);
         function wrapAttributeState(gl, extensions, limits, stats2, bufferState, elementState, drawState) {
           var NUM_ATTRIBUTES = limits.maxAttributes;
           var attributeBindings = new Array(NUM_ATTRIBUTES);
-          for (var i = 0; i < NUM_ATTRIBUTES; ++i) {
-            attributeBindings[i] = new AttributeRecord();
+          for (var i2 = 0; i2 < NUM_ATTRIBUTES; ++i2) {
+            attributeBindings[i2] = new AttributeRecord();
           }
           var vaoCount = 0;
           var vaoSet = {};
@@ -9332,10 +9332,10 @@ ${nonManifold.join("\n")}`);
             clear: extVAO() ? destroyVAOEXT : function () {}
           };
           function destroyBuffer(buffer) {
-            for (var i2 = 0; i2 < attributeBindings.length; ++i2) {
-              var record = attributeBindings[i2];
+            for (var i3 = 0; i3 < attributeBindings.length; ++i3) {
+              var record = attributeBindings[i3];
               if (record.buffer === buffer) {
-                gl.disableVertexAttribArray(i2);
+                gl.disableVertexAttribArray(i3);
                 record.buffer = null;
               }
             }
@@ -9372,18 +9372,18 @@ ${nonManifold.join("\n")}`);
               vao.bindAttrs();
             } else {
               var exti = extInstanced();
-              for (var i2 = 0; i2 < attributeBindings.length; ++i2) {
-                var binding = attributeBindings[i2];
+              for (var i3 = 0; i3 < attributeBindings.length; ++i3) {
+                var binding = attributeBindings[i3];
                 if (binding.buffer) {
-                  gl.enableVertexAttribArray(i2);
+                  gl.enableVertexAttribArray(i3);
                   binding.buffer.bind();
-                  gl.vertexAttribPointer(i2, binding.size, binding.type, binding.normalized, binding.stride, binding.offfset);
+                  gl.vertexAttribPointer(i3, binding.size, binding.type, binding.normalized, binding.stride, binding.offfset);
                   if (exti && binding.divisor) {
-                    exti.vertexAttribDivisorANGLE(i2, binding.divisor);
+                    exti.vertexAttribDivisorANGLE(i3, binding.divisor);
                   }
                 } else {
-                  gl.disableVertexAttribArray(i2);
-                  gl.vertexAttrib4f(i2, binding.x, binding.y, binding.z, binding.w);
+                  gl.disableVertexAttribArray(i3);
+                  gl.vertexAttrib4f(i3, binding.x, binding.y, binding.z, binding.w);
                 }
               }
               if (drawState.elements) {
@@ -9420,18 +9420,18 @@ ${nonManifold.join("\n")}`);
           REGLVAO.prototype.bindAttrs = function () {
             var exti = extInstanced();
             var attributes = this.attributes;
-            for (var i2 = 0; i2 < attributes.length; ++i2) {
-              var attr = attributes[i2];
+            for (var i3 = 0; i3 < attributes.length; ++i3) {
+              var attr = attributes[i3];
               if (attr.buffer) {
-                gl.enableVertexAttribArray(i2);
+                gl.enableVertexAttribArray(i3);
                 gl.bindBuffer(GL_ARRAY_BUFFER$1, attr.buffer.buffer);
-                gl.vertexAttribPointer(i2, attr.size, attr.type, attr.normalized, attr.stride, attr.offset);
+                gl.vertexAttribPointer(i3, attr.size, attr.type, attr.normalized, attr.stride, attr.offset);
                 if (exti && attr.divisor) {
-                  exti.vertexAttribDivisorANGLE(i2, attr.divisor);
+                  exti.vertexAttribDivisorANGLE(i3, attr.divisor);
                 }
               } else {
-                gl.disableVertexAttribArray(i2);
-                gl.vertexAttrib4f(i2, attr.x, attr.y, attr.z, attr.w);
+                gl.disableVertexAttribArray(i3);
+                gl.vertexAttrib4f(i3, attr.x, attr.y, attr.z, attr.w);
               }
             }
             for (var j = attributes.length; j < NUM_ATTRIBUTES; ++j) {
@@ -9545,8 +9545,8 @@ ${nonManifold.join("\n")}`);
                 }
                 check$1.optional(() => {
                   var keys = Object.keys(options);
-                  for (var i3 = 0; i3 < keys.length; ++i3) {
-                    check$1(VAO_OPTIONS.indexOf(keys[i3]) >= 0, 'invalid option for vao: "' + keys[i3] + '" valid options are ' + VAO_OPTIONS);
+                  for (var i4 = 0; i4 < keys.length; ++i4) {
+                    check$1(VAO_OPTIONS.indexOf(keys[i4]) >= 0, 'invalid option for vao: "' + keys[i4] + '" valid options are ' + VAO_OPTIONS);
                   }
                 });
                 check$1(Array.isArray(attributes), "attributes must be an array");
@@ -9556,23 +9556,23 @@ ${nonManifold.join("\n")}`);
               var bufUpdated = {};
               var nattributes = vao.attributes;
               nattributes.length = attributes.length;
-              for (var i2 = 0; i2 < attributes.length; ++i2) {
-                var spec = attributes[i2];
-                var rec = nattributes[i2] = new AttributeRecord();
+              for (var i3 = 0; i3 < attributes.length; ++i3) {
+                var spec = attributes[i3];
+                var rec = nattributes[i3] = new AttributeRecord();
                 var data = spec.data || spec;
                 if (Array.isArray(data) || isTypedArray(data) || isNDArrayLike(data)) {
                   var buf;
-                  if (vao.buffers[i2]) {
-                    buf = vao.buffers[i2];
+                  if (vao.buffers[i3]) {
+                    buf = vao.buffers[i3];
                     if (isTypedArray(data) && buf._buffer.byteLength >= data.byteLength) {
                       buf.subdata(data);
                     } else {
                       buf.destroy();
-                      vao.buffers[i2] = null;
+                      vao.buffers[i3] = null;
                     }
                   }
-                  if (!vao.buffers[i2]) {
-                    buf = vao.buffers[i2] = bufferState.create(spec, GL_ARRAY_BUFFER$1, false, true);
+                  if (!vao.buffers[i3]) {
+                    buf = vao.buffers[i3] = bufferState.create(spec, GL_ARRAY_BUFFER$1, false, true);
                   }
                   rec.buffer = bufferState.getBuffer(buf);
                   rec.size = rec.buffer.dimension | 0;
@@ -9582,7 +9582,7 @@ ${nonManifold.join("\n")}`);
                   rec.stride = 0;
                   rec.divisor = 0;
                   rec.state = 1;
-                  bufUpdated[i2] = 1;
+                  bufUpdated[i3] = 1;
                 } else if (bufferState.getBuffer(spec)) {
                   rec.buffer = bufferState.getBuffer(spec);
                   rec.size = rec.buffer.dimension | 0;
@@ -9612,14 +9612,14 @@ ${nonManifold.join("\n")}`);
                   check$1(rec.divisor >= 0, "divisor must be positive");
                   check$1(!rec.divisor || !!extensions.angle_instanced_arrays, "ANGLE_instanced_arrays must be enabled to use divisor");
                 } else if (("x" in spec)) {
-                  check$1(i2 > 0, "first attribute must not be a constant");
+                  check$1(i3 > 0, "first attribute must not be a constant");
                   rec.x = +spec.x || 0;
                   rec.y = +spec.y || 0;
                   rec.z = +spec.z || 0;
                   rec.w = +spec.w || 0;
                   rec.state = 2;
                 } else {
-                  check$1(false, "invalid attribute spec for location " + i2);
+                  check$1(false, "invalid attribute spec for location " + i3);
                 }
               }
               for (var j = 0; j < vao.buffers.length; ++j) {
@@ -9665,9 +9665,9 @@ ${nonManifold.join("\n")}`);
             this.info = info;
           }
           function insertActiveInfo(list, info) {
-            for (var i = 0; i < list.length; ++i) {
-              if (list[i].id === info.id) {
-                list[i].location = info.location;
+            for (var i2 = 0; i2 < list.length; ++i2) {
+              if (list[i2].id === info.id) {
+                list[i2].location = info.location;
                 return;
               }
             }
@@ -9705,15 +9705,15 @@ ${nonManifold.join("\n")}`);
             }
           }
           function linkProgram(desc, command, attributeLocations) {
-            var i, info;
+            var i2, info;
             var fragShader = getShader(GL_FRAGMENT_SHADER, desc.fragId);
             var vertShader = getShader(GL_VERTEX_SHADER, desc.vertId);
             var program = desc.program = gl.createProgram();
             gl.attachShader(program, fragShader);
             gl.attachShader(program, vertShader);
             if (attributeLocations) {
-              for (i = 0; i < attributeLocations.length; ++i) {
-                var binding = attributeLocations[i];
+              for (i2 = 0; i2 < attributeLocations.length; ++i2) {
+                var binding = attributeLocations[i2];
                 gl.bindAttribLocation(program, binding[0], binding[1]);
               }
             }
@@ -9724,8 +9724,8 @@ ${nonManifold.join("\n")}`);
               desc.stats.uniformsCount = numUniforms;
             }
             var uniforms = desc.uniforms;
-            for (i = 0; i < numUniforms; ++i) {
-              info = gl.getActiveUniform(program, i);
+            for (i2 = 0; i2 < numUniforms; ++i2) {
+              info = gl.getActiveUniform(program, i2);
               if (info) {
                 if (info.size > 1) {
                   for (var j = 0; j < info.size; ++j) {
@@ -9745,8 +9745,8 @@ ${nonManifold.join("\n")}`);
               desc.stats.attributesCount = numAttributes;
             }
             var attributes = desc.attributes;
-            for (i = 0; i < numAttributes; ++i) {
-              info = gl.getActiveAttrib(program, i);
+            for (i2 = 0; i2 < numAttributes; ++i2) {
+              info = gl.getActiveAttrib(program, i2);
               if (info) {
                 insertActiveInfo(attributes, new ActiveInfo(info.name, stringStore.id(info.name), gl.getAttribLocation(program, info.name), info));
               }
@@ -9775,8 +9775,8 @@ ${nonManifold.join("\n")}`);
           function restoreShaders() {
             fragShaders = {};
             vertShaders = {};
-            for (var i = 0; i < programList.length; ++i) {
-              linkProgram(programList[i], null, programList[i].attributes.map(function (info) {
+            for (var i2 = 0; i2 < programList.length; ++i2) {
+              linkProgram(programList[i2], null, programList[i2].attributes.map(function (info) {
                 return [info.location, info.name];
               }));
             }
@@ -9938,9 +9938,9 @@ ${nonManifold.join("\n")}`);
           var linkedNames = [];
           var linkedValues = [];
           function link(value) {
-            for (var i = 0; i < linkedValues.length; ++i) {
-              if (linkedValues[i] === value) {
-                return linkedNames[i];
+            for (var i2 = 0; i2 < linkedValues.length; ++i2) {
+              if (linkedValues[i2] === value) {
+                return linkedNames[i2];
               }
             }
             var name = "g" + varCounter++;
@@ -10029,7 +10029,7 @@ ${nonManifold.join("\n")}`);
               return name2;
             }
             count = count || 0;
-            for (var i = 0; i < count; ++i) {
+            for (var i2 = 0; i2 < count; ++i2) {
               arg();
             }
             var body = scope();
@@ -10229,13 +10229,13 @@ ${nonManifold.join("\n")}`);
           return Array.isArray(x) || isTypedArray(x) || isNDArrayLike(x);
         }
         function sortState(state) {
-          return state.sort(function (a3, b) {
-            if (a3 === S_VIEWPORT) {
+          return state.sort(function (a4, b) {
+            if (a4 === S_VIEWPORT) {
               return -1;
             } else if (b === S_VIEWPORT) {
               return 1;
             }
-            return a3 < b ? -1 : 1;
+            return a4 < b ? -1 : 1;
           });
         }
         function Declaration(thisDep, contextDep, propDep, append) {
@@ -10264,8 +10264,8 @@ ${nonManifold.join("\n")}`);
             var thisDep = false;
             var contextDep = false;
             var propDep = false;
-            for (var i = 0; i < dyn.data.length; ++i) {
-              var subDyn = dyn.data[i];
+            for (var i2 = 0; i2 < dyn.data.length; ++i2) {
+              var subDyn = dyn.data[i2];
               if (subDyn.type === DYN_PROP$1) {
                 propDep = true;
               } else if (subDyn.type === DYN_CONTEXT$1) {
@@ -10394,11 +10394,11 @@ ${nonManifold.join("\n")}`);
           });
           if (extDrawBuffers) {
             sharedConstants.backBuffer = [GL_BACK];
-            sharedConstants.drawBuffer = loop(limits.maxDrawbuffers, function (i) {
-              if (i === 0) {
+            sharedConstants.drawBuffer = loop(limits.maxDrawbuffers, function (i2) {
+              if (i2 === 0) {
                 return [0];
               }
-              return loop(i, function (j) {
+              return loop(i2, function (j) {
                 return GL_COLOR_ATTACHMENT0$2 + j;
               });
             });
@@ -10551,7 +10551,7 @@ ${nonManifold.join("\n")}`);
                 var isStatic2 = true;
                 var x = box.x | 0;
                 var y = box.y | 0;
-                var w, h2;
+                var w, h;
                 if (("width" in box)) {
                   w = box.width | 0;
                   check$1.command(w >= 0, "invalid " + param, env.commandStr);
@@ -10559,8 +10559,8 @@ ${nonManifold.join("\n")}`);
                   isStatic2 = false;
                 }
                 if (("height" in box)) {
-                  h2 = box.height | 0;
-                  check$1.command(h2 >= 0, "invalid " + param, env.commandStr);
+                  h = box.height | 0;
+                  check$1.command(h >= 0, "invalid " + param, env.commandStr);
                 } else {
                   isStatic2 = false;
                 }
@@ -10570,7 +10570,7 @@ ${nonManifold.join("\n")}`);
                   if (!(("width" in box))) {
                     BOX_W = scope.def(CONTEXT, ".", S_FRAMEBUFFER_WIDTH, "-", x);
                   }
-                  var BOX_H = h2;
+                  var BOX_H = h;
                   if (!(("height" in box))) {
                     BOX_H = scope.def(CONTEXT, ".", S_FRAMEBUFFER_HEIGHT, "-", y);
                   }
@@ -10635,9 +10635,9 @@ ${nonManifold.join("\n")}`);
               var sAttributes = Object.keys(staticAttributes);
               if (sAttributes.length > 0 && typeof staticAttributes[sAttributes[0]] === "number") {
                 var bindings = [];
-                for (var i = 0; i < sAttributes.length; ++i) {
-                  check$1(typeof staticAttributes[sAttributes[i]] === "number", "must specify all vertex attribute locations when using vaos");
-                  bindings.push([staticAttributes[sAttributes[i]] | 0, sAttributes[i]]);
+                for (var i2 = 0; i2 < sAttributes.length; ++i2) {
+                  check$1(typeof staticAttributes[sAttributes[i2]] === "number", "must specify all vertex attribute locations when using vaos");
+                  bindings.push([staticAttributes[sAttributes[i2]] | 0, sAttributes[i2]]);
                 }
                 return bindings;
               }
@@ -10747,8 +10747,8 @@ ${nonManifold.join("\n")}`);
                 var elements2 = staticOptions[S_ELEMENTS];
                 staticDraw.elements = elements2;
                 if (isBufferArgs(elements2)) {
-                  var e5 = staticDraw.elements = elementState.create(elements2, true);
-                  elements2 = elementState.getElements(e5);
+                  var e4 = staticDraw.elements = elementState.create(elements2, true);
+                  elements2 = elementState.getElements(e4);
                   elementsActive = true;
                 } else if (elements2) {
                   elements2 = elementState.getElements(elements2);
@@ -11092,15 +11092,15 @@ ${nonManifold.join("\n")}`);
                 case S_BLEND_COLOR:
                   return parseParam(function (value) {
                     check$1.command(isArrayLike(value) && value.length === 4, "blend.color must be a 4d array", env.commandStr);
-                    return loop(4, function (i) {
-                      return +value[i];
+                    return loop(4, function (i2) {
+                      return +value[i2];
                     });
                   }, function (env2, scope, value) {
                     check$1.optional(function () {
                       env2.assert(scope, env2.shared.isArrayLike + "(" + value + ")&&" + value + ".length===4", "blend.color must be a 4d array");
                     });
-                    return loop(4, function (i) {
-                      return scope.def("+", value, "[", i, "]");
+                    return loop(4, function (i2) {
+                      return scope.def("+", value, "[", i2, "]");
                     });
                   });
                 case S_STENCIL_MASK:
@@ -11223,8 +11223,8 @@ ${nonManifold.join("\n")}`);
                     check$1.optional(function () {
                       env2.assert(scope, env2.shared.isArrayLike + "(" + value + ")&&" + value + ".length===4", "invalid color.mask");
                     });
-                    return loop(4, function (i) {
-                      return "!!" + value + "[" + i + "]";
+                    return loop(4, function (i2) {
+                      return "!!" + value + "[" + i2 + "]";
                     });
                   });
                 case S_SAMPLE_COVERAGE:
@@ -11273,9 +11273,9 @@ ${nonManifold.join("\n")}`);
                 }
               } else if (isArrayLike(value)) {
                 result = createStaticDecl(function (env2) {
-                  var ITEM = env2.global.def("[", loop(value.length, function (i) {
-                    check$1.command(typeof value[i] === "number" || typeof value[i] === "boolean", "invalid uniform " + name, env2.commandStr);
-                    return value[i];
+                  var ITEM = env2.global.def("[", loop(value.length, function (i2) {
+                    check$1.command(typeof value[i2] === "number" || typeof value[i2] === "boolean", "invalid uniform " + name, env2.commandStr);
+                    return value[i2];
                   }), "]");
                   return ITEM;
                 });
@@ -11321,9 +11321,9 @@ ${nonManifold.join("\n")}`);
                       record.x = constant;
                     } else {
                       check$1.command(isArrayLike(constant) && constant.length > 0 && constant.length <= 4, "invalid constant for attribute " + attribute, env.commandStr);
-                      CUTE_COMPONENTS.forEach(function (c2, i) {
-                        if (i < constant.length) {
-                          record[c2] = constant[i];
+                      CUTE_COMPONENTS.forEach(function (c3, i2) {
+                        if (i2 < constant.length) {
+                          record[c3] = constant[i2];
                         }
                       });
                     }
@@ -11409,10 +11409,10 @@ ${nonManifold.join("\n")}`);
                 });
                 var BUFFER = result.buffer;
                 var TYPE = result.type;
-                block("if(", IS_BUFFER_ARGS, "(", VALUE, ")){", result.isStream, "=true;", BUFFER, "=", BUFFER_STATE, ".createStream(", GL_ARRAY_BUFFER$2, ",", VALUE, ");", TYPE, "=", BUFFER, ".dtype;", "}else{", BUFFER, "=", BUFFER_STATE, ".getBuffer(", VALUE, ");", "if(", BUFFER, "){", TYPE, "=", BUFFER, ".dtype;", '}else if("constant" in ', VALUE, "){", result.state, "=", ATTRIB_STATE_CONSTANT, ";", "if(typeof " + VALUE + '.constant === "number"){', result[CUTE_COMPONENTS[0]], "=", VALUE, ".constant;", CUTE_COMPONENTS.slice(1).map(function (n4) {
-                  return result[n4];
-                }).join("="), "=0;", "}else{", CUTE_COMPONENTS.map(function (name, i) {
-                  return result[name] + "=" + VALUE + ".constant.length>" + i + "?" + VALUE + ".constant[" + i + "]:0;";
+                block("if(", IS_BUFFER_ARGS, "(", VALUE, ")){", result.isStream, "=true;", BUFFER, "=", BUFFER_STATE, ".createStream(", GL_ARRAY_BUFFER$2, ",", VALUE, ");", TYPE, "=", BUFFER, ".dtype;", "}else{", BUFFER, "=", BUFFER_STATE, ".getBuffer(", VALUE, ");", "if(", BUFFER, "){", TYPE, "=", BUFFER, ".dtype;", '}else if("constant" in ', VALUE, "){", result.state, "=", ATTRIB_STATE_CONSTANT, ";", "if(typeof " + VALUE + '.constant === "number"){', result[CUTE_COMPONENTS[0]], "=", VALUE, ".constant;", CUTE_COMPONENTS.slice(1).map(function (n3) {
+                  return result[n3];
+                }).join("="), "=0;", "}else{", CUTE_COMPONENTS.map(function (name, i2) {
+                  return result[name] + "=" + VALUE + ".constant.length>" + i2 + "?" + VALUE + ".constant[" + i2 + "]:0;";
                 }).join(""), "}}else{", "if(", IS_BUFFER_ARGS, "(", VALUE, ".buffer)){", BUFFER, "=", BUFFER_STATE, ".createStream(", GL_ARRAY_BUFFER$2, ",", VALUE, ".buffer);", "}else{", BUFFER, "=", BUFFER_STATE, ".getBuffer(", VALUE, ".buffer);", "}", TYPE, '="type" in ', VALUE, "?", constants.glTypes, "[", VALUE, ".type]:", BUFFER, ".dtype;", result.normalized, "=!!", VALUE, ".normalized;");
                 function emitReadRecord(name) {
                   block(result[name], "=", VALUE, ".", name, "|0;");
@@ -11585,13 +11585,13 @@ ${nonManifold.join("\n")}`);
               if ((param in NEXT_VARS)) {
                 NEXT = NEXT_VARS[param];
                 CURRENT = CURRENT_VARS[param];
-                var parts = loop(currentState[param].length, function (i) {
-                  return block.def(NEXT, "[", i, "]");
+                var parts = loop(currentState[param].length, function (i2) {
+                  return block.def(NEXT, "[", i2, "]");
                 });
-                block(env.cond(parts.map(function (p2, i) {
-                  return p2 + "!==" + CURRENT + "[" + i + "]";
-                }).join("||")).then(GL, ".", GL_VARIABLES[param], "(", parts, ");", parts.map(function (p2, i) {
-                  return CURRENT + "[" + i + "]=" + p2;
+                block(env.cond(parts.map(function (p2, i2) {
+                  return p2 + "!==" + CURRENT + "[" + i2 + "]";
+                }).join("||")).then(GL, ".", GL_VARIABLES[param], "(", parts, ");", parts.map(function (p2, i2) {
+                  return CURRENT + "[" + i2 + "]=" + p2;
                 }).join(";"), ";"));
               } else {
                 NEXT = block.def(NEXT_STATE, ".", param);
@@ -11634,8 +11634,8 @@ ${nonManifold.join("\n")}`);
                 scope(CURRENT_STATE, ".", param, "=", variable, ";");
               } else if (isArrayLike(variable)) {
                 var CURRENT = CURRENT_VARS[param];
-                scope(GL, ".", GL_VARIABLES[param], "(", variable, ");", variable.map(function (v, i) {
-                  return CURRENT + "[" + i + "]=" + v;
+                scope(GL, ".", GL_VARIABLES[param], "(", variable, ");", variable.map(function (v, i2) {
+                  return CURRENT + "[" + i2 + "]=" + v;
                 }).join(";"), ";");
               } else {
                 scope(GL, ".", GL_VARIABLES[param], "(", variable, ");", CURRENT_STATE, ".", param, "=", variable, ";");
@@ -11765,10 +11765,10 @@ ${nonManifold.join("\n")}`);
                 }
               }
               function emitConstant() {
-                scope("if(", BINDING, ".buffer){", GL, ".disableVertexAttribArray(", LOCATION, ");", BINDING, ".buffer=null;", "}if(", CUTE_COMPONENTS.map(function (c2, i) {
-                  return BINDING + "." + c2 + "!==" + CONST_COMPONENTS[i];
-                }).join("||"), "){", GL, ".vertexAttrib4f(", LOCATION, ",", CONST_COMPONENTS, ");", CUTE_COMPONENTS.map(function (c2, i) {
-                  return BINDING + "." + c2 + "=" + CONST_COMPONENTS[i] + ";";
+                scope("if(", BINDING, ".buffer){", GL, ".disableVertexAttribArray(", LOCATION, ");", BINDING, ".buffer=null;", "}if(", CUTE_COMPONENTS.map(function (c3, i2) {
+                  return BINDING + "." + c3 + "!==" + CONST_COMPONENTS[i2];
+                }).join("||"), "){", GL, ".vertexAttrib4f(", LOCATION, ",", CONST_COMPONENTS, ");", CUTE_COMPONENTS.map(function (c3, i2) {
+                  return BINDING + "." + c3 + "=" + CONST_COMPONENTS[i2] + ";";
                 }).join(""), "}");
               }
               if (STATE === ATTRIB_STATE_POINTER) {
@@ -11813,8 +11813,8 @@ ${nonManifold.join("\n")}`);
             var GL = shared.gl;
             var definedArrUniforms = {};
             var infix;
-            for (var i = 0; i < uniforms.length; ++i) {
-              var uniform = uniforms[i];
+            for (var i2 = 0; i2 < uniforms.length; ++i2) {
+              var uniform = uniforms[i2];
               var name = uniform.name;
               var type = uniform.info.type;
               var size = uniform.info.size;
@@ -11955,11 +11955,11 @@ ${nonManifold.join("\n")}`);
                   }
                   emitCheck("Array.isArray(" + VALUE + ") && typeof " + VALUE + '[0]===" ' + type2 + '" || typeof ' + VALUE + '==="' + type2 + '"', "invalid type, expected " + type2);
                 }
-                function checkVector(n4, type2, size2) {
+                function checkVector(n3, type2, size2) {
                   if (Array.isArray(VALUE)) {
-                    check$1(VALUE.length && VALUE.length % n4 === 0 && VALUE.length <= n4 * size2, "must have length of " + (size2 === 1 ? "" : "n * ") + n4);
+                    check$1(VALUE.length && VALUE.length % n3 === 0 && VALUE.length <= n3 * size2, "must have length of " + (size2 === 1 ? "" : "n * ") + n3);
                   } else {
-                    emitCheck(shared.isArrayLike + "(" + VALUE + ")&&" + VALUE + ".length && " + VALUE + ".length % " + n4 + " === 0 && " + VALUE + ".length<=" + n4 * size2, "invalid vector, should have length of " + (size2 === 1 ? "" : "n * ") + n4, env.commandStr);
+                    emitCheck(shared.isArrayLike + "(" + VALUE + ")&&" + VALUE + ".length && " + VALUE + ".length % " + n3 + " === 0 && " + VALUE + ".length<=" + n3 * size2, "invalid vector, should have length of " + (size2 === 1 ? "" : "n * ") + n3, env.commandStr);
                   }
                 }
                 function checkTexture(target) {
@@ -12081,12 +12081,12 @@ ${nonManifold.join("\n")}`);
                 var matSize = Math.pow(type - GL_FLOAT_MAT2 + 2, 2);
                 var STORAGE = env.global.def("new Float32Array(", matSize, ")");
                 if (Array.isArray(VALUE)) {
-                  scope("false,(", loop(matSize, function (i2) {
-                    return STORAGE + "[" + i2 + "]=" + VALUE[i2];
+                  scope("false,(", loop(matSize, function (i3) {
+                    return STORAGE + "[" + i3 + "]=" + VALUE[i3];
                   }), ",", STORAGE, ")");
                 } else {
-                  scope("false,(Array.isArray(", VALUE, ")||", VALUE, " instanceof Float32Array)?", VALUE, ":(", loop(matSize, function (i2) {
-                    return STORAGE + "[" + i2 + "]=" + VALUE + "[" + i2 + "]";
+                  scope("false,(Array.isArray(", VALUE, ")||", VALUE, " instanceof Float32Array)?", VALUE, ":(", loop(matSize, function (i3) {
+                    return STORAGE + "[" + i3 + "]=" + VALUE + "[" + i3 + "]";
                   }), ",", STORAGE, ")");
                 }
                 scope(");");
@@ -12104,10 +12104,10 @@ ${nonManifold.join("\n")}`);
                   }
                 }
                 if (isBatchInnerLoop) {
-                  scope("if(!", env.batchId, "||", prev.map(function (p2, i2) {
-                    return p2 + "!==" + cur[i2];
-                  }).join("||"), "){", prev.map(function (p2, i2) {
-                    return p2 + "=" + cur[i2] + ";";
+                  scope("if(!", env.batchId, "||", prev.map(function (p2, i3) {
+                    return p2 + "!==" + cur[i3];
+                  }).join("||"), "){", prev.map(function (p2, i3) {
+                    return p2 + "=" + cur[i3] + ";";
                   }).join(""));
                 }
                 scope(GL, ".uniform", infix, "(", LOCATION, ",", cur.join(","), ");");
@@ -12470,8 +12470,8 @@ ${nonManifold.join("\n")}`);
               var defn = args.state[name];
               var value = defn.append(env, scope);
               if (isArrayLike(value)) {
-                value.forEach(function (v, i) {
-                  scope.set(env.next[name], "[" + i + "]", v);
+                value.forEach(function (v, i2) {
+                  scope.set(env.next[name], "[" + i2 + "]", v);
                 });
               } else {
                 scope.set(shared.next, "." + name, value);
@@ -12521,8 +12521,8 @@ ${nonManifold.join("\n")}`);
               return;
             }
             var props = Object.keys(object);
-            for (var i = 0; i < props.length; ++i) {
-              if (dynamic.isDynamic(object[props[i]])) {
+            for (var i2 = 0; i2 < props.length; ++i2) {
+              if (dynamic.isDynamic(object[props[i2]])) {
                 return true;
               }
             }
@@ -12632,13 +12632,13 @@ ${nonManifold.join("\n")}`);
               if (extensions.oes_vertex_array_object) {
                 refresh(env.link(extensions.oes_vertex_array_object), ".bindVertexArrayOES(null);");
               }
-              for (var i = 0; i < limits.maxAttributes; ++i) {
-                var BINDING = refresh.def(shared.attributes, "[", i, "]");
+              for (var i2 = 0; i2 < limits.maxAttributes; ++i2) {
+                var BINDING = refresh.def(shared.attributes, "[", i2, "]");
                 var ifte = env.cond(BINDING, ".buffer");
-                ifte.then(GL, ".enableVertexAttribArray(", i, ");", GL, ".bindBuffer(", GL_ARRAY_BUFFER$2, ",", BINDING, ".buffer.buffer);", GL, ".vertexAttribPointer(", i, ",", BINDING, ".size,", BINDING, ".type,", BINDING, ".normalized,", BINDING, ".stride,", BINDING, ".offset);").else(GL, ".disableVertexAttribArray(", i, ");", GL, ".vertexAttrib4f(", i, ",", BINDING, ".x,", BINDING, ".y,", BINDING, ".z,", BINDING, ".w);", BINDING, ".buffer=null;");
+                ifte.then(GL, ".enableVertexAttribArray(", i2, ");", GL, ".bindBuffer(", GL_ARRAY_BUFFER$2, ",", BINDING, ".buffer.buffer);", GL, ".vertexAttribPointer(", i2, ",", BINDING, ".size,", BINDING, ".type,", BINDING, ".normalized,", BINDING, ".stride,", BINDING, ".offset);").else(GL, ".disableVertexAttribArray(", i2, ");", GL, ".vertexAttrib4f(", i2, ",", BINDING, ".x,", BINDING, ".y,", BINDING, ".z,", BINDING, ".w);", BINDING, ".buffer=null;");
                 refresh(ifte);
                 if (extInstancing) {
-                  refresh(INSTANCING, ".vertexAttribDivisorANGLE(", i, ",", BINDING, ".divisor);");
+                  refresh(INSTANCING, ".vertexAttribDivisorANGLE(", i2, ",", BINDING, ".divisor);");
                 }
               }
               refresh(env.shared.vao, ".currentVAO=null;", env.shared.vao, ".setVAO(", env.shared.vao, ".targetVAO);");
@@ -12657,16 +12657,16 @@ ${nonManifold.join("\n")}`);
                 var block = env.block();
                 block(GL, ".", func, "(");
                 if (isArrayLike(init)) {
-                  var n4 = init.length;
+                  var n3 = init.length;
                   NEXT = env.global.def(NEXT_STATE, ".", name);
                   CURRENT = env.global.def(CURRENT_STATE, ".", name);
-                  block(loop(n4, function (i2) {
-                    return NEXT + "[" + i2 + "]";
-                  }), ");", loop(n4, function (i2) {
-                    return CURRENT + "[" + i2 + "]=" + NEXT + "[" + i2 + "];";
+                  block(loop(n3, function (i3) {
+                    return NEXT + "[" + i3 + "]";
+                  }), ");", loop(n3, function (i3) {
+                    return CURRENT + "[" + i3 + "]=" + NEXT + "[" + i3 + "];";
                   }).join(""));
-                  poll("if(", loop(n4, function (i2) {
-                    return NEXT + "[" + i2 + "]!==" + CURRENT + "[" + i2 + "]";
+                  poll("if(", loop(n3, function (i3) {
+                    return NEXT + "[" + i3 + "]!==" + CURRENT + "[" + i3 + "]";
                   }).join("||"), "){", block, "}");
                 } else {
                   NEXT = common.def(NEXT_STATE, ".", name);
@@ -12743,32 +12743,32 @@ ${nonManifold.join("\n")}`);
           var timeSum = [];
           var queryPtr = [];
           function update() {
-            var ptr, i;
-            var n4 = pendingQueries.length;
-            if (n4 === 0) {
+            var ptr, i2;
+            var n3 = pendingQueries.length;
+            if (n3 === 0) {
               return;
             }
-            queryPtr.length = Math.max(queryPtr.length, n4 + 1);
-            timeSum.length = Math.max(timeSum.length, n4 + 1);
+            queryPtr.length = Math.max(queryPtr.length, n3 + 1);
+            timeSum.length = Math.max(timeSum.length, n3 + 1);
             timeSum[0] = 0;
             queryPtr[0] = 0;
             var queryTime = 0;
             ptr = 0;
-            for (i = 0; i < pendingQueries.length; ++i) {
-              var query = pendingQueries[i];
+            for (i2 = 0; i2 < pendingQueries.length; ++i2) {
+              var query = pendingQueries[i2];
               if (extensions.ext_disjoint_timer_query.getQueryObjectEXT(query, GL_QUERY_RESULT_AVAILABLE_EXT)) {
                 queryTime += extensions.ext_disjoint_timer_query.getQueryObjectEXT(query, GL_QUERY_RESULT_EXT);
                 freeQuery(query);
               } else {
                 pendingQueries[ptr++] = query;
               }
-              timeSum[i + 1] = queryTime;
-              queryPtr[i + 1] = ptr;
+              timeSum[i2 + 1] = queryTime;
+              queryPtr[i2 + 1] = ptr;
             }
             pendingQueries.length = ptr;
             ptr = 0;
-            for (i = 0; i < pendingStats.length; ++i) {
-              var stats2 = pendingStats[i];
+            for (i2 = 0; i2 < pendingStats.length; ++i2) {
+              var stats2 = pendingStats[i2];
               var start = stats2.startQueryIndex;
               var end = stats2.endQueryIndex;
               stats2.sum += timeSum[end] - timeSum[start];
@@ -12795,8 +12795,8 @@ ${nonManifold.join("\n")}`);
             },
             clear: function () {
               queryPool.push.apply(queryPool, pendingQueries);
-              for (var i = 0; i < queryPool.length; i++) {
-                extensions.ext_disjoint_timer_query.deleteQueryEXT(queryPool[i]);
+              for (var i2 = 0; i2 < queryPool.length; i2++) {
+                extensions.ext_disjoint_timer_query.deleteQueryEXT(queryPool[i2]);
               }
               pendingQueries.length = 0;
               queryPool.length = 0;
@@ -12817,9 +12817,9 @@ ${nonManifold.join("\n")}`);
         var DYN_CONTEXT = 2;
         var DYN_STATE = 3;
         function find(haystack, needle) {
-          for (var i = 0; i < haystack.length; ++i) {
-            if (haystack[i] === needle) {
-              return i;
+          for (var i2 = 0; i2 < haystack.length; ++i2) {
+            if (haystack[i2] === needle) {
+              return i2;
             }
           }
           return -1;
@@ -12894,8 +12894,8 @@ ${nonManifold.join("\n")}`);
             }
             activeRAF = raf.next(handleRAF);
             poll();
-            for (var i = rafCallbacks.length - 1; i >= 0; --i) {
-              var cb = rafCallbacks[i];
+            for (var i2 = rafCallbacks.length - 1; i2 >= 0; --i2) {
+              var cb = rafCallbacks[i2];
               if (cb) {
                 cb(contextState, null, 0);
               }
@@ -13011,8 +13011,8 @@ ${nonManifold.join("\n")}`);
                   dynamicItems[option] = dynamic.unbox(value, option);
                   return;
                 } else if (useArrays && Array.isArray(value)) {
-                  for (var i = 0; i < value.length; ++i) {
-                    if (dynamic.isDynamic(value[i])) {
+                  for (var i2 = 0; i2 < value.length; ++i2) {
+                    if (dynamic.isDynamic(value[i2])) {
                       dynamicItems[option] = dynamic.unbox(value, option);
                       return;
                     }
@@ -13046,7 +13046,7 @@ ${nonManifold.join("\n")}`);
               return EMPTY_ARRAY;
             }
             function REGLCommand(args2, body) {
-              var i;
+              var i2;
               if (contextLost) {
                 check$1.raise("context lost");
               }
@@ -13054,12 +13054,12 @@ ${nonManifold.join("\n")}`);
                 return scope.call(this, null, args2, 0);
               } else if (typeof body === "function") {
                 if (typeof args2 === "number") {
-                  for (i = 0; i < args2; ++i) {
-                    scope.call(this, null, body, i);
+                  for (i2 = 0; i2 < args2; ++i2) {
+                    scope.call(this, null, body, i2);
                   }
                 } else if (Array.isArray(args2)) {
-                  for (i = 0; i < args2.length; ++i) {
-                    scope.call(this, args2[i], body, i);
+                  for (i2 = 0; i2 < args2.length; ++i2) {
+                    scope.call(this, args2[i2], body, i2);
                   }
                 } else {
                   return scope.call(this, args2, body, 0);
@@ -13086,12 +13086,12 @@ ${nonManifold.join("\n")}`);
           var setFBO = framebufferState.setFBO = compileProcedure({
             framebuffer: dynamic.define.call(null, DYN_PROP, "framebuffer")
           });
-          function clearImpl(_2, options) {
+          function clearImpl(_3, options) {
             var clearFlags = 0;
             core.procs.poll();
-            var c2 = options.color;
-            if (c2) {
-              gl.clearColor(+c2[0] || 0, +c2[1] || 0, +c2[2] || 0, +c2[3] || 0);
+            var c3 = options.color;
+            if (c3) {
+              gl.clearColor(+c3[0] || 0, +c3[1] || 0, +c3[2] || 0, +c3[3] || 0);
               clearFlags |= GL_COLOR_BUFFER_BIT;
             }
             if (("depth" in options)) {
@@ -13109,9 +13109,9 @@ ${nonManifold.join("\n")}`);
             check$1(typeof options === "object" && options, "regl.clear() takes an object as input");
             if (("framebuffer" in options)) {
               if (options.framebuffer && options.framebuffer_reglType === "framebufferCube") {
-                for (var i = 0; i < 6; ++i) {
+                for (var i2 = 0; i2 < 6; ++i2) {
                   setFBO(extend({
-                    framebuffer: options.framebuffer.faces[i]
+                    framebuffer: options.framebuffer.faces[i2]
                   }, options), clearImpl);
                 }
               } else {
@@ -13125,8 +13125,8 @@ ${nonManifold.join("\n")}`);
             check$1.type(cb, "function", "regl.frame() callback must be a function");
             rafCallbacks.push(cb);
             function cancel() {
-              var i = find(rafCallbacks, cb);
-              check$1(i >= 0, "cannot cancel a frame twice");
+              var i2 = find(rafCallbacks, cb);
+              check$1(i2 >= 0, "cannot cancel a frame twice");
               function pendingCancel() {
                 var index = find(rafCallbacks, pendingCancel);
                 rafCallbacks[index] = rafCallbacks[rafCallbacks.length - 1];
@@ -13135,7 +13135,7 @@ ${nonManifold.join("\n")}`);
                   stopRAF();
                 }
               }
-              rafCallbacks[i] = pendingCancel;
+              rafCallbacks[i2] = pendingCancel;
             }
             startRAF();
             return {
@@ -13188,9 +13188,9 @@ ${nonManifold.join("\n")}`);
             callbacks.push(callback);
             return {
               cancel: function () {
-                for (var i = 0; i < callbacks.length; ++i) {
-                  if (callbacks[i] === callback) {
-                    callbacks[i] = callbacks[callbacks.length - 1];
+                for (var i2 = 0; i2 < callbacks.length; ++i2) {
+                  if (callbacks[i2] === callback) {
+                    callbacks[i2] = callbacks[callbacks.length - 1];
                     callbacks.pop();
                     return;
                   }
@@ -13268,8 +13268,8 @@ ${nonManifold.join("\n")}`);
               depth: 1
             });
             if (props.entities) {
-              props.entities.sort((a3, b) => {
-                const aTransparent = ("transparent" in a3.visuals) ? a3.visuals.transparent : false;
+              props.entities.sort((a4, b) => {
+                const aTransparent = ("transparent" in a4.visuals) ? a4.visuals.transparent : false;
                 const bTransparent = ("transparent" in b.visuals) ? b.visuals.transparent : false;
                 return aTransparent === bTransparent ? 0 : aTransparent ? 1 : -1;
               }).forEach(entity => {
@@ -13333,30 +13333,30 @@ ${nonManifold.join("\n")}`);
           const lengthStart = -halfLength + remLength;
           const lengthEnd = -lengthStart;
           const skipEvery = 0;
-          for (let i = widthStart, j = 0; i <= widthEnd; (i += ticks, j += 1)) {
+          for (let i2 = widthStart, j = 0; i2 <= widthEnd; (i2 += ticks, j += 1)) {
             if (j % skipEvery !== 0) {
-              positions.push(lengthStart, i, 0);
-              positions.push(lengthEnd, i, 0);
-              positions.push(lengthStart, i, 0);
+              positions.push(lengthStart, i2, 0);
+              positions.push(lengthEnd, i2, 0);
+              positions.push(lengthStart, i2, 0);
             }
           }
-          for (let i = lengthStart, j = 0; i <= lengthEnd; (i += ticks, j += 1)) {
+          for (let i2 = lengthStart, j = 0; i2 <= lengthEnd; (i2 += ticks, j += 1)) {
             if (j % skipEvery !== 0) {
-              positions.push(i, widthStart, 0);
-              positions.push(i, widthEnd, 0);
-              positions.push(i, widthStart, 0);
+              positions.push(i2, widthStart, 0);
+              positions.push(i2, widthEnd, 0);
+              positions.push(i2, widthStart, 0);
             }
           }
         } else {
-          for (let i = -width * 0.5; i <= width * 0.5; i += ticks) {
-            positions.push(-length * 0.5, i, 0);
-            positions.push(length * 0.5, i, 0);
-            positions.push(-length * 0.5, i, 0);
+          for (let i2 = -width * 0.5; i2 <= width * 0.5; i2 += ticks) {
+            positions.push(-length * 0.5, i2, 0);
+            positions.push(length * 0.5, i2, 0);
+            positions.push(-length * 0.5, i2, 0);
           }
-          for (let i = -length * 0.5; i <= length * 0.5; i += ticks) {
-            positions.push(i, -width * 0.5, 0);
-            positions.push(i, width * 0.5, 0);
-            positions.push(i, -width * 0.5, 0);
+          for (let i2 = -length * 0.5; i2 <= length * 0.5; i2 += ticks) {
+            positions.push(i2, -width * 0.5, 0);
+            positions.push(i2, width * 0.5, 0);
+            positions.push(i2, -width * 0.5, 0);
           }
         }
         return regl({
@@ -13992,11 +13992,11 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = clone;
-      function clone(a3) {
+      function clone(a4) {
         var out = new Float32Array(3);
-        out[0] = a3[0];
-        out[1] = a3[1];
-        out[2] = a3[2];
+        out[0] = a4[0];
+        out[1] = a4[1];
+        out[2] = a4[2];
         return out;
       }
     }
@@ -14020,14 +14020,14 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = normalize;
-      function normalize(out, a3) {
-        var x = a3[0], y = a3[1], z = a3[2];
+      function normalize(out, a4) {
+        var x = a4[0], y = a4[1], z = a4[2];
         var len = x * x + y * y + z * z;
         if (len > 0) {
           len = 1 / Math.sqrt(len);
-          out[0] = a3[0] * len;
-          out[1] = a3[1] * len;
-          out[2] = a3[2] * len;
+          out[0] = a4[0] * len;
+          out[1] = a4[1] * len;
+          out[2] = a4[2] * len;
         }
         return out;
       }
@@ -14038,8 +14038,8 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = dot;
-      function dot(a3, b) {
-        return a3[0] * b[0] + a3[1] * b[1] + a3[2] * b[2];
+      function dot(a4, b) {
+        return a4[0] * b[0] + a4[1] * b[1] + a4[2] * b[2];
       }
     }
   });
@@ -14051,8 +14051,8 @@ void main () {
       var fromValues = require_fromValues5();
       var normalize = require_normalize3();
       var dot = require_dot4();
-      function angle(a3, b) {
-        var tempA = fromValues(a3[0], a3[1], a3[2]);
+      function angle(a4, b) {
+        var tempA = fromValues(a4[0], a4[1], a4[2]);
         var tempB = fromValues(b[0], b[1], b[2]);
         normalize(tempA, tempA);
         normalize(tempB, tempB);
@@ -14070,10 +14070,10 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = copy;
-      function copy(out, a3) {
-        out[0] = a3[0];
-        out[1] = a3[1];
-        out[2] = a3[2];
+      function copy(out, a4) {
+        out[0] = a4[0];
+        out[1] = a4[1];
+        out[2] = a4[2];
         return out;
       }
     }
@@ -14097,10 +14097,10 @@ void main () {
       init_define_process();
       module.exports = equals;
       var EPSILON = require_epsilon();
-      function equals(a3, b) {
-        var a0 = a3[0];
-        var a1 = a3[1];
-        var a22 = a3[2];
+      function equals(a4, b) {
+        var a0 = a4[0];
+        var a1 = a4[1];
+        var a22 = a4[2];
         var b0 = b[0];
         var b1 = b[1];
         var b2 = b[2];
@@ -14113,8 +14113,8 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = exactEquals;
-      function exactEquals(a3, b) {
-        return a3[0] === b[0] && a3[1] === b[1] && a3[2] === b[2];
+      function exactEquals(a4, b) {
+        return a4[0] === b[0] && a4[1] === b[1] && a4[2] === b[2];
       }
     }
   });
@@ -14123,10 +14123,10 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = add;
-      function add(out, a3, b) {
-        out[0] = a3[0] + b[0];
-        out[1] = a3[1] + b[1];
-        out[2] = a3[2] + b[2];
+      function add(out, a4, b) {
+        out[0] = a4[0] + b[0];
+        out[1] = a4[1] + b[1];
+        out[2] = a4[2] + b[2];
         return out;
       }
     }
@@ -14136,10 +14136,10 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = subtract;
-      function subtract(out, a3, b) {
-        out[0] = a3[0] - b[0];
-        out[1] = a3[1] - b[1];
-        out[2] = a3[2] - b[2];
+      function subtract(out, a4, b) {
+        out[0] = a4[0] - b[0];
+        out[1] = a4[1] - b[1];
+        out[2] = a4[2] - b[2];
         return out;
       }
     }
@@ -14156,10 +14156,10 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = multiply;
-      function multiply(out, a3, b) {
-        out[0] = a3[0] * b[0];
-        out[1] = a3[1] * b[1];
-        out[2] = a3[2] * b[2];
+      function multiply(out, a4, b) {
+        out[0] = a4[0] * b[0];
+        out[1] = a4[1] * b[1];
+        out[2] = a4[2] * b[2];
         return out;
       }
     }
@@ -14176,10 +14176,10 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = divide;
-      function divide(out, a3, b) {
-        out[0] = a3[0] / b[0];
-        out[1] = a3[1] / b[1];
-        out[2] = a3[2] / b[2];
+      function divide(out, a4, b) {
+        out[0] = a4[0] / b[0];
+        out[1] = a4[1] / b[1];
+        out[2] = a4[2] / b[2];
         return out;
       }
     }
@@ -14196,10 +14196,10 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = min;
-      function min(out, a3, b) {
-        out[0] = Math.min(a3[0], b[0]);
-        out[1] = Math.min(a3[1], b[1]);
-        out[2] = Math.min(a3[2], b[2]);
+      function min(out, a4, b) {
+        out[0] = Math.min(a4[0], b[0]);
+        out[1] = Math.min(a4[1], b[1]);
+        out[2] = Math.min(a4[2], b[2]);
         return out;
       }
     }
@@ -14209,10 +14209,10 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = max;
-      function max(out, a3, b) {
-        out[0] = Math.max(a3[0], b[0]);
-        out[1] = Math.max(a3[1], b[1]);
-        out[2] = Math.max(a3[2], b[2]);
+      function max(out, a4, b) {
+        out[0] = Math.max(a4[0], b[0]);
+        out[1] = Math.max(a4[1], b[1]);
+        out[2] = Math.max(a4[2], b[2]);
         return out;
       }
     }
@@ -14222,10 +14222,10 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = floor;
-      function floor(out, a3) {
-        out[0] = Math.floor(a3[0]);
-        out[1] = Math.floor(a3[1]);
-        out[2] = Math.floor(a3[2]);
+      function floor(out, a4) {
+        out[0] = Math.floor(a4[0]);
+        out[1] = Math.floor(a4[1]);
+        out[2] = Math.floor(a4[2]);
         return out;
       }
     }
@@ -14235,10 +14235,10 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = ceil;
-      function ceil(out, a3) {
-        out[0] = Math.ceil(a3[0]);
-        out[1] = Math.ceil(a3[1]);
-        out[2] = Math.ceil(a3[2]);
+      function ceil(out, a4) {
+        out[0] = Math.ceil(a4[0]);
+        out[1] = Math.ceil(a4[1]);
+        out[2] = Math.ceil(a4[2]);
         return out;
       }
     }
@@ -14248,10 +14248,10 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = round;
-      function round(out, a3) {
-        out[0] = Math.round(a3[0]);
-        out[1] = Math.round(a3[1]);
-        out[2] = Math.round(a3[2]);
+      function round(out, a4) {
+        out[0] = Math.round(a4[0]);
+        out[1] = Math.round(a4[1]);
+        out[2] = Math.round(a4[2]);
         return out;
       }
     }
@@ -14261,10 +14261,10 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = scale;
-      function scale(out, a3, b) {
-        out[0] = a3[0] * b;
-        out[1] = a3[1] * b;
-        out[2] = a3[2] * b;
+      function scale(out, a4, b) {
+        out[0] = a4[0] * b;
+        out[1] = a4[1] * b;
+        out[2] = a4[2] * b;
         return out;
       }
     }
@@ -14274,10 +14274,10 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = scaleAndAdd;
-      function scaleAndAdd(out, a3, b, scale) {
-        out[0] = a3[0] + b[0] * scale;
-        out[1] = a3[1] + b[1] * scale;
-        out[2] = a3[2] + b[2] * scale;
+      function scaleAndAdd(out, a4, b, scale) {
+        out[0] = a4[0] + b[0] * scale;
+        out[1] = a4[1] + b[1] * scale;
+        out[2] = a4[2] + b[2] * scale;
         return out;
       }
     }
@@ -14287,8 +14287,8 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = distance;
-      function distance(a3, b) {
-        var x = b[0] - a3[0], y = b[1] - a3[1], z = b[2] - a3[2];
+      function distance(a4, b) {
+        var x = b[0] - a4[0], y = b[1] - a4[1], z = b[2] - a4[2];
         return Math.sqrt(x * x + y * y + z * z);
       }
     }
@@ -14305,8 +14305,8 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = squaredDistance;
-      function squaredDistance(a3, b) {
-        var x = b[0] - a3[0], y = b[1] - a3[1], z = b[2] - a3[2];
+      function squaredDistance(a4, b) {
+        var x = b[0] - a4[0], y = b[1] - a4[1], z = b[2] - a4[2];
         return x * x + y * y + z * z;
       }
     }
@@ -14323,8 +14323,8 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = length;
-      function length(a3) {
-        var x = a3[0], y = a3[1], z = a3[2];
+      function length(a4) {
+        var x = a4[0], y = a4[1], z = a4[2];
         return Math.sqrt(x * x + y * y + z * z);
       }
     }
@@ -14341,8 +14341,8 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = squaredLength;
-      function squaredLength(a3) {
-        var x = a3[0], y = a3[1], z = a3[2];
+      function squaredLength(a4) {
+        var x = a4[0], y = a4[1], z = a4[2];
         return x * x + y * y + z * z;
       }
     }
@@ -14359,10 +14359,10 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = negate;
-      function negate(out, a3) {
-        out[0] = -a3[0];
-        out[1] = -a3[1];
-        out[2] = -a3[2];
+      function negate(out, a4) {
+        out[0] = -a4[0];
+        out[1] = -a4[1];
+        out[2] = -a4[2];
         return out;
       }
     }
@@ -14372,10 +14372,10 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = inverse;
-      function inverse(out, a3) {
-        out[0] = 1 / a3[0];
-        out[1] = 1 / a3[1];
-        out[2] = 1 / a3[2];
+      function inverse(out, a4) {
+        out[0] = 1 / a4[0];
+        out[1] = 1 / a4[1];
+        out[2] = 1 / a4[2];
         return out;
       }
     }
@@ -14385,8 +14385,8 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = cross;
-      function cross(out, a3, b) {
-        var ax = a3[0], ay = a3[1], az = a3[2], bx = b[0], by = b[1], bz = b[2];
+      function cross(out, a4, b) {
+        var ax = a4[0], ay = a4[1], az = a4[2], bx = b[0], by = b[1], bz = b[2];
         out[0] = ay * bz - az * by;
         out[1] = az * bx - ax * bz;
         out[2] = ax * by - ay * bx;
@@ -14399,11 +14399,11 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = lerp;
-      function lerp(out, a3, b, t4) {
-        var ax = a3[0], ay = a3[1], az = a3[2];
-        out[0] = ax + t4 * (b[0] - ax);
-        out[1] = ay + t4 * (b[1] - ay);
-        out[2] = az + t4 * (b[2] - az);
+      function lerp(out, a4, b, t5) {
+        var ax = a4[0], ay = a4[1], az = a4[2];
+        out[0] = ax + t5 * (b[0] - ax);
+        out[1] = ay + t5 * (b[1] - ay);
+        out[2] = az + t5 * (b[2] - az);
         return out;
       }
     }
@@ -14430,8 +14430,8 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = transformMat4;
-      function transformMat4(out, a3, m2) {
-        var x = a3[0], y = a3[1], z = a3[2], w = m2[3] * x + m2[7] * y + m2[11] * z + m2[15];
+      function transformMat4(out, a4, m2) {
+        var x = a4[0], y = a4[1], z = a4[2], w = m2[3] * x + m2[7] * y + m2[11] * z + m2[15];
         w = w || 1;
         out[0] = (m2[0] * x + m2[4] * y + m2[8] * z + m2[12]) / w;
         out[1] = (m2[1] * x + m2[5] * y + m2[9] * z + m2[13]) / w;
@@ -14445,8 +14445,8 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = transformMat3;
-      function transformMat3(out, a3, m2) {
-        var x = a3[0], y = a3[1], z = a3[2];
+      function transformMat3(out, a4, m2) {
+        var x = a4[0], y = a4[1], z = a4[2];
         out[0] = x * m2[0] + y * m2[3] + z * m2[6];
         out[1] = x * m2[1] + y * m2[4] + z * m2[7];
         out[2] = x * m2[2] + y * m2[5] + z * m2[8];
@@ -14459,8 +14459,8 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = transformQuat;
-      function transformQuat(out, a3, q) {
-        var x = a3[0], y = a3[1], z = a3[2], qx = q[0], qy = q[1], qz = q[2], qw = q[3], ix = qw * x + qy * z - qz * y, iy = qw * y + qz * x - qx * z, iz = qw * z + qx * y - qy * x, iw = -qx * x - qy * y - qz * z;
+      function transformQuat(out, a4, q) {
+        var x = a4[0], y = a4[1], z = a4[2], qx = q[0], qy = q[1], qz = q[2], qw = q[3], ix = qw * x + qy * z - qz * y, iy = qw * y + qz * x - qx * z, iz = qw * z + qx * y - qy * x, iw = -qx * x - qy * y - qz * z;
         out[0] = ix * qw + iw * -qx + iy * -qz - iz * -qy;
         out[1] = iy * qw + iw * -qy + iz * -qx - ix * -qz;
         out[2] = iz * qw + iw * -qz + ix * -qy - iy * -qx;
@@ -14473,14 +14473,14 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = rotateX;
-      function rotateX(out, a3, b, c2) {
+      function rotateX(out, a4, b, c3) {
         var by = b[1];
         var bz = b[2];
-        var py = a3[1] - by;
-        var pz = a3[2] - bz;
-        var sc = Math.sin(c2);
-        var cc = Math.cos(c2);
-        out[0] = a3[0];
+        var py = a4[1] - by;
+        var pz = a4[2] - bz;
+        var sc = Math.sin(c3);
+        var cc = Math.cos(c3);
+        out[0] = a4[0];
         out[1] = by + py * cc - pz * sc;
         out[2] = bz + py * sc + pz * cc;
         return out;
@@ -14492,15 +14492,15 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = rotateY;
-      function rotateY(out, a3, b, c2) {
+      function rotateY(out, a4, b, c3) {
         var bx = b[0];
         var bz = b[2];
-        var px = a3[0] - bx;
-        var pz = a3[2] - bz;
-        var sc = Math.sin(c2);
-        var cc = Math.cos(c2);
+        var px = a4[0] - bx;
+        var pz = a4[2] - bz;
+        var sc = Math.sin(c3);
+        var cc = Math.cos(c3);
         out[0] = bx + pz * sc + px * cc;
-        out[1] = a3[1];
+        out[1] = a4[1];
         out[2] = bz + pz * cc - px * sc;
         return out;
       }
@@ -14511,16 +14511,16 @@ void main () {
       "use strict";
       init_define_process();
       module.exports = rotateZ;
-      function rotateZ(out, a3, b, c2) {
+      function rotateZ(out, a4, b, c3) {
         var bx = b[0];
         var by = b[1];
-        var px = a3[0] - bx;
-        var py = a3[1] - by;
-        var sc = Math.sin(c2);
-        var cc = Math.cos(c2);
+        var px = a4[0] - bx;
+        var py = a4[1] - by;
+        var sc = Math.sin(c3);
+        var cc = Math.cos(c3);
         out[0] = bx + px * cc - py * sc;
         out[1] = by + px * sc + py * cc;
-        out[2] = a3[2];
+        out[2] = a4[2];
         return out;
       }
     }
@@ -14531,8 +14531,8 @@ void main () {
       init_define_process();
       module.exports = forEach;
       var vec = require_create10()();
-      function forEach(a3, stride, offset, count, fn, arg) {
-        var i, l2;
+      function forEach(a4, stride, offset, count, fn, arg) {
+        var i2, l2;
         if (!stride) {
           stride = 3;
         }
@@ -14540,20 +14540,20 @@ void main () {
           offset = 0;
         }
         if (count) {
-          l2 = Math.min(count * stride + offset, a3.length);
+          l2 = Math.min(count * stride + offset, a4.length);
         } else {
-          l2 = a3.length;
+          l2 = a4.length;
         }
-        for (i = offset; i < l2; i += stride) {
-          vec[0] = a3[i];
-          vec[1] = a3[i + 1];
-          vec[2] = a3[i + 2];
+        for (i2 = offset; i2 < l2; i2 += stride) {
+          vec[0] = a4[i2];
+          vec[1] = a4[i2 + 1];
+          vec[2] = a4[i2 + 2];
           fn(vec, vec, arg);
-          a3[i] = vec[0];
-          a3[i + 1] = vec[1];
-          a3[i + 2] = vec[2];
+          a4[i2] = vec[0];
+          a4[i2 + 1] = vec[1];
+          a4[i2 + 2] = vec[2];
         }
-        return a3;
+        return a4;
       }
     }
   });
@@ -14801,7 +14801,7 @@ void main () {
     "../../../node_modules/@jscad/array-utils/src/fnNumberSort.js"(exports, module) {
       "use strict";
       init_define_process();
-      var fnNumberSort = (a3, b) => a3 - b;
+      var fnNumberSort = (a4, b) => a4 - b;
       module.exports = fnNumberSort;
     }
   });
@@ -14907,24 +14907,24 @@ void main () {
         const dimensions = nested ? positions[0].length : 3;
         const min = new Array(dimensions);
         const max = new Array(dimensions);
-        for (let i = 0; i < dimensions; i += 1) {
-          min[i] = Infinity;
-          max[i] = -Infinity;
+        for (let i2 = 0; i2 < dimensions; i2 += 1) {
+          min[i2] = Infinity;
+          max[i2] = -Infinity;
         }
         if (nested) {
           positions.forEach(position => {
-            for (let i = 0; i < dimensions; i += 1) {
-              const _position = nested ? position[i] : position;
-              max[i] = _position > max[i] ? _position : max[i];
-              min[i] = _position < min[i] ? _position : min[i];
+            for (let i2 = 0; i2 < dimensions; i2 += 1) {
+              const _position = nested ? position[i2] : position;
+              max[i2] = _position > max[i2] ? _position : max[i2];
+              min[i2] = _position < min[i2] ? _position : min[i2];
             }
           });
         } else {
           for (let j = 0; j < positions.length; j += dimensions) {
-            for (let i = 0; i < dimensions; i += 1) {
-              const _position = positions[i + j];
-              max[i] = _position > max[i] ? _position : max[i];
-              min[i] = _position < min[i] ? _position : min[i];
+            for (let i2 = 0; i2 < dimensions; i2 += 1) {
+              const _position = positions[i2 + j];
+              max[i2] = _position > max[i2] ? _position : max[i2];
+              min[i2] = _position < min[i2] ? _position : min[i2];
             }
           }
         }
@@ -15235,8 +15235,8 @@ void main () {
           const offset = g * maxIndex;
           const endset = Math.min(offset + maxIndex, sides.length);
           const positions = [];
-          for (let i = offset; i < endset; i++) {
-            const side = sides[i];
+          for (let i2 = offset; i2 < endset; i2++) {
+            const side = sides[i2];
             if (side.color) {
               if (colors.length === 0 && positions.length > 0) {
                 const toFill = positions.length;
@@ -15252,7 +15252,7 @@ void main () {
             positions.push([side[1][0], side[1][1], 0]);
           }
           const normals = positions.map(x => [0, 0, -1]);
-          const indices = positions.map((x, i) => i);
+          const indices = positions.map((x, i2) => i2);
           const transforms = solid.transforms ? mat4.clone(solid.transforms) : mat4.create();
           geometries.push({
             type: "2d",
@@ -15287,8 +15287,8 @@ void main () {
         while (setstart < polygons.length) {
           let vcount = 0;
           let setend = setstart;
-          for (let i = setstart; i < polygons.length; i++) {
-            vcount += polygons[i].vertices.length;
+          for (let i2 = setstart; i2 < polygons.length; i2++) {
+            vcount += polygons[i2].vertices.length;
             if (vcount > maxIndex) break;
             setend++;
           }
@@ -15297,8 +15297,8 @@ void main () {
           const indices = [];
           const colors = [];
           const isTransparent = color[3] < 1;
-          for (let i = setstart; i < setend; i++) {
-            const polygon = polygons[i];
+          for (let i2 = setstart; i2 < setend; i2++) {
+            const polygon = polygons[i2];
             const vertices = polygon.vertices;
             const normal = calculateNormal(polygon);
             const faceColor = polygonColor(polygon, color);
@@ -15373,8 +15373,8 @@ void main () {
           const endset = Math.min(offset + maxIndex, points.length);
           const positions = [];
           let prevvertice;
-          for (let i = offset; i < endset; i++) {
-            const point = points[i];
+          for (let i2 = offset; i2 < endset; i2++) {
+            const point = points[i2];
             if (prevvertice) {
               positions.push([prevvertice[0], prevvertice[1], 0]);
               positions.push([point[0], point[1], 0]);
@@ -15387,7 +15387,7 @@ void main () {
             positions.push([point[0], point[1], 0]);
           }
           const normals = positions.map(x => [0, 0, -1]);
-          const indices = positions.map((x, i) => i);
+          const indices = positions.map((x, i2) => i2);
           const transforms = solid.transforms ? mat4.clone(solid.transforms) : mat4.create();
           geometries.push({
             type: "2d",
@@ -15527,15 +15527,15 @@ void main () {
   })(R || (R = {}));
   init_define_process();
   init_define_process();
-  function n(n4) {}
+  function n(n3) {}
   init_define_process();
   init_define_process();
   init_define_process();
   init_define_process();
   init_define_process();
   var _;
-  !(function (_2) {
-    (_2.UNKNOWN = "__unknown", _2.INTERNAL = "__internal", _2.EVALUATOR = "__evaluator", _2.EVALUATOR_SYNTAX = "__evaluator_syntax", _2.EVALUATOR_TYPE = "__evaluator_type", _2.EVALUATOR_RUNTIME = "__evaluator_runtime");
+  !(function (_3) {
+    (_3.UNKNOWN = "__unknown", _3.INTERNAL = "__internal", _3.EVALUATOR = "__evaluator", _3.EVALUATOR_SYNTAX = "__evaluator_syntax", _3.EVALUATOR_TYPE = "__evaluator_type", _3.EVALUATOR_RUNTIME = "__evaluator_runtime");
   })(_ || (_ = {}));
   var o = class extends Error {
     constructor(r3) {
@@ -15545,10 +15545,15 @@ void main () {
     }
   };
   init_define_process();
+  init_define_process();
   var O;
-  !(function (O2) {
-    (O2[O2.PROTOCOL_VERSION = 0] = "PROTOCOL_VERSION", O2[O2.PROTOCOL_MIN_VERSION = 0] = "PROTOCOL_MIN_VERSION", O2[O2.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
-  })(O || (O = {}));
+  var E;
+  (!(function (O2) {
+    (O2[O2.PROTOCOL_VERSION = 1] = "PROTOCOL_VERSION", O2[O2.PROTOCOL_MIN_VERSION = 1] = "PROTOCOL_MIN_VERSION", O2[O2.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
+  })(O || (O = {})), (function (O2) {
+    (O2[O2.HELLO = 0] = "HELLO", O2[O2.ABORT = 1] = "ABORT", O2[O2.ENTRY = 2] = "ENTRY");
+  })(E || (E = {})));
+  init_define_process();
   init_define_process();
   var import_jsx_runtime = __require("react/jsx-runtime");
   var import_core = __require("@blueprintjs/core");
@@ -15741,20 +15746,20 @@ void main () {
   init_define_process();
   init_define_process();
   init_define_process();
-  var s4 = class extends o {
-    constructor(r3, o3, s6, e5) {
-      super(`${void 0 !== o3 ? `${e5 ? e5 + ":" : ""}${o3}${void 0 !== s6 ? ":" + s6 : ""}: ` : ""}${r3}`);
+  var s5 = class extends o {
+    constructor(r3, o4, s7, e4) {
+      super(`${void 0 !== o4 ? `${e4 ? e4 + ":" : ""}${o4}${void 0 !== s7 ? ":" + s7 : ""}: ` : ""}${r3}`);
       __publicField(this, "name", "EvaluatorError");
       __publicField(this, "errorType", _.EVALUATOR);
       __publicField(this, "rawMessage");
       __publicField(this, "line");
       __publicField(this, "column");
       __publicField(this, "fileName");
-      (this.rawMessage = r3, this.line = o3, this.column = s6, this.fileName = e5);
+      (this.rawMessage = r3, this.line = o4, this.column = s7, this.fileName = e4);
     }
   };
-  function e2(r3) {
-    const t4 = (function (r4) {
+  function e(r3) {
+    const t5 = (function (r4) {
       var _a;
       if ("string" == typeof r4) return JSON.stringify(r4);
       if ("number" == typeof r4 || "boolean" == typeof r4) return String(r4);
@@ -15765,31 +15770,31 @@ void main () {
       if ("function" == typeof r4) return r4.name ? `function ${r4.name}` : "anonymous function";
       try {
         return (_a = JSON.stringify(r4)) != null ? _a : Object.prototype.toString.call(r4);
-      } catch (e5) {
+      } catch (e4) {
         try {
           return String(r4);
-        } catch (e6) {
+        } catch (e5) {
           return Object.prototype.toString.call(r4);
         }
       }
     })(r3);
-    return t4.length > 100 ? `${t4.slice(0, 100)}...` : t4;
+    return t5.length > 100 ? `${t5.slice(0, 100)}...` : t5;
   }
-  var n3 = class extends s4 {
-    constructor(r3, t4, n4, o3, u3, a3, i) {
-      super(`${r3}: Expected ${n4}${t4 ? ` for ${t4}` : ""}, got ${e2(o3)}.`, u3, a3, i);
+  var n2 = class extends s5 {
+    constructor(r3, t5, n3, o4, u4, a4, i2) {
+      super(`${r3}: Expected ${n3}${t5 ? ` for ${t5}` : ""}, got ${e(o4)}.`, u4, a4, i2);
       __publicField(this, "name", "EvaluatorParameterTypeError");
       __publicField(this, "errorType", _.EVALUATOR_TYPE);
       __publicField(this, "funcName");
       __publicField(this, "paramName");
       __publicField(this, "expected");
       __publicField(this, "actual");
-      (this.funcName = r3, this.paramName = t4, this.expected = n4, this.actual = o3);
+      (this.funcName = r3, this.paramName = t5, this.expected = n3, this.actual = o4);
     }
   };
   init_define_process();
   init_define_process();
-  var e3 = class extends s4 {
+  var t3 = class extends s5 {
     constructor() {
       super(...arguments);
       __publicField(this, "name", "EvaluatorRuntimeError");
@@ -15802,11 +15807,11 @@ void main () {
   function hexToColor(hex, func_name) {
     func_name = func_name !== null && func_name !== void 0 ? func_name : hexToColor.name;
     if (typeof hex !== "string") {
-      throw new n3(func_name, void 0, "string", hex);
+      throw new n2(func_name, void 0, "string", hex);
     }
     const groups = (/^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/iu).exec(hex);
     if (!groups) {
-      throw new e3(`${func_name}: Invalid color hex string: ${hex}`);
+      throw new t3(`${func_name}: Invalid color hex string: ${hex}`);
     }
     return [parseInt(groups[1], 16) / 255, parseInt(groups[2], 16) / 255, parseInt(groups[3], 16) / 255];
   }

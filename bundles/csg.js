@@ -17,14 +17,14 @@ export default require => {
     writable: true,
     value
   }) : obj[key] = value;
-  var __spreadValues = (a3, b) => {
-    for (var prop in b || (b = {})) if (__hasOwnProp.call(b, prop)) __defNormalProp(a3, prop, b[prop]);
+  var __spreadValues = (a2, b) => {
+    for (var prop in b || (b = {})) if (__hasOwnProp.call(b, prop)) __defNormalProp(a2, prop, b[prop]);
     if (__getOwnPropSymbols) for (var prop of __getOwnPropSymbols(b)) {
-      if (__propIsEnum.call(b, prop)) __defNormalProp(a3, prop, b[prop]);
+      if (__propIsEnum.call(b, prop)) __defNormalProp(a2, prop, b[prop]);
     }
-    return a3;
+    return a2;
   };
-  var __spreadProps = (a3, b) => __defProps(a3, __getOwnPropDescs(b));
+  var __spreadProps = (a2, b) => __defProps(a2, __getOwnPropDescs(b));
   var __esm = (fn, res, err) => function __init() {
     if (err) throw err[0];
     try {
@@ -130,23 +130,23 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/mat4/add.js"(exports, module) {
       "use strict";
       init_define_process();
-      var add = (out, a3, b) => {
-        out[0] = a3[0] + b[0];
-        out[1] = a3[1] + b[1];
-        out[2] = a3[2] + b[2];
-        out[3] = a3[3] + b[3];
-        out[4] = a3[4] + b[4];
-        out[5] = a3[5] + b[5];
-        out[6] = a3[6] + b[6];
-        out[7] = a3[7] + b[7];
-        out[8] = a3[8] + b[8];
-        out[9] = a3[9] + b[9];
-        out[10] = a3[10] + b[10];
-        out[11] = a3[11] + b[11];
-        out[12] = a3[12] + b[12];
-        out[13] = a3[13] + b[13];
-        out[14] = a3[14] + b[14];
-        out[15] = a3[15] + b[15];
+      var add = (out, a2, b) => {
+        out[0] = a2[0] + b[0];
+        out[1] = a2[1] + b[1];
+        out[2] = a2[2] + b[2];
+        out[3] = a2[3] + b[3];
+        out[4] = a2[4] + b[4];
+        out[5] = a2[5] + b[5];
+        out[6] = a2[6] + b[6];
+        out[7] = a2[7] + b[7];
+        out[8] = a2[8] + b[8];
+        out[9] = a2[9] + b[9];
+        out[10] = a2[10] + b[10];
+        out[11] = a2[11] + b[11];
+        out[12] = a2[12] + b[12];
+        out[13] = a2[13] + b[13];
+        out[14] = a2[14] + b[14];
+        out[15] = a2[15] + b[15];
         return out;
       };
       module.exports = add;
@@ -277,7 +277,7 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/mat4/equals.js"(exports, module) {
       "use strict";
       init_define_process();
-      var equals = (a3, b) => a3[0] === b[0] && a3[1] === b[1] && a3[2] === b[2] && a3[3] === b[3] && a3[4] === b[4] && a3[5] === b[5] && a3[6] === b[6] && a3[7] === b[7] && a3[8] === b[8] && a3[9] === b[9] && a3[10] === b[10] && a3[11] === b[11] && a3[12] === b[12] && a3[13] === b[13] && a3[14] === b[14] && a3[15] === b[15];
+      var equals = (a2, b) => a2[0] === b[0] && a2[1] === b[1] && a2[2] === b[2] && a2[3] === b[3] && a2[4] === b[4] && a2[5] === b[5] && a2[6] === b[6] && a2[7] === b[7] && a2[8] === b[8] && a2[9] === b[9] && a2[10] === b[10] && a2[11] === b[11] && a2[12] === b[12] && a2[13] === b[13] && a2[14] === b[14] && a2[15] === b[15];
       module.exports = equals;
     }
   });
@@ -506,10 +506,10 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec3/add.js"(exports, module) {
       "use strict";
       init_define_process();
-      var add = (out, a3, b) => {
-        out[0] = a3[0] + b[0];
-        out[1] = a3[1] + b[1];
-        out[2] = a3[2] + b[2];
+      var add = (out, a2, b) => {
+        out[0] = a2[0] + b[0];
+        out[1] = a2[1] + b[1];
+        out[2] = a2[2] + b[2];
         return out;
       };
       module.exports = add;
@@ -519,7 +519,7 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec3/dot.js"(exports, module) {
       "use strict";
       init_define_process();
-      var dot = (a3, b) => a3[0] * b[0] + a3[1] * b[1] + a3[2] * b[2];
+      var dot = (a2, b) => a2[0] * b[0] + a2[1] * b[1] + a2[2] * b[2];
       module.exports = dot;
     }
   });
@@ -528,17 +528,17 @@ export default require => {
       "use strict";
       init_define_process();
       var dot = require_dot();
-      var angle = (a3, b) => {
-        const ax = a3[0];
-        const ay = a3[1];
-        const az = a3[2];
+      var angle = (a2, b) => {
+        const ax = a2[0];
+        const ay = a2[1];
+        const az = a2[2];
         const bx = b[0];
         const by = b[1];
         const bz = b[2];
         const mag1 = Math.sqrt(ax * ax + ay * ay + az * az);
         const mag2 = Math.sqrt(bx * bx + by * by + bz * bz);
         const mag = mag1 * mag2;
-        const cosine = mag && dot(a3, b) / mag;
+        const cosine = mag && dot(a2, b) / mag;
         return Math.acos(Math.min(Math.max(cosine, -1), 1));
       };
       module.exports = angle;
@@ -584,10 +584,10 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec3/cross.js"(exports, module) {
       "use strict";
       init_define_process();
-      var cross = (out, a3, b) => {
-        const ax = a3[0];
-        const ay = a3[1];
-        const az = a3[2];
+      var cross = (out, a2, b) => {
+        const ax = a2[0];
+        const ay = a2[1];
+        const az = a2[2];
         const bx = b[0];
         const by = b[1];
         const bz = b[2];
@@ -603,10 +603,10 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec3/distance.js"(exports, module) {
       "use strict";
       init_define_process();
-      var distance = (a3, b) => {
-        const x = b[0] - a3[0];
-        const y = b[1] - a3[1];
-        const z = b[2] - a3[2];
+      var distance = (a2, b) => {
+        const x = b[0] - a2[0];
+        const y = b[1] - a2[1];
+        const z = b[2] - a2[2];
         return Math.sqrt(x * x + y * y + z * z);
       };
       module.exports = distance;
@@ -616,10 +616,10 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec3/divide.js"(exports, module) {
       "use strict";
       init_define_process();
-      var divide = (out, a3, b) => {
-        out[0] = a3[0] / b[0];
-        out[1] = a3[1] / b[1];
-        out[2] = a3[2] / b[2];
+      var divide = (out, a2, b) => {
+        out[0] = a2[0] / b[0];
+        out[1] = a2[1] / b[1];
+        out[2] = a2[2] / b[2];
         return out;
       };
       module.exports = divide;
@@ -629,7 +629,7 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec3/equals.js"(exports, module) {
       "use strict";
       init_define_process();
-      var equals = (a3, b) => a3[0] === b[0] && a3[1] === b[1] && a3[2] === b[2];
+      var equals = (a2, b) => a2[0] === b[0] && a2[1] === b[1] && a2[2] === b[2];
       module.exports = equals;
     }
   });
@@ -691,10 +691,10 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec3/lerp.js"(exports, module) {
       "use strict";
       init_define_process();
-      var lerp = (out, a3, b, t4) => {
-        out[0] = a3[0] + t4 * (b[0] - a3[0]);
-        out[1] = a3[1] + t4 * (b[1] - a3[1]);
-        out[2] = a3[2] + t4 * (b[2] - a3[2]);
+      var lerp = (out, a2, b, t4) => {
+        out[0] = a2[0] + t4 * (b[0] - a2[0]);
+        out[1] = a2[1] + t4 * (b[1] - a2[1]);
+        out[2] = a2[2] + t4 * (b[2] - a2[2]);
         return out;
       };
       module.exports = lerp;
@@ -704,10 +704,10 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec3/max.js"(exports, module) {
       "use strict";
       init_define_process();
-      var max = (out, a3, b) => {
-        out[0] = Math.max(a3[0], b[0]);
-        out[1] = Math.max(a3[1], b[1]);
-        out[2] = Math.max(a3[2], b[2]);
+      var max = (out, a2, b) => {
+        out[0] = Math.max(a2[0], b[0]);
+        out[1] = Math.max(a2[1], b[1]);
+        out[2] = Math.max(a2[2], b[2]);
         return out;
       };
       module.exports = max;
@@ -717,10 +717,10 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec3/min.js"(exports, module) {
       "use strict";
       init_define_process();
-      var min = (out, a3, b) => {
-        out[0] = Math.min(a3[0], b[0]);
-        out[1] = Math.min(a3[1], b[1]);
-        out[2] = Math.min(a3[2], b[2]);
+      var min = (out, a2, b) => {
+        out[0] = Math.min(a2[0], b[0]);
+        out[1] = Math.min(a2[1], b[1]);
+        out[2] = Math.min(a2[2], b[2]);
         return out;
       };
       module.exports = min;
@@ -730,10 +730,10 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec3/multiply.js"(exports, module) {
       "use strict";
       init_define_process();
-      var multiply = (out, a3, b) => {
-        out[0] = a3[0] * b[0];
-        out[1] = a3[1] * b[1];
-        out[2] = a3[2] * b[2];
+      var multiply = (out, a2, b) => {
+        out[0] = a2[0] * b[0];
+        out[1] = a2[1] * b[1];
+        out[2] = a2[2] * b[2];
         return out;
       };
       module.exports = multiply;
@@ -880,10 +880,10 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec3/squaredDistance.js"(exports, module) {
       "use strict";
       init_define_process();
-      var squaredDistance = (a3, b) => {
-        const x = b[0] - a3[0];
-        const y = b[1] - a3[1];
-        const z = b[2] - a3[2];
+      var squaredDistance = (a2, b) => {
+        const x = b[0] - a2[0];
+        const y = b[1] - a2[1];
+        const z = b[2] - a2[2];
         return x * x + y * y + z * z;
       };
       module.exports = squaredDistance;
@@ -906,10 +906,10 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec3/subtract.js"(exports, module) {
       "use strict";
       init_define_process();
-      var subtract2 = (out, a3, b) => {
-        out[0] = a3[0] - b[0];
-        out[1] = a3[1] - b[1];
-        out[2] = a3[2] - b[2];
+      var subtract2 = (out, a2, b) => {
+        out[0] = a2[0] - b[0];
+        out[1] = a2[1] - b[1];
+        out[2] = a2[2] - b[2];
         return out;
       };
       module.exports = subtract2;
@@ -1164,23 +1164,23 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/mat4/multiply.js"(exports, module) {
       "use strict";
       init_define_process();
-      var multiply = (out, a3, b) => {
-        const a00 = a3[0];
-        const a01 = a3[1];
-        const a02 = a3[2];
-        const a03 = a3[3];
-        const a10 = a3[4];
-        const a11 = a3[5];
-        const a12 = a3[6];
-        const a13 = a3[7];
-        const a20 = a3[8];
-        const a21 = a3[9];
-        const a22 = a3[10];
-        const a23 = a3[11];
-        const a30 = a3[12];
-        const a31 = a3[13];
-        const a32 = a3[14];
-        const a33 = a3[15];
+      var multiply = (out, a2, b) => {
+        const a00 = a2[0];
+        const a01 = a2[1];
+        const a02 = a2[2];
+        const a03 = a2[3];
+        const a10 = a2[4];
+        const a11 = a2[5];
+        const a12 = a2[6];
+        const a13 = a2[7];
+        const a20 = a2[8];
+        const a21 = a2[9];
+        const a22 = a2[10];
+        const a23 = a2[11];
+        const a30 = a2[12];
+        const a31 = a2[13];
+        const a32 = a2[14];
+        const a33 = a2[15];
         let b0 = b[0];
         let b1 = b[1];
         let b2 = b[2];
@@ -1432,23 +1432,23 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/mat4/subtract.js"(exports, module) {
       "use strict";
       init_define_process();
-      var subtract2 = (out, a3, b) => {
-        out[0] = a3[0] - b[0];
-        out[1] = a3[1] - b[1];
-        out[2] = a3[2] - b[2];
-        out[3] = a3[3] - b[3];
-        out[4] = a3[4] - b[4];
-        out[5] = a3[5] - b[5];
-        out[6] = a3[6] - b[6];
-        out[7] = a3[7] - b[7];
-        out[8] = a3[8] - b[8];
-        out[9] = a3[9] - b[9];
-        out[10] = a3[10] - b[10];
-        out[11] = a3[11] - b[11];
-        out[12] = a3[12] - b[12];
-        out[13] = a3[13] - b[13];
-        out[14] = a3[14] - b[14];
-        out[15] = a3[15] - b[15];
+      var subtract2 = (out, a2, b) => {
+        out[0] = a2[0] - b[0];
+        out[1] = a2[1] - b[1];
+        out[2] = a2[2] - b[2];
+        out[3] = a2[3] - b[3];
+        out[4] = a2[4] - b[4];
+        out[5] = a2[5] - b[5];
+        out[6] = a2[6] - b[6];
+        out[7] = a2[7] - b[7];
+        out[8] = a2[8] - b[8];
+        out[9] = a2[9] - b[9];
+        out[10] = a2[10] - b[10];
+        out[11] = a2[11] - b[11];
+        out[12] = a2[12] - b[12];
+        out[13] = a2[13] - b[13];
+        out[14] = a2[14] - b[14];
+        out[15] = a2[15] - b[15];
         return out;
       };
       module.exports = subtract2;
@@ -1592,9 +1592,9 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec2/add.js"(exports, module) {
       "use strict";
       init_define_process();
-      var add = (out, a3, b) => {
-        out[0] = a3[0] + b[0];
-        out[1] = a3[1] + b[1];
+      var add = (out, a2, b) => {
+        out[0] = a2[0] + b[0];
+        out[1] = a2[1] + b[1];
         return out;
       };
       module.exports = add;
@@ -1662,10 +1662,10 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec2/cross.js"(exports, module) {
       "use strict";
       init_define_process();
-      var cross = (out, a3, b) => {
+      var cross = (out, a2, b) => {
         out[0] = 0;
         out[1] = 0;
-        out[2] = a3[0] * b[1] - a3[1] * b[0];
+        out[2] = a2[0] * b[1] - a2[1] * b[0];
         return out;
       };
       module.exports = cross;
@@ -1675,9 +1675,9 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec2/distance.js"(exports, module) {
       "use strict";
       init_define_process();
-      var distance = (a3, b) => {
-        const x = b[0] - a3[0];
-        const y = b[1] - a3[1];
+      var distance = (a2, b) => {
+        const x = b[0] - a2[0];
+        const y = b[1] - a2[1];
         return Math.sqrt(x * x + y * y);
       };
       module.exports = distance;
@@ -1687,9 +1687,9 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec2/divide.js"(exports, module) {
       "use strict";
       init_define_process();
-      var divide = (out, a3, b) => {
-        out[0] = a3[0] / b[0];
-        out[1] = a3[1] / b[1];
+      var divide = (out, a2, b) => {
+        out[0] = a2[0] / b[0];
+        out[1] = a2[1] / b[1];
         return out;
       };
       module.exports = divide;
@@ -1699,7 +1699,7 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec2/dot.js"(exports, module) {
       "use strict";
       init_define_process();
-      var dot = (a3, b) => a3[0] * b[0] + a3[1] * b[1];
+      var dot = (a2, b) => a2[0] * b[0] + a2[1] * b[1];
       module.exports = dot;
     }
   });
@@ -1707,7 +1707,7 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec2/equals.js"(exports, module) {
       "use strict";
       init_define_process();
-      var equals = (a3, b) => a3[0] === b[0] && a3[1] === b[1];
+      var equals = (a2, b) => a2[0] === b[0] && a2[1] === b[1];
       module.exports = equals;
     }
   });
@@ -1771,9 +1771,9 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec2/lerp.js"(exports, module) {
       "use strict";
       init_define_process();
-      var lerp = (out, a3, b, t4) => {
-        const ax = a3[0];
-        const ay = a3[1];
+      var lerp = (out, a2, b, t4) => {
+        const ax = a2[0];
+        const ay = a2[1];
         out[0] = ax + t4 * (b[0] - ax);
         out[1] = ay + t4 * (b[1] - ay);
         return out;
@@ -1785,9 +1785,9 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec2/max.js"(exports, module) {
       "use strict";
       init_define_process();
-      var max = (out, a3, b) => {
-        out[0] = Math.max(a3[0], b[0]);
-        out[1] = Math.max(a3[1], b[1]);
+      var max = (out, a2, b) => {
+        out[0] = Math.max(a2[0], b[0]);
+        out[1] = Math.max(a2[1], b[1]);
         return out;
       };
       module.exports = max;
@@ -1797,9 +1797,9 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec2/min.js"(exports, module) {
       "use strict";
       init_define_process();
-      var min = (out, a3, b) => {
-        out[0] = Math.min(a3[0], b[0]);
-        out[1] = Math.min(a3[1], b[1]);
+      var min = (out, a2, b) => {
+        out[0] = Math.min(a2[0], b[0]);
+        out[1] = Math.min(a2[1], b[1]);
         return out;
       };
       module.exports = min;
@@ -1809,9 +1809,9 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec2/multiply.js"(exports, module) {
       "use strict";
       init_define_process();
-      var multiply = (out, a3, b) => {
-        out[0] = a3[0] * b[0];
-        out[1] = a3[1] * b[1];
+      var multiply = (out, a2, b) => {
+        out[0] = a2[0] * b[0];
+        out[1] = a2[1] * b[1];
         return out;
       };
       module.exports = multiply;
@@ -1901,9 +1901,9 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec2/squaredDistance.js"(exports, module) {
       "use strict";
       init_define_process();
-      var squaredDistance = (a3, b) => {
-        const x = b[0] - a3[0];
-        const y = b[1] - a3[1];
+      var squaredDistance = (a2, b) => {
+        const x = b[0] - a2[0];
+        const y = b[1] - a2[1];
         return x * x + y * y;
       };
       module.exports = squaredDistance;
@@ -1925,9 +1925,9 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec2/subtract.js"(exports, module) {
       "use strict";
       init_define_process();
-      var subtract2 = (out, a3, b) => {
-        out[0] = a3[0] - b[0];
-        out[1] = a3[1] - b[1];
+      var subtract2 = (out, a2, b) => {
+        out[0] = a2[0] - b[0];
+        out[1] = a2[1] - b[1];
         return out;
       };
       module.exports = subtract2;
@@ -2013,8 +2013,8 @@ export default require => {
         if (vec2.equals(points[0], points[length - 1])) --length;
         const sides = [];
         let prevpoint = points[length - 1];
-        for (let i = 0; i < length; i++) {
-          const point = points[i];
+        for (let i2 = 0; i2 < length; i2++) {
+          const point = points[i2];
           sides.push([vec2.clone(prevpoint), vec2.clone(point)]);
           prevpoint = point;
         }
@@ -2034,9 +2034,9 @@ export default require => {
         if (data[0] !== 0) throw new Error("invalid compact binary data");
         const created = create();
         created.transforms = mat42.clone(data.slice(1, 17));
-        for (let i = 21; i < data.length; i += 4) {
-          const point0 = vec2.fromValues(data[i + 0], data[i + 1]);
-          const point1 = vec2.fromValues(data[i + 2], data[i + 3]);
+        for (let i2 = 21; i2 < data.length; i2 += 4) {
+          const point0 = vec2.fromValues(data[i2 + 0], data[i2 + 1]);
+          const point1 = vec2.fromValues(data[i2 + 2], data[i2 + 3]);
           created.sides.push([point0, point1]);
         }
         if (data[17] >= 0) {
@@ -2266,10 +2266,10 @@ export default require => {
         compacted[18] = color[1];
         compacted[19] = color[2];
         compacted[20] = color[3];
-        for (let i = 0; i < sides.length; i++) {
-          const ci = i * 4 + 21;
-          const point0 = sides[i][0];
-          const point1 = sides[i][1];
+        for (let i2 = 0; i2 < sides.length; i2++) {
+          const ci = i2 * 4 + 21;
+          const point0 = sides[i2][0];
+          const point1 = sides[i2][1];
           compacted[ci + 0] = point0[0];
           compacted[ci + 1] = point0[1];
           compacted[ci + 2] = point1[0];
@@ -2471,7 +2471,7 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec4/equals.js"(exports, module) {
       "use strict";
       init_define_process();
-      var equals = (a3, b) => a3[0] === b[0] && a3[1] === b[1] && a3[2] === b[2] && a3[3] === b[3];
+      var equals = (a2, b) => a2[0] === b[0] && a2[1] === b[1] && a2[2] === b[2] && a2[3] === b[3];
       module.exports = equals;
     }
   });
@@ -2532,11 +2532,11 @@ export default require => {
         const ba = vec3.create();
         const ca = vec3.create();
         const vertexNormal = index => {
-          const a3 = vertices[index];
+          const a2 = vertices[index];
           const b = vertices[(index + 1) % len];
           const c2 = vertices[(index + 2) % len];
-          vec3.subtract(ba, b, a3);
-          vec3.subtract(ca, c2, a3);
+          vec3.subtract(ba, b, a2);
+          vec3.subtract(ca, c2, a2);
           vec3.cross(ba, ba, ca);
           vec3.normalize(ba, ba);
           return ba;
@@ -2547,8 +2547,8 @@ export default require => {
         if (len === 3) {
           vec3.copy(out, vertexNormal(0));
         } else {
-          vertices.forEach((v, i) => {
-            vec3.add(out, out, vertexNormal(i));
+          vertices.forEach((v, i2) => {
+            vec3.add(out, out, vertexNormal(i2));
           });
           vec3.normalize(out, out);
         }
@@ -2564,9 +2564,9 @@ export default require => {
       init_define_process();
       var {EPS} = require_constants();
       var vec3 = require_vec3();
-      var fromPointsRandom = (out, a3, b, c2) => {
-        let ba = vec3.subtract(vec3.create(), b, a3);
-        let ca = vec3.subtract(vec3.create(), c2, a3);
+      var fromPointsRandom = (out, a2, b, c2) => {
+        let ba = vec3.subtract(vec3.create(), b, a2);
+        let ca = vec3.subtract(vec3.create(), c2, a2);
         if (vec3.length(ba) < EPS) {
           ba = vec3.orthogonal(ba, ca);
         }
@@ -2579,7 +2579,7 @@ export default require => {
           normal = vec3.cross(normal, ba, ca);
         }
         normal = vec3.normalize(normal, normal);
-        const w = vec3.dot(normal, a3);
+        const w = vec3.dot(normal, a2);
         out[0] = normal[0];
         out[1] = normal[1];
         out[2] = normal[2];
@@ -2595,10 +2595,10 @@ export default require => {
       init_define_process();
       var vec3 = require_vec3();
       var projectionOfPoint = (plane, point) => {
-        const a3 = point[0] * plane[0] + point[1] * plane[1] + point[2] * plane[2] - plane[3];
-        const x = point[0] - a3 * plane[0];
-        const y = point[1] - a3 * plane[1];
-        const z = point[2] - a3 * plane[2];
+        const a2 = point[0] * plane[0] + point[1] * plane[1] + point[2] * plane[2] - plane[3];
+        const x = point[0] - a2 * plane[0];
+        const y = point[1] - a2 * plane[1];
+        const z = point[2] - a2 * plane[2];
         return vec3.fromValues(x, y, z);
       };
       module.exports = projectionOfPoint;
@@ -2721,8 +2721,8 @@ export default require => {
           const normal = plane.fromPoints(plane.create(), ...vertices);
           let prevprevpos = vertices[numvertices - 2];
           let prevpos = vertices[numvertices - 1];
-          for (let i = 0; i < numvertices; i++) {
-            const pos = vertices[i];
+          for (let i2 = 0; i2 < numvertices; i2++) {
+            const pos = vertices[i2];
             if (!isConvexPoint(prevprevpos, prevpos, pos, normal)) {
               return false;
             }
@@ -2780,33 +2780,33 @@ export default require => {
         }
         let area = 0;
         let h = 0;
-        let i = 1;
+        let i2 = 1;
         let j = 2;
         switch (coord) {
           case 1:
-            for (i = 1; i < n3; i++) {
-              h = i - 1;
-              j = (i + 1) % n3;
-              area += vertices[i][1] * (vertices[j][2] - vertices[h][2]);
+            for (i2 = 1; i2 < n3; i2++) {
+              h = i2 - 1;
+              j = (i2 + 1) % n3;
+              area += vertices[i2][1] * (vertices[j][2] - vertices[h][2]);
             }
             area += vertices[0][1] * (vertices[1][2] - vertices[n3 - 1][2]);
             area /= 2 * normal[0];
             break;
           case 2:
-            for (i = 1; i < n3; i++) {
-              h = i - 1;
-              j = (i + 1) % n3;
-              area += vertices[i][2] * (vertices[j][0] - vertices[h][0]);
+            for (i2 = 1; i2 < n3; i2++) {
+              h = i2 - 1;
+              j = (i2 + 1) % n3;
+              area += vertices[i2][2] * (vertices[j][0] - vertices[h][0]);
             }
             area += vertices[0][2] * (vertices[1][0] - vertices[n3 - 1][0]);
             area /= 2 * normal[1];
             break;
           case 3:
           default:
-            for (i = 1; i < n3; i++) {
-              h = i - 1;
-              j = (i + 1) % n3;
-              area += vertices[i][0] * (vertices[j][1] - vertices[h][1]);
+            for (i2 = 1; i2 < n3; i2++) {
+              h = i2 - 1;
+              j = (i2 + 1) % n3;
+              area += vertices[i2][0] * (vertices[j][1] - vertices[h][1]);
             }
             area += vertices[0][0] * (vertices[1][1] - vertices[n3 - 1][1]);
             area /= 2 * normal[2];
@@ -2827,9 +2827,9 @@ export default require => {
         const numvertices = vertices.length;
         const min = numvertices === 0 ? vec3.create() : vec3.clone(vertices[0]);
         const max = vec3.clone(min);
-        for (let i = 1; i < numvertices; i++) {
-          vec3.min(min, min, vertices[i]);
-          vec3.max(max, max, vertices[i]);
+        for (let i2 = 1; i2 < numvertices; i2++) {
+          vec3.min(min, min, vertices[i2]);
+          vec3.max(max, max, vertices[i2]);
         }
         return [min, max];
       };
@@ -2840,7 +2840,7 @@ export default require => {
     "../../../node_modules/@jscad/modeling/src/maths/vec4/dot.js"(exports, module) {
       "use strict";
       init_define_process();
-      var dot = (a3, b) => a3[0] * b[0] + a3[1] * b[1] + a3[2] * b[2] + a3[3] * b[3];
+      var dot = (a2, b) => a2[0] * b[0] + a2[1] * b[1] + a2[2] * b[2] + a2[3] * b[3];
       module.exports = dot;
     }
   });
@@ -2945,8 +2945,8 @@ export default require => {
         let signedVolume = 0;
         const vertices = polygon.vertices;
         const cross = vec3.create();
-        for (let i = 0; i < vertices.length - 2; i++) {
-          vec3.cross(cross, vertices[i + 1], vertices[i + 2]);
+        for (let i2 = 0; i2 < vertices.length - 2; i2++) {
+          vec3.cross(cross, vertices[i2 + 1], vertices[i2 + 2]);
           signedVolume += vec3.dot(vertices[0], cross);
         }
         signedVolume /= 6;
@@ -3020,9 +3020,9 @@ export default require => {
         if (measureArea(object) <= 0) {
           throw new Error("poly3 area must be greater than zero");
         }
-        for (let i = 0; i < object.vertices.length; i++) {
-          if (vec3.equals(object.vertices[i], object.vertices[(i + 1) % object.vertices.length])) {
-            throw new Error(`poly3 duplicate vertex ${object.vertices[i]}`);
+        for (let i2 = 0; i2 < object.vertices.length; i2++) {
+          if (vec3.equals(object.vertices[i2], object.vertices[(i2 + 1) % object.vertices.length])) {
+            throw new Error(`poly3 duplicate vertex ${object.vertices[i2]}`);
           }
         }
         if (!isConvex(object)) {
@@ -3109,7 +3109,7 @@ export default require => {
           const verticesPerPolygon = data[ci];
           ci++;
           const vertices = [];
-          for (let i = 0; i < verticesPerPolygon; i++) {
+          for (let i2 = 0; i2 < verticesPerPolygon; i2++) {
             vertices.push(vec3.fromValues(data[vi], data[vi + 1], data[vi + 2]));
             vi += 3;
           }
@@ -3261,8 +3261,8 @@ export default require => {
           const points = poly3.toPoints(polygon);
           compacted[ci] = points.length;
           ci++;
-          for (let i = 0; i < points.length; i++) {
-            const point = points[i];
+          for (let i2 = 0; i2 < points.length; i2++) {
+            const point = points[i2];
             compacted[vi + 0] = point[0];
             compacted[vi + 1] = point[1];
             compacted[vi + 2] = point[2];
@@ -3307,9 +3307,9 @@ export default require => {
       var validateManifold = object => {
         const edgeCount = new Map();
         object.polygons.forEach(({vertices}) => {
-          vertices.forEach((v, i) => {
+          vertices.forEach((v, i2) => {
             const v1 = `${v}`;
-            const v2 = `${vertices[(i + 1) % vertices.length]}`;
+            const v2 = `${vertices[(i2 + 1) % vertices.length]}`;
             const edge = `${v1}/${v2}`;
             const count = edgeCount.has(edge) ? edgeCount.get(edge) : 0;
             edgeCount.set(edge, count + 1);
@@ -3560,11 +3560,11 @@ ${nonManifold.join("\n")}`);
       var concat = (...paths) => {
         let isClosed = false;
         let newpoints = [];
-        paths.forEach((path, i) => {
+        paths.forEach((path, i2) => {
           const tmp = toPoints(path).slice();
           if (newpoints.length > 0 && tmp.length > 0 && equals(tmp[0], newpoints[newpoints.length - 1])) tmp.shift();
           if (tmp.length > 0 && isClosed) {
-            throw new Error(`Cannot concatenate to a closed path; check the ${i}th path`);
+            throw new Error(`Cannot concatenate to a closed path; check the ${i2}th path`);
           }
           isClosed = path.isClosed;
           newpoints = newpoints.concat(tmp);
@@ -3630,13 +3630,13 @@ ${nonManifold.join("\n")}`);
         const bezierOrder = controlPoints.length - 1;
         const factorials = [];
         let fact = 1;
-        for (let i = 0; i <= bezierOrder; ++i) {
-          if (i > 0) fact *= i;
+        for (let i2 = 0; i2 <= bezierOrder; ++i2) {
+          if (i2 > 0) fact *= i2;
           factorials.push(fact);
         }
         const binomials = [];
-        for (let i = 0; i <= bezierOrder; ++i) {
-          const binomial = factorials[bezierOrder] / (factorials[i] * factorials[bezierOrder - i]);
+        for (let i2 = 0; i2 <= bezierOrder; ++i2) {
+          const binomial = factorials[bezierOrder] / (factorials[i2] * factorials[bezierOrder - i2]);
           binomials.push(binomial);
         }
         const v0 = vec2.create();
@@ -3660,8 +3660,8 @@ ${nonManifold.join("\n")}`);
         const newpoints = [];
         const newpointsT = [];
         const numsteps = bezierOrder + 1;
-        for (let i = 0; i < numsteps; ++i) {
-          const t4 = i / (numsteps - 1);
+        for (let i2 = 0; i2 < numsteps; ++i2) {
+          const t4 = i2 / (numsteps - 1);
           const point = getPointForT(t4);
           newpoints.push(point);
           newpointsT.push(t4);
@@ -3704,21 +3704,21 @@ ${nonManifold.join("\n")}`);
       init_define_process();
       var vec2 = require_vec2();
       var toPoints = require_toPoints4();
-      var equals = (a3, b) => {
-        if (a3.isClosed !== b.isClosed) {
+      var equals = (a2, b) => {
+        if (a2.isClosed !== b.isClosed) {
           return false;
         }
-        if (a3.points.length !== b.points.length) {
+        if (a2.points.length !== b.points.length) {
           return false;
         }
-        const apoints = toPoints(a3);
+        const apoints = toPoints(a2);
         const bpoints = toPoints(b);
         const length = apoints.length;
         let offset = 0;
         do {
           let unequal = false;
-          for (let i = 0; i < length; i++) {
-            if (!vec2.equals(apoints[i], bpoints[(i + offset) % length])) {
+          for (let i2 = 0; i2 < length; i2++) {
+            if (!vec2.equals(apoints[i2], bpoints[(i2 + offset) % length])) {
               unequal = true;
               break;
             }
@@ -3726,7 +3726,7 @@ ${nonManifold.join("\n")}`);
           if (unequal === false) {
             return true;
           }
-          if (!a3.isClosed) {
+          if (!a2.isClosed) {
             return false;
           }
         } while (++offset < length);
@@ -3747,8 +3747,8 @@ ${nonManifold.join("\n")}`);
         const created = create();
         created.transforms = mat42.clone(data.slice(1, 17));
         created.isClosed = !!data[17];
-        for (let i = 22; i < data.length; i += 2) {
-          const point = vec2.fromValues(data[i], data[i + 1]);
+        for (let i2 = 22; i2 < data.length; i2 += 2) {
+          const point = vec2.fromValues(data[i2], data[i2 + 1]);
           created.points.push(point);
         }
         if (data[18] >= 0) {
@@ -3875,9 +3875,9 @@ ${nonManifold.join("\n")}`);
           throw new Error("invalid path2 structure");
         }
         if (object.points.length > 1) {
-          for (let i = 0; i < object.points.length; i++) {
-            if (vec2.equals(object.points[i], object.points[(i + 1) % object.points.length])) {
-              throw new Error(`path2 duplicate points ${object.points[i]}`);
+          for (let i2 = 0; i2 < object.points.length; i2++) {
+            if (vec2.equals(object.points[i2], object.points[(i2 + 1) % object.points.length])) {
+              throw new Error(`path2 duplicate points ${object.points[i2]}`);
             }
           }
         }
@@ -4142,8 +4142,8 @@ ${nonManifold.join("\n")}`);
         const g = parseInt(notation.substring(2, 4), 16) / 255;
         const b = parseInt(notation.substring(4, 6), 16) / 255;
         if (notation.length >= 8) {
-          const a3 = parseInt(notation.substring(6, 8), 16) / 255;
-          return [r2, g, b, a3];
+          const a2 = parseInt(notation.substring(6, 8), 16) / 255;
+          return [r2, g, b, a2];
         }
         return [r2, g, b];
       };
@@ -4188,8 +4188,8 @@ ${nonManifold.join("\n")}`);
           b = hueToColorComponent(p2, q, h - 1 / 3);
         }
         if (values.length > 3) {
-          const a3 = values[3];
-          return [r2, g, b, a3];
+          const a2 = values[3];
+          return [r2, g, b, a2];
         }
         return [r2, g, b];
       };
@@ -4210,12 +4210,12 @@ ${nonManifold.join("\n")}`);
         let r2 = 0;
         let g = 0;
         let b = 0;
-        const i = Math.floor(h * 6);
-        const f2 = h * 6 - i;
+        const i2 = Math.floor(h * 6);
+        const f2 = h * 6 - i2;
         const p2 = v * (1 - s5);
         const q = v * (1 - f2 * s5);
         const t4 = v * (1 - (1 - f2) * s5);
-        switch (i % 6) {
+        switch (i2 % 6) {
           case 0:
             r2 = v;
             g = t4;
@@ -4248,8 +4248,8 @@ ${nonManifold.join("\n")}`);
             break;
         }
         if (values.length > 3) {
-          const a3 = values[3];
-          return [r2, g, b, a3];
+          const a2 = values[3];
+          return [r2, g, b, a2];
         }
         return [r2, g, b];
       };
@@ -4311,8 +4311,8 @@ ${nonManifold.join("\n")}`);
           h /= 6;
         }
         if (values.length > 3) {
-          const a3 = values[3];
-          return [h, s5, l2, a3];
+          const a2 = values[3];
+          return [h, s5, l2, a2];
         }
         return [h, s5, l2];
       };
@@ -4353,8 +4353,8 @@ ${nonManifold.join("\n")}`);
           h /= 6;
         }
         if (values.length > 3) {
-          const a3 = values[3];
-          return [h, s5, v, a3];
+          const a2 = values[3];
+          return [h, s5, v, a2];
         }
         return [h, s5, v];
       };
@@ -4419,15 +4419,15 @@ ${nonManifold.join("\n")}`);
       };
       var getPermutations = function (c2) {
         const permutations = [];
-        for (let i = 0; i <= c2; i++) {
-          permutations.push(factorial(c2) / (factorial(i) * factorial(c2 - i)));
+        for (let i2 = 0; i2 <= c2; i2++) {
+          permutations.push(factorial(c2) / (factorial(i2) * factorial(c2 - i2)));
         }
         return permutations;
       };
       var factorial = function (b) {
         let out = 1;
-        for (let i = 2; i <= b; i++) {
-          out *= i;
+        for (let i2 = 2; i2 <= b; i2++) {
+          out *= i2;
         }
         return out;
       };
@@ -4446,10 +4446,10 @@ ${nonManifold.join("\n")}`);
           return bezierFunction(bezier, bezier.points, t4);
         } else {
           const result = [];
-          for (let i = 0; i < bezier.dimensions; i++) {
+          for (let i2 = 0; i2 < bezier.dimensions; i2++) {
             const singleDimensionPoints = [];
             for (let j = 0; j < bezier.points.length; j++) {
-              singleDimensionPoints.push(bezier.points[j][i]);
+              singleDimensionPoints.push(bezier.points[j][i2]);
             }
             result.push(bezierFunction(bezier, singleDimensionPoints, t4));
           }
@@ -4459,8 +4459,8 @@ ${nonManifold.join("\n")}`);
       var bezierFunction = function (bezier, p2, t4) {
         const n3 = p2.length - 1;
         let result = 0;
-        for (let i = 0; i <= n3; i++) {
-          result += bezier.permutations[i] * Math.pow(1 - t4, n3 - i) * Math.pow(t4, i) * p2[i];
+        for (let i2 = 0; i2 <= n3; i2++) {
+          result += bezier.permutations[i2] * Math.pow(1 - t4, n3 - i2) * Math.pow(t4, i2) * p2[i2];
         }
         return result;
       };
@@ -4479,10 +4479,10 @@ ${nonManifold.join("\n")}`);
           return bezierTangent(bezier, bezier.points, t4);
         } else {
           const result = [];
-          for (let i = 0; i < bezier.dimensions; i++) {
+          for (let i2 = 0; i2 < bezier.dimensions; i2++) {
             const singleDimensionPoints = [];
             for (let j = 0; j < bezier.points.length; j++) {
-              singleDimensionPoints.push(bezier.points[j][i]);
+              singleDimensionPoints.push(bezier.points[j][i2]);
             }
             result.push(bezierTangent(bezier, singleDimensionPoints, t4));
           }
@@ -4492,9 +4492,9 @@ ${nonManifold.join("\n")}`);
       var bezierTangent = function (bezier, p2, t4) {
         const n3 = p2.length - 1;
         let result = 0;
-        for (let i = 0; i < n3; i++) {
-          const q = n3 * (p2[i + 1] - p2[i]);
-          result += bezier.tangentPermutations[i] * Math.pow(1 - t4, n3 - 1 - i) * Math.pow(t4, i) * q;
+        for (let i2 = 0; i2 < n3; i2++) {
+          const q = n3 * (p2[i2 + 1] - p2[i2]);
+          result += bezier.tangentPermutations[i2] * Math.pow(1 - t4, n3 - 1 - i2) * Math.pow(t4, i2) * q;
         }
         return result;
       };
@@ -4527,10 +4527,10 @@ ${nonManifold.join("\n")}`);
       init_define_process();
       var area = points => {
         let area2 = 0;
-        for (let i = 0; i < points.length; i++) {
-          const j = (i + 1) % points.length;
-          area2 += points[i][0] * points[j][1];
-          area2 -= points[j][0] * points[i][1];
+        for (let i2 = 0; i2 < points.length; i2++) {
+          const j = (i2 + 1) % points.length;
+          area2 += points[i2][0] * points[j][1];
+          area2 -= points[j][0] * points[i2][1];
         }
         return area2 / 2;
       };
@@ -4597,7 +4597,7 @@ ${nonManifold.join("\n")}`);
         let vtx1 = polygon[0];
         let yflag0 = vtx0[1] > ty;
         let insideFlag = 0;
-        let i = 0;
+        let i2 = 0;
         for (let j = numverts + 1; --j; ) {
           const yflag1 = vtx1[1] > ty;
           if (yflag0 !== yflag1) {
@@ -4613,7 +4613,7 @@ ${nonManifold.join("\n")}`);
           }
           yflag0 = yflag1;
           vtx0 = vtx1;
-          vtx1 = polygon[++i];
+          vtx1 = polygon[++i2];
         }
         return insideFlag;
       };
@@ -4698,10 +4698,10 @@ ${nonManifold.join("\n")}`);
       var direction = require_direction();
       var origin = require_origin();
       var closestPoint = (line, point) => {
-        const a3 = origin(line);
+        const a2 = origin(line);
         const b = direction(line);
-        const m1 = (b[1] - a3[1]) / (b[0] - a3[0]);
-        const t1 = a3[1] - m1 * a3[0];
+        const m1 = (b[1] - a2[1]) / (b[0] - a2[0]);
+        const t1 = a2[1] - m1 * a2[0];
         const m2 = -1 / m1;
         const t22 = point[1] - m2 * point[0];
         const x = (t22 - t1) / (m1 - m2);
@@ -4784,7 +4784,7 @@ ${nonManifold.join("\n")}`);
       "use strict";
       init_define_process();
       var {NEPS} = require_constants();
-      var aboutEqualNormals = (a3, b) => Math.abs(a3[0] - b[0]) <= NEPS && Math.abs(a3[1] - b[1]) <= NEPS && Math.abs(a3[2] - b[2]) <= NEPS;
+      var aboutEqualNormals = (a2, b) => Math.abs(a2[0] - b[0]) <= NEPS && Math.abs(a2[1] - b[1]) <= NEPS && Math.abs(a2[2] - b[2]) <= NEPS;
       module.exports = aboutEqualNormals;
     }
   });
@@ -4843,11 +4843,11 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/modeling/src/maths/utils/solve2Linear.js"(exports, module) {
       "use strict";
       init_define_process();
-      var solve2Linear = (a3, b, c2, d2, u3, v) => {
-        const det = a3 * d2 - b * c2;
+      var solve2Linear = (a2, b, c2, d2, u3, v) => {
+        const det = a2 * d2 - b * c2;
         const invdet = 1 / det;
         let x = u3 * d2 - b * v;
-        let y = -u3 * c2 + a3 * v;
+        let y = -u3 * c2 + a2 * v;
         x *= invdet;
         y *= invdet;
         return [x, y];
@@ -4995,9 +4995,9 @@ ${nonManifold.join("\n")}`);
       var closestPoint = (line, point) => {
         const lpoint = line[0];
         const ldirection = line[1];
-        const a3 = vec3.dot(vec3.subtract(vec3.create(), point, lpoint), ldirection);
+        const a2 = vec3.dot(vec3.subtract(vec3.create(), point, lpoint), ldirection);
         const b = vec3.dot(ldirection, ldirection);
-        const t4 = a3 / b;
+        const t4 = a2 / b;
         const closestpoint = vec3.scale(vec3.create(), ldirection, t4);
         vec3.add(closestpoint, closestpoint, lpoint);
         return closestpoint;
@@ -5407,8 +5407,8 @@ ${nonManifold.join("\n")}`);
       var {EPS} = require_constants();
       var calculateEpsilonFromBounds = (bounds, dimensions) => {
         let total = 0;
-        for (let i = 0; i < dimensions; i++) {
-          total += bounds[1][i] - bounds[0][i];
+        for (let i2 = 0; i2 < dimensions; i2++) {
+          total += bounds[1][i2] - bounds[0][i2];
         }
         return EPS * total / dimensions;
       };
@@ -5622,13 +5622,13 @@ ${nonManifold.join("\n")}`);
         let x = 0;
         let y = 0;
         if (sides.length > 0) {
-          for (let i = 0; i < sides.length; i++) {
-            const p1 = sides[i][0];
-            const p2 = sides[i][1];
-            const a3 = p1[0] * p2[1] - p1[1] * p2[0];
-            area += a3;
-            x += (p1[0] + p2[0]) * a3;
-            y += (p1[1] + p2[1]) * a3;
+          for (let i2 = 0; i2 < sides.length; i2++) {
+            const p1 = sides[i2][0];
+            const p2 = sides[i2][1];
+            const a2 = p1[0] * p2[1] - p1[1] * p2[0];
+            area += a2;
+            x += (p1[0] + p2[0]) * a2;
+            y += (p1[1] + p2[1]) * a2;
           }
           area /= 2;
           const f2 = 1 / (area * 6);
@@ -5649,12 +5649,12 @@ ${nonManifold.join("\n")}`);
         const vector = vec3.create();
         polygons.forEach(polygon => {
           const vertices = polygon.vertices;
-          for (let i = 0; i < vertices.length - 2; i++) {
-            vec3.cross(vector, vertices[i + 1], vertices[i + 2]);
+          for (let i2 = 0; i2 < vertices.length - 2; i2++) {
+            vec3.cross(vector, vertices[i2 + 1], vertices[i2 + 2]);
             const volume = vec3.dot(vertices[0], vector) / 6;
             totalVolume += volume;
-            vec3.add(vector, vertices[0], vertices[i + 1]);
-            vec3.add(vector, vector, vertices[i + 2]);
+            vec3.add(vector, vertices[0], vertices[i2 + 1]);
+            vec3.add(vector, vector, vertices[i2 + 2]);
             const weightedCenter = vec3.scale(vector, vector, 1 / 4 * volume);
             vec3.add(centerOfMass, centerOfMass, weightedCenter);
           }
@@ -5802,10 +5802,10 @@ ${nonManifold.join("\n")}`);
           let edgestepsize = numsteps * 0.5 / rotation;
           if (edgestepsize > 0.25) edgestepsize = 0.25;
           const totalsteps = makeTangent ? numsteps + 2 : numsteps;
-          for (let i = 0; i <= totalsteps; i++) {
-            let step = i;
+          for (let i2 = 0; i2 <= totalsteps; i2++) {
+            let step = i2;
             if (makeTangent) {
-              step = (i - 1) * (numsteps - 2 * edgestepsize) / numsteps + edgestepsize;
+              step = (i2 - 1) * (numsteps - 2 * edgestepsize) / numsteps + edgestepsize;
               if (step < 0) step = 0;
               if (step > numsteps) step = numsteps;
             }
@@ -5864,8 +5864,8 @@ ${nonManifold.join("\n")}`);
         const step = rotation / segments;
         const points = [];
         segments = rotation < Math.PI * 2 ? segments + 1 : segments;
-        for (let i = 0; i < segments; i++) {
-          const angle = step * i + startAngle;
+        for (let i2 = 0; i2 < segments; i2++) {
+          const angle = step * i2 + startAngle;
           const point = vec2.fromValues(radius[0] * cos(angle), radius[1] * sin(angle));
           vec2.add(point, centerv, point);
           points.push(point);
@@ -5921,8 +5921,8 @@ ${nonManifold.join("\n")}`);
         if (!isNumberArray(size, 3)) throw new Error("size must be an array of width, depth and height values");
         if (!size.every(n3 => n3 > 0)) throw new Error("size values must be greater than zero");
         const result = geom32.create([[[0, 4, 6, 2], [-1, 0, 0]], [[1, 3, 7, 5], [1, 0, 0]], [[0, 1, 5, 4], [0, -1, 0]], [[2, 6, 7, 3], [0, 1, 0]], [[0, 2, 3, 1], [0, 0, -1]], [[4, 5, 7, 6], [0, 0, 1]]].map(info => {
-          const points = info[0].map(i => {
-            const pos = [center[0] + size[0] / 2 * (2 * !!(i & 1) - 1), center[1] + size[1] / 2 * (2 * !!(i & 2) - 1), center[2] + size[2] / 2 * (2 * !!(i & 4) - 1)];
+          const points = info[0].map(i2 => {
+            const pos = [center[0] + size[0] / 2 * (2 * !!(i2 & 1) - 1), center[1] + size[1] / 2 * (2 * !!(i2 & 2) - 1), center[2] + size[2] / 2 * (2 * !!(i2 & 4) - 1)];
             return pos;
           });
           return poly3.create(points);
@@ -6020,10 +6020,10 @@ ${nonManifold.join("\n")}`);
           return poly3.create(newpoints);
         };
         const polygons = [];
-        for (let i = 0; i < slices; i++) {
-          const t0 = i / slices;
-          let t1 = (i + 1) / slices;
-          if (rotation === 2 * Math.PI && i === slices - 1) t1 = 0;
+        for (let i2 = 0; i2 < slices; i2++) {
+          const t0 = i2 / slices;
+          let t1 = (i2 + 1) / slices;
+          if (rotation === 2 * Math.PI && i2 === slices - 1) t1 = 0;
           if (endRadius[0] === startRadius[0] && endRadius[1] === startRadius[1]) {
             polygons.push(fromPoints(start, point(0, t1, endRadius), point(0, t0, endRadius)));
             polygons.push(fromPoints(point(0, t1, endRadius), point(1, t1, endRadius), point(1, t0, endRadius), point(0, t0, endRadius)));
@@ -6191,12 +6191,12 @@ ${nonManifold.join("\n")}`);
             throw new Error("faces and colors must have the same length");
           }
         }
-        points.forEach((point, i) => {
-          if (!isNumberArray(point, 3)) throw new Error(`point ${i} must be an array of X, Y, Z values`);
+        points.forEach((point, i2) => {
+          if (!isNumberArray(point, 3)) throw new Error(`point ${i2} must be an array of X, Y, Z values`);
         });
-        faces.forEach((face, i) => {
-          if (face.length < 3) throw new Error(`face ${i} must contain 3 or more indexes`);
-          if (!isNumberArray(face, face.length)) throw new Error(`face ${i} must be an array of numbers`);
+        faces.forEach((face, i2) => {
+          if (face.length < 3) throw new Error(`face ${i2} must contain 3 or more indexes`);
+          if (!isNumberArray(face, face.length)) throw new Error(`face ${i2} must be an array of numbers`);
         });
         if (orientation !== "outward") {
           faces.forEach(face => face.reverse());
@@ -6238,13 +6238,13 @@ ${nonManifold.join("\n")}`);
           let n3 = offset2;
           const c2 = [];
           const f2 = [];
-          for (let i = 0; i < frequency2; i++) {
-            for (let j = 0; j < frequency2 - i; j++) {
-              const t0 = i / frequency2;
-              const t1 = (i + 1) / frequency2;
-              const s0 = j / (frequency2 - i);
-              const s1 = (j + 1) / (frequency2 - i);
-              const s22 = frequency2 - i - 1 ? j / (frequency2 - i - 1) : 1;
+          for (let i2 = 0; i2 < frequency2; i2++) {
+            for (let j = 0; j < frequency2 - i2; j++) {
+              const t0 = i2 / frequency2;
+              const t1 = (i2 + 1) / frequency2;
+              const s0 = j / (frequency2 - i2);
+              const s1 = (j + 1) / (frequency2 - i2);
+              const s22 = frequency2 - i2 - 1 ? j / (frequency2 - i2 - 1) : 1;
               const q = [];
               q[0] = mix3(mix3(p1, p22, s0), p3, t0);
               q[1] = mix3(mix3(p1, p22, s1), p3, t0);
@@ -6258,8 +6258,8 @@ ${nonManifold.join("\n")}`);
               c2.push(q[0], q[1], q[2]);
               f2.push([n3, n3 + 1, n3 + 2]);
               n3 += 3;
-              if (j < frequency2 - i - 1) {
-                const s32 = frequency2 - i - 1 ? (j + 1) / (frequency2 - i - 1) : 1;
+              if (j < frequency2 - i2 - 1) {
+                const s32 = frequency2 - i2 - 1 ? (j + 1) / (frequency2 - i2 - 1) : 1;
                 q[0] = mix3(mix3(p1, p22, s1), p3, t0);
                 q[1] = mix3(mix3(p1, p22, s32), p3, t1);
                 q[2] = mix3(mix3(p1, p22, s22), p3, t1);
@@ -6281,19 +6281,19 @@ ${nonManifold.join("\n")}`);
             offset: n3
           };
         };
-        const mix3 = (a3, b, f2) => {
+        const mix3 = (a2, b, f2) => {
           const _f = 1 - f2;
           const c2 = [];
-          for (let i = 0; i < 3; i++) {
-            c2[i] = a3[i] * _f + b[i] * f2;
+          for (let i2 = 0; i2 < 3; i2++) {
+            c2[i2] = a2[i2] * _f + b[i2] * f2;
           }
           return c2;
         };
         let points = [];
         let faces = [];
         let offset = 0;
-        for (let i = 0; i < ti.length; i++) {
-          const g = geodesicSubDivide([ci[ti[i][0]], ci[ti[i][1]], ci[ti[i][2]]], frequency, offset);
+        for (let i2 = 0; i2 < ti.length; i2++) {
+          const g = geodesicSubDivide([ci[ti[i2][0]], ci[ti[i2][1]], ci[ti[i2][2]]], frequency, offset);
           points = points.concat(g.points);
           faces = faces.concat(g.triangles);
           offset = g.offset;
@@ -6339,12 +6339,12 @@ ${nonManifold.join("\n")}`);
             listofpolys = [points];
           }
         }
-        listofpolys.forEach((list, i) => {
-          if (!Array.isArray(list)) throw new Error("list of points " + i + " must be an array");
-          if (list.length < 3) throw new Error("list of points " + i + " must contain three or more points");
+        listofpolys.forEach((list, i2) => {
+          if (!Array.isArray(list)) throw new Error("list of points " + i2 + " must be an array");
+          if (list.length < 3) throw new Error("list of points " + i2 + " must contain three or more points");
           list.forEach((point, j) => {
-            if (!Array.isArray(point)) throw new Error("list of points " + i + ", point " + j + " must be an array");
-            if (point.length < 2) throw new Error("list of points " + i + ", point " + j + " must contain by X and Y values");
+            if (!Array.isArray(point)) throw new Error("list of points " + i2 + ", point " + j + " must be an array");
+            if (point.length < 2) throw new Error("list of points " + i2 + ", point " + j + " must contain by X and Y values");
           });
         });
         let listofpaths = paths;
@@ -6417,8 +6417,8 @@ ${nonManifold.join("\n")}`);
         const corner1Points = [];
         const corner2Points = [];
         const corner3Points = [];
-        for (let i = 0; i <= layersegments; i++) {
-          const radians = layersegments > 0 ? Math.PI / 2 * i / layersegments : 0;
+        for (let i2 = 0; i2 <= layersegments; i2++) {
+          const radians = layersegments > 0 ? Math.PI / 2 * i2 / layersegments : 0;
           const point2d = vec2.fromAngleRadians(vec2.create(), radians);
           vec2.scale(point2d, point2d, layerradius);
           const point3d = vec3.fromVec2(vec3.create(), point2d);
@@ -6441,9 +6441,9 @@ ${nonManifold.join("\n")}`);
       };
       var stitchCorners = (previousCorners, currentCorners) => {
         const polygons = [];
-        for (let i = 0; i < previousCorners.length; i++) {
-          const previous = previousCorners[i];
-          const current = currentCorners[i];
+        for (let i2 = 0; i2 < previousCorners.length; i2++) {
+          const previous = previousCorners[i2];
+          const current = currentCorners[i2];
           for (let j = 0; j < previous.length - 1; j++) {
             polygons.push(poly3.create([previous[j], previous[j + 1], current[j]]));
             if (j < current.length - 1) {
@@ -6455,12 +6455,12 @@ ${nonManifold.join("\n")}`);
       };
       var stitchWalls = (previousCorners, currentCorners) => {
         const polygons = [];
-        for (let i = 0; i < previousCorners.length; i++) {
-          let previous = previousCorners[i];
-          let current = currentCorners[i];
+        for (let i2 = 0; i2 < previousCorners.length; i2++) {
+          let previous = previousCorners[i2];
+          let current = currentCorners[i2];
           const p0 = previous[previous.length - 1];
           const c0 = current[current.length - 1];
-          const j = (i + 1) % previousCorners.length;
+          const j = (i2 + 1) % previousCorners.length;
           previous = previousCorners[j];
           current = currentCorners[j];
           const p1 = previous[0];
@@ -6481,9 +6481,9 @@ ${nonManifold.join("\n")}`);
           corner.forEach(point => topPoints.push(point));
         });
         const polygons = [];
-        for (let i = 0; i < topPoints.length; i++) {
-          const j = (i + 1) % topPoints.length;
-          polygons.push(poly3.create([bottomPoints[i], bottomPoints[j], topPoints[j], topPoints[i]]));
+        for (let i2 = 0; i2 < topPoints.length; i2++) {
+          const j = (i2 + 1) % topPoints.length;
+          polygons.push(poly3.create([bottomPoints[i2], bottomPoints[j], topPoints[j], topPoints[i2]]));
         }
         return polygons;
       };
@@ -6673,8 +6673,8 @@ ${nonManifold.join("\n")}`);
         const corner1Points = [];
         const corner2Points = [];
         const corner3Points = [];
-        for (let i = 0; i <= cornersegments; i++) {
-          const radians = Math.PI / 2 * i / cornersegments;
+        for (let i2 = 0; i2 <= cornersegments; i2++) {
+          const radians = Math.PI / 2 * i2 / cornersegments;
           const point = vec2.fromAngleRadians(vec2.create(), radians);
           vec2.scale(point, point, roundRadius);
           corner0Points.push(vec2.add(vec2.create(), corner0, point));
@@ -6752,10 +6752,10 @@ ${nonManifold.join("\n")}`);
         return 0;
       };
       var getPoints = (vertices, radius, startAngle, center) => {
-        const a3 = Math.PI * 2 / vertices;
+        const a2 = Math.PI * 2 / vertices;
         const points = [];
-        for (let i = 0; i < vertices; i++) {
-          const point = vec2.fromAngleRadians(vec2.create(), a3 * i + startAngle);
+        for (let i2 = 0; i2 < vertices; i2++) {
+          const point = vec2.fromAngleRadians(vec2.create(), a2 * i2 + startAngle);
           vec2.scale(point, point, radius);
           vec2.add(point, center, point);
           points.push(point);
@@ -6788,9 +6788,9 @@ ${nonManifold.join("\n")}`);
         const outerPoints = getPoints(vertices, outerRadius, startAngle, centerv);
         const innerPoints = getPoints(vertices, innerRadius, startAngle + Math.PI / vertices, centerv);
         const allPoints = [];
-        for (let i = 0; i < vertices; i++) {
-          allPoints.push(outerPoints[i]);
-          allPoints.push(innerPoints[i]);
+        for (let i2 = 0; i2 < vertices; i2++) {
+          allPoints.push(outerPoints[i2]);
+          allPoints.push(innerPoints[i2]);
         }
         return geom2.fromPoints(allPoints);
       };
@@ -6915,14 +6915,14 @@ ${nonManifold.join("\n")}`);
       "use strict";
       init_define_process();
       var vec3 = require_vec3();
-      var equals = (a3, b) => {
-        const aedges = a3.edges;
+      var equals = (a2, b) => {
+        const aedges = a2.edges;
         const bedges = b.edges;
         if (aedges.length !== bedges.length) {
           return false;
         }
-        const isEqual = aedges.reduce((acc, aedge, i) => {
-          const bedge = bedges[i];
+        const isEqual = aedges.reduce((acc, aedge, i2) => {
+          const bedge = bedges[i2];
           const d2 = vec3.squaredDistance(aedge[0], bedge[0]);
           return acc && d2 < Number.EPSILON;
         }, true);
@@ -7020,7 +7020,7 @@ ${nonManifold.join("\n")}`);
       "use strict";
       init_define_process();
       var sortLinked = (list, fn) => {
-        let i, p2, q, e5, numMerges;
+        let i2, p2, q, e5, numMerges;
         let inSize = 1;
         do {
           p2 = list;
@@ -7031,7 +7031,7 @@ ${nonManifold.join("\n")}`);
             numMerges++;
             q = p2;
             let pSize = 0;
-            for (i = 0; i < inSize; i++) {
+            for (i2 = 0; i2 < inSize; i2++) {
               pSize++;
               q = q.nextZ;
               if (!q) break;
@@ -7067,8 +7067,8 @@ ${nonManifold.join("\n")}`);
       init_define_process();
       var sortLinked = require_linkedListSort();
       var Node = class {
-        constructor(i, x, y) {
-          this.i = i;
+        constructor(i2, x, y) {
+          this.i = i2;
           this.x = x;
           this.y = y;
           this.prev = null;
@@ -7079,8 +7079,8 @@ ${nonManifold.join("\n")}`);
           this.steiner = false;
         }
       };
-      var insertNode = (i, x, y, last) => {
-        const p2 = new Node(i, x, y);
+      var insertNode = (i2, x, y, last) => {
+        const p2 = new Node(i2, x, y);
         if (!last) {
           p2.prev = p2;
           p2.next = p2;
@@ -7127,12 +7127,12 @@ ${nonManifold.join("\n")}`);
       var linkedPolygon = (data, start, end, dim, clockwise) => {
         let last;
         if (clockwise === signedArea(data, start, end, dim) > 0) {
-          for (let i = start; i < end; i += dim) {
-            last = insertNode(i, data[i], data[i + 1], last);
+          for (let i2 = start; i2 < end; i2 += dim) {
+            last = insertNode(i2, data[i2], data[i2 + 1], last);
           }
         } else {
-          for (let i = end - dim; i >= start; i -= dim) {
-            last = insertNode(i, data[i], data[i + 1], last);
+          for (let i2 = end - dim; i2 >= start; i2 -= dim) {
+            last = insertNode(i2, data[i2], data[i2 + 1], last);
           }
         }
         if (last && equals(last, last.next)) {
@@ -7162,10 +7162,10 @@ ${nonManifold.join("\n")}`);
       var cureLocalIntersections = (start, triangles, dim) => {
         let p2 = start;
         do {
-          const a3 = p2.prev;
+          const a2 = p2.prev;
           const b = p2.next.next;
-          if (!equals(a3, b) && intersects(a3, p2, p2.next, b) && locallyInside(a3, b) && locallyInside(b, a3)) {
-            triangles.push(a3.i / dim);
+          if (!equals(a2, b) && intersects(a2, p2, p2.next, b) && locallyInside(a2, b) && locallyInside(b, a2)) {
+            triangles.push(a2.i / dim);
             triangles.push(p2.i / dim);
             triangles.push(b.i / dim);
             removeNode(p2);
@@ -7176,35 +7176,35 @@ ${nonManifold.join("\n")}`);
         } while (p2 !== start);
         return filterPoints(p2);
       };
-      var intersectsPolygon = (a3, b) => {
-        let p2 = a3;
+      var intersectsPolygon = (a2, b) => {
+        let p2 = a2;
         do {
-          if (p2.i !== a3.i && p2.next.i !== a3.i && p2.i !== b.i && p2.next.i !== b.i && intersects(p2, p2.next, a3, b)) return true;
+          if (p2.i !== a2.i && p2.next.i !== a2.i && p2.i !== b.i && p2.next.i !== b.i && intersects(p2, p2.next, a2, b)) return true;
           p2 = p2.next;
-        } while (p2 !== a3);
+        } while (p2 !== a2);
         return false;
       };
-      var locallyInside = (a3, b) => area(a3.prev, a3, a3.next) < 0 ? area(a3, b, a3.next) >= 0 && area(a3, a3.prev, b) >= 0 : area(a3, b, a3.prev) < 0 || area(a3, a3.next, b) < 0;
-      var middleInside = (a3, b) => {
-        let p2 = a3;
+      var locallyInside = (a2, b) => area(a2.prev, a2, a2.next) < 0 ? area(a2, b, a2.next) >= 0 && area(a2, a2.prev, b) >= 0 : area(a2, b, a2.prev) < 0 || area(a2, a2.next, b) < 0;
+      var middleInside = (a2, b) => {
+        let p2 = a2;
         let inside = false;
-        const px = (a3.x + b.x) / 2;
-        const py = (a3.y + b.y) / 2;
+        const px = (a2.x + b.x) / 2;
+        const py = (a2.y + b.y) / 2;
         do {
           if (p2.y > py !== p2.next.y > py && p2.next.y !== p2.y && px < (p2.next.x - p2.x) * (py - p2.y) / (p2.next.y - p2.y) + p2.x) {
             inside = !inside;
           }
           p2 = p2.next;
-        } while (p2 !== a3);
+        } while (p2 !== a2);
         return inside;
       };
-      var splitPolygon = (a3, b) => {
-        const a22 = new Node(a3.i, a3.x, a3.y);
+      var splitPolygon = (a2, b) => {
+        const a22 = new Node(a2.i, a2.x, a2.y);
         const b2 = new Node(b.i, b.x, b.y);
-        const an = a3.next;
+        const an = a2.next;
         const bp = b.prev;
-        a3.next = b;
-        b.prev = a3;
+        a2.next = b;
+        b.prev = a2;
         a22.next = an;
         an.prev = a22;
         b2.next = a22;
@@ -7213,7 +7213,7 @@ ${nonManifold.join("\n")}`);
         b2.prev = bp;
         return b2;
       };
-      var isValidDiagonal = (a3, b) => a3.next.i !== b.i && a3.prev.i !== b.i && !intersectsPolygon(a3, b) && (locallyInside(a3, b) && locallyInside(b, a3) && middleInside(a3, b) && (area(a3.prev, a3, b.prev) || area(a3, b.prev, b)) || equals(a3, b) && area(a3.prev, a3, a3.next) > 0 && area(b.prev, b, b.next) > 0);
+      var isValidDiagonal = (a2, b) => a2.next.i !== b.i && a2.prev.i !== b.i && !intersectsPolygon(a2, b) && (locallyInside(a2, b) && locallyInside(b, a2) && middleInside(a2, b) && (area(a2.prev, a2, b.prev) || area(a2, b.prev, b)) || equals(a2, b) && area(a2.prev, a2, a2.next) > 0 && area(b.prev, b, b.next) > 0);
       var intersects = (p1, q1, p2, q2) => {
         const o1 = Math.sign(area(p1, q1, p2));
         const o22 = Math.sign(area(p1, q1, q2));
@@ -7229,9 +7229,9 @@ ${nonManifold.join("\n")}`);
       var onSegment = (p2, q, r2) => q.x <= Math.max(p2.x, r2.x) && q.x >= Math.min(p2.x, r2.x) && q.y <= Math.max(p2.y, r2.y) && q.y >= Math.min(p2.y, r2.y);
       var signedArea = (data, start, end, dim) => {
         let sum = 0;
-        for (let i = start, j = end - dim; i < end; i += dim) {
-          sum += (data[j] - data[i]) * (data[i + 1] + data[j + 1]);
-          j = i;
+        for (let i2 = start, j = end - dim; i2 < end; i2 += dim) {
+          sum += (data[j] - data[i2]) * (data[i2 + 1] + data[j + 1]);
+          j = i2;
         }
         return sum;
       };
@@ -7254,16 +7254,16 @@ ${nonManifold.join("\n")}`);
       var {area, pointInTriangle} = require_triangle();
       var eliminateHoles = (data, holeIndices, outerNode, dim) => {
         const queue = [];
-        for (let i = 0, len = holeIndices.length; i < len; i++) {
-          const start = holeIndices[i] * dim;
-          const end = i < len - 1 ? holeIndices[i + 1] * dim : data.length;
+        for (let i2 = 0, len = holeIndices.length; i2 < len; i2++) {
+          const start = holeIndices[i2] * dim;
+          const end = i2 < len - 1 ? holeIndices[i2 + 1] * dim : data.length;
           const list = linkedPolygon(data, start, end, dim, false);
           if (list === list.next) list.steiner = true;
           queue.push(getLeftmost(list));
         }
-        queue.sort((a3, b) => a3.x - b.x);
-        for (let i = 0; i < queue.length; i++) {
-          outerNode = eliminateHole(queue[i], outerNode);
+        queue.sort((a2, b) => a2.x - b.x);
+        for (let i2 = 0; i2 < queue.length; i2++) {
+          outerNode = eliminateHole(queue[i2], outerNode);
           outerNode = filterPoints(outerNode, outerNode.next);
         }
         return outerNode;
@@ -7349,9 +7349,9 @@ ${nonManifold.join("\n")}`);
         if (data.length > 80 * dim) {
           minX = maxX = data[0];
           minY = maxY = data[1];
-          for (let i = dim; i < outerLen; i += dim) {
-            const x = data[i];
-            const y = data[i + 1];
+          for (let i2 = dim; i2 < outerLen; i2 += dim) {
+            const x = data[i2];
+            const y = data[i2 + 1];
             if (x < minX) minX = x;
             if (y < minY) minY = y;
             if (x > maxX) maxX = x;
@@ -7396,13 +7396,13 @@ ${nonManifold.join("\n")}`);
         }
       };
       var isEar = ear => {
-        const a3 = ear.prev;
+        const a2 = ear.prev;
         const b = ear;
         const c2 = ear.next;
-        if (area(a3, b, c2) >= 0) return false;
+        if (area(a2, b, c2) >= 0) return false;
         let p2 = ear.next.next;
         while (p2 !== ear.prev) {
-          if (pointInTriangle(a3.x, a3.y, b.x, b.y, c2.x, c2.y, p2.x, p2.y) && area(p2.prev, p2, p2.next) >= 0) {
+          if (pointInTriangle(a2.x, a2.y, b.x, b.y, c2.x, c2.y, p2.x, p2.y) && area(p2.prev, p2, p2.next) >= 0) {
             return false;
           }
           p2 = p2.next;
@@ -7410,51 +7410,51 @@ ${nonManifold.join("\n")}`);
         return true;
       };
       var isEarHashed = (ear, minX, minY, invSize) => {
-        const a3 = ear.prev;
+        const a2 = ear.prev;
         const b = ear;
         const c2 = ear.next;
-        if (area(a3, b, c2) >= 0) return false;
-        const minTX = a3.x < b.x ? a3.x < c2.x ? a3.x : c2.x : b.x < c2.x ? b.x : c2.x;
-        const minTY = a3.y < b.y ? a3.y < c2.y ? a3.y : c2.y : b.y < c2.y ? b.y : c2.y;
-        const maxTX = a3.x > b.x ? a3.x > c2.x ? a3.x : c2.x : b.x > c2.x ? b.x : c2.x;
-        const maxTY = a3.y > b.y ? a3.y > c2.y ? a3.y : c2.y : b.y > c2.y ? b.y : c2.y;
+        if (area(a2, b, c2) >= 0) return false;
+        const minTX = a2.x < b.x ? a2.x < c2.x ? a2.x : c2.x : b.x < c2.x ? b.x : c2.x;
+        const minTY = a2.y < b.y ? a2.y < c2.y ? a2.y : c2.y : b.y < c2.y ? b.y : c2.y;
+        const maxTX = a2.x > b.x ? a2.x > c2.x ? a2.x : c2.x : b.x > c2.x ? b.x : c2.x;
+        const maxTY = a2.y > b.y ? a2.y > c2.y ? a2.y : c2.y : b.y > c2.y ? b.y : c2.y;
         const minZ = zOrder(minTX, minTY, minX, minY, invSize);
         const maxZ = zOrder(maxTX, maxTY, minX, minY, invSize);
         let p2 = ear.prevZ;
         let n3 = ear.nextZ;
         while (p2 && p2.z >= minZ && n3 && n3.z <= maxZ) {
-          if (p2 !== ear.prev && p2 !== ear.next && pointInTriangle(a3.x, a3.y, b.x, b.y, c2.x, c2.y, p2.x, p2.y) && area(p2.prev, p2, p2.next) >= 0) return false;
+          if (p2 !== ear.prev && p2 !== ear.next && pointInTriangle(a2.x, a2.y, b.x, b.y, c2.x, c2.y, p2.x, p2.y) && area(p2.prev, p2, p2.next) >= 0) return false;
           p2 = p2.prevZ;
-          if (n3 !== ear.prev && n3 !== ear.next && pointInTriangle(a3.x, a3.y, b.x, b.y, c2.x, c2.y, n3.x, n3.y) && area(n3.prev, n3, n3.next) >= 0) return false;
+          if (n3 !== ear.prev && n3 !== ear.next && pointInTriangle(a2.x, a2.y, b.x, b.y, c2.x, c2.y, n3.x, n3.y) && area(n3.prev, n3, n3.next) >= 0) return false;
           n3 = n3.nextZ;
         }
         while (p2 && p2.z >= minZ) {
-          if (p2 !== ear.prev && p2 !== ear.next && pointInTriangle(a3.x, a3.y, b.x, b.y, c2.x, c2.y, p2.x, p2.y) && area(p2.prev, p2, p2.next) >= 0) return false;
+          if (p2 !== ear.prev && p2 !== ear.next && pointInTriangle(a2.x, a2.y, b.x, b.y, c2.x, c2.y, p2.x, p2.y) && area(p2.prev, p2, p2.next) >= 0) return false;
           p2 = p2.prevZ;
         }
         while (n3 && n3.z <= maxZ) {
-          if (n3 !== ear.prev && n3 !== ear.next && pointInTriangle(a3.x, a3.y, b.x, b.y, c2.x, c2.y, n3.x, n3.y) && area(n3.prev, n3, n3.next) >= 0) return false;
+          if (n3 !== ear.prev && n3 !== ear.next && pointInTriangle(a2.x, a2.y, b.x, b.y, c2.x, c2.y, n3.x, n3.y) && area(n3.prev, n3, n3.next) >= 0) return false;
           n3 = n3.nextZ;
         }
         return true;
       };
       var splitEarcut = (start, triangles, dim, minX, minY, invSize) => {
-        let a3 = start;
+        let a2 = start;
         do {
-          let b = a3.next.next;
-          while (b !== a3.prev) {
-            if (a3.i !== b.i && isValidDiagonal(a3, b)) {
-              let c2 = splitPolygon(a3, b);
-              a3 = filterPoints(a3, a3.next);
+          let b = a2.next.next;
+          while (b !== a2.prev) {
+            if (a2.i !== b.i && isValidDiagonal(a2, b)) {
+              let c2 = splitPolygon(a2, b);
+              a2 = filterPoints(a2, a2.next);
               c2 = filterPoints(c2, c2.next);
-              earcutLinked(a3, triangles, dim, minX, minY, invSize);
+              earcutLinked(a2, triangles, dim, minX, minY, invSize);
               earcutLinked(c2, triangles, dim, minX, minY, invSize);
               return;
             }
             b = b.next;
           }
-          a3 = a3.next;
-        } while (a3 !== start);
+          a2 = a2.next;
+        } while (a2 !== start);
       };
       var indexCurve = (start, minX, minY, invSize) => {
         let p2 = start;
@@ -7495,42 +7495,42 @@ ${nonManifold.join("\n")}`);
         const outlines = toOutlines(geometry);
         const solids = [];
         const holes = [];
-        outlines.forEach((outline, i) => {
-          const a3 = area(outline);
-          if (a3 < 0) {
-            holes.push(i);
-          } else if (a3 > 0) {
-            solids.push(i);
+        outlines.forEach((outline, i2) => {
+          const a2 = area(outline);
+          if (a2 < 0) {
+            holes.push(i2);
+          } else if (a2 > 0) {
+            solids.push(i2);
           }
         });
         const children = [];
         const parents = [];
-        solids.forEach((s5, i) => {
+        solids.forEach((s5, i2) => {
           const solid = outlines[s5];
-          children[i] = [];
+          children[i2] = [];
           holes.forEach((h, j) => {
             const hole = outlines[h];
             if (arePointsInside([hole[0]], {
               vertices: solid
             })) {
-              children[i].push(h);
+              children[i2].push(h);
               if (!parents[j]) parents[j] = [];
-              parents[j].push(i);
+              parents[j].push(i2);
             }
           });
         });
         holes.forEach((h, j) => {
           if (parents[j] && parents[j].length > 1) {
             const directParent = minIndex(parents[j], p2 => children[p2].length);
-            parents[j].forEach((p2, i) => {
-              if (i !== directParent) {
+            parents[j].forEach((p2, i2) => {
+              if (i2 !== directParent) {
                 children[p2] = children[p2].filter(c2 => c2 !== h);
               }
             });
           }
         });
-        return children.map((holes2, i) => ({
-          solid: outlines[solids[i]],
+        return children.map((holes2, i2) => ({
+          solid: outlines[solids[i2]],
           holes: holes2.map(h => outlines[h])
         }));
       };
@@ -7606,16 +7606,16 @@ ${nonManifold.join("\n")}`);
         hierarchy.roots.forEach(({solid, holes}) => {
           let index = solid.length;
           const holesIndex = [];
-          holes.forEach((hole, i) => {
+          holes.forEach((hole, i2) => {
             holesIndex.push(index);
             index += hole.length;
           });
           const vertices = [solid, ...holes].flat();
           const data = vertices.flat();
-          const getVertex = i => hierarchy.to3D(vertices[i]);
+          const getVertex = i2 => hierarchy.to3D(vertices[i2]);
           const indices = earcut(data, holesIndex);
-          for (let i = 0; i < indices.length; i += 3) {
-            const tri = indices.slice(i, i + 3).map(getVertex);
+          for (let i2 = 0; i2 < indices.length; i2 += 3) {
+            const tri = indices.slice(i2, i2 + 3).map(getVertex);
             polygons.push(poly3.fromPointsAndPlane(tri, hierarchy.plane));
           }
         });
@@ -7725,22 +7725,22 @@ ${nonManifold.join("\n")}`);
       var vec3 = require_vec3();
       var poly3 = require_poly3();
       var slice = require_slice();
-      var gcd = (a3, b) => {
-        if (a3 === b) {
-          return a3;
+      var gcd = (a2, b) => {
+        if (a2 === b) {
+          return a2;
         }
-        if (a3 < b) {
-          return gcd(b, a3);
+        if (a2 < b) {
+          return gcd(b, a2);
         }
         if (b === 1) {
           return 1;
         }
         if (b === 0) {
-          return a3;
+          return a2;
         }
-        return gcd(b, a3 % b);
+        return gcd(b, a2 % b);
       };
-      var lcm = (a3, b) => a3 * b / gcd(a3, b);
+      var lcm = (a2, b) => a2 * b / gcd(a2, b);
       var repartitionEdges = (newlength, edges) => {
         const multiple = newlength / edges.length;
         if (multiple === 1) {
@@ -7752,7 +7752,7 @@ ${nonManifold.join("\n")}`);
           const increment = vec3.subtract(vec3.create(), edge[1], edge[0]);
           vec3.divide(increment, increment, divisor);
           let prev = edge[0];
-          for (let i = 1; i <= multiple; ++i) {
+          for (let i2 = 1; i2 <= multiple; ++i2) {
             const next = vec3.add(vec3.create(), prev, increment);
             newEdges.push([prev, next]);
             prev = next;
@@ -7770,8 +7770,8 @@ ${nonManifold.join("\n")}`);
           if (newlength !== edges1.length) edges1 = repartitionEdges(newlength, edges1);
         }
         const walls = [];
-        edges0.forEach((edge0, i) => {
-          const edge1 = edges1[i];
+        edges0.forEach((edge0, i2) => {
+          const edge1 = edges1[i2];
           const poly0 = poly3.create([edge0[0], edge0[1], edge1[1]]);
           const poly0area = poly3.measureArea(poly0);
           if (Number.isFinite(poly0area) && poly0area > EPSAREA) walls.push(poly0);
@@ -8064,12 +8064,12 @@ ${nonManifold.join("\n")}`);
       var vec2 = require_vec2();
       var geom2 = require_geom2();
       var {isNumberArray} = require_commonChecks();
-      var solveAngleFromSSS = (a3, b, c2) => Math.acos((a3 * a3 + b * b - c2 * c2) / (2 * a3 * b));
-      var solveSideFromSAS = (a3, C, b) => {
+      var solveAngleFromSSS = (a2, b, c2) => Math.acos((a2 * a2 + b * b - c2 * c2) / (2 * a2 * b));
+      var solveSideFromSAS = (a2, C, b) => {
         if (C > NEPS) {
-          return Math.sqrt(a3 * a3 + b * b - 2 * a3 * b * Math.cos(C));
+          return Math.sqrt(a2 * a2 + b * b - 2 * a2 * b * Math.cos(C));
         }
-        return Math.sqrt((a3 - b) * (a3 - b) + a3 * b * C * C * (1 - C * C / 12));
+        return Math.sqrt((a2 - b) * (a2 - b) + a2 * b * C * C * (1 - C * C / 12));
       };
       var solveAAA = angles => {
         const eps = Math.abs(angles[0] + angles[1] + angles[2] - Math.PI);
@@ -8078,19 +8078,19 @@ ${nonManifold.join("\n")}`);
         const B = angles[1];
         const C = Math.PI - A - B;
         const c2 = 1;
-        const a3 = c2 / Math.sin(C) * Math.sin(A);
+        const a2 = c2 / Math.sin(C) * Math.sin(A);
         const b = c2 / Math.sin(C) * Math.sin(B);
-        return createTriangle(A, B, C, a3, b, c2);
+        return createTriangle(A, B, C, a2, b, c2);
       };
       var solveAAS = values => {
         const A = values[0];
         const B = values[1];
         const C = Math.PI + NEPS - A - B;
         if (C < NEPS) throw new Error("AAS triangles require angles that sum to PI");
-        const a3 = values[2];
-        const b = a3 / Math.sin(A) * Math.sin(B);
-        const c2 = a3 / Math.sin(A) * Math.sin(C);
-        return createTriangle(A, B, C, a3, b, c2);
+        const a2 = values[2];
+        const b = a2 / Math.sin(A) * Math.sin(B);
+        const c2 = a2 / Math.sin(A) * Math.sin(C);
+        return createTriangle(A, B, C, a2, b, c2);
       };
       var solveASA = values => {
         const A = values[0];
@@ -8098,44 +8098,44 @@ ${nonManifold.join("\n")}`);
         const C = Math.PI + NEPS - A - B;
         if (C < NEPS) throw new Error("ASA triangles require angles that sum to PI");
         const c2 = values[1];
-        const a3 = c2 / Math.sin(C) * Math.sin(A);
+        const a2 = c2 / Math.sin(C) * Math.sin(A);
         const b = c2 / Math.sin(C) * Math.sin(B);
-        return createTriangle(A, B, C, a3, b, c2);
+        return createTriangle(A, B, C, a2, b, c2);
       };
       var solveSAS = values => {
         const c2 = values[0];
         const B = values[1];
-        const a3 = values[2];
-        const b = solveSideFromSAS(c2, B, a3);
-        const A = solveAngleFromSSS(b, c2, a3);
+        const a2 = values[2];
+        const b = solveSideFromSAS(c2, B, a2);
+        const A = solveAngleFromSSS(b, c2, a2);
         const C = Math.PI - A - B;
-        return createTriangle(A, B, C, a3, b, c2);
+        return createTriangle(A, B, C, a2, b, c2);
       };
       var solveSSA = values => {
         const c2 = values[0];
-        const a3 = values[1];
+        const a2 = values[1];
         const C = values[2];
-        const A = Math.asin(a3 * Math.sin(C) / c2);
+        const A = Math.asin(a2 * Math.sin(C) / c2);
         const B = Math.PI - A - C;
         const b = c2 / Math.sin(C) * Math.sin(B);
-        return createTriangle(A, B, C, a3, b, c2);
+        return createTriangle(A, B, C, a2, b, c2);
       };
       var solveSSS = lengths => {
-        const a3 = lengths[1];
+        const a2 = lengths[1];
         const b = lengths[2];
         const c2 = lengths[0];
-        if (a3 + b <= c2 || b + c2 <= a3 || c2 + a3 <= b) {
+        if (a2 + b <= c2 || b + c2 <= a2 || c2 + a2 <= b) {
           throw new Error("SSS triangle is incorrect, as the longest side is longer than the sum of the other sides");
         }
-        const A = solveAngleFromSSS(b, c2, a3);
-        const B = solveAngleFromSSS(c2, a3, b);
+        const A = solveAngleFromSSS(b, c2, a2);
+        const B = solveAngleFromSSS(c2, a2, b);
         const C = Math.PI - A - B;
-        return createTriangle(A, B, C, a3, b, c2);
+        return createTriangle(A, B, C, a2, b, c2);
       };
-      var createTriangle = (A, B, C, a3, b, c2) => {
+      var createTriangle = (A, B, C, a2, b, c2) => {
         const p0 = vec2.fromValues(0, 0);
         const p1 = vec2.fromValues(c2, 0);
-        const p2 = vec2.fromValues(a3, 0);
+        const p2 = vec2.fromValues(a2, 0);
         vec2.add(p2, vec2.rotate(p2, p2, [0, 0], Math.PI - B), p1);
         return geom2.fromPoints([p0, p1, p2]);
       };
@@ -8350,16 +8350,16 @@ ${nonManifold.join("\n")}`);
         const width = glyph.shift() * ratio;
         const segments = [];
         let polyline = [];
-        for (let i = 0, il = glyph.length; i < il; i += 2) {
-          const gx = ratio * glyph[i] + xOffset;
-          const gy = ratio * glyph[i + 1] + yOffset + extrudeYOffset;
-          if (glyph[i] !== void 0) {
+        for (let i2 = 0, il = glyph.length; i2 < il; i2 += 2) {
+          const gx = ratio * glyph[i2] + xOffset;
+          const gy = ratio * glyph[i2 + 1] + yOffset + extrudeYOffset;
+          if (glyph[i2] !== void 0) {
             polyline.push([gx, gy]);
             continue;
           }
           segments.push(polyline);
           polyline = [];
-          i--;
+          i2--;
         }
         if (polyline.length) {
           segments.push(polyline);
@@ -8387,8 +8387,8 @@ ${nonManifold.join("\n")}`);
         const segments = line.segments;
         let segment = null;
         let point = null;
-        for (let i = 0, il = segments.length; i < il; i++) {
-          segment = segments[i];
+        for (let i2 = 0, il = segments.length; i2 < il; i2++) {
+          segment = segments[i2];
           for (let j = 0, jl = segment.length; j < jl; j++) {
             point = segment[j];
             segment[j] = [point[0] + x, point[1] + y];
@@ -8399,7 +8399,7 @@ ${nonManifold.join("\n")}`);
       var vectorText = (options, text) => {
         const {xOffset, yOffset, input, font, height, align, extrudeOffset, lineSpacing, letterSpacing} = vectorParams(options, text);
         let [x, y] = [xOffset, yOffset];
-        let i, il, char, vect, width, diff;
+        let i2, il, char, vect, width, diff;
         let line = {
           width: 0,
           segments: []
@@ -8416,8 +8416,8 @@ ${nonManifold.join("\n")}`);
             segments: []
           };
         };
-        for ((i = 0, il = input.length); i < il; i++) {
-          char = input[i];
+        for ((i2 = 0, il = input.length); i2 < il; i2++) {
+          char = input[i2];
           vect = vectorChar({
             xOffset: x,
             yOffset: y,
@@ -8441,8 +8441,8 @@ ${nonManifold.join("\n")}`);
         if (line.segments.length) {
           pushLine();
         }
-        for ((i = 0, il = lines.length); i < il; i++) {
-          line = lines[i];
+        for ((i2 = 0, il = lines.length); i2 < il; i2++) {
+          line = lines[i2];
           if (maxWidth > line.width) {
             diff = maxWidth - line.width;
             if (align === "right") {
@@ -8506,7 +8506,7 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/modeling/src/utils/fnNumberSort.js"(exports, module) {
       "use strict";
       init_define_process();
-      var fnNumberSort = (a3, b) => a3 - b;
+      var fnNumberSort = (a2, b) => a2 - b;
       module.exports = fnNumberSort;
     }
   });
@@ -8578,9 +8578,9 @@ ${nonManifold.join("\n")}`);
           return null;
         }
         const vert1Indices = [];
-        const points3D = polygon.vertices.filter((vertex, i) => {
+        const points3D = polygon.vertices.filter((vertex, i2) => {
           if (vertex[2] > 0) {
-            vert1Indices.push(i);
+            vert1Indices.push(i2);
             return true;
           }
           return false;
@@ -8676,8 +8676,8 @@ ${nonManifold.join("\n")}`);
         invert() {
           const queue = [this];
           let node;
-          for (let i = 0; i < queue.length; i++) {
-            node = queue[i];
+          for (let i2 = 0; i2 < queue.length; i2++) {
+            node = queue[i2];
             if (node.plane) node.plane = plane.flip(plane.create(), node.plane);
             if (node.front) queue.push(node.front);
             if (node.back) queue.push(node.back);
@@ -8702,8 +8702,8 @@ ${nonManifold.join("\n")}`);
               const frontnodes = [];
               const coplanarfrontnodes = alsoRemovecoplanarFront ? backnodes : frontnodes;
               const numpolygontreenodes = polygontreenodes.length;
-              for (let i = 0; i < numpolygontreenodes; i++) {
-                const treenode = polygontreenodes[i];
+              for (let i2 = 0; i2 < numpolygontreenodes; i2++) {
+                const treenode = polygontreenodes[i2];
                 if (!treenode.isRemoved()) {
                   treenode.splitByPlane(plane2, coplanarfrontnodes, backnodes, frontnodes, backnodes);
                 }
@@ -8721,8 +8721,8 @@ ${nonManifold.join("\n")}`);
                   polygontreenodes: backnodes
                 });
               } else {
-                for (let i = 0; i < numbacknodes; i++) {
-                  backnodes[i].remove();
+                for (let i2 = 0; i2 < numbacknodes; i2++) {
+                  backnodes[i2].remove();
                 }
               }
             }
@@ -8763,8 +8763,8 @@ ${nonManifold.join("\n")}`);
             const frontnodes = [];
             const backnodes = [];
             const n3 = polygontreenodes.length;
-            for (let i = 0; i < n3; ++i) {
-              polygontreenodes[i].splitByPlane(node.plane, node.polygontreenodes, backnodes, frontnodes, backnodes);
+            for (let i2 = 0; i2 < n3; ++i2) {
+              polygontreenodes[i2].splitByPlane(node.plane, node.polygontreenodes, backnodes, frontnodes, backnodes);
             }
             if (frontnodes.length > 0) {
               if (!node.front) node.front = new _Node(node);
@@ -8832,8 +8832,8 @@ ${nonManifold.join("\n")}`);
           let hasback = false;
           const vertexIsBack = [];
           const MINEPS = -EPS;
-          for (let i = 0; i < numvertices; i++) {
-            const t4 = vec3.dot(splane, vertices[i]) - splane[3];
+          for (let i2 = 0; i2 < numvertices; i2++) {
+            const t4 = vec3.dot(splane, vertices[i2]) - splane[3];
             const isback = t4 < MINEPS;
             vertexIsBack.push(isback);
             if (t4 > EPS) hasfront = true;
@@ -8942,9 +8942,9 @@ ${nonManifold.join("\n")}`);
             this.removed = true;
             this.polygon = null;
             const parentschildren = this.parent.children;
-            const i = parentschildren.indexOf(this);
-            if (i < 0) throw new Error("Assertion failed");
-            parentschildren.splice(i, 1);
+            const i2 = parentschildren.indexOf(this);
+            if (i2 < 0) throw new Error("Assertion failed");
+            parentschildren.splice(i2, 1);
             this.parent.recursivelyInvalidatePolygon();
           }
         }
@@ -8965,9 +8965,9 @@ ${nonManifold.join("\n")}`);
         getPolygons(result) {
           let children = [this];
           const queue = [children];
-          let i, j, l2, node;
-          for (i = 0; i < queue.length; ++i) {
-            children = queue[i];
+          let i2, j, l2, node;
+          for (i2 = 0; i2 < queue.length; ++i2) {
+            children = queue[i2];
             for ((j = 0, l2 = children.length); j < l2; j++) {
               node = children[j];
               if (node.polygon) {
@@ -8981,13 +8981,13 @@ ${nonManifold.join("\n")}`);
         splitByPlane(plane, coplanarfrontnodes, coplanarbacknodes, frontnodes, backnodes) {
           if (this.children.length) {
             const queue = [this.children];
-            let i;
+            let i2;
             let j;
             let l2;
             let node;
             let nodes;
-            for (i = 0; i < queue.length; i++) {
-              nodes = queue[i];
+            for (i2 = 0; i2 < queue.length; i2++) {
+              nodes = queue[i2];
               for ((j = 0, l2 = nodes.length); j < l2; j++) {
                 node = nodes[j];
                 if (node.children.length > 0) {
@@ -9049,9 +9049,9 @@ ${nonManifold.join("\n")}`);
         invertSub() {
           let children = [this];
           const queue = [children];
-          let i, j, l2, node;
-          for (i = 0; i < queue.length; i++) {
-            children = queue[i];
+          let i2, j, l2, node;
+          for (i2 = 0; i2 < queue.length; i2++) {
+            children = queue[i2];
             for ((j = 0, l2 = children.length); j < l2; j++) {
               node = children[j];
               if (node.polygon) {
@@ -9070,8 +9070,8 @@ ${nonManifold.join("\n")}`);
         clear() {
           let children = [this];
           const queue = [children];
-          for (let i = 0; i < queue.length; ++i) {
-            children = queue[i];
+          for (let i2 = 0; i2 < queue.length; ++i2) {
+            children = queue[i2];
             const l2 = children.length;
             for (let j = 0; j < l2; j++) {
               const node = children[j];
@@ -9090,10 +9090,10 @@ ${nonManifold.join("\n")}`);
           let result = "";
           let children = [this];
           const queue = [children];
-          let i, j, l2, node;
-          for (i = 0; i < queue.length; ++i) {
-            children = queue[i];
-            const prefix = (" ").repeat(i);
+          let i2, j, l2, node;
+          for (i2 = 0; i2 < queue.length; ++i2) {
+            children = queue[i2];
+            const prefix = (" ").repeat(i2);
             for ((j = 0, l2 = children.length); j < l2; j++) {
               node = children[j];
               result += `${prefix}PolygonTreeNode (${node.isRootNode()}): ${node.children.length}`;
@@ -9139,8 +9139,8 @@ ${nonManifold.join("\n")}`);
         }
         addPolygons(polygons) {
           const polygontreenodes = new Array(polygons.length);
-          for (let i = 0; i < polygons.length; i++) {
-            polygontreenodes[i] = this.polygonTree.addChild(polygons[i]);
+          for (let i2 = 0; i2 < polygons.length; i2++) {
+            polygontreenodes[i2] = this.polygonTree.addChild(polygons[i2]);
           }
           this.rootnode.addPolygonTreeNodes(polygontreenodes);
         }
@@ -9175,16 +9175,16 @@ ${nonManifold.join("\n")}`);
         if (!mayOverlap(geometry1, geometry2)) {
           return geom32.create();
         }
-        const a3 = new Tree(geom32.toPolygons(geometry1, true));
+        const a2 = new Tree(geom32.toPolygons(geometry1, true));
         const b = new Tree(geom32.toPolygons(geometry2, true));
-        a3.invert();
-        b.clipTo(a3);
+        a2.invert();
+        b.clipTo(a2);
         b.invert();
-        a3.clipTo(b);
-        b.clipTo(a3);
-        a3.addPolygons(b.allPolygons());
-        a3.invert();
-        const newpolygons = a3.allPolygons();
+        a2.clipTo(b);
+        b.clipTo(a2);
+        a2.addPolygons(b.allPolygons());
+        a2.invert();
+        const newpolygons = a2.allPolygons();
         return geom32.create(newpolygons);
       };
       module.exports = intersectGeom3Sub;
@@ -9261,7 +9261,7 @@ ${nonManifold.join("\n")}`);
       var vec3 = require_vec3();
       var measureEpsilon = require_measureEpsilon();
       var geom32 = require_geom3();
-      var sortNb = array => array.sort((a3, b) => a3 - b).filter((item, pos, ary) => !pos || item !== ary[pos - 1]);
+      var sortNb = array => array.sort((a2, b) => a2 - b).filter((item, pos, ary) => !pos || item !== ary[pos - 1]);
       var insertMapping = (map, point, index) => {
         const key = `${point}`;
         const mapping = map.get(key);
@@ -9299,11 +9299,11 @@ ${nonManifold.join("\n")}`);
         indexesPerPoint.clear();
         let merges = 0;
         const ippl = indexesPerPolygon.length;
-        for (let i = 0; i < ippl; i++) {
-          const mapi = indexesPerPolygon[i];
+        for (let i2 = 0; i2 < ippl; i2++) {
+          const mapi = indexesPerPolygon[i2];
           if (mapi.e > 0) {
             const indexes = new Array(pl);
-            indexes[i] = true;
+            indexes[i2] = true;
             do {
               merges = 0;
               indexes.forEach((e5, j) => {
@@ -9321,10 +9321,10 @@ ${nonManifold.join("\n")}`);
           }
         }
         const newgeometries = [];
-        for (let i = 0; i < ippl; i++) {
-          if (indexesPerPolygon[i].indexes) {
+        for (let i2 = 0; i2 < ippl; i2++) {
+          if (indexesPerPolygon[i2].indexes) {
             const newpolygons = [];
-            indexesPerPolygon[i].indexes.forEach((e5, p2) => newpolygons.push(polygons[p2]));
+            indexesPerPolygon[i2].indexes.forEach((e5, p2) => newpolygons.push(polygons[p2]));
             newgeometries.push(geom32.create(newpolygons));
           }
         }
@@ -9363,14 +9363,14 @@ ${nonManifold.join("\n")}`);
         if (!mayOverlap(geometry1, geometry2)) {
           return geom32.clone(geometry1);
         }
-        const a3 = new Tree(geom32.toPolygons(geometry1, true));
+        const a2 = new Tree(geom32.toPolygons(geometry1, true));
         const b = new Tree(geom32.toPolygons(geometry2, true));
-        a3.invert();
-        a3.clipTo(b);
-        b.clipTo(a3, true);
-        a3.addPolygons(b.allPolygons());
-        a3.invert();
-        const newpolygons = a3.allPolygons();
+        a2.invert();
+        a2.clipTo(b);
+        b.clipTo(a2, true);
+        a2.addPolygons(b.allPolygons());
+        a2.invert();
+        const newpolygons = a2.allPolygons();
         return geom32.create(newpolygons);
       };
       module.exports = subtractGeom3Sub;
@@ -9451,14 +9451,14 @@ ${nonManifold.join("\n")}`);
         if (!mayOverlap(geometry1, geometry2)) {
           return unionForNonIntersecting(geometry1, geometry2);
         }
-        const a3 = new Tree(geom32.toPolygons(geometry1, true));
+        const a2 = new Tree(geom32.toPolygons(geometry1, true));
         const b = new Tree(geom32.toPolygons(geometry2, true));
-        a3.clipTo(b, false);
-        b.clipTo(a3);
+        a2.clipTo(b, false);
+        b.clipTo(a2);
         b.invert();
-        b.clipTo(a3);
+        b.clipTo(a2);
         b.invert();
-        const newpolygons = a3.allPolygons().concat(b.allPolygons());
+        const newpolygons = a2.allPolygons().concat(b.allPolygons());
         const result = geom32.create(newpolygons);
         return result;
       };
@@ -9478,11 +9478,11 @@ ${nonManifold.join("\n")}`);
       var unionSub = require_unionGeom3Sub();
       var union2 = (...geometries) => {
         geometries = flatten(geometries);
-        let i;
-        for (i = 1; i < geometries.length; i += 2) {
-          geometries.push(unionSub(geometries[i - 1], geometries[i]));
+        let i2;
+        for (i2 = 1; i2 < geometries.length; i2 += 2) {
+          geometries.push(unionSub(geometries[i2 - 1], geometries[i2]));
         }
-        let newgeometry = geometries[i - 1];
+        let newgeometry = geometries[i2 - 1];
         return newgeometry;
       };
       module.exports = union2;
@@ -9574,9 +9574,9 @@ ${nonManifold.join("\n")}`);
         const newCorners = [];
         const of = vec2.create();
         const n3 = points.length;
-        for (let i = 0; i < n3; i++) {
-          const j = (i + 1) % n3;
-          const p0 = points[i];
+        for (let i2 = 0; i2 < n3; i2++) {
+          const j = (i2 + 1) % n3;
+          const p0 = points[i2];
           const p1 = points[j];
           orientation ? vec2.subtract(of, p0, p1) : vec2.subtract(of, p1, p0);
           vec2.normal(of, of);
@@ -9633,13 +9633,13 @@ ${nonManifold.join("\n")}`);
             const ip = line2.intersectPointOfLines(line0, line1);
             if (Number.isFinite(ip[0]) && Number.isFinite(ip[1])) {
               const p0 = corner.s0[1];
-              const i = pointIndex.get(p0);
-              newPoints[i] = ip;
-              newPoints[(i + 1) % newPoints.length] = void 0;
+              const i2 = pointIndex.get(p0);
+              newPoints[i2] = ip;
+              newPoints[(i2 + 1) % newPoints.length] = void 0;
             } else {
               const p0 = corner.s1[0];
-              const i = pointIndex.get(p0);
-              newPoints[i] = void 0;
+              const i2 = pointIndex.get(p0);
+              newPoints[i2] = void 0;
             }
           });
           newPoints = newPoints.filter(p2 => p2 !== void 0);
@@ -9663,8 +9663,8 @@ ${nonManifold.join("\n")}`);
               const step = rotation2 / cornersegments;
               const start = vec2.angle(vec2.subtract(v0, corner.s0[1], corner.c));
               const cornerpoints = [];
-              for (let i = 1; i < cornersegments; i++) {
-                const radians = start + step * i;
+              for (let i2 = 1; i2 < cornersegments; i2++) {
+                const radians = start + step * i2;
                 const point = vec2.fromAngleRadians(vec2.create(), radians);
                 vec2.scale(point, point, delta);
                 vec2.add(point, point, corner.c);
@@ -9672,14 +9672,14 @@ ${nonManifold.join("\n")}`);
               }
               if (cornerpoints.length > 0) {
                 const p0 = corner.s0[1];
-                let i = newPoints.findIndex(point => vec2.equals(p0, point));
-                i = (i + 1) % newPoints.length;
-                newPoints.splice(i, 0, ...cornerpoints);
+                let i2 = newPoints.findIndex(point => vec2.equals(p0, point));
+                i2 = (i2 + 1) % newPoints.length;
+                newPoints.splice(i2, 0, ...cornerpoints);
               }
             } else {
               const p0 = corner.s1[0];
-              const i = newPoints.findIndex(point => vec2.equals(p0, point));
-              newPoints.splice(i, 1);
+              const i2 = newPoints.findIndex(point => vec2.equals(p0, point));
+              newPoints.splice(i2, 1);
             }
           });
         }
@@ -9839,16 +9839,16 @@ ${nonManifold.join("\n")}`);
           return v4;
         },
         line3Dto2D: function (line3d) {
-          const a3 = line3d.point;
-          const b = line3d.direction.plus(a3);
-          const a2d = this.to2D(a3);
+          const a2 = line3d.point;
+          const b = line3d.direction.plus(a2);
+          const a2d = this.to2D(a2);
           const b2d = this.to2D(b);
           return Line2D.fromPoints(a2d, b2d);
         },
         line2Dto3D: function (line2d) {
-          const a3 = line2d.origin();
-          const b = line2d.direction().plus(a3);
-          const a3d = this.to3D(a3);
+          const a2 = line2d.origin();
+          const b = line2d.direction().plus(a2);
+          const a3d = this.to3D(a2);
           const b3d = this.to3D(b);
           return Line3D.fromPoints(a3d, b3d);
         },
@@ -9895,8 +9895,8 @@ ${nonManifold.join("\n")}`);
           if (numvertices > 0) {
             let miny;
             let maxy;
-            for (let i = 0; i < numvertices; i++) {
-              let pos2d = orthobasis.to2D(poly3d.vertices[i]);
+            for (let i2 = 0; i2 < numvertices; i2++) {
+              let pos2d = orthobasis.to2D(poly3d.vertices[i2]);
               const ycoordinatebin = Math.floor(pos2d[1] * ycoordinateBinningFactor);
               let newy;
               if (ycoordinatebins.has(ycoordinatebin)) {
@@ -9912,11 +9912,11 @@ ${nonManifold.join("\n")}`);
               pos2d = vec2.fromValues(pos2d[0], newy);
               vertices2d.push(pos2d);
               const y = pos2d[1];
-              if (i === 0 || y < miny) {
+              if (i2 === 0 || y < miny) {
                 miny = y;
-                minindex = i;
+                minindex = i2;
               }
-              if (i === 0 || y > maxy) {
+              if (i2 === 0 || y > maxy) {
                 maxy = y;
               }
               let polygonindexes = ycoordinatetopolygonindexes.get(y);
@@ -10004,19 +10004,19 @@ ${nonManifold.join("\n")}`);
               const topvertexindex = polygontopvertexindexes[polygonindex];
               let topleftvertexindex = topvertexindex;
               while (true) {
-                let i = topleftvertexindex + 1;
-                if (i >= numvertices) i = 0;
-                if (vertices2d[i][1] !== ycoordinate) break;
-                if (i === topvertexindex) break;
-                topleftvertexindex = i;
+                let i2 = topleftvertexindex + 1;
+                if (i2 >= numvertices) i2 = 0;
+                if (vertices2d[i2][1] !== ycoordinate) break;
+                if (i2 === topvertexindex) break;
+                topleftvertexindex = i2;
               }
               let toprightvertexindex = topvertexindex;
               while (true) {
-                let i = toprightvertexindex - 1;
-                if (i < 0) i = numvertices - 1;
-                if (vertices2d[i][1] !== ycoordinate) break;
-                if (i === topleftvertexindex) break;
-                toprightvertexindex = i;
+                let i2 = toprightvertexindex - 1;
+                if (i2 < 0) i2 = numvertices - 1;
+                if (vertices2d[i2][1] !== ycoordinate) break;
+                if (i2 === topleftvertexindex) break;
+                toprightvertexindex = i2;
               }
               let nextleftvertexindex = topleftvertexindex + 1;
               if (nextleftvertexindex >= numvertices) nextleftvertexindex = 0;
@@ -10074,8 +10074,8 @@ ${nonManifold.join("\n")}`);
           if (yindex > 0) {
             const prevcontinuedindexes = new Set();
             const matchedindexes = new Set();
-            for (let i = 0; i < newoutpolygonrow.length; i++) {
-              const thispolygon = newoutpolygonrow[i];
+            for (let i2 = 0; i2 < newoutpolygonrow.length; i2++) {
+              const thispolygon = newoutpolygonrow[i2];
               for (let ii = 0; ii < prevoutpolygonrow.length; ii++) {
                 if (!matchedindexes.has(ii)) {
                   const prevpolygon = prevoutpolygonrow[ii];
@@ -10119,8 +10119,8 @@ ${nonManifold.join("\n")}`);
               }
             }
           }
-          for (let i = 0; i < newoutpolygonrow.length; i++) {
-            const thispolygon = newoutpolygonrow[i];
+          for (let i2 = 0; i2 < newoutpolygonrow.length; i2++) {
+            const thispolygon = newoutpolygonrow[i2];
             if (!thispolygon.outpolygon) {
               thispolygon.outpolygon = {
                 leftpoints: [],
@@ -10204,9 +10204,9 @@ ${nonManifold.join("\n")}`);
         const newpolygons = [polygon1];
         const polygon2 = poly3.transform(mat42.fromTranslation(mat42.create(), offsetvector), polygon1);
         const numvertices = polygon1.vertices.length;
-        for (let i = 0; i < numvertices; i++) {
-          const nexti = i < numvertices - 1 ? i + 1 : 0;
-          const sideFacePolygon = poly3.create([polygon1.vertices[i], polygon2.vertices[i], polygon2.vertices[nexti], polygon1.vertices[nexti]]);
+        for (let i2 = 0; i2 < numvertices; i2++) {
+          const nexti = i2 < numvertices - 1 ? i2 + 1 : 0;
+          const sideFacePolygon = poly3.create([polygon1.vertices[i2], polygon2.vertices[i2], polygon2.vertices[nexti], polygon1.vertices[nexti]]);
           newpolygons.push(sideFacePolygon);
         }
         newpolygons.push(poly3.invert(polygon2));
@@ -10252,8 +10252,8 @@ ${nonManifold.join("\n")}`);
         }
       };
       var addUniqueAngle = (map, angle) => {
-        const i = map.findIndex(item => item === angle);
-        if (i < 0) {
+        const i2 = map.findIndex(item => item === angle);
+        if (i2 < 0) {
           map.push(angle);
         }
       };
@@ -10275,10 +10275,10 @@ ${nonManifold.join("\n")}`);
           const extrudedface = extrudePolygon(extrudevector, translatedpolygon);
           result = unionGeom3Sub(result, extrudedface);
           const vertices = polygon.vertices;
-          for (let i = 0; i < vertices.length; i++) {
-            mapPlaneToVertex(vertices2planes, vertices[i], poly3.plane(polygon));
-            const j = (i + 1) % vertices.length;
-            const edge = [vertices[i], vertices[j]];
+          for (let i2 = 0; i2 < vertices.length; i2++) {
+            mapPlaneToVertex(vertices2planes, vertices[i2], poly3.plane(polygon));
+            const j = (i2 + 1) % vertices.length;
+            const edge = [vertices[i2], vertices[j]];
             mapPlaneToEdge(edges2planes, edge, poly3.plane(polygon));
           }
         });
@@ -10292,11 +10292,11 @@ ${nonManifold.join("\n")}`);
           const xbase = planes[0];
           const ybase = vec3.cross(vec3.create(), xbase, zbase);
           let angles = [];
-          for (let i = 0; i < segments; i++) {
-            addUniqueAngle(angles, i * Math.PI * 2 / segments);
+          for (let i2 = 0; i2 < segments; i2++) {
+            addUniqueAngle(angles, i2 * Math.PI * 2 / segments);
           }
-          for (let i = 0, iMax = planes.length; i < iMax; i++) {
-            const planenormal = planes[i];
+          for (let i2 = 0, iMax = planes.length; i2 < iMax; i2++) {
+            const planenormal = planes[i2];
             const si = vec3.dot(ybase, planenormal);
             const co = vec3.dot(xbase, planenormal);
             let angle = Math.atan2(si, co);
@@ -10313,8 +10313,8 @@ ${nonManifold.join("\n")}`);
           const startfacevertices = [];
           const endfacevertices = [];
           const polygons2 = [];
-          for (let i = -1; i < numangles; i++) {
-            const angle = angles[i < 0 ? i + numangles : i];
+          for (let i2 = -1; i2 < numangles; i2++) {
+            const angle = angles[i2 < 0 ? i2 + numangles : i2];
             const si = Math.sin(angle);
             const co = Math.cos(angle);
             vec3.scale(v1, xbase, co * delta);
@@ -10323,13 +10323,13 @@ ${nonManifold.join("\n")}`);
             const p1 = vec3.add(vec3.create(), startpoint, v1);
             const p2 = vec3.add(vec3.create(), endpoint, v1);
             let skip = false;
-            if (i >= 0) {
+            if (i2 >= 0) {
               if (vec3.distance(p1, prevp1) < EPS) {
                 skip = true;
               }
             }
             if (!skip) {
-              if (i >= 0) {
+              if (i2 >= 0) {
                 startfacevertices.push(p1);
                 endfacevertices.push(p2);
                 const points = [prevp2, p2, p1, prevp1];
@@ -10352,8 +10352,8 @@ ${nonManifold.join("\n")}`);
           const xaxis = planes[0];
           let bestzaxis = null;
           let bestzaxisorthogonality = 0;
-          for (let i = 1; i < planes.length; i++) {
-            const normal = planes[i];
+          for (let i2 = 1; i2 < planes.length; i2++) {
+            const normal = planes[i2];
             const cross = vec3.cross(v1, xaxis, normal);
             const crosslength = vec3.length(cross);
             if (crosslength > 0.05) {
@@ -10450,13 +10450,13 @@ ${nonManifold.join("\n")}`);
           const e2iStart = vec2.angle(vec2.subtract(vec2.create(), external[external.length - 1], eCorner));
           const iCorner = points[0];
           const i2eStart = vec2.angle(vec2.subtract(vec2.create(), internal[0], iCorner));
-          for (let i = 1; i < capSegments; i++) {
-            let radians = e2iStart + step * i;
+          for (let i2 = 1; i2 < capSegments; i2++) {
+            let radians = e2iStart + step * i2;
             let point = vec2.fromAngleRadians(vec2.create(), radians);
             vec2.scale(point, point, delta);
             vec2.add(point, point, eCorner);
             e2iCap.push(point);
-            radians = i2eStart + step * i;
+            radians = i2eStart + step * i2;
             point = vec2.fromAngleRadians(vec2.create(), radians);
             vec2.scale(point, point, delta);
             vec2.add(point, point, iCorner);
@@ -10832,8 +10832,8 @@ ${nonManifold.join("\n")}`);
         if (epsilon === 0) return geom2.create();
         const polygons = geom32.toPolygons(geometry);
         let projpolys = [];
-        for (let i = 0; i < polygons.length; i++) {
-          const newpoints = polygons[i].vertices.map(v => plane.projectionOfPoint(projplane, v));
+        for (let i2 = 0; i2 < polygons.length; i2++) {
+          const newpoints = polygons[i2].vertices.map(v => plane.projectionOfPoint(projplane, v));
           const newpoly = poly3.create(newpoints);
           const newplane = poly3.plane(newpoly);
           if (!aboutEqualNormals(projplane, newplane)) continue;
@@ -10844,7 +10844,7 @@ ${nonManifold.join("\n")}`);
           const rotation = mat42.fromVectorRotation(mat42.create(), projplane, [0, 0, 1]);
           projpolys = projpolys.map(p2 => poly3.transform(rotation, p2));
         }
-        projpolys = projpolys.sort((a3, b) => poly3.measureArea(b) - poly3.measureArea(a3));
+        projpolys = projpolys.sort((a2, b) => poly3.measureArea(b) - poly3.measureArea(a2));
         const projgeoms = projpolys.map(p2 => geom2.fromPoints(p2.vertices));
         return unionGeom2(projgeoms);
       };
@@ -11003,12 +11003,12 @@ ${nonManifold.join("\n")}`);
       var cross = require_cross();
       var subtract2 = require_subtract();
       var squaredLength = require_squaredLength();
-      var distanceSquared = (p2, a3, b) => {
+      var distanceSquared = (p2, a2, b) => {
         const ab = [];
         const ap = [];
         const cr = [];
-        subtract2(ab, b, a3);
-        subtract2(ap, p2, a3);
+        subtract2(ab, b, a2);
+        subtract2(ap, p2, a2);
         const area = squaredLength(cross(cr, ap, ab));
         const s5 = squaredLength(ab);
         if (s5 === 0) {
@@ -11016,7 +11016,7 @@ ${nonManifold.join("\n")}`);
         }
         return area / s5;
       };
-      var pointLineDistance = (point, a3, b) => Math.sqrt(distanceSquared(point, a3, b));
+      var pointLineDistance = (point, a2, b) => Math.sqrt(distanceSquared(point, a2, b));
       module.exports = pointLineDistance;
     }
   });
@@ -11103,16 +11103,16 @@ ${nonManifold.join("\n")}`);
             node.next.prev = node.prev;
           }
         }
-        removeChain(a3, b) {
-          if (!a3.prev) {
+        removeChain(a2, b) {
+          if (!a2.prev) {
             this.head = b.next;
           } else {
-            a3.prev.next = b.next;
+            a2.prev.next = b.next;
           }
           if (!b.next) {
-            this.tail = a3.prev;
+            this.tail = a2.prev;
           } else {
-            b.next.prev = a3.prev;
+            b.next.prev = a2.prev;
           }
         }
         first() {
@@ -11207,18 +11207,18 @@ ${nonManifold.join("\n")}`);
           this.edge = null;
           this.nVertices = 0;
         }
-        getEdge(i) {
-          if (typeof i !== "number") {
+        getEdge(i2) {
+          if (typeof i2 !== "number") {
             throw Error("requires a number");
           }
           let it = this.edge;
-          while (i > 0) {
+          while (i2 > 0) {
             it = it.next;
-            i -= 1;
+            i2 -= 1;
           }
-          while (i < 0) {
+          while (i2 < 0) {
             it = it.prev;
-            i += 1;
+            i2 += 1;
           }
           return it;
         }
@@ -11409,8 +11409,8 @@ ${nonManifold.join("\n")}`);
           this.claimed = new VertexList();
           this.unclaimed = new VertexList();
           this.vertices = [];
-          for (let i = 0; i < points.length; i += 1) {
-            this.vertices.push(new Vertex(points[i], i));
+          for (let i2 = 0; i2 < points.length; i2 += 1) {
+            this.vertices.push(new Vertex(points[i2], i2));
           }
           this.discardedFaces = [];
           this.vertexPointIndices = [];
@@ -11470,8 +11470,8 @@ ${nonManifold.join("\n")}`);
             vertexNext = vertex.next;
             let maxDistance = this.tolerance;
             let maxFace;
-            for (let i = 0; i < newFaces.length; i += 1) {
-              const face = newFaces[i];
+            for (let i2 = 0; i2 < newFaces.length; i2 += 1) {
+              const face = newFaces[i2];
               if (face.mark === VISIBLE) {
                 const dist = face.distanceToPlane(vertex.point);
                 if (dist > maxDistance) {
@@ -11493,15 +11493,15 @@ ${nonManifold.join("\n")}`);
           const max = [];
           const minVertices = [];
           const maxVertices = [];
-          let i, j;
-          for (i = 0; i < 3; i += 1) {
-            minVertices[i] = maxVertices[i] = this.vertices[0];
+          let i2, j;
+          for (i2 = 0; i2 < 3; i2 += 1) {
+            minVertices[i2] = maxVertices[i2] = this.vertices[0];
           }
-          for (i = 0; i < 3; i += 1) {
-            min[i] = max[i] = this.vertices[0].point[i];
+          for (i2 = 0; i2 < 3; i2 += 1) {
+            min[i2] = max[i2] = this.vertices[0].point[i2];
           }
-          for (i = 1; i < this.vertices.length; i += 1) {
-            const vertex = this.vertices[i];
+          for (i2 = 1; i2 < this.vertices.length; i2 += 1) {
+            const vertex = this.vertices[i2];
             const point = vertex.point;
             for (j = 0; j < 3; j += 1) {
               if (point[j] < min[j]) {
@@ -11523,21 +11523,21 @@ ${nonManifold.join("\n")}`);
           const vertices = this.vertices;
           const [min, max] = this.computeExtremes();
           let v2, v3;
-          let i, j;
+          let i2, j;
           let maxDistance = 0;
           let indexMax = 0;
-          for (i = 0; i < 3; i += 1) {
-            const distance = max[i].point[i] - min[i].point[i];
+          for (i2 = 0; i2 < 3; i2 += 1) {
+            const distance = max[i2].point[i2] - min[i2].point[i2];
             if (distance > maxDistance) {
               maxDistance = distance;
-              indexMax = i;
+              indexMax = i2;
             }
           }
           const v0 = min[indexMax];
           const v1 = max[indexMax];
           maxDistance = 0;
-          for (i = 0; i < this.vertices.length; i += 1) {
-            const vertex = this.vertices[i];
+          for (i2 = 0; i2 < this.vertices.length; i2 += 1) {
+            const vertex = this.vertices[i2];
             if (vertex !== v0 && vertex !== v1) {
               const distance = pointLineDistance(vertex.point, v0.point, v1.point);
               if (distance > maxDistance) {
@@ -11549,8 +11549,8 @@ ${nonManifold.join("\n")}`);
           const normal = getPlaneNormal([], v0.point, v1.point, v2.point);
           const distPO = dot(v0.point, normal);
           maxDistance = -1;
-          for (i = 0; i < this.vertices.length; i += 1) {
-            const vertex = this.vertices[i];
+          for (i2 = 0; i2 < this.vertices.length; i2 += 1) {
+            const vertex = this.vertices[i2];
             if (vertex !== v0 && vertex !== v1 && vertex !== v2) {
               const distance = Math.abs(dot(normal, vertex.point) - distPO);
               if (distance > maxDistance) {
@@ -11562,24 +11562,24 @@ ${nonManifold.join("\n")}`);
           const faces = [];
           if (dot(v3.point, normal) - distPO < 0) {
             faces.push(Face.createTriangle(v0, v1, v2), Face.createTriangle(v3, v1, v0), Face.createTriangle(v3, v2, v1), Face.createTriangle(v3, v0, v2));
-            for (i = 0; i < 3; i += 1) {
-              const j2 = (i + 1) % 3;
-              faces[i + 1].getEdge(2).setOpposite(faces[0].getEdge(j2));
-              faces[i + 1].getEdge(1).setOpposite(faces[j2 + 1].getEdge(0));
+            for (i2 = 0; i2 < 3; i2 += 1) {
+              const j2 = (i2 + 1) % 3;
+              faces[i2 + 1].getEdge(2).setOpposite(faces[0].getEdge(j2));
+              faces[i2 + 1].getEdge(1).setOpposite(faces[j2 + 1].getEdge(0));
             }
           } else {
             faces.push(Face.createTriangle(v0, v2, v1), Face.createTriangle(v3, v0, v1), Face.createTriangle(v3, v1, v2), Face.createTriangle(v3, v2, v0));
-            for (i = 0; i < 3; i += 1) {
-              const j2 = (i + 1) % 3;
-              faces[i + 1].getEdge(2).setOpposite(faces[0].getEdge((3 - i) % 3));
-              faces[i + 1].getEdge(0).setOpposite(faces[j2 + 1].getEdge(1));
+            for (i2 = 0; i2 < 3; i2 += 1) {
+              const j2 = (i2 + 1) % 3;
+              faces[i2 + 1].getEdge(2).setOpposite(faces[0].getEdge((3 - i2) % 3));
+              faces[i2 + 1].getEdge(0).setOpposite(faces[j2 + 1].getEdge(1));
             }
           }
-          for (i = 0; i < 4; i += 1) {
-            this.faces.push(faces[i]);
+          for (i2 = 0; i2 < 4; i2 += 1) {
+            this.faces.push(faces[i2]);
           }
-          for (i = 0; i < vertices.length; i += 1) {
-            const vertex = vertices[i];
+          for (i2 = 0; i2 < vertices.length; i2 += 1) {
+            const vertex = vertices[i2];
             if (vertex !== v0 && vertex !== v1 && vertex !== v2 && vertex !== v3) {
               maxDistance = this.tolerance;
               let maxFace;
@@ -11598,8 +11598,8 @@ ${nonManifold.join("\n")}`);
         }
         reindexFaceAndVertices() {
           const activeFaces = [];
-          for (let i = 0; i < this.faces.length; i += 1) {
-            const face = this.faces[i];
+          for (let i2 = 0; i2 < this.faces.length; i2 += 1) {
+            const face = this.faces[i2];
             if (face.mark === VISIBLE) {
               activeFaces.push(face);
             }
@@ -11608,11 +11608,11 @@ ${nonManifold.join("\n")}`);
         }
         collectFaces(skipTriangulation) {
           const faceIndices = [];
-          for (let i = 0; i < this.faces.length; i += 1) {
-            if (this.faces[i].mark !== VISIBLE) {
+          for (let i2 = 0; i2 < this.faces.length; i2 += 1) {
+            if (this.faces[i2].mark !== VISIBLE) {
               throw Error("attempt to include a destroyed face in the hull");
             }
-            const indices = this.faces[i].collectIndices();
+            const indices = this.faces[i2].collectIndices();
             if (skipTriangulation) {
               faceIndices.push(indices);
             } else {
@@ -11669,8 +11669,8 @@ ${nonManifold.join("\n")}`);
         addNewFaces(eyeVertex, horizon) {
           this.newFaces = [];
           let firstSideEdge, previousSideEdge;
-          for (let i = 0; i < horizon.length; i += 1) {
-            const horizonEdge = horizon[i];
+          for (let i2 = 0; i2 < horizon.length; i2 += 1) {
+            const horizonEdge = horizon[i2];
             const sideEdge = this.addAdjoiningFace(eyeVertex, horizonEdge);
             if (!firstSideEdge) {
               firstSideEdge = sideEdge;
@@ -11716,8 +11716,8 @@ ${nonManifold.join("\n")}`);
             }
             if (merge) {
               const discardedFaces = face.mergeAdjacentFaces(edge, []);
-              for (let i = 0; i < discardedFaces.length; i += 1) {
-                this.deleteFaceVertices(discardedFaces[i], face);
+              for (let i2 = 0; i2 < discardedFaces.length; i2 += 1) {
+                this.deleteFaceVertices(discardedFaces[i2], face);
               }
               return true;
             }
@@ -11735,14 +11735,14 @@ ${nonManifold.join("\n")}`);
           this.removeVertexFromFace(eyeVertex, eyeVertex.face);
           this.computeHorizon(eyeVertex.point, null, eyeVertex.face, horizon);
           this.addNewFaces(eyeVertex, horizon);
-          for (let i = 0; i < this.newFaces.length; i += 1) {
-            const face = this.newFaces[i];
+          for (let i2 = 0; i2 < this.newFaces.length; i2 += 1) {
+            const face = this.newFaces[i2];
             if (face.mark === VISIBLE) {
               while (this.doAdjacentMerge(face, MERGE_NON_CONVEX_WRT_LARGER_FACE)) {}
             }
           }
-          for (let i = 0; i < this.newFaces.length; i += 1) {
-            const face = this.newFaces[i];
+          for (let i2 = 0; i2 < this.newFaces.length; i2 += 1) {
+            const face = this.newFaces[i2];
             if (face.mark === NON_CONVEX) {
               face.mark = VISIBLE;
               while (this.doAdjacentMerge(face, MERGE_NON_CONVEX)) {}
@@ -11838,8 +11838,8 @@ ${nonManifold.join("\n")}`);
         geometries = flatten(geometries);
         if (geometries.length < 2) throw new Error("wrong number of arguments");
         const hulls = [];
-        for (let i = 1; i < geometries.length; i++) {
-          hulls.push(hull(geometries[i - 1], geometries[i]));
+        for (let i2 = 1; i2 < geometries.length; i2++) {
+          hulls.push(hull(geometries[i2 - 1], geometries[i2]));
         }
         return union2(hulls);
       };
@@ -11870,9 +11870,9 @@ ${nonManifold.join("\n")}`);
         let newpolygons = polygons.map(polygon => {
           const snapvertices = polygon.vertices.map(vertice => vec3.snap(vec3.create(), vertice, epsilon));
           const newvertices = [];
-          for (let i = 0; i < snapvertices.length; i++) {
-            const j = (i + 1) % snapvertices.length;
-            if (!vec3.equals(snapvertices[i], snapvertices[j])) newvertices.push(snapvertices[i]);
+          for (let i2 = 0; i2 < snapvertices.length; i2++) {
+            const j = (i2 + 1) % snapvertices.length;
+            if (!vec3.equals(snapvertices[i2], snapvertices[j])) newvertices.push(snapvertices[i2]);
           }
           const newpolygon = poly3.create(newvertices);
           if (polygon.color) newpolygon.color = polygon.color;
@@ -11895,18 +11895,18 @@ ${nonManifold.join("\n")}`);
       var createEdges = polygon => {
         const points = poly3.toPoints(polygon);
         const edges = [];
-        for (let i = 0; i < points.length; i++) {
-          const j = (i + 1) % points.length;
+        for (let i2 = 0; i2 < points.length; i2++) {
+          const j = (i2 + 1) % points.length;
           const edge = {
-            v1: points[i],
+            v1: points[i2],
             v2: points[j]
           };
           edges.push(edge);
         }
-        for (let i = 0; i < edges.length; i++) {
-          const j = (i + 1) % points.length;
-          edges[i].next = edges[j];
-          edges[j].prev = edges[i];
+        for (let i2 = 0; i2 < edges.length; i2++) {
+          const j = (i2 + 1) % points.length;
+          edges[i2].next = edges[j];
+          edges[j].prev = edges[i2];
         }
         return edges;
       };
@@ -11964,8 +11964,8 @@ ${nonManifold.join("\n")}`);
         while (polygons.length > 0) {
           const polygon = polygons.shift();
           const edges = createEdges(polygon);
-          for (let i = 0; i < edges.length; i++) {
-            const current = edges[i];
+          for (let i2 = 0; i2 < edges.length; i2++) {
+            const current = edges[i2];
             const opposite = findOppositeEdge(edgeList, current);
             if (opposite) {
               const angles = calculateAnglesBetween(current, opposite, normal);
@@ -12101,8 +12101,8 @@ ${nonManifold.join("\n")}`);
         if (assert && !sidemap.has(sidetag)) throw new Error("assert failed");
         let idx = -1;
         const sideobjs = sidemap.get(sidetag);
-        for (let i = 0; i < sideobjs.length; i++) {
-          const sideobj = sideobjs[i];
+        for (let i2 = 0; i2 < sideobjs.length; i2++) {
+          const sideobj = sideobjs[i2];
           let sidetag2 = getTag(sideobj.vertex0);
           if (sidetag2 !== starttag) continue;
           sidetag2 = getTag(sideobj.vertex1);
@@ -12110,7 +12110,7 @@ ${nonManifold.join("\n")}`);
           if (polygonindex !== null) {
             if (sideobj.polygonindex !== polygonindex) continue;
           }
-          idx = i;
+          idx = i2;
           break;
         }
         if (assert && idx < 0) throw new Error("assert failed");
@@ -12253,9 +12253,9 @@ ${nonManifold.join("\n")}`);
                           const polygon = newpolygons[polygonindex];
                           const insertionvertextag = getTag(matchingside.vertex1);
                           let insertionvertextagindex = -1;
-                          for (let i = 0; i < polygon.vertices.length; i++) {
-                            if (getTag(polygon.vertices[i]) === insertionvertextag) {
-                              insertionvertextagindex = i;
+                          for (let i2 = 0; i2 < polygon.vertices.length; i2++) {
+                            if (getTag(polygon.vertices[i2]) === insertionvertextag) {
+                              insertionvertextagindex = i2;
                               break;
                             }
                           }
@@ -12306,8 +12306,8 @@ ${nonManifold.join("\n")}`);
             const midpoint = [0, 0, 0];
             polygon.vertices.forEach(vertice => vec3.add(midpoint, midpoint, vertice));
             vec3.snap(midpoint, vec3.divide(midpoint, midpoint, [nv, nv, nv]), epsilon);
-            for (let i = 0; i < nv; i++) {
-              const poly = poly3.create([midpoint, polygon.vertices[i], polygon.vertices[(i + 1) % nv]]);
+            for (let i2 = 0; i2 < nv; i2++) {
+              const poly = poly3.create([midpoint, polygon.vertices[i2], polygon.vertices[(i2 + 1) % nv]]);
               if (polygon.color) poly.color = polygon.color;
               triangles.push(poly);
             }
@@ -12473,14 +12473,14 @@ ${nonManifold.join("\n")}`);
         return options;
       };
       var populateRelativeToFromBounds = (relativeTo, modes, bounds) => {
-        for (let i = 0; i < 3; i++) {
-          if (relativeTo[i] == null) {
-            if (modes[i] === "center") {
-              relativeTo[i] = (bounds[0][i] + bounds[1][i]) / 2;
-            } else if (modes[i] === "max") {
-              relativeTo[i] = bounds[1][i];
-            } else if (modes[i] === "min") {
-              relativeTo[i] = bounds[0][i];
+        for (let i2 = 0; i2 < 3; i2++) {
+          if (relativeTo[i2] == null) {
+            if (modes[i2] === "center") {
+              relativeTo[i2] = (bounds[0][i2] + bounds[1][i2]) / 2;
+            } else if (modes[i2] === "max") {
+              relativeTo[i2] = bounds[1][i2];
+            } else if (modes[i2] === "min") {
+              relativeTo[i2] = bounds[0][i2];
             }
           }
         }
@@ -12489,13 +12489,13 @@ ${nonManifold.join("\n")}`);
       var alignGeometries = (geometry, modes, relativeTo) => {
         const bounds = measureAggregateBoundingBox(geometry);
         const translation = [0, 0, 0];
-        for (let i = 0; i < 3; i++) {
-          if (modes[i] === "center") {
-            translation[i] = relativeTo[i] - (bounds[0][i] + bounds[1][i]) / 2;
-          } else if (modes[i] === "max") {
-            translation[i] = relativeTo[i] - bounds[1][i];
-          } else if (modes[i] === "min") {
-            translation[i] = relativeTo[i] - bounds[0][i];
+        for (let i2 = 0; i2 < 3; i2++) {
+          if (modes[i2] === "center") {
+            translation[i2] = relativeTo[i2] - (bounds[0][i2] + bounds[1][i2]) / 2;
+          } else if (modes[i2] === "max") {
+            translation[i2] = relativeTo[i2] - bounds[1][i2];
+          } else if (modes[i2] === "min") {
+            translation[i2] = relativeTo[i2] - bounds[0][i2];
           }
         }
         return translate2(translation, geometry);
@@ -12716,23 +12716,23 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/mat4/add.js"(exports, module) {
       "use strict";
       init_define_process();
-      var add = (out, a3, b) => {
-        out[0] = a3[0] + b[0];
-        out[1] = a3[1] + b[1];
-        out[2] = a3[2] + b[2];
-        out[3] = a3[3] + b[3];
-        out[4] = a3[4] + b[4];
-        out[5] = a3[5] + b[5];
-        out[6] = a3[6] + b[6];
-        out[7] = a3[7] + b[7];
-        out[8] = a3[8] + b[8];
-        out[9] = a3[9] + b[9];
-        out[10] = a3[10] + b[10];
-        out[11] = a3[11] + b[11];
-        out[12] = a3[12] + b[12];
-        out[13] = a3[13] + b[13];
-        out[14] = a3[14] + b[14];
-        out[15] = a3[15] + b[15];
+      var add = (out, a2, b) => {
+        out[0] = a2[0] + b[0];
+        out[1] = a2[1] + b[1];
+        out[2] = a2[2] + b[2];
+        out[3] = a2[3] + b[3];
+        out[4] = a2[4] + b[4];
+        out[5] = a2[5] + b[5];
+        out[6] = a2[6] + b[6];
+        out[7] = a2[7] + b[7];
+        out[8] = a2[8] + b[8];
+        out[9] = a2[9] + b[9];
+        out[10] = a2[10] + b[10];
+        out[11] = a2[11] + b[11];
+        out[12] = a2[12] + b[12];
+        out[13] = a2[13] + b[13];
+        out[14] = a2[14] + b[14];
+        out[15] = a2[15] + b[15];
         return out;
       };
       module.exports = add;
@@ -12863,7 +12863,7 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/mat4/equals.js"(exports, module) {
       "use strict";
       init_define_process();
-      var equals = (a3, b) => a3[0] === b[0] && a3[1] === b[1] && a3[2] === b[2] && a3[3] === b[3] && a3[4] === b[4] && a3[5] === b[5] && a3[6] === b[6] && a3[7] === b[7] && a3[8] === b[8] && a3[9] === b[9] && a3[10] === b[10] && a3[11] === b[11] && a3[12] === b[12] && a3[13] === b[13] && a3[14] === b[14] && a3[15] === b[15];
+      var equals = (a2, b) => a2[0] === b[0] && a2[1] === b[1] && a2[2] === b[2] && a2[3] === b[3] && a2[4] === b[4] && a2[5] === b[5] && a2[6] === b[6] && a2[7] === b[7] && a2[8] === b[8] && a2[9] === b[9] && a2[10] === b[10] && a2[11] === b[11] && a2[12] === b[12] && a2[13] === b[13] && a2[14] === b[14] && a2[15] === b[15];
       module.exports = equals;
     }
   });
@@ -13094,10 +13094,10 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/vec3/add.js"(exports, module) {
       "use strict";
       init_define_process();
-      var add = (out, a3, b) => {
-        out[0] = a3[0] + b[0];
-        out[1] = a3[1] + b[1];
-        out[2] = a3[2] + b[2];
+      var add = (out, a2, b) => {
+        out[0] = a2[0] + b[0];
+        out[1] = a2[1] + b[1];
+        out[2] = a2[2] + b[2];
         return out;
       };
       module.exports = add;
@@ -13107,7 +13107,7 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/vec3/dot.js"(exports, module) {
       "use strict";
       init_define_process();
-      var dot = (a3, b) => a3[0] * b[0] + a3[1] * b[1] + a3[2] * b[2];
+      var dot = (a2, b) => a2[0] * b[0] + a2[1] * b[1] + a2[2] * b[2];
       module.exports = dot;
     }
   });
@@ -13116,17 +13116,17 @@ ${nonManifold.join("\n")}`);
       "use strict";
       init_define_process();
       var dot = require_dot4();
-      var angle = (a3, b) => {
-        const ax = a3[0];
-        const ay = a3[1];
-        const az = a3[2];
+      var angle = (a2, b) => {
+        const ax = a2[0];
+        const ay = a2[1];
+        const az = a2[2];
         const bx = b[0];
         const by = b[1];
         const bz = b[2];
         const mag1 = Math.sqrt(ax * ax + ay * ay + az * az);
         const mag2 = Math.sqrt(bx * bx + by * by + bz * bz);
         const mag = mag1 * mag2;
-        const cosine = mag && dot(a3, b) / mag;
+        const cosine = mag && dot(a2, b) / mag;
         return Math.acos(Math.min(Math.max(cosine, -1), 1));
       };
       module.exports = angle;
@@ -13172,10 +13172,10 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/vec3/cross.js"(exports, module) {
       "use strict";
       init_define_process();
-      var cross = (out, a3, b) => {
-        const ax = a3[0];
-        const ay = a3[1];
-        const az = a3[2];
+      var cross = (out, a2, b) => {
+        const ax = a2[0];
+        const ay = a2[1];
+        const az = a2[2];
         const bx = b[0];
         const by = b[1];
         const bz = b[2];
@@ -13191,10 +13191,10 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/vec3/distance.js"(exports, module) {
       "use strict";
       init_define_process();
-      var distance = (a3, b) => {
-        const x = b[0] - a3[0];
-        const y = b[1] - a3[1];
-        const z = b[2] - a3[2];
+      var distance = (a2, b) => {
+        const x = b[0] - a2[0];
+        const y = b[1] - a2[1];
+        const z = b[2] - a2[2];
         return Math.sqrt(x * x + y * y + z * z);
       };
       module.exports = distance;
@@ -13204,10 +13204,10 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/vec3/divide.js"(exports, module) {
       "use strict";
       init_define_process();
-      var divide = (out, a3, b) => {
-        out[0] = a3[0] / b[0];
-        out[1] = a3[1] / b[1];
-        out[2] = a3[2] / b[2];
+      var divide = (out, a2, b) => {
+        out[0] = a2[0] / b[0];
+        out[1] = a2[1] / b[1];
+        out[2] = a2[2] / b[2];
         return out;
       };
       module.exports = divide;
@@ -13217,7 +13217,7 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/vec3/equals.js"(exports, module) {
       "use strict";
       init_define_process();
-      var equals = (a3, b) => a3[0] === b[0] && a3[1] === b[1] && a3[2] === b[2];
+      var equals = (a2, b) => a2[0] === b[0] && a2[1] === b[1] && a2[2] === b[2];
       module.exports = equals;
     }
   });
@@ -13279,10 +13279,10 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/vec3/lerp.js"(exports, module) {
       "use strict";
       init_define_process();
-      var lerp = (out, a3, b, t4) => {
-        out[0] = a3[0] + t4 * (b[0] - a3[0]);
-        out[1] = a3[1] + t4 * (b[1] - a3[1]);
-        out[2] = a3[2] + t4 * (b[2] - a3[2]);
+      var lerp = (out, a2, b, t4) => {
+        out[0] = a2[0] + t4 * (b[0] - a2[0]);
+        out[1] = a2[1] + t4 * (b[1] - a2[1]);
+        out[2] = a2[2] + t4 * (b[2] - a2[2]);
         return out;
       };
       module.exports = lerp;
@@ -13292,10 +13292,10 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/vec3/max.js"(exports, module) {
       "use strict";
       init_define_process();
-      var max = (out, a3, b) => {
-        out[0] = Math.max(a3[0], b[0]);
-        out[1] = Math.max(a3[1], b[1]);
-        out[2] = Math.max(a3[2], b[2]);
+      var max = (out, a2, b) => {
+        out[0] = Math.max(a2[0], b[0]);
+        out[1] = Math.max(a2[1], b[1]);
+        out[2] = Math.max(a2[2], b[2]);
         return out;
       };
       module.exports = max;
@@ -13305,10 +13305,10 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/vec3/min.js"(exports, module) {
       "use strict";
       init_define_process();
-      var min = (out, a3, b) => {
-        out[0] = Math.min(a3[0], b[0]);
-        out[1] = Math.min(a3[1], b[1]);
-        out[2] = Math.min(a3[2], b[2]);
+      var min = (out, a2, b) => {
+        out[0] = Math.min(a2[0], b[0]);
+        out[1] = Math.min(a2[1], b[1]);
+        out[2] = Math.min(a2[2], b[2]);
         return out;
       };
       module.exports = min;
@@ -13318,10 +13318,10 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/vec3/multiply.js"(exports, module) {
       "use strict";
       init_define_process();
-      var multiply = (out, a3, b) => {
-        out[0] = a3[0] * b[0];
-        out[1] = a3[1] * b[1];
-        out[2] = a3[2] * b[2];
+      var multiply = (out, a2, b) => {
+        out[0] = a2[0] * b[0];
+        out[1] = a2[1] * b[1];
+        out[2] = a2[2] * b[2];
         return out;
       };
       module.exports = multiply;
@@ -13468,10 +13468,10 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/vec3/squaredDistance.js"(exports, module) {
       "use strict";
       init_define_process();
-      var squaredDistance = (a3, b) => {
-        const x = b[0] - a3[0];
-        const y = b[1] - a3[1];
-        const z = b[2] - a3[2];
+      var squaredDistance = (a2, b) => {
+        const x = b[0] - a2[0];
+        const y = b[1] - a2[1];
+        const z = b[2] - a2[2];
         return x * x + y * y + z * z;
       };
       module.exports = squaredDistance;
@@ -13494,10 +13494,10 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/vec3/subtract.js"(exports, module) {
       "use strict";
       init_define_process();
-      var subtract2 = (out, a3, b) => {
-        out[0] = a3[0] - b[0];
-        out[1] = a3[1] - b[1];
-        out[2] = a3[2] - b[2];
+      var subtract2 = (out, a2, b) => {
+        out[0] = a2[0] - b[0];
+        out[1] = a2[1] - b[1];
+        out[2] = a2[2] - b[2];
         return out;
       };
       module.exports = subtract2;
@@ -13752,23 +13752,23 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/mat4/multiply.js"(exports, module) {
       "use strict";
       init_define_process();
-      var multiply = (out, a3, b) => {
-        const a00 = a3[0];
-        const a01 = a3[1];
-        const a02 = a3[2];
-        const a03 = a3[3];
-        const a10 = a3[4];
-        const a11 = a3[5];
-        const a12 = a3[6];
-        const a13 = a3[7];
-        const a20 = a3[8];
-        const a21 = a3[9];
-        const a22 = a3[10];
-        const a23 = a3[11];
-        const a30 = a3[12];
-        const a31 = a3[13];
-        const a32 = a3[14];
-        const a33 = a3[15];
+      var multiply = (out, a2, b) => {
+        const a00 = a2[0];
+        const a01 = a2[1];
+        const a02 = a2[2];
+        const a03 = a2[3];
+        const a10 = a2[4];
+        const a11 = a2[5];
+        const a12 = a2[6];
+        const a13 = a2[7];
+        const a20 = a2[8];
+        const a21 = a2[9];
+        const a22 = a2[10];
+        const a23 = a2[11];
+        const a30 = a2[12];
+        const a31 = a2[13];
+        const a32 = a2[14];
+        const a33 = a2[15];
         let b0 = b[0];
         let b1 = b[1];
         let b2 = b[2];
@@ -14020,23 +14020,23 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/mat4/subtract.js"(exports, module) {
       "use strict";
       init_define_process();
-      var subtract2 = (out, a3, b) => {
-        out[0] = a3[0] - b[0];
-        out[1] = a3[1] - b[1];
-        out[2] = a3[2] - b[2];
-        out[3] = a3[3] - b[3];
-        out[4] = a3[4] - b[4];
-        out[5] = a3[5] - b[5];
-        out[6] = a3[6] - b[6];
-        out[7] = a3[7] - b[7];
-        out[8] = a3[8] - b[8];
-        out[9] = a3[9] - b[9];
-        out[10] = a3[10] - b[10];
-        out[11] = a3[11] - b[11];
-        out[12] = a3[12] - b[12];
-        out[13] = a3[13] - b[13];
-        out[14] = a3[14] - b[14];
-        out[15] = a3[15] - b[15];
+      var subtract2 = (out, a2, b) => {
+        out[0] = a2[0] - b[0];
+        out[1] = a2[1] - b[1];
+        out[2] = a2[2] - b[2];
+        out[3] = a2[3] - b[3];
+        out[4] = a2[4] - b[4];
+        out[5] = a2[5] - b[5];
+        out[6] = a2[6] - b[6];
+        out[7] = a2[7] - b[7];
+        out[8] = a2[8] - b[8];
+        out[9] = a2[9] - b[9];
+        out[10] = a2[10] - b[10];
+        out[11] = a2[11] - b[11];
+        out[12] = a2[12] - b[12];
+        out[13] = a2[13] - b[13];
+        out[14] = a2[14] - b[14];
+        out[15] = a2[15] - b[15];
         return out;
       };
       module.exports = subtract2;
@@ -14180,9 +14180,9 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/vec2/add.js"(exports, module) {
       "use strict";
       init_define_process();
-      var add = (out, a3, b) => {
-        out[0] = a3[0] + b[0];
-        out[1] = a3[1] + b[1];
+      var add = (out, a2, b) => {
+        out[0] = a2[0] + b[0];
+        out[1] = a2[1] + b[1];
         return out;
       };
       module.exports = add;
@@ -14250,10 +14250,10 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/vec2/cross.js"(exports, module) {
       "use strict";
       init_define_process();
-      var cross = (out, a3, b) => {
+      var cross = (out, a2, b) => {
         out[0] = 0;
         out[1] = 0;
-        out[2] = a3[0] * b[1] - a3[1] * b[0];
+        out[2] = a2[0] * b[1] - a2[1] * b[0];
         return out;
       };
       module.exports = cross;
@@ -14263,9 +14263,9 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/vec2/distance.js"(exports, module) {
       "use strict";
       init_define_process();
-      var distance = (a3, b) => {
-        const x = b[0] - a3[0];
-        const y = b[1] - a3[1];
+      var distance = (a2, b) => {
+        const x = b[0] - a2[0];
+        const y = b[1] - a2[1];
         return Math.sqrt(x * x + y * y);
       };
       module.exports = distance;
@@ -14275,9 +14275,9 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/vec2/divide.js"(exports, module) {
       "use strict";
       init_define_process();
-      var divide = (out, a3, b) => {
-        out[0] = a3[0] / b[0];
-        out[1] = a3[1] / b[1];
+      var divide = (out, a2, b) => {
+        out[0] = a2[0] / b[0];
+        out[1] = a2[1] / b[1];
         return out;
       };
       module.exports = divide;
@@ -14287,7 +14287,7 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/vec2/dot.js"(exports, module) {
       "use strict";
       init_define_process();
-      var dot = (a3, b) => a3[0] * b[0] + a3[1] * b[1];
+      var dot = (a2, b) => a2[0] * b[0] + a2[1] * b[1];
       module.exports = dot;
     }
   });
@@ -14295,7 +14295,7 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/vec2/equals.js"(exports, module) {
       "use strict";
       init_define_process();
-      var equals = (a3, b) => a3[0] === b[0] && a3[1] === b[1];
+      var equals = (a2, b) => a2[0] === b[0] && a2[1] === b[1];
       module.exports = equals;
     }
   });
@@ -14359,9 +14359,9 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/vec2/lerp.js"(exports, module) {
       "use strict";
       init_define_process();
-      var lerp = (out, a3, b, t4) => {
-        const ax = a3[0];
-        const ay = a3[1];
+      var lerp = (out, a2, b, t4) => {
+        const ax = a2[0];
+        const ay = a2[1];
         out[0] = ax + t4 * (b[0] - ax);
         out[1] = ay + t4 * (b[1] - ay);
         return out;
@@ -14373,9 +14373,9 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/vec2/max.js"(exports, module) {
       "use strict";
       init_define_process();
-      var max = (out, a3, b) => {
-        out[0] = Math.max(a3[0], b[0]);
-        out[1] = Math.max(a3[1], b[1]);
+      var max = (out, a2, b) => {
+        out[0] = Math.max(a2[0], b[0]);
+        out[1] = Math.max(a2[1], b[1]);
         return out;
       };
       module.exports = max;
@@ -14385,9 +14385,9 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/vec2/min.js"(exports, module) {
       "use strict";
       init_define_process();
-      var min = (out, a3, b) => {
-        out[0] = Math.min(a3[0], b[0]);
-        out[1] = Math.min(a3[1], b[1]);
+      var min = (out, a2, b) => {
+        out[0] = Math.min(a2[0], b[0]);
+        out[1] = Math.min(a2[1], b[1]);
         return out;
       };
       module.exports = min;
@@ -14397,9 +14397,9 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/vec2/multiply.js"(exports, module) {
       "use strict";
       init_define_process();
-      var multiply = (out, a3, b) => {
-        out[0] = a3[0] * b[0];
-        out[1] = a3[1] * b[1];
+      var multiply = (out, a2, b) => {
+        out[0] = a2[0] * b[0];
+        out[1] = a2[1] * b[1];
         return out;
       };
       module.exports = multiply;
@@ -14490,9 +14490,9 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/vec2/squaredDistance.js"(exports, module) {
       "use strict";
       init_define_process();
-      var squaredDistance = (a3, b) => {
-        const x = b[0] - a3[0];
-        const y = b[1] - a3[1];
+      var squaredDistance = (a2, b) => {
+        const x = b[0] - a2[0];
+        const y = b[1] - a2[1];
         return x * x + y * y;
       };
       module.exports = squaredDistance;
@@ -14514,9 +14514,9 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/vec2/subtract.js"(exports, module) {
       "use strict";
       init_define_process();
-      var subtract2 = (out, a3, b) => {
-        out[0] = a3[0] - b[0];
-        out[1] = a3[1] - b[1];
+      var subtract2 = (out, a2, b) => {
+        out[0] = a2[0] - b[0];
+        out[1] = a2[1] - b[1];
         return out;
       };
       module.exports = subtract2;
@@ -14602,8 +14602,8 @@ ${nonManifold.join("\n")}`);
         if (vec2.equals(points[0], points[length - 1])) --length;
         const sides = [];
         let prevpoint = points[length - 1];
-        for (let i = 0; i < length; i++) {
-          const point = points[i];
+        for (let i2 = 0; i2 < length; i2++) {
+          const point = points[i2];
           sides.push([vec2.clone(prevpoint), vec2.clone(point)]);
           prevpoint = point;
         }
@@ -14623,9 +14623,9 @@ ${nonManifold.join("\n")}`);
         if (data[0] !== 0) throw new Error("invalid compact binary data");
         const created = create();
         created.transforms = mat42.clone(data.slice(1, 17));
-        for (let i = 21; i < data.length; i += 4) {
-          const point0 = vec2.fromValues(data[i + 0], data[i + 1]);
-          const point1 = vec2.fromValues(data[i + 2], data[i + 3]);
+        for (let i2 = 21; i2 < data.length; i2 += 4) {
+          const point0 = vec2.fromValues(data[i2 + 0], data[i2 + 1]);
+          const point1 = vec2.fromValues(data[i2 + 2], data[i2 + 3]);
           created.sides.push([point0, point1]);
         }
         if (data[17] >= 0) {
@@ -14855,10 +14855,10 @@ ${nonManifold.join("\n")}`);
         compacted[18] = color[1];
         compacted[19] = color[2];
         compacted[20] = color[3];
-        for (let i = 0; i < sides.length; i++) {
-          const ci = i * 4 + 21;
-          const point0 = sides[i][0];
-          const point1 = sides[i][1];
+        for (let i2 = 0; i2 < sides.length; i2++) {
+          const ci = i2 * 4 + 21;
+          const point0 = sides[i2][0];
+          const point1 = sides[i2][1];
           compacted[ci + 0] = point0[0];
           compacted[ci + 1] = point0[1];
           compacted[ci + 2] = point1[0];
@@ -14965,12 +14965,12 @@ ${nonManifold.join("\n")}`);
       var cross = require_cross3();
       var subtract2 = require_subtract5();
       var squaredLength = require_squaredLength3();
-      var distanceSquared = (p2, a3, b) => {
+      var distanceSquared = (p2, a2, b) => {
         const ab = [];
         const ap = [];
         const cr = [];
-        subtract2(ab, b, a3);
-        subtract2(ap, p2, a3);
+        subtract2(ab, b, a2);
+        subtract2(ap, p2, a2);
         const area = squaredLength(cross(cr, ap, ab));
         const s5 = squaredLength(ab);
         if (s5 === 0) {
@@ -14978,7 +14978,7 @@ ${nonManifold.join("\n")}`);
         }
         return area / s5;
       };
-      var pointLineDistance = (point, a3, b) => Math.sqrt(distanceSquared(point, a3, b));
+      var pointLineDistance = (point, a2, b) => Math.sqrt(distanceSquared(point, a2, b));
       module.exports = pointLineDistance;
     }
   });
@@ -15065,16 +15065,16 @@ ${nonManifold.join("\n")}`);
             node.next.prev = node.prev;
           }
         }
-        removeChain(a3, b) {
-          if (!a3.prev) {
+        removeChain(a2, b) {
+          if (!a2.prev) {
             this.head = b.next;
           } else {
-            a3.prev.next = b.next;
+            a2.prev.next = b.next;
           }
           if (!b.next) {
-            this.tail = a3.prev;
+            this.tail = a2.prev;
           } else {
-            b.next.prev = a3.prev;
+            b.next.prev = a2.prev;
           }
         }
         first() {
@@ -15169,18 +15169,18 @@ ${nonManifold.join("\n")}`);
           this.edge = null;
           this.nVertices = 0;
         }
-        getEdge(i) {
-          if (typeof i !== "number") {
+        getEdge(i2) {
+          if (typeof i2 !== "number") {
             throw Error("requires a number");
           }
           let it = this.edge;
-          while (i > 0) {
+          while (i2 > 0) {
             it = it.next;
-            i -= 1;
+            i2 -= 1;
           }
-          while (i < 0) {
+          while (i2 < 0) {
             it = it.prev;
-            i += 1;
+            i2 += 1;
           }
           return it;
         }
@@ -15371,8 +15371,8 @@ ${nonManifold.join("\n")}`);
           this.claimed = new VertexList();
           this.unclaimed = new VertexList();
           this.vertices = [];
-          for (let i = 0; i < points.length; i += 1) {
-            this.vertices.push(new Vertex(points[i], i));
+          for (let i2 = 0; i2 < points.length; i2 += 1) {
+            this.vertices.push(new Vertex(points[i2], i2));
           }
           this.discardedFaces = [];
           this.vertexPointIndices = [];
@@ -15432,8 +15432,8 @@ ${nonManifold.join("\n")}`);
             vertexNext = vertex.next;
             let maxDistance = this.tolerance;
             let maxFace;
-            for (let i = 0; i < newFaces.length; i += 1) {
-              const face = newFaces[i];
+            for (let i2 = 0; i2 < newFaces.length; i2 += 1) {
+              const face = newFaces[i2];
               if (face.mark === VISIBLE) {
                 const dist = face.distanceToPlane(vertex.point);
                 if (dist > maxDistance) {
@@ -15455,15 +15455,15 @@ ${nonManifold.join("\n")}`);
           const max = [];
           const minVertices = [];
           const maxVertices = [];
-          let i, j;
-          for (i = 0; i < 3; i += 1) {
-            minVertices[i] = maxVertices[i] = this.vertices[0];
+          let i2, j;
+          for (i2 = 0; i2 < 3; i2 += 1) {
+            minVertices[i2] = maxVertices[i2] = this.vertices[0];
           }
-          for (i = 0; i < 3; i += 1) {
-            min[i] = max[i] = this.vertices[0].point[i];
+          for (i2 = 0; i2 < 3; i2 += 1) {
+            min[i2] = max[i2] = this.vertices[0].point[i2];
           }
-          for (i = 1; i < this.vertices.length; i += 1) {
-            const vertex = this.vertices[i];
+          for (i2 = 1; i2 < this.vertices.length; i2 += 1) {
+            const vertex = this.vertices[i2];
             const point = vertex.point;
             for (j = 0; j < 3; j += 1) {
               if (point[j] < min[j]) {
@@ -15485,21 +15485,21 @@ ${nonManifold.join("\n")}`);
           const vertices = this.vertices;
           const [min, max] = this.computeExtremes();
           let v2, v3;
-          let i, j;
+          let i2, j;
           let maxDistance = 0;
           let indexMax = 0;
-          for (i = 0; i < 3; i += 1) {
-            const distance = max[i].point[i] - min[i].point[i];
+          for (i2 = 0; i2 < 3; i2 += 1) {
+            const distance = max[i2].point[i2] - min[i2].point[i2];
             if (distance > maxDistance) {
               maxDistance = distance;
-              indexMax = i;
+              indexMax = i2;
             }
           }
           const v0 = min[indexMax];
           const v1 = max[indexMax];
           maxDistance = 0;
-          for (i = 0; i < this.vertices.length; i += 1) {
-            const vertex = this.vertices[i];
+          for (i2 = 0; i2 < this.vertices.length; i2 += 1) {
+            const vertex = this.vertices[i2];
             if (vertex !== v0 && vertex !== v1) {
               const distance = pointLineDistance(vertex.point, v0.point, v1.point);
               if (distance > maxDistance) {
@@ -15511,8 +15511,8 @@ ${nonManifold.join("\n")}`);
           const normal = getPlaneNormal([], v0.point, v1.point, v2.point);
           const distPO = dot(v0.point, normal);
           maxDistance = -1;
-          for (i = 0; i < this.vertices.length; i += 1) {
-            const vertex = this.vertices[i];
+          for (i2 = 0; i2 < this.vertices.length; i2 += 1) {
+            const vertex = this.vertices[i2];
             if (vertex !== v0 && vertex !== v1 && vertex !== v2) {
               const distance = Math.abs(dot(normal, vertex.point) - distPO);
               if (distance > maxDistance) {
@@ -15524,24 +15524,24 @@ ${nonManifold.join("\n")}`);
           const faces = [];
           if (dot(v3.point, normal) - distPO < 0) {
             faces.push(Face.createTriangle(v0, v1, v2), Face.createTriangle(v3, v1, v0), Face.createTriangle(v3, v2, v1), Face.createTriangle(v3, v0, v2));
-            for (i = 0; i < 3; i += 1) {
-              const j2 = (i + 1) % 3;
-              faces[i + 1].getEdge(2).setOpposite(faces[0].getEdge(j2));
-              faces[i + 1].getEdge(1).setOpposite(faces[j2 + 1].getEdge(0));
+            for (i2 = 0; i2 < 3; i2 += 1) {
+              const j2 = (i2 + 1) % 3;
+              faces[i2 + 1].getEdge(2).setOpposite(faces[0].getEdge(j2));
+              faces[i2 + 1].getEdge(1).setOpposite(faces[j2 + 1].getEdge(0));
             }
           } else {
             faces.push(Face.createTriangle(v0, v2, v1), Face.createTriangle(v3, v0, v1), Face.createTriangle(v3, v1, v2), Face.createTriangle(v3, v2, v0));
-            for (i = 0; i < 3; i += 1) {
-              const j2 = (i + 1) % 3;
-              faces[i + 1].getEdge(2).setOpposite(faces[0].getEdge((3 - i) % 3));
-              faces[i + 1].getEdge(0).setOpposite(faces[j2 + 1].getEdge(1));
+            for (i2 = 0; i2 < 3; i2 += 1) {
+              const j2 = (i2 + 1) % 3;
+              faces[i2 + 1].getEdge(2).setOpposite(faces[0].getEdge((3 - i2) % 3));
+              faces[i2 + 1].getEdge(0).setOpposite(faces[j2 + 1].getEdge(1));
             }
           }
-          for (i = 0; i < 4; i += 1) {
-            this.faces.push(faces[i]);
+          for (i2 = 0; i2 < 4; i2 += 1) {
+            this.faces.push(faces[i2]);
           }
-          for (i = 0; i < vertices.length; i += 1) {
-            const vertex = vertices[i];
+          for (i2 = 0; i2 < vertices.length; i2 += 1) {
+            const vertex = vertices[i2];
             if (vertex !== v0 && vertex !== v1 && vertex !== v2 && vertex !== v3) {
               maxDistance = this.tolerance;
               let maxFace;
@@ -15560,8 +15560,8 @@ ${nonManifold.join("\n")}`);
         }
         reindexFaceAndVertices() {
           const activeFaces = [];
-          for (let i = 0; i < this.faces.length; i += 1) {
-            const face = this.faces[i];
+          for (let i2 = 0; i2 < this.faces.length; i2 += 1) {
+            const face = this.faces[i2];
             if (face.mark === VISIBLE) {
               activeFaces.push(face);
             }
@@ -15570,11 +15570,11 @@ ${nonManifold.join("\n")}`);
         }
         collectFaces(skipTriangulation) {
           const faceIndices = [];
-          for (let i = 0; i < this.faces.length; i += 1) {
-            if (this.faces[i].mark !== VISIBLE) {
+          for (let i2 = 0; i2 < this.faces.length; i2 += 1) {
+            if (this.faces[i2].mark !== VISIBLE) {
               throw Error("attempt to include a destroyed face in the hull");
             }
-            const indices = this.faces[i].collectIndices();
+            const indices = this.faces[i2].collectIndices();
             if (skipTriangulation) {
               faceIndices.push(indices);
             } else {
@@ -15631,8 +15631,8 @@ ${nonManifold.join("\n")}`);
         addNewFaces(eyeVertex, horizon) {
           this.newFaces = [];
           let firstSideEdge, previousSideEdge;
-          for (let i = 0; i < horizon.length; i += 1) {
-            const horizonEdge = horizon[i];
+          for (let i2 = 0; i2 < horizon.length; i2 += 1) {
+            const horizonEdge = horizon[i2];
             const sideEdge = this.addAdjoiningFace(eyeVertex, horizonEdge);
             if (!firstSideEdge) {
               firstSideEdge = sideEdge;
@@ -15678,8 +15678,8 @@ ${nonManifold.join("\n")}`);
             }
             if (merge) {
               const discardedFaces = face.mergeAdjacentFaces(edge, []);
-              for (let i = 0; i < discardedFaces.length; i += 1) {
-                this.deleteFaceVertices(discardedFaces[i], face);
+              for (let i2 = 0; i2 < discardedFaces.length; i2 += 1) {
+                this.deleteFaceVertices(discardedFaces[i2], face);
               }
               return true;
             }
@@ -15697,14 +15697,14 @@ ${nonManifold.join("\n")}`);
           this.removeVertexFromFace(eyeVertex, eyeVertex.face);
           this.computeHorizon(eyeVertex.point, null, eyeVertex.face, horizon);
           this.addNewFaces(eyeVertex, horizon);
-          for (let i = 0; i < this.newFaces.length; i += 1) {
-            const face = this.newFaces[i];
+          for (let i2 = 0; i2 < this.newFaces.length; i2 += 1) {
+            const face = this.newFaces[i2];
             if (face.mark === VISIBLE) {
               while (this.doAdjacentMerge(face, MERGE_NON_CONVEX_WRT_LARGER_FACE)) {}
             }
           }
-          for (let i = 0; i < this.newFaces.length; i += 1) {
-            const face = this.newFaces[i];
+          for (let i2 = 0; i2 < this.newFaces.length; i2 += 1) {
+            const face = this.newFaces[i2];
             if (face.mark === NON_CONVEX) {
               face.mark = VISIBLE;
               while (this.doAdjacentMerge(face, MERGE_NON_CONVEX)) {}
@@ -15842,7 +15842,7 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/vec4/equals.js"(exports, module) {
       "use strict";
       init_define_process();
-      var equals = (a3, b) => a3[0] === b[0] && a3[1] === b[1] && a3[2] === b[2] && a3[3] === b[3];
+      var equals = (a2, b) => a2[0] === b[0] && a2[1] === b[1] && a2[2] === b[2] && a2[3] === b[3];
       module.exports = equals;
     }
   });
@@ -15974,11 +15974,11 @@ ${nonManifold.join("\n")}`);
         const ba = vec3.create();
         const ca = vec3.create();
         const vertexNormal = index => {
-          const a3 = vertices[index];
+          const a2 = vertices[index];
           const b = vertices[(index + 1) % len];
           const c2 = vertices[(index + 2) % len];
-          vec3.subtract(ba, b, a3);
-          vec3.subtract(ca, c2, a3);
+          vec3.subtract(ba, b, a2);
+          vec3.subtract(ca, c2, a2);
           vec3.cross(ba, ba, ca);
           vec3.normalize(ba, ba);
           return ba;
@@ -15989,8 +15989,8 @@ ${nonManifold.join("\n")}`);
         if (len === 3) {
           vec3.copy(out, vertexNormal(0));
         } else {
-          vertices.forEach((v, i) => {
-            vec3.add(out, out, vertexNormal(i));
+          vertices.forEach((v, i2) => {
+            vec3.add(out, out, vertexNormal(i2));
           });
           vec3.normalize(out, out);
         }
@@ -16006,9 +16006,9 @@ ${nonManifold.join("\n")}`);
       init_define_process();
       var {EPS} = require_constants2();
       var vec3 = require_vec32();
-      var fromPointsRandom = (out, a3, b, c2) => {
-        let ba = vec3.subtract(vec3.create(), b, a3);
-        let ca = vec3.subtract(vec3.create(), c2, a3);
+      var fromPointsRandom = (out, a2, b, c2) => {
+        let ba = vec3.subtract(vec3.create(), b, a2);
+        let ca = vec3.subtract(vec3.create(), c2, a2);
         if (vec3.length(ba) < EPS) {
           ba = vec3.orthogonal(ba, ca);
         }
@@ -16021,7 +16021,7 @@ ${nonManifold.join("\n")}`);
           normal = vec3.cross(normal, ba, ca);
         }
         normal = vec3.normalize(normal, normal);
-        const w = vec3.dot(normal, a3);
+        const w = vec3.dot(normal, a2);
         out[0] = normal[0];
         out[1] = normal[1];
         out[2] = normal[2];
@@ -16037,10 +16037,10 @@ ${nonManifold.join("\n")}`);
       init_define_process();
       var vec3 = require_vec32();
       var projectionOfPoint = (plane, point) => {
-        const a3 = point[0] * plane[0] + point[1] * plane[1] + point[2] * plane[2] - plane[3];
-        const x = point[0] - a3 * plane[0];
-        const y = point[1] - a3 * plane[1];
-        const z = point[2] - a3 * plane[2];
+        const a2 = point[0] * plane[0] + point[1] * plane[1] + point[2] * plane[2] - plane[3];
+        const x = point[0] - a2 * plane[0];
+        const y = point[1] - a2 * plane[1];
+        const z = point[2] - a2 * plane[2];
         return vec3.fromValues(x, y, z);
       };
       module.exports = projectionOfPoint;
@@ -16161,8 +16161,8 @@ ${nonManifold.join("\n")}`);
           const normal = plane.fromPoints(plane.create(), ...vertices);
           let prevprevpos = vertices[numvertices - 2];
           let prevpos = vertices[numvertices - 1];
-          for (let i = 0; i < numvertices; i++) {
-            const pos = vertices[i];
+          for (let i2 = 0; i2 < numvertices; i2++) {
+            const pos = vertices[i2];
             if (!isConvexPoint(prevprevpos, prevpos, pos, normal)) {
               return false;
             }
@@ -16220,33 +16220,33 @@ ${nonManifold.join("\n")}`);
         }
         let area = 0;
         let h = 0;
-        let i = 1;
+        let i2 = 1;
         let j = 2;
         switch (coord) {
           case 1:
-            for (i = 1; i < n3; i++) {
-              h = i - 1;
-              j = (i + 1) % n3;
-              area += vertices[i][1] * (vertices[j][2] - vertices[h][2]);
+            for (i2 = 1; i2 < n3; i2++) {
+              h = i2 - 1;
+              j = (i2 + 1) % n3;
+              area += vertices[i2][1] * (vertices[j][2] - vertices[h][2]);
             }
             area += vertices[0][1] * (vertices[1][2] - vertices[n3 - 1][2]);
             area /= 2 * normal[0];
             break;
           case 2:
-            for (i = 1; i < n3; i++) {
-              h = i - 1;
-              j = (i + 1) % n3;
-              area += vertices[i][2] * (vertices[j][0] - vertices[h][0]);
+            for (i2 = 1; i2 < n3; i2++) {
+              h = i2 - 1;
+              j = (i2 + 1) % n3;
+              area += vertices[i2][2] * (vertices[j][0] - vertices[h][0]);
             }
             area += vertices[0][2] * (vertices[1][0] - vertices[n3 - 1][0]);
             area /= 2 * normal[1];
             break;
           case 3:
           default:
-            for (i = 1; i < n3; i++) {
-              h = i - 1;
-              j = (i + 1) % n3;
-              area += vertices[i][0] * (vertices[j][1] - vertices[h][1]);
+            for (i2 = 1; i2 < n3; i2++) {
+              h = i2 - 1;
+              j = (i2 + 1) % n3;
+              area += vertices[i2][0] * (vertices[j][1] - vertices[h][1]);
             }
             area += vertices[0][0] * (vertices[1][1] - vertices[n3 - 1][1]);
             area /= 2 * normal[2];
@@ -16267,9 +16267,9 @@ ${nonManifold.join("\n")}`);
         const numvertices = vertices.length;
         const min = numvertices === 0 ? vec3.create() : vec3.clone(vertices[0]);
         const max = vec3.clone(min);
-        for (let i = 1; i < numvertices; i++) {
-          vec3.min(min, min, vertices[i]);
-          vec3.max(max, max, vertices[i]);
+        for (let i2 = 1; i2 < numvertices; i2++) {
+          vec3.min(min, min, vertices[i2]);
+          vec3.max(max, max, vertices[i2]);
         }
         return [min, max];
       };
@@ -16280,7 +16280,7 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/vec4/dot.js"(exports, module) {
       "use strict";
       init_define_process();
-      var dot = (a3, b) => a3[0] * b[0] + a3[1] * b[1] + a3[2] * b[2] + a3[3] * b[3];
+      var dot = (a2, b) => a2[0] * b[0] + a2[1] * b[1] + a2[2] * b[2] + a2[3] * b[3];
       module.exports = dot;
     }
   });
@@ -16384,8 +16384,8 @@ ${nonManifold.join("\n")}`);
         let signedVolume = 0;
         const vertices = polygon.vertices;
         const cross = vec3.create();
-        for (let i = 0; i < vertices.length - 2; i++) {
-          vec3.cross(cross, vertices[i + 1], vertices[i + 2]);
+        for (let i2 = 0; i2 < vertices.length - 2; i2++) {
+          vec3.cross(cross, vertices[i2 + 1], vertices[i2 + 2]);
           signedVolume += vec3.dot(vertices[0], cross);
         }
         signedVolume /= 6;
@@ -16456,9 +16456,9 @@ ${nonManifold.join("\n")}`);
         if (measureArea(object) <= 0) {
           throw new Error("poly3 area must be greater than zero");
         }
-        for (let i = 0; i < object.vertices.length; i++) {
-          if (vec3.equals(object.vertices[i], object.vertices[(i + 1) % object.vertices.length])) {
-            throw new Error(`poly3 duplicate vertex ${object.vertices[i]}`);
+        for (let i2 = 0; i2 < object.vertices.length; i2++) {
+          if (vec3.equals(object.vertices[i2], object.vertices[(i2 + 1) % object.vertices.length])) {
+            throw new Error(`poly3 duplicate vertex ${object.vertices[i2]}`);
           }
         }
         if (!isConvex(object)) {
@@ -16568,7 +16568,7 @@ ${nonManifold.join("\n")}`);
           const verticesPerPolygon = data[ci];
           ci++;
           const vertices = [];
-          for (let i = 0; i < verticesPerPolygon; i++) {
+          for (let i2 = 0; i2 < verticesPerPolygon; i2++) {
             vertices.push(vec3.fromValues(data[vi], data[vi + 1], data[vi + 2]));
             vi += 3;
           }
@@ -16657,8 +16657,8 @@ ${nonManifold.join("\n")}`);
         }
         const vertices = [];
         const found = new Set();
-        for (let i = 0; i < polygons.length; i++) {
-          const verts = polygons[i].vertices;
+        for (let i2 = 0; i2 < polygons.length; i2++) {
+          const verts = polygons[i2].vertices;
           for (let j = 0; j < verts.length; j++) {
             const v = verts[j];
             const key = `${v[0]},${v[1]},${v[2]}`;
@@ -16668,8 +16668,8 @@ ${nonManifold.join("\n")}`);
             }
           }
         }
-        for (let i = 0; i < polygons.length; i++) {
-          const plane = poly3.plane(polygons[i]);
+        for (let i2 = 0; i2 < polygons.length; i2++) {
+          const plane = poly3.plane(polygons[i2]);
           for (let j = 0; j < vertices.length; j++) {
             const v = vertices[j];
             const distance = vec3.dot(plane, v) - plane[3];
@@ -16755,8 +16755,8 @@ ${nonManifold.join("\n")}`);
           const points = poly3.toPoints(polygon);
           compacted[ci] = points.length;
           ci++;
-          for (let i = 0; i < points.length; i++) {
-            const point = points[i];
+          for (let i2 = 0; i2 < points.length; i2++) {
+            const point = points[i2];
             compacted[vi + 0] = point[0];
             compacted[vi + 1] = point[1];
             compacted[vi + 2] = point[2];
@@ -16801,9 +16801,9 @@ ${nonManifold.join("\n")}`);
       var validateManifold = object => {
         const edgeCount = new Map();
         object.polygons.forEach(({vertices}) => {
-          vertices.forEach((v, i) => {
+          vertices.forEach((v, i2) => {
             const v1 = `${v}`;
-            const v2 = `${vertices[(i + 1) % vertices.length]}`;
+            const v2 = `${vertices[(i2 + 1) % vertices.length]}`;
             const edge = `${v1}/${v2}`;
             const count = edgeCount.has(edge) ? edgeCount.get(edge) : 0;
             edgeCount.set(edge, count + 1);
@@ -17057,11 +17057,11 @@ ${nonManifold.join("\n")}`);
       var concat = (...paths) => {
         let isClosed = false;
         let newpoints = [];
-        paths.forEach((path, i) => {
+        paths.forEach((path, i2) => {
           const tmp = toPoints(path).slice();
           if (newpoints.length > 0 && tmp.length > 0 && equals(tmp[0], newpoints[newpoints.length - 1])) tmp.shift();
           if (tmp.length > 0 && isClosed) {
-            throw new Error(`Cannot concatenate to a closed path; check the ${i}th path`);
+            throw new Error(`Cannot concatenate to a closed path; check the ${i2}th path`);
           }
           isClosed = path.isClosed;
           newpoints = newpoints.concat(tmp);
@@ -17128,13 +17128,13 @@ ${nonManifold.join("\n")}`);
         const bezierOrder = controlPoints.length - 1;
         const factorials = [];
         let fact = 1;
-        for (let i = 0; i <= bezierOrder; ++i) {
-          if (i > 0) fact *= i;
+        for (let i2 = 0; i2 <= bezierOrder; ++i2) {
+          if (i2 > 0) fact *= i2;
           factorials.push(fact);
         }
         const binomials = [];
-        for (let i = 0; i <= bezierOrder; ++i) {
-          const binomial = factorials[bezierOrder] / (factorials[i] * factorials[bezierOrder - i]);
+        for (let i2 = 0; i2 <= bezierOrder; ++i2) {
+          const binomial = factorials[bezierOrder] / (factorials[i2] * factorials[bezierOrder - i2]);
           binomials.push(binomial);
         }
         const v0 = vec2.create();
@@ -17158,8 +17158,8 @@ ${nonManifold.join("\n")}`);
         const newpoints = [];
         const newpointsT = [];
         const numsteps = bezierOrder + 1;
-        for (let i = 0; i < numsteps; ++i) {
-          const t4 = i / (numsteps - 1);
+        for (let i2 = 0; i2 < numsteps; ++i2) {
+          const t4 = i2 / (numsteps - 1);
           const point = getPointForT(t4);
           newpoints.push(point);
           newpointsT.push(t4);
@@ -17202,21 +17202,21 @@ ${nonManifold.join("\n")}`);
       init_define_process();
       var vec2 = require_vec22();
       var toPoints = require_toPoints8();
-      var equals = (a3, b) => {
-        if (a3.isClosed !== b.isClosed) {
+      var equals = (a2, b) => {
+        if (a2.isClosed !== b.isClosed) {
           return false;
         }
-        if (a3.points.length !== b.points.length) {
+        if (a2.points.length !== b.points.length) {
           return false;
         }
-        const apoints = toPoints(a3);
+        const apoints = toPoints(a2);
         const bpoints = toPoints(b);
         const length = apoints.length;
         let offset = 0;
         do {
           let unequal = false;
-          for (let i = 0; i < length; i++) {
-            if (!vec2.equals(apoints[i], bpoints[(i + offset) % length])) {
+          for (let i2 = 0; i2 < length; i2++) {
+            if (!vec2.equals(apoints[i2], bpoints[(i2 + offset) % length])) {
               unequal = true;
               break;
             }
@@ -17224,7 +17224,7 @@ ${nonManifold.join("\n")}`);
           if (unequal === false) {
             return true;
           }
-          if (!a3.isClosed) {
+          if (!a2.isClosed) {
             return false;
           }
         } while (++offset < length);
@@ -17245,8 +17245,8 @@ ${nonManifold.join("\n")}`);
         const created = create();
         created.transforms = mat42.clone(data.slice(1, 17));
         created.isClosed = !!data[17];
-        for (let i = 22; i < data.length; i += 2) {
-          const point = vec2.fromValues(data[i], data[i + 1]);
+        for (let i2 = 22; i2 < data.length; i2 += 2) {
+          const point = vec2.fromValues(data[i2], data[i2 + 1]);
           created.points.push(point);
         }
         if (data[18] >= 0) {
@@ -17373,9 +17373,9 @@ ${nonManifold.join("\n")}`);
           throw new Error("invalid path2 structure");
         }
         if (object.points.length > 1) {
-          for (let i = 0; i < object.points.length; i++) {
-            if (vec2.equals(object.points[i], object.points[(i + 1) % object.points.length])) {
-              throw new Error(`path2 duplicate points ${object.points[i]}`);
+          for (let i2 = 0; i2 < object.points.length; i2++) {
+            if (vec2.equals(object.points[i2], object.points[(i2 + 1) % object.points.length])) {
+              throw new Error(`path2 duplicate points ${object.points[i2]}`);
             }
           }
         }
@@ -17640,8 +17640,8 @@ ${nonManifold.join("\n")}`);
         const g = parseInt(notation.substring(2, 4), 16) / 255;
         const b = parseInt(notation.substring(4, 6), 16) / 255;
         if (notation.length >= 8) {
-          const a3 = parseInt(notation.substring(6, 8), 16) / 255;
-          return [r2, g, b, a3];
+          const a2 = parseInt(notation.substring(6, 8), 16) / 255;
+          return [r2, g, b, a2];
         }
         return [r2, g, b];
       };
@@ -17686,8 +17686,8 @@ ${nonManifold.join("\n")}`);
           b = hueToColorComponent(p2, q, h - 1 / 3);
         }
         if (values.length > 3) {
-          const a3 = values[3];
-          return [r2, g, b, a3];
+          const a2 = values[3];
+          return [r2, g, b, a2];
         }
         return [r2, g, b];
       };
@@ -17708,12 +17708,12 @@ ${nonManifold.join("\n")}`);
         let r2 = 0;
         let g = 0;
         let b = 0;
-        const i = Math.floor(h * 6);
-        const f2 = h * 6 - i;
+        const i2 = Math.floor(h * 6);
+        const f2 = h * 6 - i2;
         const p2 = v * (1 - s5);
         const q = v * (1 - f2 * s5);
         const t4 = v * (1 - (1 - f2) * s5);
-        switch (i % 6) {
+        switch (i2 % 6) {
           case 0:
             r2 = v;
             g = t4;
@@ -17746,8 +17746,8 @@ ${nonManifold.join("\n")}`);
             break;
         }
         if (values.length > 3) {
-          const a3 = values[3];
-          return [r2, g, b, a3];
+          const a2 = values[3];
+          return [r2, g, b, a2];
         }
         return [r2, g, b];
       };
@@ -17809,8 +17809,8 @@ ${nonManifold.join("\n")}`);
           h /= 6;
         }
         if (values.length > 3) {
-          const a3 = values[3];
-          return [h, s5, l2, a3];
+          const a2 = values[3];
+          return [h, s5, l2, a2];
         }
         return [h, s5, l2];
       };
@@ -17851,8 +17851,8 @@ ${nonManifold.join("\n")}`);
           h /= 6;
         }
         if (values.length > 3) {
-          const a3 = values[3];
-          return [h, s5, v, a3];
+          const a2 = values[3];
+          return [h, s5, v, a2];
         }
         return [h, s5, v];
       };
@@ -17917,15 +17917,15 @@ ${nonManifold.join("\n")}`);
       };
       var getPermutations = function (c2) {
         const permutations = [];
-        for (let i = 0; i <= c2; i++) {
-          permutations.push(factorial(c2) / (factorial(i) * factorial(c2 - i)));
+        for (let i2 = 0; i2 <= c2; i2++) {
+          permutations.push(factorial(c2) / (factorial(i2) * factorial(c2 - i2)));
         }
         return permutations;
       };
       var factorial = function (b) {
         let out = 1;
-        for (let i = 2; i <= b; i++) {
-          out *= i;
+        for (let i2 = 2; i2 <= b; i2++) {
+          out *= i2;
         }
         return out;
       };
@@ -17944,10 +17944,10 @@ ${nonManifold.join("\n")}`);
           return bezierFunction(bezier, bezier.points, t4);
         } else {
           const result = [];
-          for (let i = 0; i < bezier.dimensions; i++) {
+          for (let i2 = 0; i2 < bezier.dimensions; i2++) {
             const singleDimensionPoints = [];
             for (let j = 0; j < bezier.points.length; j++) {
-              singleDimensionPoints.push(bezier.points[j][i]);
+              singleDimensionPoints.push(bezier.points[j][i2]);
             }
             result.push(bezierFunction(bezier, singleDimensionPoints, t4));
           }
@@ -17957,8 +17957,8 @@ ${nonManifold.join("\n")}`);
       var bezierFunction = function (bezier, p2, t4) {
         const n3 = p2.length - 1;
         let result = 0;
-        for (let i = 0; i <= n3; i++) {
-          result += bezier.permutations[i] * Math.pow(1 - t4, n3 - i) * Math.pow(t4, i) * p2[i];
+        for (let i2 = 0; i2 <= n3; i2++) {
+          result += bezier.permutations[i2] * Math.pow(1 - t4, n3 - i2) * Math.pow(t4, i2) * p2[i2];
         }
         return result;
       };
@@ -17977,10 +17977,10 @@ ${nonManifold.join("\n")}`);
           return bezierTangent(bezier, bezier.points, t4);
         } else {
           const result = [];
-          for (let i = 0; i < bezier.dimensions; i++) {
+          for (let i2 = 0; i2 < bezier.dimensions; i2++) {
             const singleDimensionPoints = [];
             for (let j = 0; j < bezier.points.length; j++) {
-              singleDimensionPoints.push(bezier.points[j][i]);
+              singleDimensionPoints.push(bezier.points[j][i2]);
             }
             result.push(bezierTangent(bezier, singleDimensionPoints, t4));
           }
@@ -17990,9 +17990,9 @@ ${nonManifold.join("\n")}`);
       var bezierTangent = function (bezier, p2, t4) {
         const n3 = p2.length - 1;
         let result = 0;
-        for (let i = 0; i < n3; i++) {
-          const q = n3 * (p2[i + 1] - p2[i]);
-          result += bezier.tangentPermutations[i] * Math.pow(1 - t4, n3 - 1 - i) * Math.pow(t4, i) * q;
+        for (let i2 = 0; i2 < n3; i2++) {
+          const q = n3 * (p2[i2 + 1] - p2[i2]);
+          result += bezier.tangentPermutations[i2] * Math.pow(1 - t4, n3 - 1 - i2) * Math.pow(t4, i2) * q;
         }
         return result;
       };
@@ -18016,16 +18016,16 @@ ${nonManifold.join("\n")}`);
         }
         return lengths2;
       };
-      var distanceBetween = (a3, b) => {
-        if (Number.isFinite(a3) && Number.isFinite(b)) {
-          return Math.abs(a3 - b);
-        } else if (Array.isArray(a3) && Array.isArray(b)) {
-          if (a3.length !== b.length) {
+      var distanceBetween = (a2, b) => {
+        if (Number.isFinite(a2) && Number.isFinite(b)) {
+          return Math.abs(a2 - b);
+        } else if (Array.isArray(a2) && Array.isArray(b)) {
+          if (a2.length !== b.length) {
             throw new Error("The operands must have the same number of dimensions.");
           }
           let sum = 0;
-          for (let i = 0; i < a3.length; i++) {
-            sum += (b[i] - a3[i]) * (b[i] - a3[i]);
+          for (let i2 = 0; i2 < a2.length; i2++) {
+            sum += (b[i2] - a2[i2]) * (b[i2] - a2[i2]);
           }
           return Math.sqrt(sum);
         } else {
@@ -18112,10 +18112,10 @@ ${nonManifold.join("\n")}`);
       init_define_process();
       var area = points => {
         let area2 = 0;
-        for (let i = 0; i < points.length; i++) {
-          const j = (i + 1) % points.length;
-          area2 += points[i][0] * points[j][1];
-          area2 -= points[j][0] * points[i][1];
+        for (let i2 = 0; i2 < points.length; i2++) {
+          const j = (i2 + 1) % points.length;
+          area2 += points[i2][0] * points[j][1];
+          area2 -= points[j][0] * points[i2][1];
         }
         return area2 / 2;
       };
@@ -18182,7 +18182,7 @@ ${nonManifold.join("\n")}`);
         let vtx1 = polygon[0];
         let yflag0 = vtx0[1] > ty;
         let insideFlag = 0;
-        let i = 0;
+        let i2 = 0;
         for (let j = numverts + 1; --j; ) {
           const yflag1 = vtx1[1] > ty;
           if (yflag0 !== yflag1) {
@@ -18198,7 +18198,7 @@ ${nonManifold.join("\n")}`);
           }
           yflag0 = yflag1;
           vtx0 = vtx1;
-          vtx1 = polygon[++i];
+          vtx1 = polygon[++i2];
         }
         return insideFlag;
       };
@@ -18366,7 +18366,7 @@ ${nonManifold.join("\n")}`);
       "use strict";
       init_define_process();
       var {NEPS} = require_constants2();
-      var aboutEqualNormals = (a3, b) => Math.abs(a3[0] - b[0]) <= NEPS && Math.abs(a3[1] - b[1]) <= NEPS && Math.abs(a3[2] - b[2]) <= NEPS;
+      var aboutEqualNormals = (a2, b) => Math.abs(a2[0] - b[0]) <= NEPS && Math.abs(a2[1] - b[1]) <= NEPS && Math.abs(a2[2] - b[2]) <= NEPS;
       module.exports = aboutEqualNormals;
     }
   });
@@ -18425,11 +18425,11 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/maths/utils/solve2Linear.js"(exports, module) {
       "use strict";
       init_define_process();
-      var solve2Linear = (a3, b, c2, d2, u3, v) => {
-        const det = a3 * d2 - b * c2;
+      var solve2Linear = (a2, b, c2, d2, u3, v) => {
+        const det = a2 * d2 - b * c2;
         const invdet = 1 / det;
         let x = u3 * d2 - b * v;
-        let y = -u3 * c2 + a3 * v;
+        let y = -u3 * c2 + a2 * v;
         x *= invdet;
         y *= invdet;
         return [x, y];
@@ -18577,9 +18577,9 @@ ${nonManifold.join("\n")}`);
       var closestPoint = (line, point) => {
         const lpoint = line[0];
         const ldirection = line[1];
-        const a3 = vec3.dot(vec3.subtract(vec3.create(), point, lpoint), ldirection);
+        const a2 = vec3.dot(vec3.subtract(vec3.create(), point, lpoint), ldirection);
         const b = vec3.dot(ldirection, ldirection);
-        const t4 = a3 / b;
+        const t4 = a2 / b;
         const closestpoint = vec3.scale(vec3.create(), ldirection, t4);
         vec3.add(closestpoint, closestpoint, lpoint);
         return closestpoint;
@@ -18989,8 +18989,8 @@ ${nonManifold.join("\n")}`);
       var {EPS} = require_constants2();
       var calculateEpsilonFromBounds = (bounds, dimensions) => {
         let total = 0;
-        for (let i = 0; i < dimensions; i++) {
-          total += bounds[1][i] - bounds[0][i];
+        for (let i2 = 0; i2 < dimensions; i2++) {
+          total += bounds[1][i2] - bounds[0][i2];
         }
         return EPS * total / dimensions;
       };
@@ -19204,13 +19204,13 @@ ${nonManifold.join("\n")}`);
         let x = 0;
         let y = 0;
         if (sides.length > 0) {
-          for (let i = 0; i < sides.length; i++) {
-            const p1 = sides[i][0];
-            const p2 = sides[i][1];
-            const a3 = p1[0] * p2[1] - p1[1] * p2[0];
-            area += a3;
-            x += (p1[0] + p2[0]) * a3;
-            y += (p1[1] + p2[1]) * a3;
+          for (let i2 = 0; i2 < sides.length; i2++) {
+            const p1 = sides[i2][0];
+            const p2 = sides[i2][1];
+            const a2 = p1[0] * p2[1] - p1[1] * p2[0];
+            area += a2;
+            x += (p1[0] + p2[0]) * a2;
+            y += (p1[1] + p2[1]) * a2;
           }
           area /= 2;
           const f2 = 1 / (area * 6);
@@ -19231,12 +19231,12 @@ ${nonManifold.join("\n")}`);
         const vector = vec3.create();
         polygons.forEach(polygon => {
           const vertices = polygon.vertices;
-          for (let i = 0; i < vertices.length - 2; i++) {
-            vec3.cross(vector, vertices[i + 1], vertices[i + 2]);
+          for (let i2 = 0; i2 < vertices.length - 2; i2++) {
+            vec3.cross(vector, vertices[i2 + 1], vertices[i2 + 2]);
             const volume = vec3.dot(vertices[0], vector) / 6;
             totalVolume += volume;
-            vec3.add(vector, vertices[0], vertices[i + 1]);
-            vec3.add(vector, vector, vertices[i + 2]);
+            vec3.add(vector, vertices[0], vertices[i2 + 1]);
+            vec3.add(vector, vector, vertices[i2 + 2]);
             const weightedCenter = vec3.scale(vector, vector, 1 / 4 * volume);
             vec3.add(centerOfMass, centerOfMass, weightedCenter);
           }
@@ -19384,10 +19384,10 @@ ${nonManifold.join("\n")}`);
           let edgestepsize = numsteps * 0.5 / rotation;
           if (edgestepsize > 0.25) edgestepsize = 0.25;
           const totalsteps = makeTangent ? numsteps + 2 : numsteps;
-          for (let i = 0; i <= totalsteps; i++) {
-            let step = i;
+          for (let i2 = 0; i2 <= totalsteps; i2++) {
+            let step = i2;
             if (makeTangent) {
-              step = (i - 1) * (numsteps - 2 * edgestepsize) / numsteps + edgestepsize;
+              step = (i2 - 1) * (numsteps - 2 * edgestepsize) / numsteps + edgestepsize;
               if (step < 0) step = 0;
               if (step > numsteps) step = numsteps;
             }
@@ -19447,8 +19447,8 @@ ${nonManifold.join("\n")}`);
         const step = rotation / segments;
         const points = [];
         segments = rotation < TAU ? segments + 1 : segments;
-        for (let i = 0; i < segments; i++) {
-          const angle = step * i + startAngle;
+        for (let i2 = 0; i2 < segments; i2++) {
+          const angle = step * i2 + startAngle;
           const point = vec2.fromValues(radius[0] * cos(angle), radius[1] * sin(angle));
           vec2.add(point, centerv, point);
           points.push(point);
@@ -19506,8 +19506,8 @@ ${nonManifold.join("\n")}`);
         if (!size.every(n3 => n3 >= 0)) throw new Error("size values must be positive");
         if (size[0] === 0 || size[1] === 0 || size[2] === 0) return geom32.create();
         const result = geom32.create([[[0, 4, 6, 2], [-1, 0, 0]], [[1, 3, 7, 5], [1, 0, 0]], [[0, 1, 5, 4], [0, -1, 0]], [[2, 6, 7, 3], [0, 1, 0]], [[0, 2, 3, 1], [0, 0, -1]], [[4, 5, 7, 6], [0, 0, 1]]].map(info => {
-          const points = info[0].map(i => {
-            const pos = [center[0] + size[0] / 2 * (2 * !!(i & 1) - 1), center[1] + size[1] / 2 * (2 * !!(i & 2) - 1), center[2] + size[2] / 2 * (2 * !!(i & 4) - 1)];
+          const points = info[0].map(i2 => {
+            const pos = [center[0] + size[0] / 2 * (2 * !!(i2 & 1) - 1), center[1] + size[1] / 2 * (2 * !!(i2 & 2) - 1), center[2] + size[2] / 2 * (2 * !!(i2 & 4) - 1)];
             return pos;
           });
           return poly3.create(points);
@@ -19605,10 +19605,10 @@ ${nonManifold.join("\n")}`);
           return poly3.create(newpoints);
         };
         const polygons = [];
-        for (let i = 0; i < slices; i++) {
-          const t0 = i / slices;
-          let t1 = (i + 1) / slices;
-          if (rotation === TAU && i === slices - 1) t1 = 0;
+        for (let i2 = 0; i2 < slices; i2++) {
+          const t0 = i2 / slices;
+          let t1 = (i2 + 1) / slices;
+          if (rotation === TAU && i2 === slices - 1) t1 = 0;
           if (endRadius[0] === startRadius[0] && endRadius[1] === startRadius[1]) {
             polygons.push(fromPoints(start, point(0, t1, endRadius), point(0, t0, endRadius)));
             polygons.push(fromPoints(point(0, t1, endRadius), point(1, t1, endRadius), point(1, t0, endRadius), point(0, t0, endRadius)));
@@ -19780,12 +19780,12 @@ ${nonManifold.join("\n")}`);
             throw new Error("faces and colors must have the same length");
           }
         }
-        points.forEach((point, i) => {
-          if (!isNumberArray(point, 3)) throw new Error(`point ${i} must be an array of X, Y, Z values`);
+        points.forEach((point, i2) => {
+          if (!isNumberArray(point, 3)) throw new Error(`point ${i2} must be an array of X, Y, Z values`);
         });
-        faces.forEach((face, i) => {
-          if (face.length < 3) throw new Error(`face ${i} must contain 3 or more indexes`);
-          if (!isNumberArray(face, face.length)) throw new Error(`face ${i} must be an array of numbers`);
+        faces.forEach((face, i2) => {
+          if (face.length < 3) throw new Error(`face ${i2} must contain 3 or more indexes`);
+          if (!isNumberArray(face, face.length)) throw new Error(`face ${i2} must be an array of numbers`);
         });
         if (orientation !== "outward") {
           faces.forEach(face => face.reverse());
@@ -19828,13 +19828,13 @@ ${nonManifold.join("\n")}`);
           let n3 = offset2;
           const c2 = [];
           const f2 = [];
-          for (let i = 0; i < frequency2; i++) {
-            for (let j = 0; j < frequency2 - i; j++) {
-              const t0 = i / frequency2;
-              const t1 = (i + 1) / frequency2;
-              const s0 = j / (frequency2 - i);
-              const s1 = (j + 1) / (frequency2 - i);
-              const s22 = frequency2 - i - 1 ? j / (frequency2 - i - 1) : 1;
+          for (let i2 = 0; i2 < frequency2; i2++) {
+            for (let j = 0; j < frequency2 - i2; j++) {
+              const t0 = i2 / frequency2;
+              const t1 = (i2 + 1) / frequency2;
+              const s0 = j / (frequency2 - i2);
+              const s1 = (j + 1) / (frequency2 - i2);
+              const s22 = frequency2 - i2 - 1 ? j / (frequency2 - i2 - 1) : 1;
               const q = [];
               q[0] = mix3(mix3(p1, p22, s0), p3, t0);
               q[1] = mix3(mix3(p1, p22, s1), p3, t0);
@@ -19848,8 +19848,8 @@ ${nonManifold.join("\n")}`);
               c2.push(q[0], q[1], q[2]);
               f2.push([n3, n3 + 1, n3 + 2]);
               n3 += 3;
-              if (j < frequency2 - i - 1) {
-                const s32 = frequency2 - i - 1 ? (j + 1) / (frequency2 - i - 1) : 1;
+              if (j < frequency2 - i2 - 1) {
+                const s32 = frequency2 - i2 - 1 ? (j + 1) / (frequency2 - i2 - 1) : 1;
                 q[0] = mix3(mix3(p1, p22, s1), p3, t0);
                 q[1] = mix3(mix3(p1, p22, s32), p3, t1);
                 q[2] = mix3(mix3(p1, p22, s22), p3, t1);
@@ -19871,19 +19871,19 @@ ${nonManifold.join("\n")}`);
             offset: n3
           };
         };
-        const mix3 = (a3, b, f2) => {
+        const mix3 = (a2, b, f2) => {
           const _f = 1 - f2;
           const c2 = [];
-          for (let i = 0; i < 3; i++) {
-            c2[i] = a3[i] * _f + b[i] * f2;
+          for (let i2 = 0; i2 < 3; i2++) {
+            c2[i2] = a2[i2] * _f + b[i2] * f2;
           }
           return c2;
         };
         let points = [];
         let faces = [];
         let offset = 0;
-        for (let i = 0; i < ti.length; i++) {
-          const g = geodesicSubDivide([ci[ti[i][0]], ci[ti[i][1]], ci[ti[i][2]]], frequency, offset);
+        for (let i2 = 0; i2 < ti.length; i2++) {
+          const g = geodesicSubDivide([ci[ti[i2][0]], ci[ti[i2][1]], ci[ti[i2][2]]], frequency, offset);
           points = points.concat(g.points);
           faces = faces.concat(g.triangles);
           offset = g.offset;
@@ -19930,12 +19930,12 @@ ${nonManifold.join("\n")}`);
             listofpolys = [points];
           }
         }
-        listofpolys.forEach((list, i) => {
-          if (!Array.isArray(list)) throw new Error("list of points " + i + " must be an array");
-          if (list.length < 3) throw new Error("list of points " + i + " must contain three or more points");
+        listofpolys.forEach((list, i2) => {
+          if (!Array.isArray(list)) throw new Error("list of points " + i2 + " must be an array");
+          if (list.length < 3) throw new Error("list of points " + i2 + " must contain three or more points");
           list.forEach((point, j) => {
-            if (!Array.isArray(point)) throw new Error("list of points " + i + ", point " + j + " must be an array");
-            if (point.length < 2) throw new Error("list of points " + i + ", point " + j + " must contain by X and Y values");
+            if (!Array.isArray(point)) throw new Error("list of points " + i2 + ", point " + j + " must be an array");
+            if (point.length < 2) throw new Error("list of points " + i2 + ", point " + j + " must contain by X and Y values");
           });
         });
         let listofpaths = paths;
@@ -20014,8 +20014,8 @@ ${nonManifold.join("\n")}`);
         const corner1Points = [];
         const corner2Points = [];
         const corner3Points = [];
-        for (let i = 0; i <= layersegments; i++) {
-          const radians = layersegments > 0 ? TAU / 4 * i / layersegments : 0;
+        for (let i2 = 0; i2 <= layersegments; i2++) {
+          const radians = layersegments > 0 ? TAU / 4 * i2 / layersegments : 0;
           const point2d = vec2.fromAngleRadians(vec2.create(), radians);
           vec2.scale(point2d, point2d, layerradius);
           const point3d = vec3.fromVec2(vec3.create(), point2d);
@@ -20038,9 +20038,9 @@ ${nonManifold.join("\n")}`);
       };
       var stitchCorners = (previousCorners, currentCorners) => {
         const polygons = [];
-        for (let i = 0; i < previousCorners.length; i++) {
-          const previous = previousCorners[i];
-          const current = currentCorners[i];
+        for (let i2 = 0; i2 < previousCorners.length; i2++) {
+          const previous = previousCorners[i2];
+          const current = currentCorners[i2];
           for (let j = 0; j < previous.length - 1; j++) {
             polygons.push(poly3.create([previous[j], previous[j + 1], current[j]]));
             if (j < current.length - 1) {
@@ -20052,12 +20052,12 @@ ${nonManifold.join("\n")}`);
       };
       var stitchWalls = (previousCorners, currentCorners) => {
         const polygons = [];
-        for (let i = 0; i < previousCorners.length; i++) {
-          let previous = previousCorners[i];
-          let current = currentCorners[i];
+        for (let i2 = 0; i2 < previousCorners.length; i2++) {
+          let previous = previousCorners[i2];
+          let current = currentCorners[i2];
           const p0 = previous[previous.length - 1];
           const c0 = current[current.length - 1];
-          const j = (i + 1) % previousCorners.length;
+          const j = (i2 + 1) % previousCorners.length;
           previous = previousCorners[j];
           current = currentCorners[j];
           const p1 = previous[0];
@@ -20078,9 +20078,9 @@ ${nonManifold.join("\n")}`);
           corner.forEach(point => topPoints.push(point));
         });
         const polygons = [];
-        for (let i = 0; i < topPoints.length; i++) {
-          const j = (i + 1) % topPoints.length;
-          polygons.push(poly3.create([bottomPoints[i], bottomPoints[j], topPoints[j], topPoints[i]]));
+        for (let i2 = 0; i2 < topPoints.length; i2++) {
+          const j = (i2 + 1) % topPoints.length;
+          polygons.push(poly3.create([bottomPoints[i2], bottomPoints[j], topPoints[j], topPoints[i2]]));
         }
         return polygons;
       };
@@ -20288,8 +20288,8 @@ ${nonManifold.join("\n")}`);
         const corner1Points = [];
         const corner2Points = [];
         const corner3Points = [];
-        for (let i = 0; i <= cornersegments; i++) {
-          const radians = TAU / 4 * i / cornersegments;
+        for (let i2 = 0; i2 <= cornersegments; i2++) {
+          const radians = TAU / 4 * i2 / cornersegments;
           const point = vec2.fromAngleRadians(vec2.create(), radians);
           vec2.scale(point, point, roundRadius);
           corner0Points.push(vec2.add(vec2.create(), corner0, point));
@@ -20368,10 +20368,10 @@ ${nonManifold.join("\n")}`);
         return 0;
       };
       var getPoints = (vertices, radius, startAngle, center) => {
-        const a3 = TAU / vertices;
+        const a2 = TAU / vertices;
         const points = [];
-        for (let i = 0; i < vertices; i++) {
-          const point = vec2.fromAngleRadians(vec2.create(), a3 * i + startAngle);
+        for (let i2 = 0; i2 < vertices; i2++) {
+          const point = vec2.fromAngleRadians(vec2.create(), a2 * i2 + startAngle);
           vec2.scale(point, point, radius);
           vec2.add(point, center, point);
           points.push(point);
@@ -20404,9 +20404,9 @@ ${nonManifold.join("\n")}`);
         const outerPoints = getPoints(vertices, outerRadius, startAngle, centerv);
         const innerPoints = getPoints(vertices, innerRadius, startAngle + Math.PI / vertices, centerv);
         const allPoints = [];
-        for (let i = 0; i < vertices; i++) {
-          allPoints.push(outerPoints[i]);
-          allPoints.push(innerPoints[i]);
+        for (let i2 = 0; i2 < vertices; i2++) {
+          allPoints.push(outerPoints[i2]);
+          allPoints.push(innerPoints[i2]);
         }
         return geom2.fromPoints(allPoints);
       };
@@ -20531,14 +20531,14 @@ ${nonManifold.join("\n")}`);
       "use strict";
       init_define_process();
       var vec3 = require_vec32();
-      var equals = (a3, b) => {
-        const aedges = a3.edges;
+      var equals = (a2, b) => {
+        const aedges = a2.edges;
         const bedges = b.edges;
         if (aedges.length !== bedges.length) {
           return false;
         }
-        const isEqual = aedges.reduce((acc, aedge, i) => {
-          const bedge = bedges[i];
+        const isEqual = aedges.reduce((acc, aedge, i2) => {
+          const bedge = bedges[i2];
           const d2 = vec3.squaredDistance(aedge[0], bedge[0]);
           return acc && d2 < Number.EPSILON;
         }, true);
@@ -20636,7 +20636,7 @@ ${nonManifold.join("\n")}`);
       "use strict";
       init_define_process();
       var sortLinked = (list, fn) => {
-        let i, p2, q, e5, numMerges;
+        let i2, p2, q, e5, numMerges;
         let inSize = 1;
         do {
           p2 = list;
@@ -20647,7 +20647,7 @@ ${nonManifold.join("\n")}`);
             numMerges++;
             q = p2;
             let pSize = 0;
-            for (i = 0; i < inSize; i++) {
+            for (i2 = 0; i2 < inSize; i2++) {
               pSize++;
               q = q.nextZ;
               if (!q) break;
@@ -20683,8 +20683,8 @@ ${nonManifold.join("\n")}`);
       init_define_process();
       var sortLinked = require_linkedListSort2();
       var Node = class {
-        constructor(i, x, y) {
-          this.i = i;
+        constructor(i2, x, y) {
+          this.i = i2;
           this.x = x;
           this.y = y;
           this.prev = null;
@@ -20695,8 +20695,8 @@ ${nonManifold.join("\n")}`);
           this.steiner = false;
         }
       };
-      var insertNode = (i, x, y, last) => {
-        const p2 = new Node(i, x, y);
+      var insertNode = (i2, x, y, last) => {
+        const p2 = new Node(i2, x, y);
         if (!last) {
           p2.prev = p2;
           p2.next = p2;
@@ -20743,12 +20743,12 @@ ${nonManifold.join("\n")}`);
       var linkedPolygon = (data, start, end, dim, clockwise) => {
         let last;
         if (clockwise === signedArea(data, start, end, dim) > 0) {
-          for (let i = start; i < end; i += dim) {
-            last = insertNode(i, data[i], data[i + 1], last);
+          for (let i2 = start; i2 < end; i2 += dim) {
+            last = insertNode(i2, data[i2], data[i2 + 1], last);
           }
         } else {
-          for (let i = end - dim; i >= start; i -= dim) {
-            last = insertNode(i, data[i], data[i + 1], last);
+          for (let i2 = end - dim; i2 >= start; i2 -= dim) {
+            last = insertNode(i2, data[i2], data[i2 + 1], last);
           }
         }
         if (last && equals(last, last.next)) {
@@ -20778,10 +20778,10 @@ ${nonManifold.join("\n")}`);
       var cureLocalIntersections = (start, triangles, dim) => {
         let p2 = start;
         do {
-          const a3 = p2.prev;
+          const a2 = p2.prev;
           const b = p2.next.next;
-          if (!equals(a3, b) && intersects(a3, p2, p2.next, b) && locallyInside(a3, b) && locallyInside(b, a3)) {
-            triangles.push(a3.i / dim);
+          if (!equals(a2, b) && intersects(a2, p2, p2.next, b) && locallyInside(a2, b) && locallyInside(b, a2)) {
+            triangles.push(a2.i / dim);
             triangles.push(p2.i / dim);
             triangles.push(b.i / dim);
             removeNode(p2);
@@ -20792,35 +20792,35 @@ ${nonManifold.join("\n")}`);
         } while (p2 !== start);
         return filterPoints(p2);
       };
-      var intersectsPolygon = (a3, b) => {
-        let p2 = a3;
+      var intersectsPolygon = (a2, b) => {
+        let p2 = a2;
         do {
-          if (p2.i !== a3.i && p2.next.i !== a3.i && p2.i !== b.i && p2.next.i !== b.i && intersects(p2, p2.next, a3, b)) return true;
+          if (p2.i !== a2.i && p2.next.i !== a2.i && p2.i !== b.i && p2.next.i !== b.i && intersects(p2, p2.next, a2, b)) return true;
           p2 = p2.next;
-        } while (p2 !== a3);
+        } while (p2 !== a2);
         return false;
       };
-      var locallyInside = (a3, b) => area(a3.prev, a3, a3.next) < 0 ? area(a3, b, a3.next) >= 0 && area(a3, a3.prev, b) >= 0 : area(a3, b, a3.prev) < 0 || area(a3, a3.next, b) < 0;
-      var middleInside = (a3, b) => {
-        let p2 = a3;
+      var locallyInside = (a2, b) => area(a2.prev, a2, a2.next) < 0 ? area(a2, b, a2.next) >= 0 && area(a2, a2.prev, b) >= 0 : area(a2, b, a2.prev) < 0 || area(a2, a2.next, b) < 0;
+      var middleInside = (a2, b) => {
+        let p2 = a2;
         let inside = false;
-        const px = (a3.x + b.x) / 2;
-        const py = (a3.y + b.y) / 2;
+        const px = (a2.x + b.x) / 2;
+        const py = (a2.y + b.y) / 2;
         do {
           if (p2.y > py !== p2.next.y > py && p2.next.y !== p2.y && px < (p2.next.x - p2.x) * (py - p2.y) / (p2.next.y - p2.y) + p2.x) {
             inside = !inside;
           }
           p2 = p2.next;
-        } while (p2 !== a3);
+        } while (p2 !== a2);
         return inside;
       };
-      var splitPolygon = (a3, b) => {
-        const a22 = new Node(a3.i, a3.x, a3.y);
+      var splitPolygon = (a2, b) => {
+        const a22 = new Node(a2.i, a2.x, a2.y);
         const b2 = new Node(b.i, b.x, b.y);
-        const an = a3.next;
+        const an = a2.next;
         const bp = b.prev;
-        a3.next = b;
-        b.prev = a3;
+        a2.next = b;
+        b.prev = a2;
         a22.next = an;
         an.prev = a22;
         b2.next = a22;
@@ -20829,7 +20829,7 @@ ${nonManifold.join("\n")}`);
         b2.prev = bp;
         return b2;
       };
-      var isValidDiagonal = (a3, b) => a3.next.i !== b.i && a3.prev.i !== b.i && !intersectsPolygon(a3, b) && (locallyInside(a3, b) && locallyInside(b, a3) && middleInside(a3, b) && (area(a3.prev, a3, b.prev) || area(a3, b.prev, b)) || equals(a3, b) && area(a3.prev, a3, a3.next) > 0 && area(b.prev, b, b.next) > 0);
+      var isValidDiagonal = (a2, b) => a2.next.i !== b.i && a2.prev.i !== b.i && !intersectsPolygon(a2, b) && (locallyInside(a2, b) && locallyInside(b, a2) && middleInside(a2, b) && (area(a2.prev, a2, b.prev) || area(a2, b.prev, b)) || equals(a2, b) && area(a2.prev, a2, a2.next) > 0 && area(b.prev, b, b.next) > 0);
       var intersects = (p1, q1, p2, q2) => {
         const o1 = Math.sign(area(p1, q1, p2));
         const o22 = Math.sign(area(p1, q1, q2));
@@ -20845,9 +20845,9 @@ ${nonManifold.join("\n")}`);
       var onSegment = (p2, q, r2) => q.x <= Math.max(p2.x, r2.x) && q.x >= Math.min(p2.x, r2.x) && q.y <= Math.max(p2.y, r2.y) && q.y >= Math.min(p2.y, r2.y);
       var signedArea = (data, start, end, dim) => {
         let sum = 0;
-        for (let i = start, j = end - dim; i < end; i += dim) {
-          sum += (data[j] - data[i]) * (data[i + 1] + data[j + 1]);
-          j = i;
+        for (let i2 = start, j = end - dim; i2 < end; i2 += dim) {
+          sum += (data[j] - data[i2]) * (data[i2 + 1] + data[j + 1]);
+          j = i2;
         }
         return sum;
       };
@@ -20870,16 +20870,16 @@ ${nonManifold.join("\n")}`);
       var {area, pointInTriangle} = require_triangle3();
       var eliminateHoles = (data, holeIndices, outerNode, dim) => {
         const queue = [];
-        for (let i = 0, len = holeIndices.length; i < len; i++) {
-          const start = holeIndices[i] * dim;
-          const end = i < len - 1 ? holeIndices[i + 1] * dim : data.length;
+        for (let i2 = 0, len = holeIndices.length; i2 < len; i2++) {
+          const start = holeIndices[i2] * dim;
+          const end = i2 < len - 1 ? holeIndices[i2 + 1] * dim : data.length;
           const list = linkedPolygon(data, start, end, dim, false);
           if (list === list.next) list.steiner = true;
           queue.push(getLeftmost(list));
         }
-        queue.sort((a3, b) => a3.x - b.x);
-        for (let i = 0; i < queue.length; i++) {
-          outerNode = eliminateHole(queue[i], outerNode);
+        queue.sort((a2, b) => a2.x - b.x);
+        for (let i2 = 0; i2 < queue.length; i2++) {
+          outerNode = eliminateHole(queue[i2], outerNode);
           outerNode = filterPoints(outerNode, outerNode.next);
         }
         return outerNode;
@@ -20965,9 +20965,9 @@ ${nonManifold.join("\n")}`);
         if (data.length > 80 * dim) {
           minX = maxX = data[0];
           minY = maxY = data[1];
-          for (let i = dim; i < outerLen; i += dim) {
-            const x = data[i];
-            const y = data[i + 1];
+          for (let i2 = dim; i2 < outerLen; i2 += dim) {
+            const x = data[i2];
+            const y = data[i2 + 1];
             if (x < minX) minX = x;
             if (y < minY) minY = y;
             if (x > maxX) maxX = x;
@@ -21012,13 +21012,13 @@ ${nonManifold.join("\n")}`);
         }
       };
       var isEar = ear => {
-        const a3 = ear.prev;
+        const a2 = ear.prev;
         const b = ear;
         const c2 = ear.next;
-        if (area(a3, b, c2) >= 0) return false;
+        if (area(a2, b, c2) >= 0) return false;
         let p2 = ear.next.next;
         while (p2 !== ear.prev) {
-          if (pointInTriangle(a3.x, a3.y, b.x, b.y, c2.x, c2.y, p2.x, p2.y) && area(p2.prev, p2, p2.next) >= 0) {
+          if (pointInTriangle(a2.x, a2.y, b.x, b.y, c2.x, c2.y, p2.x, p2.y) && area(p2.prev, p2, p2.next) >= 0) {
             return false;
           }
           p2 = p2.next;
@@ -21026,51 +21026,51 @@ ${nonManifold.join("\n")}`);
         return true;
       };
       var isEarHashed = (ear, minX, minY, invSize) => {
-        const a3 = ear.prev;
+        const a2 = ear.prev;
         const b = ear;
         const c2 = ear.next;
-        if (area(a3, b, c2) >= 0) return false;
-        const minTX = a3.x < b.x ? a3.x < c2.x ? a3.x : c2.x : b.x < c2.x ? b.x : c2.x;
-        const minTY = a3.y < b.y ? a3.y < c2.y ? a3.y : c2.y : b.y < c2.y ? b.y : c2.y;
-        const maxTX = a3.x > b.x ? a3.x > c2.x ? a3.x : c2.x : b.x > c2.x ? b.x : c2.x;
-        const maxTY = a3.y > b.y ? a3.y > c2.y ? a3.y : c2.y : b.y > c2.y ? b.y : c2.y;
+        if (area(a2, b, c2) >= 0) return false;
+        const minTX = a2.x < b.x ? a2.x < c2.x ? a2.x : c2.x : b.x < c2.x ? b.x : c2.x;
+        const minTY = a2.y < b.y ? a2.y < c2.y ? a2.y : c2.y : b.y < c2.y ? b.y : c2.y;
+        const maxTX = a2.x > b.x ? a2.x > c2.x ? a2.x : c2.x : b.x > c2.x ? b.x : c2.x;
+        const maxTY = a2.y > b.y ? a2.y > c2.y ? a2.y : c2.y : b.y > c2.y ? b.y : c2.y;
         const minZ = zOrder(minTX, minTY, minX, minY, invSize);
         const maxZ = zOrder(maxTX, maxTY, minX, minY, invSize);
         let p2 = ear.prevZ;
         let n3 = ear.nextZ;
         while (p2 && p2.z >= minZ && n3 && n3.z <= maxZ) {
-          if (p2 !== ear.prev && p2 !== ear.next && pointInTriangle(a3.x, a3.y, b.x, b.y, c2.x, c2.y, p2.x, p2.y) && area(p2.prev, p2, p2.next) >= 0) return false;
+          if (p2 !== ear.prev && p2 !== ear.next && pointInTriangle(a2.x, a2.y, b.x, b.y, c2.x, c2.y, p2.x, p2.y) && area(p2.prev, p2, p2.next) >= 0) return false;
           p2 = p2.prevZ;
-          if (n3 !== ear.prev && n3 !== ear.next && pointInTriangle(a3.x, a3.y, b.x, b.y, c2.x, c2.y, n3.x, n3.y) && area(n3.prev, n3, n3.next) >= 0) return false;
+          if (n3 !== ear.prev && n3 !== ear.next && pointInTriangle(a2.x, a2.y, b.x, b.y, c2.x, c2.y, n3.x, n3.y) && area(n3.prev, n3, n3.next) >= 0) return false;
           n3 = n3.nextZ;
         }
         while (p2 && p2.z >= minZ) {
-          if (p2 !== ear.prev && p2 !== ear.next && pointInTriangle(a3.x, a3.y, b.x, b.y, c2.x, c2.y, p2.x, p2.y) && area(p2.prev, p2, p2.next) >= 0) return false;
+          if (p2 !== ear.prev && p2 !== ear.next && pointInTriangle(a2.x, a2.y, b.x, b.y, c2.x, c2.y, p2.x, p2.y) && area(p2.prev, p2, p2.next) >= 0) return false;
           p2 = p2.prevZ;
         }
         while (n3 && n3.z <= maxZ) {
-          if (n3 !== ear.prev && n3 !== ear.next && pointInTriangle(a3.x, a3.y, b.x, b.y, c2.x, c2.y, n3.x, n3.y) && area(n3.prev, n3, n3.next) >= 0) return false;
+          if (n3 !== ear.prev && n3 !== ear.next && pointInTriangle(a2.x, a2.y, b.x, b.y, c2.x, c2.y, n3.x, n3.y) && area(n3.prev, n3, n3.next) >= 0) return false;
           n3 = n3.nextZ;
         }
         return true;
       };
       var splitEarcut = (start, triangles, dim, minX, minY, invSize) => {
-        let a3 = start;
+        let a2 = start;
         do {
-          let b = a3.next.next;
-          while (b !== a3.prev) {
-            if (a3.i !== b.i && isValidDiagonal(a3, b)) {
-              let c2 = splitPolygon(a3, b);
-              a3 = filterPoints(a3, a3.next);
+          let b = a2.next.next;
+          while (b !== a2.prev) {
+            if (a2.i !== b.i && isValidDiagonal(a2, b)) {
+              let c2 = splitPolygon(a2, b);
+              a2 = filterPoints(a2, a2.next);
               c2 = filterPoints(c2, c2.next);
-              earcutLinked(a3, triangles, dim, minX, minY, invSize);
+              earcutLinked(a2, triangles, dim, minX, minY, invSize);
               earcutLinked(c2, triangles, dim, minX, minY, invSize);
               return;
             }
             b = b.next;
           }
-          a3 = a3.next;
-        } while (a3 !== start);
+          a2 = a2.next;
+        } while (a2 !== start);
       };
       var indexCurve = (start, minX, minY, invSize) => {
         let p2 = start;
@@ -21111,42 +21111,42 @@ ${nonManifold.join("\n")}`);
         const outlines = toOutlines(geometry);
         const solids = [];
         const holes = [];
-        outlines.forEach((outline, i) => {
-          const a3 = area(outline);
-          if (a3 < 0) {
-            holes.push(i);
-          } else if (a3 > 0) {
-            solids.push(i);
+        outlines.forEach((outline, i2) => {
+          const a2 = area(outline);
+          if (a2 < 0) {
+            holes.push(i2);
+          } else if (a2 > 0) {
+            solids.push(i2);
           }
         });
         const children = [];
         const parents = [];
-        solids.forEach((s5, i) => {
+        solids.forEach((s5, i2) => {
           const solid = outlines[s5];
-          children[i] = [];
+          children[i2] = [];
           holes.forEach((h, j) => {
             const hole = outlines[h];
             if (arePointsInside([hole[0]], {
               vertices: solid
             })) {
-              children[i].push(h);
+              children[i2].push(h);
               if (!parents[j]) parents[j] = [];
-              parents[j].push(i);
+              parents[j].push(i2);
             }
           });
         });
         holes.forEach((h, j) => {
           if (parents[j] && parents[j].length > 1) {
             const directParent = minIndex(parents[j], p2 => children[p2].length);
-            parents[j].forEach((p2, i) => {
-              if (i !== directParent) {
+            parents[j].forEach((p2, i2) => {
+              if (i2 !== directParent) {
                 children[p2] = children[p2].filter(c2 => c2 !== h);
               }
             });
           }
         });
-        return children.map((holes2, i) => ({
-          solid: outlines[solids[i]],
+        return children.map((holes2, i2) => ({
+          solid: outlines[solids[i2]],
           holes: holes2.map(h => outlines[h])
         }));
       };
@@ -21222,16 +21222,16 @@ ${nonManifold.join("\n")}`);
         hierarchy.roots.forEach(({solid, holes}) => {
           let index = solid.length;
           const holesIndex = [];
-          holes.forEach((hole, i) => {
+          holes.forEach((hole, i2) => {
             holesIndex.push(index);
             index += hole.length;
           });
           const vertices = [solid, ...holes].flat();
           const data = vertices.flat();
-          const getVertex = i => hierarchy.to3D(vertices[i]);
+          const getVertex = i2 => hierarchy.to3D(vertices[i2]);
           const indices = earcut(data, holesIndex);
-          for (let i = 0; i < indices.length; i += 3) {
-            const tri = indices.slice(i, i + 3).map(getVertex);
+          for (let i2 = 0; i2 < indices.length; i2 += 3) {
+            const tri = indices.slice(i2, i2 + 3).map(getVertex);
             polygons.push(poly3.fromPointsAndPlane(tri, hierarchy.plane));
           }
         });
@@ -21341,22 +21341,22 @@ ${nonManifold.join("\n")}`);
       var vec3 = require_vec32();
       var poly3 = require_poly32();
       var slice = require_slice2();
-      var gcd = (a3, b) => {
-        if (a3 === b) {
-          return a3;
+      var gcd = (a2, b) => {
+        if (a2 === b) {
+          return a2;
         }
-        if (a3 < b) {
-          return gcd(b, a3);
+        if (a2 < b) {
+          return gcd(b, a2);
         }
         if (b === 1) {
           return 1;
         }
         if (b === 0) {
-          return a3;
+          return a2;
         }
-        return gcd(b, a3 % b);
+        return gcd(b, a2 % b);
       };
-      var lcm = (a3, b) => a3 * b / gcd(a3, b);
+      var lcm = (a2, b) => a2 * b / gcd(a2, b);
       var repartitionEdges = (newlength, edges) => {
         const multiple = newlength / edges.length;
         if (multiple === 1) {
@@ -21369,7 +21369,7 @@ ${nonManifold.join("\n")}`);
           vec3.subtract(increment, edge[1], edge[0]);
           vec3.divide(increment, increment, divisor);
           let prev = edge[0];
-          for (let i = 1; i <= multiple; ++i) {
+          for (let i2 = 1; i2 <= multiple; ++i2) {
             const next = vec3.add(vec3.create(), prev, increment);
             newEdges.push([prev, next]);
             prev = next;
@@ -21387,8 +21387,8 @@ ${nonManifold.join("\n")}`);
           if (newlength !== edges1.length) edges1 = repartitionEdges(newlength, edges1);
         }
         const walls = [];
-        edges0.forEach((edge0, i) => {
-          const edge1 = edges1[i];
+        edges0.forEach((edge0, i2) => {
+          const edge1 = edges1[i2];
           const poly0 = poly3.create([edge0[0], edge0[1], edge1[1]]);
           const poly0area = poly3.measureArea(poly0);
           if (Number.isFinite(poly0area) && poly0area > EPSAREA) walls.push(poly0);
@@ -21445,8 +21445,8 @@ ${nonManifold.join("\n")}`);
             if (edges.length === 0) throw new Error("the callback function must return slices with one or more edges");
             if (prevSlice) {
               const walls = extrudeWalls(prevSlice, currentSlice);
-              for (let i = 0; i < walls.length; i++) {
-                polygons.push(walls[i]);
+              for (let i2 = 0; i2 < walls.length; i2++) {
+                polygons.push(walls[i2]);
               }
             }
             if (s5 === 0) startSlice = currentSlice;
@@ -21456,21 +21456,21 @@ ${nonManifold.join("\n")}`);
         }
         if (capEnd) {
           const endPolygons = slice.toPolygons(endSlice);
-          for (let i = 0; i < endPolygons.length; i++) {
-            polygons.push(endPolygons[i]);
+          for (let i2 = 0; i2 < endPolygons.length; i2++) {
+            polygons.push(endPolygons[i2]);
           }
         }
         if (capStart) {
           const startPolygons = slice.toPolygons(startSlice).map(poly3.invert);
-          for (let i = 0; i < startPolygons.length; i++) {
-            polygons.push(startPolygons[i]);
+          for (let i2 = 0; i2 < startPolygons.length; i2++) {
+            polygons.push(startPolygons[i2]);
           }
         }
         if (!capStart && !capEnd) {
           if (close && !slice.equals(endSlice, startSlice)) {
             const walls = extrudeWalls(endSlice, startSlice);
-            for (let i = 0; i < walls.length; i++) {
-              polygons.push(walls[i]);
+            for (let i2 = 0; i2 < walls.length; i2++) {
+              polygons.push(walls[i2]);
             }
           }
         }
@@ -21696,12 +21696,12 @@ ${nonManifold.join("\n")}`);
       var vec2 = require_vec22();
       var geom2 = require_geom22();
       var {isNumberArray} = require_commonChecks2();
-      var solveAngleFromSSS = (a3, b, c2) => Math.acos((a3 * a3 + b * b - c2 * c2) / (2 * a3 * b));
-      var solveSideFromSAS = (a3, C, b) => {
+      var solveAngleFromSSS = (a2, b, c2) => Math.acos((a2 * a2 + b * b - c2 * c2) / (2 * a2 * b));
+      var solveSideFromSAS = (a2, C, b) => {
         if (C > NEPS) {
-          return Math.sqrt(a3 * a3 + b * b - 2 * a3 * b * Math.cos(C));
+          return Math.sqrt(a2 * a2 + b * b - 2 * a2 * b * Math.cos(C));
         }
-        return Math.sqrt((a3 - b) * (a3 - b) + a3 * b * C * C * (1 - C * C / 12));
+        return Math.sqrt((a2 - b) * (a2 - b) + a2 * b * C * C * (1 - C * C / 12));
       };
       var solveAAA = angles => {
         const eps = Math.abs(angles[0] + angles[1] + angles[2] - Math.PI);
@@ -21710,19 +21710,19 @@ ${nonManifold.join("\n")}`);
         const B = angles[1];
         const C = Math.PI - A - B;
         const c2 = 1;
-        const a3 = c2 / Math.sin(C) * Math.sin(A);
+        const a2 = c2 / Math.sin(C) * Math.sin(A);
         const b = c2 / Math.sin(C) * Math.sin(B);
-        return createTriangle(A, B, C, a3, b, c2);
+        return createTriangle(A, B, C, a2, b, c2);
       };
       var solveAAS = values => {
         const A = values[0];
         const B = values[1];
         const C = Math.PI + NEPS - A - B;
         if (C < NEPS) throw new Error("AAS triangles require angles that sum to PI");
-        const a3 = values[2];
-        const b = a3 / Math.sin(A) * Math.sin(B);
-        const c2 = a3 / Math.sin(A) * Math.sin(C);
-        return createTriangle(A, B, C, a3, b, c2);
+        const a2 = values[2];
+        const b = a2 / Math.sin(A) * Math.sin(B);
+        const c2 = a2 / Math.sin(A) * Math.sin(C);
+        return createTriangle(A, B, C, a2, b, c2);
       };
       var solveASA = values => {
         const A = values[0];
@@ -21730,44 +21730,44 @@ ${nonManifold.join("\n")}`);
         const C = Math.PI + NEPS - A - B;
         if (C < NEPS) throw new Error("ASA triangles require angles that sum to PI");
         const c2 = values[1];
-        const a3 = c2 / Math.sin(C) * Math.sin(A);
+        const a2 = c2 / Math.sin(C) * Math.sin(A);
         const b = c2 / Math.sin(C) * Math.sin(B);
-        return createTriangle(A, B, C, a3, b, c2);
+        return createTriangle(A, B, C, a2, b, c2);
       };
       var solveSAS = values => {
         const c2 = values[0];
         const B = values[1];
-        const a3 = values[2];
-        const b = solveSideFromSAS(c2, B, a3);
-        const A = solveAngleFromSSS(b, c2, a3);
+        const a2 = values[2];
+        const b = solveSideFromSAS(c2, B, a2);
+        const A = solveAngleFromSSS(b, c2, a2);
         const C = Math.PI - A - B;
-        return createTriangle(A, B, C, a3, b, c2);
+        return createTriangle(A, B, C, a2, b, c2);
       };
       var solveSSA = values => {
         const c2 = values[0];
-        const a3 = values[1];
+        const a2 = values[1];
         const C = values[2];
-        const A = Math.asin(a3 * Math.sin(C) / c2);
+        const A = Math.asin(a2 * Math.sin(C) / c2);
         const B = Math.PI - A - C;
         const b = c2 / Math.sin(C) * Math.sin(B);
-        return createTriangle(A, B, C, a3, b, c2);
+        return createTriangle(A, B, C, a2, b, c2);
       };
       var solveSSS = lengths => {
-        const a3 = lengths[1];
+        const a2 = lengths[1];
         const b = lengths[2];
         const c2 = lengths[0];
-        if (a3 + b <= c2 || b + c2 <= a3 || c2 + a3 <= b) {
+        if (a2 + b <= c2 || b + c2 <= a2 || c2 + a2 <= b) {
           throw new Error("SSS triangle is incorrect, as the longest side is longer than the sum of the other sides");
         }
-        const A = solveAngleFromSSS(b, c2, a3);
-        const B = solveAngleFromSSS(c2, a3, b);
+        const A = solveAngleFromSSS(b, c2, a2);
+        const B = solveAngleFromSSS(c2, a2, b);
         const C = Math.PI - A - B;
-        return createTriangle(A, B, C, a3, b, c2);
+        return createTriangle(A, B, C, a2, b, c2);
       };
-      var createTriangle = (A, B, C, a3, b, c2) => {
+      var createTriangle = (A, B, C, a2, b, c2) => {
         const p0 = vec2.fromValues(0, 0);
         const p1 = vec2.fromValues(c2, 0);
-        const p2 = vec2.fromValues(a3, 0);
+        const p2 = vec2.fromValues(a2, 0);
         vec2.add(p2, vec2.rotate(p2, p2, [0, 0], Math.PI - B), p1);
         return geom2.fromPoints([p0, p1, p2]);
       };
@@ -21982,16 +21982,16 @@ ${nonManifold.join("\n")}`);
         const width = glyph.shift() * ratio;
         const segments = [];
         let polyline = [];
-        for (let i = 0, il = glyph.length; i < il; i += 2) {
-          const gx = ratio * glyph[i] + xOffset;
-          const gy = ratio * glyph[i + 1] + yOffset + extrudeYOffset;
-          if (glyph[i] !== void 0) {
+        for (let i2 = 0, il = glyph.length; i2 < il; i2 += 2) {
+          const gx = ratio * glyph[i2] + xOffset;
+          const gy = ratio * glyph[i2 + 1] + yOffset + extrudeYOffset;
+          if (glyph[i2] !== void 0) {
             polyline.push([gx, gy]);
             continue;
           }
           segments.push(polyline);
           polyline = [];
-          i--;
+          i2--;
         }
         if (polyline.length) {
           segments.push(polyline);
@@ -22019,8 +22019,8 @@ ${nonManifold.join("\n")}`);
         const segments = line.segments;
         let segment = null;
         let point = null;
-        for (let i = 0, il = segments.length; i < il; i++) {
-          segment = segments[i];
+        for (let i2 = 0, il = segments.length; i2 < il; i2++) {
+          segment = segments[i2];
           for (let j = 0, jl = segment.length; j < jl; j++) {
             point = segment[j];
             segment[j] = [point[0] + x, point[1] + y];
@@ -22031,7 +22031,7 @@ ${nonManifold.join("\n")}`);
       var vectorText = (options, text) => {
         const {xOffset, yOffset, input, font, height, align, extrudeOffset, lineSpacing, letterSpacing} = vectorParams(options, text);
         let [x, y] = [xOffset, yOffset];
-        let i, il, char, vect, width, diff;
+        let i2, il, char, vect, width, diff;
         let line = {
           width: 0,
           segments: []
@@ -22048,8 +22048,8 @@ ${nonManifold.join("\n")}`);
             segments: []
           };
         };
-        for ((i = 0, il = input.length); i < il; i++) {
-          char = input[i];
+        for ((i2 = 0, il = input.length); i2 < il; i2++) {
+          char = input[i2];
           vect = vectorChar({
             xOffset: x,
             yOffset: y,
@@ -22073,8 +22073,8 @@ ${nonManifold.join("\n")}`);
         if (line.segments.length) {
           pushLine();
         }
-        for ((i = 0, il = lines.length); i < il; i++) {
-          line = lines[i];
+        for ((i2 = 0, il = lines.length); i2 < il; i2++) {
+          line = lines[i2];
           if (maxWidth > line.width) {
             diff = maxWidth - line.width;
             if (align === "right") {
@@ -22138,7 +22138,7 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/stl-serializer/node_modules/@jscad/modeling/src/utils/fnNumberSort.js"(exports, module) {
       "use strict";
       init_define_process();
-      var fnNumberSort = (a3, b) => a3 - b;
+      var fnNumberSort = (a2, b) => a2 - b;
       module.exports = fnNumberSort;
     }
   });
@@ -22211,9 +22211,9 @@ ${nonManifold.join("\n")}`);
           return null;
         }
         const vert1Indices = [];
-        const points3D = polygon.vertices.filter((vertex, i) => {
+        const points3D = polygon.vertices.filter((vertex, i2) => {
           if (vertex[2] > 0) {
-            vert1Indices.push(i);
+            vert1Indices.push(i2);
             return true;
           }
           return false;
@@ -22334,8 +22334,8 @@ ${nonManifold.join("\n")}`);
           if (numvertices > 0) {
             let miny;
             let maxy;
-            for (let i = 0; i < numvertices; i++) {
-              let pos2d = orthobasis.to2D(poly3d.vertices[i]);
+            for (let i2 = 0; i2 < numvertices; i2++) {
+              let pos2d = orthobasis.to2D(poly3d.vertices[i2]);
               const ycoordinatebin = Math.floor(pos2d[1] * ycoordinateBinningFactor);
               let newy;
               if (ycoordinatebins.has(ycoordinatebin)) {
@@ -22351,11 +22351,11 @@ ${nonManifold.join("\n")}`);
               pos2d = vec2.fromValues(pos2d[0], newy);
               vertices2d.push(pos2d);
               const y = pos2d[1];
-              if (i === 0 || y < miny) {
+              if (i2 === 0 || y < miny) {
                 miny = y;
-                minindex = i;
+                minindex = i2;
               }
-              if (i === 0 || y > maxy) {
+              if (i2 === 0 || y > maxy) {
                 maxy = y;
               }
               let polygonindexes = ycoordinatetopolygonindexes.get(y);
@@ -22447,19 +22447,19 @@ ${nonManifold.join("\n")}`);
               const topvertexindex = polygontopvertexindexes[polygonindex];
               let topleftvertexindex = topvertexindex;
               while (true) {
-                let i = topleftvertexindex + 1;
-                if (i >= numvertices) i = 0;
-                if (vertices2d[i][1] !== ycoordinate) break;
-                if (i === topvertexindex) break;
-                topleftvertexindex = i;
+                let i2 = topleftvertexindex + 1;
+                if (i2 >= numvertices) i2 = 0;
+                if (vertices2d[i2][1] !== ycoordinate) break;
+                if (i2 === topvertexindex) break;
+                topleftvertexindex = i2;
               }
               let toprightvertexindex = topvertexindex;
               while (true) {
-                let i = toprightvertexindex - 1;
-                if (i < 0) i = numvertices - 1;
-                if (vertices2d[i][1] !== ycoordinate) break;
-                if (i === topleftvertexindex) break;
-                toprightvertexindex = i;
+                let i2 = toprightvertexindex - 1;
+                if (i2 < 0) i2 = numvertices - 1;
+                if (vertices2d[i2][1] !== ycoordinate) break;
+                if (i2 === topleftvertexindex) break;
+                toprightvertexindex = i2;
               }
               let nextleftvertexindex = topleftvertexindex + 1;
               if (nextleftvertexindex >= numvertices) nextleftvertexindex = 0;
@@ -22517,8 +22517,8 @@ ${nonManifold.join("\n")}`);
           if (yindex > 0) {
             const prevcontinuedindexes = new Set();
             const matchedindexes = new Set();
-            for (let i = 0; i < newoutpolygonrow.length; i++) {
-              const thispolygon = newoutpolygonrow[i];
+            for (let i2 = 0; i2 < newoutpolygonrow.length; i2++) {
+              const thispolygon = newoutpolygonrow[i2];
               for (let ii = 0; ii < prevoutpolygonrow.length; ii++) {
                 if (!matchedindexes.has(ii)) {
                   const prevpolygon = prevoutpolygonrow[ii];
@@ -22562,8 +22562,8 @@ ${nonManifold.join("\n")}`);
               }
             }
           }
-          for (let i = 0; i < newoutpolygonrow.length; i++) {
-            const thispolygon = newoutpolygonrow[i];
+          for (let i2 = 0; i2 < newoutpolygonrow.length; i2++) {
+            const thispolygon = newoutpolygonrow[i2];
             if (!thispolygon.outpolygon) {
               thispolygon.outpolygon = {
                 leftpoints: [],
@@ -22611,8 +22611,8 @@ ${nonManifold.join("\n")}`);
         classified.forEach(group2 => {
           if (Array.isArray(group2)) {
             const coplanarPolygons = reTesselateCoplanarPolygons(group2);
-            for (let i = 0; i < coplanarPolygons.length; i++) {
-              destPolygons.push(coplanarPolygons[i]);
+            for (let i2 = 0; i2 < coplanarPolygons.length; i2++) {
+              destPolygons.push(coplanarPolygons[i2]);
             }
           } else {
             destPolygons.push(group2);
@@ -22631,14 +22631,14 @@ ${nonManifold.join("\n")}`);
           clusters.forEach(cluster => {
             cluster.sort(byPlaneComponent(component, tolerance));
             let startIndex = 0;
-            for (let i = 1; i < cluster.length; i++) {
-              if (cluster[i].plane[component] - cluster[startIndex].plane[component] > tolerance) {
-                if (i - startIndex === 1) {
+            for (let i2 = 1; i2 < cluster.length; i2++) {
+              if (cluster[i2].plane[component] - cluster[startIndex].plane[component] > tolerance) {
+                if (i2 - startIndex === 1) {
                   nonCoplanar.push(cluster[startIndex]);
                 } else {
-                  maybeCoplanar.push(cluster.slice(startIndex, i));
+                  maybeCoplanar.push(cluster.slice(startIndex, i2));
                 }
-                startIndex = i;
+                startIndex = i2;
               }
             }
             if (cluster.length - startIndex === 1) {
@@ -22658,10 +22658,10 @@ ${nonManifold.join("\n")}`);
         });
         return result;
       };
-      var byPlaneComponent = (component, tolerance) => (a3, b) => {
-        if (a3.plane[component] - b.plane[component] > tolerance) {
+      var byPlaneComponent = (component, tolerance) => (a2, b) => {
+        if (a2.plane[component] - b.plane[component] > tolerance) {
           return 1;
-        } else if (b.plane[component] - a3.plane[component] > tolerance) {
+        } else if (b.plane[component] - a2.plane[component] > tolerance) {
           return -1;
         }
         return 0;
@@ -22713,8 +22713,8 @@ ${nonManifold.join("\n")}`);
         invert() {
           const queue = [this];
           let node;
-          for (let i = 0; i < queue.length; i++) {
-            node = queue[i];
+          for (let i2 = 0; i2 < queue.length; i2++) {
+            node = queue[i2];
             if (node.plane) node.plane = plane.flip(plane.create(), node.plane);
             if (node.front) queue.push(node.front);
             if (node.back) queue.push(node.back);
@@ -22739,8 +22739,8 @@ ${nonManifold.join("\n")}`);
               const frontnodes = [];
               const coplanarfrontnodes = alsoRemovecoplanarFront ? backnodes : frontnodes;
               const numpolygontreenodes = polygontreenodes.length;
-              for (let i = 0; i < numpolygontreenodes; i++) {
-                const treenode = polygontreenodes[i];
+              for (let i2 = 0; i2 < numpolygontreenodes; i2++) {
+                const treenode = polygontreenodes[i2];
                 if (!treenode.isRemoved()) {
                   treenode.splitByPlane(plane2, coplanarfrontnodes, backnodes, frontnodes, backnodes);
                 }
@@ -22758,8 +22758,8 @@ ${nonManifold.join("\n")}`);
                   polygontreenodes: backnodes
                 });
               } else {
-                for (let i = 0; i < numbacknodes; i++) {
-                  backnodes[i].remove();
+                for (let i2 = 0; i2 < numbacknodes; i2++) {
+                  backnodes[i2].remove();
                 }
               }
             }
@@ -22800,8 +22800,8 @@ ${nonManifold.join("\n")}`);
             const frontnodes = [];
             const backnodes = [];
             const n3 = polygontreenodes.length;
-            for (let i = 0; i < n3; ++i) {
-              polygontreenodes[i].splitByPlane(node.plane, node.polygontreenodes, backnodes, frontnodes, backnodes);
+            for (let i2 = 0; i2 < n3; ++i2) {
+              polygontreenodes[i2].splitByPlane(node.plane, node.polygontreenodes, backnodes, frontnodes, backnodes);
             }
             if (frontnodes.length > 0) {
               if (!node.front) node.front = new _Node(node);
@@ -22857,8 +22857,8 @@ ${nonManifold.join("\n")}`);
       var removeConsecutiveDuplicates = vertices => {
         const result = [];
         let prevvertex = vertices[vertices.length - 1];
-        for (let i = 0; i < vertices.length; i++) {
-          const vertex = vertices[i];
+        for (let i2 = 0; i2 < vertices.length; i2++) {
+          const vertex = vertices[i2];
           if (vec3.squaredDistance(vertex, prevvertex) >= EPS_SQUARED) {
             result.push(vertex);
           }
@@ -22882,8 +22882,8 @@ ${nonManifold.join("\n")}`);
           let hasback = false;
           const vertexIsBack = [];
           const MINEPS = -EPS;
-          for (let i = 0; i < numvertices; i++) {
-            const t4 = vec3.dot(splane, vertices[i]) - splane[3];
+          for (let i2 = 0; i2 < numvertices; i2++) {
+            const t4 = vec3.dot(splane, vertices[i2]) - splane[3];
             const isback = t4 < MINEPS;
             vertexIsBack.push(isback);
             if (t4 > EPS) hasfront = true;
@@ -22994,16 +22994,16 @@ ${nonManifold.join("\n")}`);
         getPolygons(result) {
           if (this.isRootNode() && this.children.length > 0) {
             const compacted = [];
-            for (let i2 = 0; i2 < this.children.length; i2++) {
-              if (!this.children[i2].removed) compacted.push(this.children[i2]);
+            for (let i3 = 0; i3 < this.children.length; i3++) {
+              if (!this.children[i3].removed) compacted.push(this.children[i3]);
             }
             this.children = compacted;
           }
           let children = [this];
           const queue = [children];
-          let i, j, l2, node;
-          for (i = 0; i < queue.length; ++i) {
-            children = queue[i];
+          let i2, j, l2, node;
+          for (i2 = 0; i2 < queue.length; ++i2) {
+            children = queue[i2];
             for ((j = 0, l2 = children.length); j < l2; j++) {
               node = children[j];
               if (node.polygon) {
@@ -23017,13 +23017,13 @@ ${nonManifold.join("\n")}`);
         splitByPlane(plane, coplanarfrontnodes, coplanarbacknodes, frontnodes, backnodes) {
           if (this.children.length) {
             const queue = [this.children];
-            let i;
+            let i2;
             let j;
             let l2;
             let node;
             let nodes;
-            for (i = 0; i < queue.length; i++) {
-              nodes = queue[i];
+            for (i2 = 0; i2 < queue.length; i2++) {
+              nodes = queue[i2];
               for ((j = 0, l2 = nodes.length); j < l2; j++) {
                 node = nodes[j];
                 if (node.children.length > 0) {
@@ -23085,9 +23085,9 @@ ${nonManifold.join("\n")}`);
         invertSub() {
           let children = [this];
           const queue = [children];
-          let i, j, l2, node;
-          for (i = 0; i < queue.length; i++) {
-            children = queue[i];
+          let i2, j, l2, node;
+          for (i2 = 0; i2 < queue.length; i2++) {
+            children = queue[i2];
             for ((j = 0, l2 = children.length); j < l2; j++) {
               node = children[j];
               if (node.polygon) {
@@ -23106,8 +23106,8 @@ ${nonManifold.join("\n")}`);
         clear() {
           let children = [this];
           const queue = [children];
-          for (let i = 0; i < queue.length; ++i) {
-            children = queue[i];
+          for (let i2 = 0; i2 < queue.length; ++i2) {
+            children = queue[i2];
             const l2 = children.length;
             for (let j = 0; j < l2; j++) {
               const node = children[j];
@@ -23126,10 +23126,10 @@ ${nonManifold.join("\n")}`);
           let result = "";
           let children = [this];
           const queue = [children];
-          let i, j, l2, node;
-          for (i = 0; i < queue.length; ++i) {
-            children = queue[i];
-            const prefix = (" ").repeat(i);
+          let i2, j, l2, node;
+          for (i2 = 0; i2 < queue.length; ++i2) {
+            children = queue[i2];
+            const prefix = (" ").repeat(i2);
             for ((j = 0, l2 = children.length); j < l2; j++) {
               node = children[j];
               result += `${prefix}PolygonTreeNode (${node.isRootNode()}): ${node.children.length}`;
@@ -23175,8 +23175,8 @@ ${nonManifold.join("\n")}`);
         }
         addPolygons(polygons) {
           const polygontreenodes = new Array(polygons.length);
-          for (let i = 0; i < polygons.length; i++) {
-            polygontreenodes[i] = this.polygonTree.addChild(polygons[i]);
+          for (let i2 = 0; i2 < polygons.length; i2++) {
+            polygontreenodes[i2] = this.polygonTree.addChild(polygons[i2]);
           }
           this.rootnode.addPolygonTreeNodes(polygontreenodes);
         }
@@ -23211,16 +23211,16 @@ ${nonManifold.join("\n")}`);
         if (!mayOverlap(geometry1, geometry2)) {
           return geom32.create();
         }
-        const a3 = new Tree(geom32.toPolygons(geometry1));
+        const a2 = new Tree(geom32.toPolygons(geometry1));
         const b = new Tree(geom32.toPolygons(geometry2));
-        a3.invert();
-        b.clipTo(a3);
+        a2.invert();
+        b.clipTo(a2);
         b.invert();
-        a3.clipTo(b);
-        b.clipTo(a3);
-        a3.addPolygons(b.allPolygons());
-        a3.invert();
-        const newpolygons = a3.allPolygons();
+        a2.clipTo(b);
+        b.clipTo(a2);
+        a2.addPolygons(b.allPolygons());
+        a2.invert();
+        const newpolygons = a2.allPolygons();
         return geom32.create(newpolygons);
       };
       module.exports = intersectGeom3Sub;
@@ -23322,14 +23322,14 @@ ${nonManifold.join("\n")}`);
         if (!mayOverlap(geometry1, geometry2)) {
           return unionForNonIntersecting(geometry1, geometry2);
         }
-        const a3 = new Tree(geom32.toPolygons(geometry1));
+        const a2 = new Tree(geom32.toPolygons(geometry1));
         const b = new Tree(geom32.toPolygons(geometry2));
-        a3.clipTo(b, false);
-        b.clipTo(a3);
+        a2.clipTo(b, false);
+        b.clipTo(a2);
         b.invert();
-        b.clipTo(a3);
+        b.clipTo(a2);
         b.invert();
-        const newpolygons = a3.allPolygons().concat(b.allPolygons());
+        const newpolygons = a2.allPolygons().concat(b.allPolygons());
         const result = geom32.create(newpolygons);
         return result;
       };
@@ -23350,11 +23350,11 @@ ${nonManifold.join("\n")}`);
       var unionSub = require_unionGeom3Sub2();
       var union2 = (...geometries) => {
         geometries = flatten(geometries);
-        let i;
-        for (i = 1; i < geometries.length; i += 2) {
-          geometries.push(unionSub(geometries[i - 1], geometries[i]));
+        let i2;
+        for (i2 = 1; i2 < geometries.length; i2 += 2) {
+          geometries.push(unionSub(geometries[i2 - 1], geometries[i2]));
         }
-        let newgeometry = geometries[i - 1];
+        let newgeometry = geometries[i2 - 1];
         newgeometry = retessellate(newgeometry);
         return newgeometry;
       };
@@ -23409,8 +23409,8 @@ ${nonManifold.join("\n")}`);
           return [];
         }
         const tetrahedra = [];
-        for (let i = 0; i < polygons.length; i++) {
-          const polygon = polygons[i];
+        for (let i2 = 0; i2 < polygons.length; i2++) {
+          const polygon = polygons[i2];
           const vertices = polygon.vertices;
           let cx = 0, cy = 0, cz = 0;
           for (let k = 0; k < vertices.length; k++) {
@@ -23445,11 +23445,11 @@ ${nonManifold.join("\n")}`);
           return geom32.create();
         }
         const summedPoints = [];
-        for (let i = 0; i < pointsA.length; i++) {
-          const a3 = pointsA[i];
+        for (let i2 = 0; i2 < pointsA.length; i2++) {
+          const a2 = pointsA[i2];
           for (let j = 0; j < pointsB.length; j++) {
             const b = pointsB[j];
-            summedPoints.push([a3[0] + b[0], a3[1] + b[1], a3[2] + b[2]]);
+            summedPoints.push([a2[0] + b[0], a2[1] + b[1], a2[2] + b[2]]);
           }
         }
         const hullPolygons = hullPoints3(summedPoints);
@@ -23459,8 +23459,8 @@ ${nonManifold.join("\n")}`);
         const found = new Set();
         const unique = [];
         const polygons = geom32.toPolygons(geometry);
-        for (let i = 0; i < polygons.length; i++) {
-          const vertices = polygons[i].vertices;
+        for (let i2 = 0; i2 < polygons.length; i2++) {
+          const vertices = polygons[i2].vertices;
           for (let j = 0; j < vertices.length; j++) {
             const v = vertices[j];
             const key = `${v[0]},${v[1]},${v[2]}`;
@@ -23482,7 +23482,7 @@ ${nonManifold.join("\n")}`);
       var vec3 = require_vec32();
       var measureEpsilon = require_measureEpsilon2();
       var geom32 = require_geom32();
-      var sortNb = array => array.sort((a3, b) => a3 - b).filter((item, pos, ary) => !pos || item !== ary[pos - 1]);
+      var sortNb = array => array.sort((a2, b) => a2 - b).filter((item, pos, ary) => !pos || item !== ary[pos - 1]);
       var insertMapping = (map, point, index) => {
         const key = `${point}`;
         const mapping = map.get(key);
@@ -23520,11 +23520,11 @@ ${nonManifold.join("\n")}`);
         indexesPerPoint.clear();
         let merges = 0;
         const ippl = indexesPerPolygon.length;
-        for (let i = 0; i < ippl; i++) {
-          const mapi = indexesPerPolygon[i];
+        for (let i2 = 0; i2 < ippl; i2++) {
+          const mapi = indexesPerPolygon[i2];
           if (mapi.e > 0) {
             const indexes = new Array(pl);
-            indexes[i] = true;
+            indexes[i2] = true;
             do {
               merges = 0;
               indexes.forEach((e5, j) => {
@@ -23542,10 +23542,10 @@ ${nonManifold.join("\n")}`);
           }
         }
         const newgeometries = [];
-        for (let i = 0; i < ippl; i++) {
-          if (indexesPerPolygon[i].indexes) {
+        for (let i2 = 0; i2 < ippl; i2++) {
+          if (indexesPerPolygon[i2].indexes) {
             const newpolygons = [];
-            indexesPerPolygon[i].indexes.forEach((e5, p2) => newpolygons.push(polygons[p2]));
+            indexesPerPolygon[i2].indexes.forEach((e5, p2) => newpolygons.push(polygons[p2]));
             newgeometries.push(geom32.create(newpolygons));
           }
         }
@@ -23584,14 +23584,14 @@ ${nonManifold.join("\n")}`);
         if (!mayOverlap(geometry1, geometry2)) {
           return geom32.clone(geometry1);
         }
-        const a3 = new Tree(geom32.toPolygons(geometry1));
+        const a2 = new Tree(geom32.toPolygons(geometry1));
         const b = new Tree(geom32.toPolygons(geometry2));
-        a3.invert();
-        a3.clipTo(b);
-        b.clipTo(a3, true);
-        a3.addPolygons(b.allPolygons());
-        a3.invert();
-        const newpolygons = a3.allPolygons();
+        a2.invert();
+        a2.clipTo(b);
+        b.clipTo(a2, true);
+        a2.addPolygons(b.allPolygons());
+        a2.invert();
+        const newpolygons = a2.allPolygons();
         return geom32.create(newpolygons);
       };
       module.exports = subtractGeom3Sub;
@@ -23750,9 +23750,9 @@ ${nonManifold.join("\n")}`);
         const newCorners = [];
         const of = vec2.create();
         const n3 = points.length;
-        for (let i = 0; i < n3; i++) {
-          const j = (i + 1) % n3;
-          const p0 = points[i];
+        for (let i2 = 0; i2 < n3; i2++) {
+          const j = (i2 + 1) % n3;
+          const p0 = points[i2];
           const p1 = points[j];
           orientation ? vec2.subtract(of, p0, p1) : vec2.subtract(of, p1, p0);
           vec2.normal(of, of);
@@ -23809,13 +23809,13 @@ ${nonManifold.join("\n")}`);
             const ip = line2.intersectPointOfLines(line0, line1);
             if (Number.isFinite(ip[0]) && Number.isFinite(ip[1])) {
               const p0 = corner.s0[1];
-              const i = pointIndex.get(p0);
-              newPoints[i] = ip;
-              newPoints[(i + 1) % newPoints.length] = void 0;
+              const i2 = pointIndex.get(p0);
+              newPoints[i2] = ip;
+              newPoints[(i2 + 1) % newPoints.length] = void 0;
             } else {
               const p0 = corner.s1[0];
-              const i = pointIndex.get(p0);
-              newPoints[i] = void 0;
+              const i2 = pointIndex.get(p0);
+              newPoints[i2] = void 0;
             }
           });
           newPoints = newPoints.filter(p2 => p2 !== void 0);
@@ -23839,8 +23839,8 @@ ${nonManifold.join("\n")}`);
               const step = rotation2 / cornersegments;
               const start = vec2.angle(vec2.subtract(v0, corner.s0[1], corner.c));
               const cornerpoints = [];
-              for (let i = 1; i < cornersegments; i++) {
-                const radians = start + step * i;
+              for (let i2 = 1; i2 < cornersegments; i2++) {
+                const radians = start + step * i2;
                 const point = vec2.fromAngleRadians(vec2.create(), radians);
                 vec2.scale(point, point, delta);
                 vec2.add(point, point, corner.c);
@@ -23848,14 +23848,14 @@ ${nonManifold.join("\n")}`);
               }
               if (cornerpoints.length > 0) {
                 const p0 = corner.s0[1];
-                let i = newPoints.findIndex(point => vec2.equals(p0, point));
-                i = (i + 1) % newPoints.length;
-                newPoints.splice(i, 0, ...cornerpoints);
+                let i2 = newPoints.findIndex(point => vec2.equals(p0, point));
+                i2 = (i2 + 1) % newPoints.length;
+                newPoints.splice(i2, 0, ...cornerpoints);
               }
             } else {
               const p0 = corner.s1[0];
-              const i = newPoints.findIndex(point => vec2.equals(p0, point));
-              newPoints.splice(i, 1);
+              const i2 = newPoints.findIndex(point => vec2.equals(p0, point));
+              newPoints.splice(i2, 1);
             }
           });
         }
@@ -23912,9 +23912,9 @@ ${nonManifold.join("\n")}`);
         const newpolygons = [polygon1];
         const polygon2 = poly3.transform(mat42.fromTranslation(mat42.create(), offsetvector), polygon1);
         const numvertices = polygon1.vertices.length;
-        for (let i = 0; i < numvertices; i++) {
-          const nexti = i < numvertices - 1 ? i + 1 : 0;
-          const sideFacePolygon = poly3.create([polygon1.vertices[i], polygon2.vertices[i], polygon2.vertices[nexti], polygon1.vertices[nexti]]);
+        for (let i2 = 0; i2 < numvertices; i2++) {
+          const nexti = i2 < numvertices - 1 ? i2 + 1 : 0;
+          const sideFacePolygon = poly3.create([polygon1.vertices[i2], polygon2.vertices[i2], polygon2.vertices[nexti], polygon1.vertices[nexti]]);
           newpolygons.push(sideFacePolygon);
         }
         newpolygons.push(poly3.invert(polygon2));
@@ -23960,8 +23960,8 @@ ${nonManifold.join("\n")}`);
         }
       };
       var addUniqueAngle = (map, angle) => {
-        const i = map.findIndex(item => item === angle);
-        if (i < 0) {
+        const i2 = map.findIndex(item => item === angle);
+        if (i2 < 0) {
           map.push(angle);
         }
       };
@@ -23983,10 +23983,10 @@ ${nonManifold.join("\n")}`);
           const extrudedface = extrudePolygon(extrudevector, translatedpolygon);
           result = unionGeom3Sub(result, extrudedface);
           const vertices = polygon.vertices;
-          for (let i = 0; i < vertices.length; i++) {
-            mapPlaneToVertex(vertices2planes, vertices[i], poly3.plane(polygon));
-            const j = (i + 1) % vertices.length;
-            const edge = [vertices[i], vertices[j]];
+          for (let i2 = 0; i2 < vertices.length; i2++) {
+            mapPlaneToVertex(vertices2planes, vertices[i2], poly3.plane(polygon));
+            const j = (i2 + 1) % vertices.length;
+            const edge = [vertices[i2], vertices[j]];
             mapPlaneToEdge(edges2planes, edge, poly3.plane(polygon));
           }
         });
@@ -24000,11 +24000,11 @@ ${nonManifold.join("\n")}`);
           const xbase = planes[0];
           const ybase = vec3.cross(vec3.create(), xbase, zbase);
           let angles = [];
-          for (let i = 0; i < segments; i++) {
-            addUniqueAngle(angles, i * TAU / segments);
+          for (let i2 = 0; i2 < segments; i2++) {
+            addUniqueAngle(angles, i2 * TAU / segments);
           }
-          for (let i = 0, iMax = planes.length; i < iMax; i++) {
-            const planenormal = planes[i];
+          for (let i2 = 0, iMax = planes.length; i2 < iMax; i2++) {
+            const planenormal = planes[i2];
             const si = vec3.dot(ybase, planenormal);
             const co = vec3.dot(xbase, planenormal);
             let angle = Math.atan2(si, co);
@@ -24021,8 +24021,8 @@ ${nonManifold.join("\n")}`);
           const startfacevertices = [];
           const endfacevertices = [];
           const polygons2 = [];
-          for (let i = -1; i < numangles; i++) {
-            const angle = angles[i < 0 ? i + numangles : i];
+          for (let i2 = -1; i2 < numangles; i2++) {
+            const angle = angles[i2 < 0 ? i2 + numangles : i2];
             const si = Math.sin(angle);
             const co = Math.cos(angle);
             vec3.scale(v1, xbase, co * delta);
@@ -24031,13 +24031,13 @@ ${nonManifold.join("\n")}`);
             const p1 = vec3.add(vec3.create(), startpoint, v1);
             const p2 = vec3.add(vec3.create(), endpoint, v1);
             let skip = false;
-            if (i >= 0) {
+            if (i2 >= 0) {
               if (vec3.distance(p1, prevp1) < EPS) {
                 skip = true;
               }
             }
             if (!skip) {
-              if (i >= 0) {
+              if (i2 >= 0) {
                 startfacevertices.push(p1);
                 endfacevertices.push(p2);
                 const points = [prevp2, p2, p1, prevp1];
@@ -24060,8 +24060,8 @@ ${nonManifold.join("\n")}`);
           const xaxis = planes[0];
           let bestzaxis = null;
           let bestzaxisorthogonality = 0;
-          for (let i = 1; i < planes.length; i++) {
-            const normal = planes[i];
+          for (let i2 = 1; i2 < planes.length; i2++) {
+            const normal = planes[i2];
             const cross = vec3.cross(v1, xaxis, normal);
             const crosslength = vec3.length(cross);
             if (crosslength > 0.05) {
@@ -24158,13 +24158,13 @@ ${nonManifold.join("\n")}`);
           const e2iStart = vec2.angle(vec2.subtract(vec2.create(), external[external.length - 1], eCorner));
           const iCorner = points[0];
           const i2eStart = vec2.angle(vec2.subtract(vec2.create(), internal[0], iCorner));
-          for (let i = 1; i < capSegments; i++) {
-            let radians = e2iStart + step * i;
+          for (let i2 = 1; i2 < capSegments; i2++) {
+            let radians = e2iStart + step * i2;
             let point = vec2.fromAngleRadians(vec2.create(), radians);
             vec2.scale(point, point, delta);
             vec2.add(point, point, eCorner);
             e2iCap.push(point);
-            radians = i2eStart + step * i;
+            radians = i2eStart + step * i2;
             point = vec2.fromAngleRadians(vec2.create(), radians);
             vec2.scale(point, point, delta);
             vec2.add(point, point, iCorner);
@@ -24593,8 +24593,8 @@ ${nonManifold.join("\n")}`);
         if (epsilon === 0) return geom2.create();
         const polygons = geom32.toPolygons(geometry);
         let projpolys = [];
-        for (let i = 0; i < polygons.length; i++) {
-          const newpoints = polygons[i].vertices.map(v => plane.projectionOfPoint(projplane, v));
+        for (let i2 = 0; i2 < polygons.length; i2++) {
+          const newpoints = polygons[i2].vertices.map(v => plane.projectionOfPoint(projplane, v));
           const newpoly = poly3.create(newpoints);
           const newplane = poly3.plane(newpoly);
           if (!aboutEqualNormals(projplane, newplane)) continue;
@@ -24605,7 +24605,7 @@ ${nonManifold.join("\n")}`);
           const rotation = mat42.fromVectorRotation(mat42.create(), projplane, [0, 0, 1]);
           projpolys = projpolys.map(p2 => poly3.transform(rotation, p2));
         }
-        projpolys = projpolys.sort((a3, b) => poly3.measureArea(b) - poly3.measureArea(a3));
+        projpolys = projpolys.sort((a2, b) => poly3.measureArea(b) - poly3.measureArea(a2));
         const projgeoms = projpolys.map(p2 => geom2.fromPoints(p2.vertices));
         return unionGeom2(projgeoms);
       };
@@ -24813,8 +24813,8 @@ ${nonManifold.join("\n")}`);
         geometries = flatten(geometries);
         if (geometries.length < 2) throw new Error("wrong number of arguments");
         const hulls = [];
-        for (let i = 1; i < geometries.length; i++) {
-          hulls.push(hull(geometries[i - 1], geometries[i]));
+        for (let i2 = 1; i2 < geometries.length; i2++) {
+          hulls.push(hull(geometries[i2 - 1], geometries[i2]));
         }
         return union2(hulls);
       };
@@ -24856,9 +24856,9 @@ ${nonManifold.join("\n")}`);
         let newpolygons = polygons.map(polygon => {
           const snapvertices = polygon.vertices.map(vertice => vec3.snap(vec3.create(), vertice, epsilon));
           const newvertices = [];
-          for (let i = 0; i < snapvertices.length; i++) {
-            const j = (i + 1) % snapvertices.length;
-            if (!vec3.equals(snapvertices[i], snapvertices[j])) newvertices.push(snapvertices[i]);
+          for (let i2 = 0; i2 < snapvertices.length; i2++) {
+            const j = (i2 + 1) % snapvertices.length;
+            if (!vec3.equals(snapvertices[i2], snapvertices[j])) newvertices.push(snapvertices[i2]);
           }
           const newpolygon = poly3.create(newvertices);
           if (polygon.color) newpolygon.color = polygon.color;
@@ -24881,18 +24881,18 @@ ${nonManifold.join("\n")}`);
       var createEdges = polygon => {
         const points = poly3.toPoints(polygon);
         const edges = [];
-        for (let i = 0; i < points.length; i++) {
-          const j = (i + 1) % points.length;
+        for (let i2 = 0; i2 < points.length; i2++) {
+          const j = (i2 + 1) % points.length;
           const edge = {
-            v1: points[i],
+            v1: points[i2],
             v2: points[j]
           };
           edges.push(edge);
         }
-        for (let i = 0; i < edges.length; i++) {
-          const j = (i + 1) % points.length;
-          edges[i].next = edges[j];
-          edges[j].prev = edges[i];
+        for (let i2 = 0; i2 < edges.length; i2++) {
+          const j = (i2 + 1) % points.length;
+          edges[i2].next = edges[j];
+          edges[j].prev = edges[i2];
         }
         return edges;
       };
@@ -24950,8 +24950,8 @@ ${nonManifold.join("\n")}`);
         while (polygons.length > 0) {
           const polygon = polygons.shift();
           const edges = createEdges(polygon);
-          for (let i = 0; i < edges.length; i++) {
-            const current = edges[i];
+          for (let i2 = 0; i2 < edges.length; i2++) {
+            const current = edges[i2];
             const opposite = findOppositeEdge(edgeList, current);
             if (opposite) {
               const angles = calculateAnglesBetween(current, opposite, normal);
@@ -25087,8 +25087,8 @@ ${nonManifold.join("\n")}`);
         if (assert && !sidemap.has(sidetag)) throw new Error("assert failed");
         let idx = -1;
         const sideobjs = sidemap.get(sidetag);
-        for (let i = 0; i < sideobjs.length; i++) {
-          const sideobj = sideobjs[i];
+        for (let i2 = 0; i2 < sideobjs.length; i2++) {
+          const sideobj = sideobjs[i2];
           let sidetag2 = getTag(sideobj.vertex0);
           if (sidetag2 !== starttag) continue;
           sidetag2 = getTag(sideobj.vertex1);
@@ -25096,7 +25096,7 @@ ${nonManifold.join("\n")}`);
           if (polygonindex !== null) {
             if (sideobj.polygonindex !== polygonindex) continue;
           }
-          idx = i;
+          idx = i2;
           break;
         }
         if (assert && idx < 0) throw new Error("assert failed");
@@ -25239,9 +25239,9 @@ ${nonManifold.join("\n")}`);
                           const polygon = newpolygons[polygonindex];
                           const insertionvertextag = getTag(matchingside.vertex1);
                           let insertionvertextagindex = -1;
-                          for (let i = 0; i < polygon.vertices.length; i++) {
-                            if (getTag(polygon.vertices[i]) === insertionvertextag) {
-                              insertionvertextagindex = i;
+                          for (let i2 = 0; i2 < polygon.vertices.length; i2++) {
+                            if (getTag(polygon.vertices[i2]) === insertionvertextag) {
+                              insertionvertextagindex = i2;
                               break;
                             }
                           }
@@ -25292,8 +25292,8 @@ ${nonManifold.join("\n")}`);
             const midpoint = [0, 0, 0];
             polygon.vertices.forEach(vertice => vec3.add(midpoint, midpoint, vertice));
             vec3.snap(midpoint, vec3.divide(midpoint, midpoint, [nv, nv, nv]), epsilon);
-            for (let i = 0; i < nv; i++) {
-              const poly = poly3.create([midpoint, polygon.vertices[i], polygon.vertices[(i + 1) % nv]]);
+            for (let i2 = 0; i2 < nv; i2++) {
+              const poly = poly3.create([midpoint, polygon.vertices[i2], polygon.vertices[(i2 + 1) % nv]]);
               if (polygon.color) poly.color = polygon.color;
               triangles.push(poly);
             }
@@ -25460,14 +25460,14 @@ ${nonManifold.join("\n")}`);
         return options;
       };
       var populateRelativeToFromBounds = (relativeTo, modes, bounds) => {
-        for (let i = 0; i < 3; i++) {
-          if (relativeTo[i] == null) {
-            if (modes[i] === "center") {
-              relativeTo[i] = (bounds[0][i] + bounds[1][i]) / 2;
-            } else if (modes[i] === "max") {
-              relativeTo[i] = bounds[1][i];
-            } else if (modes[i] === "min") {
-              relativeTo[i] = bounds[0][i];
+        for (let i2 = 0; i2 < 3; i2++) {
+          if (relativeTo[i2] == null) {
+            if (modes[i2] === "center") {
+              relativeTo[i2] = (bounds[0][i2] + bounds[1][i2]) / 2;
+            } else if (modes[i2] === "max") {
+              relativeTo[i2] = bounds[1][i2];
+            } else if (modes[i2] === "min") {
+              relativeTo[i2] = bounds[0][i2];
             }
           }
         }
@@ -25476,13 +25476,13 @@ ${nonManifold.join("\n")}`);
       var alignGeometries = (geometry, modes, relativeTo) => {
         const bounds = measureAggregateBoundingBox(geometry);
         const translation = [0, 0, 0];
-        for (let i = 0; i < 3; i++) {
-          if (modes[i] === "center") {
-            translation[i] = relativeTo[i] - (bounds[0][i] + bounds[1][i]) / 2;
-          } else if (modes[i] === "max") {
-            translation[i] = relativeTo[i] - bounds[1][i];
-          } else if (modes[i] === "min") {
-            translation[i] = relativeTo[i] - bounds[0][i];
+        for (let i2 = 0; i2 < 3; i2++) {
+          if (modes[i2] === "center") {
+            translation[i2] = relativeTo[i2] - (bounds[0][i2] + bounds[1][i2]) / 2;
+          } else if (modes[i2] === "max") {
+            translation[i2] = relativeTo[i2] - bounds[1][i2];
+          } else if (modes[i2] === "min") {
+            translation[i2] = relativeTo[i2] - bounds[0][i2];
           }
         }
         return translate2(translation, geometry);
@@ -25696,7 +25696,7 @@ ${nonManifold.join("\n")}`);
     "../../../node_modules/@jscad/array-utils/src/fnNumberSort.js"(exports, module) {
       "use strict";
       init_define_process();
-      var fnNumberSort = (a3, b) => a3 - b;
+      var fnNumberSort = (a2, b) => a2 - b;
       module.exports = fnNumberSort;
     }
   });
@@ -25808,7 +25808,7 @@ ${nonManifold.join("\n")}`);
         }
         let numtriangles = 0;
         let numpolygons = 0;
-        objects.forEach((object, i) => {
+        objects.forEach((object, i2) => {
           const polygons = geometries.geom3.toPolygons(object);
           polygons.forEach(polygon => {
             const numvertices = polygon.vertices.length;
@@ -25818,8 +25818,8 @@ ${nonManifold.join("\n")}`);
           });
         });
         const headerarray = new Uint8Array(80);
-        for (let i = 0; i < 80; i++) {
-          headerarray[i] = 65;
+        for (let i2 = 0; i2 < 80; i2++) {
+          headerarray[i2] = 65;
         }
         const ar1 = new Uint32Array(1);
         ar1[0] = numtriangles;
@@ -25836,13 +25836,13 @@ ${nonManifold.join("\n")}`);
             const vertices = polygon.vertices;
             const numvertices = vertices.length;
             const plane = geometries.poly3.plane(polygon);
-            for (let i = 0; i < numvertices - 2; i++) {
+            for (let i2 = 0; i2 < numvertices - 2; i2++) {
               triangleFloat32array[0] = plane[0];
               triangleFloat32array[1] = plane[1];
               triangleFloat32array[2] = plane[2];
               let arindex = 3;
               for (let v = 0; v < 3; v++) {
-                const vv = v + (v > 0 ? i : 0);
+                const vv = v + (v > 0 ? i2 : 0);
                 const vertex = vertices[vv];
                 triangleFloat32array[arindex++] = vertex[0];
                 triangleFloat32array[arindex++] = vertex[1];
@@ -25887,10 +25887,10 @@ endsolid JSCAD
       };
       var convertToStl = (objects, options) => {
         const result = [];
-        objects.forEach((object, i) => {
+        objects.forEach((object, i2) => {
           result.push(convertToFacets(object, options));
           options.statusCallback && options.statusCallback({
-            progress: 100 * i / objects.length
+            progress: 100 * i2 / objects.length
           });
         });
         return result.join("\n");
@@ -25898,7 +25898,7 @@ endsolid JSCAD
       var convertToFacets = (object, options) => {
         const result = [];
         const polygons = geometries.geom3.toPolygons(object);
-        polygons.forEach((polygon, i) => {
+        polygons.forEach((polygon, i2) => {
           result.push(convertToFacet(polygon));
         });
         return result.join("\n");
@@ -25909,12 +25909,12 @@ endsolid JSCAD
         const result = [];
         if (polygon.vertices.length >= 3) {
           const firstVertexStl = vertextoStlString(polygon.vertices[0]);
-          for (let i = 0; i < polygon.vertices.length - 2; i++) {
+          for (let i2 = 0; i2 < polygon.vertices.length - 2; i2++) {
             const facet = `facet normal ${vector3DtoStlString(geometries.poly3.plane(polygon))}
 outer loop
 ${firstVertexStl}
-${vertextoStlString(polygon.vertices[i + 1])}
-${vertextoStlString(polygon.vertices[i + 2])}
+${vertextoStlString(polygon.vertices[i2 + 1])}
+${vertextoStlString(polygon.vertices[i2 + 2])}
 endloop
 endfacet`;
             result.push(facet);
@@ -25978,6 +25978,7 @@ endfacet`;
     }
   };
   init_define_process();
+  init_define_process();
   var s = class extends o {
     constructor(r2) {
       super(r2);
@@ -26022,8 +26023,8 @@ endfacet`;
     return t4.length > 100 ? `${t4.slice(0, 100)}...` : t4;
   }
   var n = class extends s2 {
-    constructor(r2, t4, n3, o4, u3, a3, i) {
-      super(`${r2}: Expected ${n3}${t4 ? ` for ${t4}` : ""}, got ${e(o4)}.`, u3, a3, i);
+    constructor(r2, t4, n3, o4, u3, a2, i2) {
+      super(`${r2}: Expected ${n3}${t4 ? ` for ${t4}` : ""}, got ${e(o4)}.`, u3, a2, i2);
       __publicField(this, "name", "EvaluatorParameterTypeError");
       __publicField(this, "errorType", _.EVALUATOR_TYPE);
       __publicField(this, "funcName");
@@ -26034,18 +26035,18 @@ endfacet`;
     }
   };
   var u = class extends n {
-    constructor(r2, t4, e5, n3, o4, u3, a3) {
+    constructor(r2, t4, e5, n3, o4, u3, a2) {
       super(e5, n3, (function (r3) {
         if ("string" == typeof r3) return r3;
         const {min: t5, max: e6, integer: n4 = true} = r3, o5 = n4 ? "integer" : "number";
         return void 0 !== t5 && void 0 !== e6 ? `${o5} \u2208 [${t5}, ${e6}]` : void 0 !== t5 ? `${o5} \u2265 ${t5}` : void 0 !== e6 ? `${o5} \u2264 ${e6}` : o5;
-      })(t4), r2, o4, u3, a3);
+      })(t4), r2, o4, u3, a2);
       __publicField(this, "name", "EvaluatorNumberRangeError");
     }
   };
   init_define_process();
   init_define_process();
-  var e2 = class extends s2 {
+  var t = class extends s2 {
     constructor() {
       super(...arguments);
       __publicField(this, "name", "EvaluatorRuntimeError");
@@ -26058,11 +26059,11 @@ endfacet`;
   function p(r2, o4, t4, n3 = true) {
     return "number" == typeof r2 && !Number.isNaN(r2) && (!(n3 && !Number.isInteger(r2)) && (!(void 0 !== o4 && r2 < o4) && !(void 0 !== t4 && r2 > t4)));
   }
-  function l(o4, t4, n3, e5, i = true, u3) {
-    if (!p(o4, n3, e5, i)) throw new u(o4, {
+  function l(o4, t4, n3, e5, i2 = true, u3) {
+    if (!p(o4, n3, e5, i2)) throw new u(o4, {
       min: n3,
       max: e5,
-      integer: i
+      integer: i2
     }, t4, u3);
   }
   init_define_process();
@@ -26074,46 +26075,49 @@ endfacet`;
   })(R || (R = {}));
   init_define_process();
   var O;
-  !(function (O2) {
-    (O2[O2.PROTOCOL_VERSION = 0] = "PROTOCOL_VERSION", O2[O2.PROTOCOL_MIN_VERSION = 0] = "PROTOCOL_MIN_VERSION", O2[O2.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
-  })(O || (O = {}));
-  var o3 = class {
-    constructor(t4, o4, s5) {
+  var E;
+  (!(function (O2) {
+    (O2[O2.PROTOCOL_VERSION = 1] = "PROTOCOL_VERSION", O2[O2.PROTOCOL_MIN_VERSION = 1] = "PROTOCOL_MIN_VERSION", O2[O2.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
+  })(O || (O = {})), (function (O2) {
+    (O2[O2.HELLO = 0] = "HELLO", O2[O2.ABORT = 1] = "ABORT", O2[O2.ENTRY = 2] = "ENTRY");
+  })(E || (E = {})));
+  var i = class {
+    constructor(t4, i2, s5) {
       __publicField(this, "exports", []);
       __publicField(this, "exportedNames", []);
+      __publicField(this, "t");
       __publicField(this, "evaluator");
       this.evaluator = s5;
     }
     initialise() {
+      var _a;
+      return ((_a = this.t) != null ? _a : this.t = this.i(), this.t);
+    }
+    i() {
       return __async(this, null, function* () {
-        for (const o4 of this.exportedNames) {
-          const s5 = this[o4];
-          if (!s5.signature || "function" != typeof s5 || "string" != typeof o4) throw new s(`'${String(o4)}' is not an exportable method`);
-          const r2 = s5.bind(this);
-          (r2.signature = s5.signature, s5.sync && (r2.sync = s5.sync.bind(this)));
-          const i = yield this.evaluator.closure_make(s5.signature, r2);
+        for (const i2 of this.exportedNames) {
+          const s5 = this[i2];
+          if (!s5.signature || "function" != typeof s5 || "string" != typeof i2) throw new s(`'${String(i2)}' is not an exportable method`);
+          const o4 = s5.bind(this);
+          (o4.signature = s5.signature, s5.sync && (o4.sync = s5.sync.bind(this)));
+          const r2 = yield this.evaluator.closure_make(s5.signature, o4);
           this.exports.push({
-            symbol: o4,
-            value: i,
+            symbol: i2,
+            value: r2,
             signature: s5.signature
           });
         }
       });
     }
   };
-  __publicField(o3, "channelAttach");
+  __publicField(i, "channelAttach");
   init_define_process();
   init_define_process();
-  var E;
-  !(function (E2) {
-    (E2[E2.VOID = 0] = "VOID", E2[E2.BOOLEAN = 1] = "BOOLEAN", E2[E2.NUMBER = 2] = "NUMBER", E2[E2.CONST_STRING = 3] = "CONST_STRING", E2[E2.EMPTY_LIST = 4] = "EMPTY_LIST", E2[E2.PAIR = 5] = "PAIR", E2[E2.ARRAY = 6] = "ARRAY", E2[E2.CLOSURE = 7] = "CLOSURE", E2[E2.OPAQUE = 8] = "OPAQUE", E2[E2.LIST = 9] = "LIST", E2[E2.ANY = 10] = "ANY", E2[E2.INTEGER = 11] = "INTEGER");
-  })(E || (E = {}));
+  var E2;
+  !(function (E3) {
+    (E3[E3.VOID = 0] = "VOID", E3[E3.BOOLEAN = 1] = "BOOLEAN", E3[E3.NUMBER = 2] = "NUMBER", E3[E3.CONST_STRING = 3] = "CONST_STRING", E3[E3.EMPTY_LIST = 4] = "EMPTY_LIST", E3[E3.PAIR = 5] = "PAIR", E3[E3.ARRAY = 6] = "ARRAY", E3[E3.CLOSURE = 7] = "CLOSURE", E3[E3.OPAQUE = 8] = "OPAQUE", E3[E3.LIST = 9] = "LIST", E3[E3.ANY = 10] = "ANY", E3[E3.INTEGER = 11] = "INTEGER");
+  })(E2 || (E2 = {}));
   init_define_process();
-  init_define_process();
-  var a2;
-  !(function (a3) {
-    (a3[a3.HELLO = 0] = "HELLO", a3[a3.ABORT = 1] = "ABORT", a3[a3.ENTRY = 2] = "ENTRY");
-  })(a2 || (a2 = {}));
   init_define_process();
   init_define_process();
   var N;
@@ -26256,7 +26260,7 @@ endfacet`;
     }
     const match = (/^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/igu).exec(hex);
     if (!match) {
-      throw new e2(`${funcName}: Invalid color hex string: ${hex}`);
+      throw new t(`${funcName}: Invalid color hex string: ${hex}`);
     }
     return [parseInt(match[1], 16) / 255, parseInt(match[2], 16) / 255, parseInt(match[3], 16) / 255];
   }
@@ -26455,22 +26459,22 @@ endfacet`;
         default:
           throw new n("BoundingBox", void 0, '"x", "y" or "z"', axis);
       }
-      let i;
+      let i2;
       switch (minMax) {
         case "min":
           {
-            i = 0;
+            i2 = 0;
             break;
           }
         case "max":
           {
-            i = 1;
+            i2 = 1;
             break;
           }
         default:
           throw new n("BoundingBox", void 0, '"min" or "max"', minMax);
       }
-      return bounds[i][j];
+      return bounds[i2][j];
     };
   }
   function rgb(redValue, greenValue, blueValue) {
@@ -26510,10 +26514,10 @@ endfacet`;
     return serialized;
   }
   var STL_FILENAME = "Source Academy CSG Shape.stl";
-  var _CsgModulePlugin = class _CsgModulePlugin extends o3 {
+  var _CsgModulePlugin = class _CsgModulePlugin extends i {
     constructor(conduit, [csgChannel], evaluator, tabLoader) {
       if (!csgChannel) {
-        throw new e2("CSG channel is required but was not provided.");
+        throw new t("CSG channel is required but was not provided.");
       }
       super(conduit, [csgChannel], evaluator);
       this.id = "csg";
@@ -26543,7 +26547,7 @@ endfacet`;
           this.exports.push({
             symbol: name,
             value: {
-              type: E.CONST_STRING,
+              type: E2.CONST_STRING,
               value
             }
           });
@@ -26698,7 +26702,7 @@ endfacet`;
         const elements = yield new __await(this.evaluator.list_to_vec(operables));
         const unwrapped = [];
         for (const element of elements) {
-          if (element.type !== E.OPAQUE) {
+          if (element.type !== E2.OPAQUE) {
             throw new n(group.name, void 0, "list of Operables", element);
           }
           unwrapped.push(yield new __await(this.__getOperable(element, group.name)));
@@ -26719,7 +26723,7 @@ endfacet`;
     is_shape(parameter) {
       return __asyncGenerator(this, null, function* () {
         return {
-          type: E.BOOLEAN,
+          type: E2.BOOLEAN,
           value: is_shape(yield new __await(this.__peekOpaque(parameter)))
         };
       });
@@ -26727,14 +26731,14 @@ endfacet`;
     is_group(parameter) {
       return __asyncGenerator(this, null, function* () {
         return {
-          type: E.BOOLEAN,
+          type: E2.BOOLEAN,
           value: is_group(yield new __await(this.__peekOpaque(parameter)))
         };
       });
     }
     __peekOpaque(parameter) {
       return __async(this, null, function* () {
-        if (parameter === void 0 || parameter.type !== E.OPAQUE) return parameter == null ? void 0 : parameter.value;
+        if (parameter === void 0 || parameter.type !== E2.OPAQUE) return parameter == null ? void 0 : parameter.value;
         return yield this.evaluator.opaque_get(parameter);
       });
     }
@@ -26742,12 +26746,12 @@ endfacet`;
       return __asyncGenerator(this, null, function* () {
         const getter = bounding_box(yield new __await(this.__getShape(shape, bounding_box.name)));
         return yield new __await(this.evaluator.closure_make({
-          returnType: E.NUMBER,
-          args: [E.CONST_STRING, E.CONST_STRING]
+          returnType: E2.NUMBER,
+          args: [E2.CONST_STRING, E2.CONST_STRING]
         }, function (axis, minMax) {
           return __asyncGenerator(this, null, function* () {
             return {
-              type: E.NUMBER,
+              type: E2.NUMBER,
               value: getter(axis.value, minMax.value)
             };
           });
@@ -26757,7 +26761,7 @@ endfacet`;
     rgb(redValue, greenValue, blueValue) {
       return __asyncGenerator(this, null, function* () {
         return {
-          type: E.CONST_STRING,
+          type: E2.CONST_STRING,
           value: rgb(redValue.value, greenValue.value, blueValue.value)
         };
       });
@@ -26772,7 +26776,7 @@ endfacet`;
           data: serializeShapeStl(value, funcName)
         });
         return {
-          type: E.VOID,
+          type: E2.VOID,
           value: void 0
         };
       });
@@ -26800,35 +26804,35 @@ endfacet`;
   };
   _CsgModulePlugin.channelAttach = [CSG_CHANNEL_ID];
   var CsgModulePlugin = _CsgModulePlugin;
-  attachModuleMethod(CsgModulePlugin, "bounding_box", [E.OPAQUE], E.CLOSURE);
-  attachModuleMethod(CsgModulePlugin, "cone", [E.CONST_STRING], E.OPAQUE);
-  attachModuleMethod(CsgModulePlugin, "cube", [E.CONST_STRING], E.OPAQUE);
-  attachModuleMethod(CsgModulePlugin, "cylinder", [E.CONST_STRING], E.OPAQUE);
-  attachModuleMethod(CsgModulePlugin, "download_shape_stl", [E.OPAQUE], E.VOID);
-  attachModuleMethod(CsgModulePlugin, "empty_shape", [], E.OPAQUE);
-  attachModuleMethod(CsgModulePlugin, "geodesic_sphere", [E.CONST_STRING], E.OPAQUE);
-  attachModuleMethod(CsgModulePlugin, "group", [E.LIST], E.OPAQUE);
-  attachModuleMethod(CsgModulePlugin, "intersect", [E.OPAQUE, E.OPAQUE], E.OPAQUE);
-  attachModuleMethod(CsgModulePlugin, "is_group", [E.ANY], E.BOOLEAN);
-  attachModuleMethod(CsgModulePlugin, "is_shape", [E.ANY], E.BOOLEAN);
-  attachModuleMethod(CsgModulePlugin, "prism", [E.CONST_STRING], E.OPAQUE);
-  attachModuleMethod(CsgModulePlugin, "pyramid", [E.CONST_STRING], E.OPAQUE);
-  attachModuleMethod(CsgModulePlugin, "render", [E.OPAQUE], E.OPAQUE);
-  attachModuleMethod(CsgModulePlugin, "render_axes", [E.OPAQUE], E.OPAQUE);
-  attachModuleMethod(CsgModulePlugin, "render_grid", [E.OPAQUE], E.OPAQUE);
-  attachModuleMethod(CsgModulePlugin, "render_grid_axes", [E.OPAQUE], E.OPAQUE);
-  attachModuleMethod(CsgModulePlugin, "rgb", [E.NUMBER, E.NUMBER, E.NUMBER], E.CONST_STRING);
-  attachModuleMethod(CsgModulePlugin, "rotate", [E.OPAQUE, E.NUMBER, E.NUMBER, E.NUMBER], E.OPAQUE);
-  attachModuleMethod(CsgModulePlugin, "rounded_cube", [E.CONST_STRING], E.OPAQUE);
-  attachModuleMethod(CsgModulePlugin, "rounded_cylinder", [E.CONST_STRING], E.OPAQUE);
-  attachModuleMethod(CsgModulePlugin, "scale", [E.OPAQUE, E.NUMBER, E.NUMBER, E.NUMBER], E.OPAQUE);
-  attachModuleMethod(CsgModulePlugin, "sphere", [E.CONST_STRING], E.OPAQUE);
-  attachModuleMethod(CsgModulePlugin, "star", [E.CONST_STRING], E.OPAQUE);
-  attachModuleMethod(CsgModulePlugin, "subtract", [E.OPAQUE, E.OPAQUE], E.OPAQUE);
-  attachModuleMethod(CsgModulePlugin, "torus", [E.CONST_STRING], E.OPAQUE);
-  attachModuleMethod(CsgModulePlugin, "translate", [E.OPAQUE, E.NUMBER, E.NUMBER, E.NUMBER], E.OPAQUE);
-  attachModuleMethod(CsgModulePlugin, "ungroup", [E.OPAQUE], E.LIST);
-  attachModuleMethod(CsgModulePlugin, "union", [E.OPAQUE, E.OPAQUE], E.OPAQUE);
+  attachModuleMethod(CsgModulePlugin, "bounding_box", [E2.OPAQUE], E2.CLOSURE);
+  attachModuleMethod(CsgModulePlugin, "cone", [E2.CONST_STRING], E2.OPAQUE);
+  attachModuleMethod(CsgModulePlugin, "cube", [E2.CONST_STRING], E2.OPAQUE);
+  attachModuleMethod(CsgModulePlugin, "cylinder", [E2.CONST_STRING], E2.OPAQUE);
+  attachModuleMethod(CsgModulePlugin, "download_shape_stl", [E2.OPAQUE], E2.VOID);
+  attachModuleMethod(CsgModulePlugin, "empty_shape", [], E2.OPAQUE);
+  attachModuleMethod(CsgModulePlugin, "geodesic_sphere", [E2.CONST_STRING], E2.OPAQUE);
+  attachModuleMethod(CsgModulePlugin, "group", [E2.LIST], E2.OPAQUE);
+  attachModuleMethod(CsgModulePlugin, "intersect", [E2.OPAQUE, E2.OPAQUE], E2.OPAQUE);
+  attachModuleMethod(CsgModulePlugin, "is_group", [E2.ANY], E2.BOOLEAN);
+  attachModuleMethod(CsgModulePlugin, "is_shape", [E2.ANY], E2.BOOLEAN);
+  attachModuleMethod(CsgModulePlugin, "prism", [E2.CONST_STRING], E2.OPAQUE);
+  attachModuleMethod(CsgModulePlugin, "pyramid", [E2.CONST_STRING], E2.OPAQUE);
+  attachModuleMethod(CsgModulePlugin, "render", [E2.OPAQUE], E2.OPAQUE);
+  attachModuleMethod(CsgModulePlugin, "render_axes", [E2.OPAQUE], E2.OPAQUE);
+  attachModuleMethod(CsgModulePlugin, "render_grid", [E2.OPAQUE], E2.OPAQUE);
+  attachModuleMethod(CsgModulePlugin, "render_grid_axes", [E2.OPAQUE], E2.OPAQUE);
+  attachModuleMethod(CsgModulePlugin, "rgb", [E2.NUMBER, E2.NUMBER, E2.NUMBER], E2.CONST_STRING);
+  attachModuleMethod(CsgModulePlugin, "rotate", [E2.OPAQUE, E2.NUMBER, E2.NUMBER, E2.NUMBER], E2.OPAQUE);
+  attachModuleMethod(CsgModulePlugin, "rounded_cube", [E2.CONST_STRING], E2.OPAQUE);
+  attachModuleMethod(CsgModulePlugin, "rounded_cylinder", [E2.CONST_STRING], E2.OPAQUE);
+  attachModuleMethod(CsgModulePlugin, "scale", [E2.OPAQUE, E2.NUMBER, E2.NUMBER, E2.NUMBER], E2.OPAQUE);
+  attachModuleMethod(CsgModulePlugin, "sphere", [E2.CONST_STRING], E2.OPAQUE);
+  attachModuleMethod(CsgModulePlugin, "star", [E2.CONST_STRING], E2.OPAQUE);
+  attachModuleMethod(CsgModulePlugin, "subtract", [E2.OPAQUE, E2.OPAQUE], E2.OPAQUE);
+  attachModuleMethod(CsgModulePlugin, "torus", [E2.CONST_STRING], E2.OPAQUE);
+  attachModuleMethod(CsgModulePlugin, "translate", [E2.OPAQUE, E2.NUMBER, E2.NUMBER, E2.NUMBER], E2.OPAQUE);
+  attachModuleMethod(CsgModulePlugin, "ungroup", [E2.OPAQUE], E2.LIST);
+  attachModuleMethod(CsgModulePlugin, "union", [E2.OPAQUE, E2.OPAQUE], E2.OPAQUE);
   var CSG_COLORS = {
     black,
     navy,
