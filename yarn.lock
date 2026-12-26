@@ -3803,6 +3803,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@sourceacademy/conductor@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "@sourceacademy/conductor@npm:1.0.0"
+  checksum: 10c0/6dce1a2b289c78810f3e39f072af06829deaebd2042fc45ee6aa5c9c4cab6e308c316c6ab797ac7f37d4122a85ed067f3bc466e8f9dc3a4897f013260d78baca
+  languageName: node
+  linkType: hard
+
 "@sourceacademy/lint-plugin@workspace:^, @sourceacademy/lint-plugin@workspace:lib/lintplugin":
   version: 0.0.0-use.local
   resolution: "@sourceacademy/lint-plugin@workspace:lib/lintplugin"
