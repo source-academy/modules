@@ -1,11 +1,30 @@
 /**
- * The module `game` lets students program the room of the Source Academy game: the functions
- * `preload()`, `create()` and `update()` that they define use the functions of this module to
+ * The module `game` lets you program the room of the Source Academy game: the functions
+ * `preload()`, `create()` and `update()` that you define use the functions of this module to
  * load assets and to create, place and listen to game objects.
  *
- * The student's program does not run next to the game. It runs in a worker, so this module does
- * not touch the game itself: every function records a command, and the commands go to the game in
- * batches (see `protocol.ts`). A game object that the student holds is only a handle.
+ * Your program does not run next to the game. It runs in a worker, so this module does not touch
+ * the game itself: every function records a command, and the commands go to the game in batches
+ * (see `protocol.ts`). A game object that you hold is only a handle.
+ *
+ * A room script in Python:
+ *
+ * ```python
+ * from game import prepend_remote_url, get_screen_width, get_screen_height, load_image, create_image, add
+ *
+ * def preload():
+ *     load_image("galaxy", prepend_remote_url("/locations/galaxy/normal.png"))
+ *
+ * def create():
+ *     image = create_image(get_screen_width() / 2, get_screen_height() / 2, "galaxy")
+ *     add(image)
+ *
+ * def update():
+ *     pass
+ * ```
+ *
+ * The same room script in other languages differs only in syntax. For example,
+ * `create_config(None)` becomes `create_config(null);` in JavaScript.
  *
  * @module game
  * @author Source Academy
