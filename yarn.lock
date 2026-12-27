@@ -3714,7 +3714,7 @@ __metadata:
     "@sourceacademy/modules-buildtools": "workspace:^"
     "@sourceacademy/modules-lib": "workspace:^"
     "@sourceacademy/modules-testplugin": "workspace:^"
-    "@sourceacademy/py-slang": "npm:^1.1.0"
+    "@sourceacademy/py-slang": "npm:^1.3.0"
     "@types/three": "npm:^0.186.0"
     es-toolkit: "npm:^1.44.0"
     three: "npm:^0.186.0"
@@ -3758,31 +3758,55 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@sourceacademy/common-autocomplete@npm:^0.0.1":
-  version: 0.0.1
-  resolution: "@sourceacademy/common-autocomplete@npm:0.0.1"
-  checksum: 10c0/24be061f41ba6629585681abafb8b29e00f3f6e79723ca92d242655324c12e9de8f38e041192040f1271d24a71974920bf48bf4aa26cc0163e221806fe15917e
+"@sourceacademy/common-autocomplete@npm:^0.0.2":
+  version: 0.0.2
+  resolution: "@sourceacademy/common-autocomplete@npm:0.0.2"
+  checksum: 10c0/56269cec51fe530cc022d34e423c0719ba11f5f1c4d9493a3c3d767ec659a61ae881e4937822feb45b125b7aa124efdaf9816b71e1aca2a4dcc9d1c73dbda005
   languageName: node
   linkType: hard
 
-"@sourceacademy/common-cse-machine@npm:^0.3.0":
-  version: 0.3.0
-  resolution: "@sourceacademy/common-cse-machine@npm:0.3.0"
-  checksum: 10c0/c0462cc2dd8d779179c31d168aa3e71ea7f81818535166e38aeb3c048469fcf7eebc388ed4110d3300d6b6933cc310da3fbe4c3a4026746c5df409eb91dd7042
+"@sourceacademy/common-autocomplete@npm:^0.0.3":
+  version: 0.0.3
+  resolution: "@sourceacademy/common-autocomplete@npm:0.0.3"
+  checksum: 10c0/16abfa13c2f8649b3b9809a3cc880a67dd28696ed749904c46a4cd1ae6fcb99490a127dca390f2d32254c72131c56c92df3108ae4727fcd243ddd8936a161d58
   languageName: node
   linkType: hard
 
-"@sourceacademy/common-data-visualizer@npm:^0.0.1":
-  version: 0.0.1
-  resolution: "@sourceacademy/common-data-visualizer@npm:0.0.1"
-  checksum: 10c0/ce926ba006bf5a6ed6d06fd318c51089be4015596b0b98a52b2160fde1834e1f968a4bdbfb9685e6990505836cdf2c6ac42ce77abfbf3ab58fcb3ed0d5e2402d
+"@sourceacademy/common-cse-machine@npm:^0.5.0":
+  version: 0.5.0
+  resolution: "@sourceacademy/common-cse-machine@npm:0.5.0"
+  checksum: 10c0/14f399f25d940e802f279a6fdb948d60936ed6da804b94c360bf27918a650a8ca67921788123e883915c3f4f7c52f8020bcb6f8b3b0cf6969504c0d9d1b5dfe8
   languageName: node
   linkType: hard
 
-"@sourceacademy/common-stepper@npm:^0.0.1":
-  version: 0.0.1
-  resolution: "@sourceacademy/common-stepper@npm:0.0.1"
-  checksum: 10c0/e3a79fb07f68e24a045553a8c5c66e652df12d3b80150a20b4b4603936605e3a2e10c5636e48ba180b2a3473287727340c4b791abe8df301d00e0984d07667a4
+"@sourceacademy/common-data-visualizer@npm:^0.0.2":
+  version: 0.0.2
+  resolution: "@sourceacademy/common-data-visualizer@npm:0.0.2"
+  checksum: 10c0/7d5cf0e0c0d61837416b4cfbea87f06f335e8ca8e61036ed95533d878b4b93afd90815bc5312a5adcff0dbbc19776e4c8f48ae883512a5712e10b8ad0d153bbf
+  languageName: node
+  linkType: hard
+
+"@sourceacademy/common-e-stepper@npm:^0.1.0":
+  version: 0.1.2
+  resolution: "@sourceacademy/common-e-stepper@npm:0.1.2"
+  peerDependencies:
+    "@sourceacademy/common-cse-machine": ">=0.6.1"
+    "@sourceacademy/common-stepper": ">=0.1.1"
+  checksum: 10c0/578b704ec5aa38e8caf735c67784bb6b156b0b6bd5ecc9de3cf9164b0e06a80b8120acf0bd7d958f7fff835986b0245972d1ebc085a4757ac2b1e97a1a735656
+  languageName: node
+  linkType: hard
+
+"@sourceacademy/common-editor-commands@npm:^0.0.2":
+  version: 0.0.2
+  resolution: "@sourceacademy/common-editor-commands@npm:0.0.2"
+  checksum: 10c0/bc21be373d503194a68884abde345672933c3f06cc3df26cf515e29d0d2090b97b53715d96b761b07c71bb06b01da62462caea3f1127e2cd4c33f8e6ad22af0b
+  languageName: node
+  linkType: hard
+
+"@sourceacademy/common-stepper@npm:^0.1.0":
+  version: 0.1.1
+  resolution: "@sourceacademy/common-stepper@npm:0.1.1"
+  checksum: 10c0/a88273b8b57a22df0180351c70c1b01b575bac5b55e9f0e9c917e1346b3acc0e67b9d5a93d8e332de887763db3960488e909a1831e10ef172538686191558f72
   languageName: node
   linkType: hard
 
@@ -3796,10 +3820,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sourceacademy/conductor@npm:^0.8.3":
-  version: 0.8.3
-  resolution: "@sourceacademy/conductor@npm:0.8.3"
-  checksum: 10c0/25a35004fd92abc3f9342c1928a6be884388d3a8465cdc26491ccf56566121dd7a68a0c305defe668dfe7b96eebe61e93059631f80a92e0d9a4dc2775090f3e5
+"@sourceacademy/common-type-warnings@npm:^0.0.1":
+  version: 0.0.1
+  resolution: "@sourceacademy/common-type-warnings@npm:0.0.1"
+  checksum: 10c0/d685a8b9fc473878e0dbd053fceb6930d502dd24e990ae558f354cc07951444c25aef065b370cf2d20a28c82dc258b04fcf76ff44439deebc278755f48d0a57f
   languageName: node
   linkType: hard
 
@@ -4054,85 +4078,115 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@sourceacademy/py-slang@npm:^1.1.0":
-  version: 1.1.0
-  resolution: "@sourceacademy/py-slang@npm:1.1.0"
+"@sourceacademy/py-slang@npm:^1.3.0":
+  version: 1.3.0
+  resolution: "@sourceacademy/py-slang@npm:1.3.0"
   dependencies:
-    "@sourceacademy/common-autocomplete": "npm:^0.0.1"
-    "@sourceacademy/common-cse-machine": "npm:^0.3.0"
-    "@sourceacademy/common-data-visualizer": "npm:^0.0.1"
-    "@sourceacademy/common-stepper": "npm:^0.0.1"
-    "@sourceacademy/conductor": "npm:^0.8.3"
-    "@sourceacademy/pynter-wasm": "npm:^0.2.0"
-    "@sourceacademy/runner-autocomplete": "npm:^0.0.2"
-    "@sourceacademy/runner-cse-machine": "npm:^3.0.0"
-    "@sourceacademy/runner-data-visualizer": "npm:^0.0.1"
-    "@sourceacademy/runner-module-loader": "npm:^0.0.1"
-    "@sourceacademy/runner-stepper": "npm:^0.0.1"
+    "@sourceacademy/common-autocomplete": "npm:^0.0.2"
+    "@sourceacademy/common-cse-machine": "npm:^0.5.0"
+    "@sourceacademy/common-data-visualizer": "npm:^0.0.2"
+    "@sourceacademy/common-e-stepper": "npm:^0.1.0"
+    "@sourceacademy/common-editor-commands": "npm:^0.0.2"
+    "@sourceacademy/common-stepper": "npm:^0.1.0"
+    "@sourceacademy/common-type-warnings": "npm:^0.0.1"
+    "@sourceacademy/conductor": "npm:^1.0.0"
+    "@sourceacademy/pynter-wasm": "npm:^0.3.1"
+    "@sourceacademy/runner-autocomplete": "npm:^0.1.0"
+    "@sourceacademy/runner-cse-machine": "npm:^4.0.0"
+    "@sourceacademy/runner-data-visualizer": "npm:^0.1.0"
+    "@sourceacademy/runner-e-stepper": "npm:^0.1.0"
+    "@sourceacademy/runner-editor-commands": "npm:^0.1.0"
+    "@sourceacademy/runner-module-loader": "npm:^0.2.0"
+    "@sourceacademy/runner-stepper": "npm:^0.2.0"
+    "@sourceacademy/torch": "npm:0.1.0"
     "@sourceacademy/wasm-util": "npm:^1.0.6"
-    commander: "npm:^14.0.3"
+    commander: "npm:^15.0.0"
     fast-levenshtein: "npm:^3.0.0"
     mathjs: "npm:^15.2.0"
     moo: "npm:^0.5.2"
     nearley: "npm:^2.20.1"
-    pyodide: "npm:^0.29.3"
+    pyodide: "npm:^314.0.0"
     wabt: "npm:^1.0.37"
-  checksum: 10c0/036acad38b6cc9f5cf095b63dbbdb9d98f90723a9c527e54ab3934569925e2c45da2d44e15c3abcf74551f2231377991d8b18cdc4287e9461269d80abe8bc4cf
+    zod: "npm:^4.6.7"
+  checksum: 10c0/bb73c7345c4f4cdd5132b0aa810bebb039adc8796bf50951a955e2462c09cab040f38a26b949fbfa9820ec37ef4dbddcdfacb145dc5c69a84eb5707e929b72f0
   languageName: node
   linkType: hard
 
-"@sourceacademy/pynter-wasm@npm:^0.2.0":
-  version: 0.2.0
-  resolution: "@sourceacademy/pynter-wasm@npm:0.2.0"
-  checksum: 10c0/7c780ca0d0df7972813b12e10dfa65582aa4f0a5916b8f5f7823a5602fecc5f898a8c49b5af5c72f7e82a21ae8128e06e282ea353889023fe8547ddba2e75489
+"@sourceacademy/pynter-wasm@npm:^0.3.1":
+  version: 0.3.1
+  resolution: "@sourceacademy/pynter-wasm@npm:0.3.1"
+  checksum: 10c0/14135843f1e49e5781067bcf96df7c92665cc699502cfc3a3adf5b9815ffea000e9d47930a6a95905795a39909310992afa2cbc99e13dc678793491abe00d288
   languageName: node
   linkType: hard
 
-"@sourceacademy/runner-autocomplete@npm:^0.0.2":
-  version: 0.0.2
-  resolution: "@sourceacademy/runner-autocomplete@npm:0.0.2"
+"@sourceacademy/runner-autocomplete@npm:^0.1.0":
+  version: 0.1.0
+  resolution: "@sourceacademy/runner-autocomplete@npm:0.1.0"
   dependencies:
-    "@sourceacademy/common-autocomplete": "npm:^0.0.1"
+    "@sourceacademy/common-autocomplete": "npm:^0.0.3"
   peerDependencies:
-    "@sourceacademy/conductor": ">=0.3.0"
-  checksum: 10c0/7bdf7ea448899b0121d240ab8ccad97b9bbea43b2abbf08c4637d6badf22c67867cf7a98763de152f90b6e84243b4223ff7ca2210e3ee55a23832d5663c13958
+    "@sourceacademy/conductor": ^1.0.0
+  checksum: 10c0/805b389113cdc80025b2136c9ec3e6e033e5786532b643be054ddd1a8f1da7f6730cfb32b267c56240792023f63a596afb9c3034b62d29b1f98077ff934abe9b
   languageName: node
   linkType: hard
 
-"@sourceacademy/runner-cse-machine@npm:^3.0.0":
-  version: 3.0.0
-  resolution: "@sourceacademy/runner-cse-machine@npm:3.0.0"
+"@sourceacademy/runner-cse-machine@npm:^4.0.0":
+  version: 4.0.0
+  resolution: "@sourceacademy/runner-cse-machine@npm:4.0.0"
   peerDependencies:
-    "@sourceacademy/common-cse-machine": ">=0.3.0"
-    "@sourceacademy/conductor": ">=0.3.0"
-  checksum: 10c0/dbf3c9220bb35b2f10d46dcfd13e1c827931d9bb9fb41266eff512d5859ab7734e594cda3b0e741a9896e8f7a3598cdb4d914ef13b7ecce941f8fc1798d8965e
+    "@sourceacademy/common-cse-machine": ">=0.6.2"
+    "@sourceacademy/conductor": ^1.0.0
+  checksum: 10c0/2f6a6e5dabeb693e1fd93da2b696b3a0a2eeab6fa78030bde99ce00a09bf6896906289bd2d2eee1a045fad9bcd24a68cb6584c38d23cb1979e756426033c8039
   languageName: node
   linkType: hard
 
-"@sourceacademy/runner-data-visualizer@npm:^0.0.1":
-  version: 0.0.1
-  resolution: "@sourceacademy/runner-data-visualizer@npm:0.0.1"
+"@sourceacademy/runner-data-visualizer@npm:^0.1.0":
+  version: 0.1.0
+  resolution: "@sourceacademy/runner-data-visualizer@npm:0.1.0"
   peerDependencies:
-    "@sourceacademy/conductor": ">=0.3.0"
-  checksum: 10c0/d5e1530c90e9508ed8e32f23d906fdd46696f94ac720c0c7c11c5d57fbe1781c54ca91741c22b099779f2f9937c24b6ecf426daa59fe6db14376e6793414c849
+    "@sourceacademy/conductor": ^1.0.0
+  checksum: 10c0/966554c3df1f8a567e92946864b625ba23f6a91963450fc315abfba6ef85be5b21192ad928afc02e7579b86f76135d0b92ac4c52b2da81471b7fb760fb5dcd5b
   languageName: node
   linkType: hard
 
-"@sourceacademy/runner-module-loader@npm:^0.0.1":
-  version: 0.0.1
-  resolution: "@sourceacademy/runner-module-loader@npm:0.0.1"
+"@sourceacademy/runner-e-stepper@npm:^0.1.0":
+  version: 0.1.0
+  resolution: "@sourceacademy/runner-e-stepper@npm:0.1.0"
   peerDependencies:
-    "@sourceacademy/conductor": ">=0.3.0"
-  checksum: 10c0/848d2a943cc0523ba6f6913d18ab8a1538e83998968e18b097c2bb485100cdbb701428168483a270a0451285a8d04019829f50b8321b8f1268313f7586b5a23c
+    "@sourceacademy/common-e-stepper": ">=0.0.0"
+    "@sourceacademy/common-stepper": ">=0.1.1"
+    "@sourceacademy/conductor": ^1.0.0
+    "@sourceacademy/runner-stepper": ">=0.2.0"
+  checksum: 10c0/70faf64ac70d0b03bf3e1e332891490e6a45ff4dff6922d0a4ba2772f8a867b219b2394bc047083b1c72c76c7db5b5e76862e7b85c961f5ec4f2fa15d2a52885
   languageName: node
   linkType: hard
 
-"@sourceacademy/runner-stepper@npm:^0.0.1":
-  version: 0.0.1
-  resolution: "@sourceacademy/runner-stepper@npm:0.0.1"
+"@sourceacademy/runner-editor-commands@npm:^0.1.0":
+  version: 0.1.0
+  resolution: "@sourceacademy/runner-editor-commands@npm:0.1.0"
+  dependencies:
+    "@sourceacademy/common-editor-commands": "npm:^0.0.2"
   peerDependencies:
-    "@sourceacademy/conductor": ">=0.3.0"
-  checksum: 10c0/0c454960bba50f1f0cfbe5d08a4c0f079100a3044ef24171104ee82594646a1fcea5e2b154dfcd7963d2b85cfb88b9e35bdcbadd85a68362c7b8b4fcb443e34d
+    "@sourceacademy/conductor": ^1.0.0
+  checksum: 10c0/f17cd34ef6f7951b00c425c05ffa2c27ebe2b81805a4e394525a3c0aee3396132bbdd24654adb1d76c5bbee5808a1e376ed3fa7166df62f9d102a6260a183099
+  languageName: node
+  linkType: hard
+
+"@sourceacademy/runner-module-loader@npm:^0.2.0":
+  version: 0.2.0
+  resolution: "@sourceacademy/runner-module-loader@npm:0.2.0"
+  peerDependencies:
+    "@sourceacademy/conductor": ^1.0.0
+  checksum: 10c0/9bff1b56d45b548d45440ca91b993274306bd8c8af5bdcc448c695ceb54842116aacead7ff7c7b6c9c4f61b6e6792fa900120940adfc24518e98ab2b82e4c858
+  languageName: node
+  linkType: hard
+
+"@sourceacademy/runner-stepper@npm:^0.2.0":
+  version: 0.2.0
+  resolution: "@sourceacademy/runner-stepper@npm:0.2.0"
+  peerDependencies:
+    "@sourceacademy/conductor": ^1.0.0
+  checksum: 10c0/be12b6b41ed6a581cc5fa31a918e512b66b092956c037627ebdeec247f45786344085d48286073b1d3473263df08aa47799f78fb458af7904bab38894c8c467a
   languageName: node
   linkType: hard
 
@@ -4330,6 +4384,13 @@ __metadata:
     vitest-browser-react: "npm:^2.1.0"
   languageName: unknown
   linkType: soft
+
+"@sourceacademy/torch@npm:0.1.0":
+  version: 0.1.0
+  resolution: "@sourceacademy/torch@npm:0.1.0"
+  checksum: 10c0/bc6408d374a23080d3581ac06edbfd02f94215a9d2c27c38913a7b2ef99d5eadcec5f8b496dba4fac44341a216bded3412622f5b66152253373d969cdbbf7431
+  languageName: node
+  linkType: hard
 
 "@sourceacademy/vitest-reporter@workspace:^, @sourceacademy/vitest-reporter@workspace:lib/vitest-reporter":
   version: 0.0.0-use.local
@@ -7037,7 +7098,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"commander@npm:^14.0.0, commander@npm:^14.0.3":
+"commander@npm:^14.0.0":
   version: 14.0.3
   resolution: "commander@npm:14.0.3"
   checksum: 10c0/755652564bbf56ff2ff083313912b326450d3f8d8c85f4b71416539c9a05c3c67dbd206821ca72635bf6b160e2afdefcb458e86b317827d5cb333b69ce7f1a24
@@ -13968,13 +14029,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"pyodide@npm:^0.29.3":
-  version: 0.29.5
-  resolution: "pyodide@npm:0.29.5"
+"pyodide@npm:^314.0.0":
+  version: 314.0.8
+  resolution: "pyodide@npm:314.0.8"
   dependencies:
     "@types/emscripten": "npm:^1.41.4"
     ws: "npm:^8.5.0"
-  checksum: 10c0/377cf0f3afb27c226f059cc0abc48fa5737fafc19432f3e14087cc956554b5819185632a04403db85d2cd9ff81e457354ecdf6f6275a379af858425021d00b29
+  checksum: 10c0/17865fe5f82e4e6abafcbd38ae4c85d5b664a929c030a451a4978dd93c594e37f5925016b9ca319660b530583814cc0e3335165a13bc8a9b07ac2f3f3dc026fd
   languageName: node
   linkType: hard
 
@@ -17399,6 +17460,13 @@ __metadata:
   version: 4.3.6
   resolution: "zod@npm:4.3.6"
   checksum: 10c0/860d25a81ab41d33aa25f8d0d07b091a04acb426e605f396227a796e9e800c44723ed96d0f53a512b57be3d1520f45bf69c0cb3b378a232a00787a2609625307
+  languageName: node
+  linkType: hard
+
+"zod@npm:^4.6.7":
+  version: 4.6.7
+  resolution: "zod@npm:4.6.7"
+  checksum: 10c0/4ce2eb14034317b7254e347ca37b5ad591cf8333147030cf05b9b5d31692d45073f7f2747aa50cf8c6b29012194d2b22978cecc89969cf34a0d18e89d0ee7d7b
   languageName: node
   linkType: hard
 
