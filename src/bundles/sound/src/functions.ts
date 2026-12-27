@@ -1,30 +1,21 @@
 /**
- * Pure, evaluator-free implementations of the sound bundle's functions. `play`/`record`/
- * `record_for`/`init_record`/`stop` are the exception: actual audio I/O (AudioContext output,
- * getUserMedia/MediaRecorder) only works on the browser main thread, not inside Conductor's
- * runner Worker, so those go through the `SoundTabRpc` host bridge (wired up by
- * `SoundModulePlugin` in index.ts, over the module's own `SOUND_CHANNEL_ID` channel) instead of
- * touching those APIs directly. Everything else - oscillators, envelopes, combinators,
- * instruments - is plain math with no evaluator/browser dependency at all.
+ * Pure, evaluator-free implementations of the sound bundle's functions. The exceptions are `play`/`record`/
+ * `record_for`/`init_record`/`stop`: audio I/O (AudioContext output, getUserMedia/MediaRecorder) only works on the
+ * browser main thread, not in Conductor's runner Worker, so they go through the `SoundTabRpc` host bridge (wired up by
+ * `SoundModulePlugin` in index.ts, over `SOUND_CHANNEL_ID`). Everything else is plain math.
  *
- * A Sound is always stereo internally (`{leftWave, rightWave, duration}`); "mono" is just the
- * common case, produced by `make_sound`, where `leftWave` and `rightWave` have the same behavior -
- * `leftWave(t) == rightWave(t)` for all `t`. Every combinator below only ever has to deal with this
- * one shape, so combining a "mono" Sound with a genuinely stereo one is a non-issue - there's
- * nothing to convert. `make_sound` itself happens to implement this by giving both channels the
- * same Wave object (`leftWave === rightWave`, a real JS reference), and functions here take
- * advantage of that specific implementation choice where it holds to avoid redundantly recomputing
- * the same wave twice (see `play`, `samplesToSound`) - both for performance and so a user-supplied
- * wave's steps aren't doubled up for no reason. That's an implementation detail this file relies
- * on, not something the Sound Discipline promises a cadet program - two Waves with identical
- * behavior aren't required to be the same reference.
+ * A Sound is always stereo internally (`{leftWave, rightWave, duration}`). "Mono" is the case `make_sound` produces,
+ * where `leftWave(t) == rightWave(t)` for all `t`, so every combinator deals with one shape and mixing mono with stereo
+ * needs no conversion. `make_sound` gives both channels the same Wave object (`leftWave === rightWave`), and functions
+ * here use that to sample the wave once instead of twice (see `play`, `samplesToSound`), for performance and so a
+ * user-supplied wave's steps are not doubled. That is an implementation detail of this file, not a promise of the Sound
+ * Discipline: two Waves with identical behavior need not be the same reference.
  *
- * Functions that sample a Wave (anything that might end up calling a user-supplied wave function
- * via a Conductor closure) are generators that `yield*` through nested wave calls, rather than
- * plain async functions, so that stepping/breakpoints inside a student's own wave function are
- * preserved all the way up to whatever's driving the top-level CSE machine. Only the outermost
- * orchestration functions (`record`/`record_for`/`play_recording_signal`), which never touch user
- * code, drain a generator down to a plain Promise for convenience.
+ * Functions that sample a Wave (and so may call a user-supplied wave function through a Conductor closure) are
+ * generators that `yield*` through nested wave calls instead of plain async functions, so that stepping and
+ * breakpoints inside a student's wave function work all the way up to the top-level CSE machine. Only the outermost
+ * orchestration functions (`record`/`record_for`/`play_recording_signal`), which never touch user code, drain a
+ * generator down to a plain Promise.
  *
  * @module sound
  * @author Koh Shang Hui
@@ -395,12 +386,9 @@ function play_recording_signal(): Promise<Sound> {
 }
 
 /**
- * Initialize recording by obtaining permission to use the default device microphone. Waits for
- * the user to actually respond to the (host-shown) permission prompt before returning, so a script
- * can safely call record()/record_for() right on the next line without racing the asynchronous
- * permission grant - calling init_record() and then immediately record() used to intermittently
- * fail with "Call init_record()..." even though permission had genuinely just been granted,
- * because record() ran before the prompt had actually been answered.
+ * Initialize recording by obtaining permission to use the default device microphone. Waits for the user to answer the
+ * (host-shown) permission prompt before returning, so a script can call record()/record_for() on the next line without
+ * racing the permission grant.
  * @returns string describing the outcome: "permission granted" or "permission denied"
  */
 export async function init_record(): Promise<string> {
