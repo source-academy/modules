@@ -292,6 +292,7 @@ export default require => {
         TokenType2[TokenType2["EXCEPT"] = 93] = "EXCEPT";
         TokenType2[TokenType2["FINALLY"] = 94] = "FINALLY";
         TokenType2[TokenType2["RAISE"] = 95] = "RAISE";
+        TokenType2[TokenType2["CLASS"] = 96] = "CLASS";
       })(TokenType || (TokenType = {}));
       var Token = class {
         constructor(type, lexeme, line, col, indexInSource) {
@@ -699,6 +700,15 @@ Remove the extra argument(s) when calling '${this.functionName}', or check if th
           this.message = msg;
         }
       };
+      var OverflowError = class extends RuntimeSourceError {
+        constructor(source2, node, detail) {
+          super(node);
+          this.type = ErrorType.TYPE;
+          const index = node.startToken.indexInSource;
+          const {lineIndex, fullLine} = getFullLine(source2, index);
+          this.message = "OverflowError at line " + lineIndex + "\n\n    " + fullLine + "\n" + detail;
+        }
+      };
       var StepLimitExceededError = class extends RuntimeSourceError {
         constructor(source2, node) {
           super(node);
@@ -754,14 +764,14 @@ Remove the extra argument(s) when calling '${this.functionName}', or check if th
         }
       };
       var TypeError$1 = class TypeError extends RuntimeSourceError {
-        constructor(source2, node, context, originalType) {
+        constructor(source2, node, context, originalType, notCallable = false) {
           var _a, _b, _c;
           super(node);
           const typeStr = friendlyTypeName(typeTranslator(originalType), context.variant);
           this.type = ErrorType.TYPE;
           const callNode = node;
           const subject = callNode.kind === "Call" && ((_a = callNode.callee) == null ? void 0 : _a.kind) === "Variable" ? (_c = (_b = callNode.callee.name) == null ? void 0 : _b.lexeme) != null ? _c : "subscript assignment" : "subscript assignment";
-          const hint = `TypeError: unsupported argument type for ${subject}: ${typeStr}`;
+          const hint = notCallable ? `TypeError: '${typeTranslator(originalType)}' object is not callable` : `TypeError: unsupported argument type for ${subject}: ${typeStr}`;
           if (node.startToken.synthetic) {
             this.message = hint;
             return;
@@ -778,7 +788,7 @@ Remove the extra argument(s) when calling '${this.functionName}', or check if th
           this.message = msg;
         }
       };
-      var UnboundLocalError = class extends RuntimeSourceError {
+      var UnassignedLocalError = class extends RuntimeSourceError {
         constructor(source2, name2, node) {
           super(node);
           this.type = ErrorType.TYPE;
@@ -788,9 +798,9 @@ Remove the extra argument(s) when calling '${this.functionName}', or check if th
           const adjustedOffset = offset >= 0 ? offset : 0;
           const errorPos = 0;
           const indicator = createErrorIndicator(snippet, errorPos);
-          const hint = `UnboundLocalError: cannot access local variable '${name2}' where it is not associated with a value`;
+          const hint = `UnassignedLocalError: cannot access local variable '${name2}' where it is not associated with a value`;
           const suggestion = `The variable '${name2}' is used in the current function, so it's considered a local variable. However, you tried to access it before a value was assigned to it in the local scope. Assign a value to '${name2}' before you use it.`;
-          const msg = `UnboundLocalError at line ${lineIndex}
+          const msg = `UnassignedLocalError at line ${lineIndex}
 
     ${fullLine}
     ${(" ").repeat(adjustedOffset)}${indicator}
@@ -851,28 +861,6 @@ ${suggestion}`;
           this.message = message;
         }
       };
-      var BuiltinReassignmentError = class extends RuntimeSourceError {
-        constructor(source2, name2, node) {
-          super(node);
-          this.type = ErrorType.TYPE;
-          const {lineIndex, fullLine} = getFullLine(source2, node.startToken.indexInSource);
-          const snippet = source2.substring(node.startToken.indexInSource, node.endToken.indexInSource + node.endToken.lexeme.length);
-          const offset = fullLine.indexOf(snippet);
-          const adjustedOffset = offset >= 0 ? offset : 0;
-          const errorPos = 0;
-          const indicator = createErrorIndicator(snippet, errorPos);
-          const hint = `TypeError: cannot reassign built-in function '${name2}'`;
-          const suggestion = `You are trying to assign a value to '${name2}', which is a built-in function. This is not allowed.`;
-          const msg = `TypeError at line ${lineIndex}
-
-    ${fullLine}
-    ${(" ").repeat(adjustedOffset)}${indicator}
-${hint}
-
-${suggestion}`;
-          this.message = msg;
-        }
-      };
       var ModuleFunctionNotFoundError = class extends RuntimeSourceError {
         constructor(source2, moduleName, functionName, node) {
           super(node);
@@ -894,7 +882,6 @@ ${suggestion}`;
           this.message = msg;
         }
       };
-      var MAGIC_OFFSET = 1;
       var RELATIVE_IMPORT_NOT_SUPPORTED_MESSAGE = "ImportError: relative imports (e.g. 'from .module import name') are not yet supported by this engine.";
       function handleRuntimeError(context, error2) {
         context.errors.push(error2);
@@ -1008,7 +995,7 @@ If you see this error, please report it to the administrators.`;
           return this.divBy(other);
         }
         divBy(other) {
-          const a6 = this.real;
+          const a5 = this.real;
           const b2 = this.imag;
           const c4 = other.real;
           const d3 = other.imag;
@@ -1019,30 +1006,30 @@ If you see this error, please report it to the administrators.`;
           if (absD < absC) {
             const ratio = d3 / c4;
             const denom = c4 + d3 * ratio;
-            real = (a6 + b2 * ratio) / denom;
-            imag = (b2 - a6 * ratio) / denom;
+            real = (a5 + b2 * ratio) / denom;
+            imag = (b2 - a5 * ratio) / denom;
           } else {
             const ratio = c4 / d3;
             const denom = d3 + c4 * ratio;
-            real = (a6 * ratio + b2) / denom;
-            imag = (b2 * ratio - a6) / denom;
+            real = (a5 * ratio + b2) / denom;
+            imag = (b2 * ratio - a5) / denom;
           }
           return new _PyComplexNumber(real, imag);
         }
         pow(other) {
-          const a6 = this.real;
+          const a5 = this.real;
           const b2 = this.imag;
           const A2 = other.real;
           const B2 = other.imag;
-          const r4 = Math.hypot(a6, b2);
-          const theta = Math.atan2(b2, a6);
-          if (r4 === 0) {
+          const r5 = Math.hypot(a5, b2);
+          const theta = Math.atan2(b2, a5);
+          if (r5 === 0) {
             if (A2 < 0 || B2 !== 0) {
               throw new Error("0 cannot be raised to a negative or complex power");
             }
             return new _PyComplexNumber(0, 0);
           }
-          const logR = Math.log(r4);
+          const logR = Math.log(r5);
           const realExpPart = A2 * logR - B2 * theta;
           const imagExpPart = B2 * logR + A2 * theta;
           const expOfReal = Math.exp(realExpPart);
@@ -1051,13 +1038,21 @@ If you see this error, please report it to the administrators.`;
           return new _PyComplexNumber(c4, d3);
         }
         toString() {
-          if (this.real === 0) {
-            return `${this.imag}j`;
+          if (this.real === 0 && !Object.is(this.real, -0)) {
+            return `${this.toPythonComplexFloat(this.imag)}j`;
           }
-          const sign2 = this.imag >= 0 ? "+" : "";
-          return `(${this.toPythonComplexFloat(this.real)}${sign2}${this.toPythonComplexFloat(this.imag)}j)`;
+          const imagIsNegative = this.imag < 0 || Object.is(this.imag, -0);
+          const sign2 = imagIsNegative ? "-" : "+";
+          const imagMagnitude = this.toPythonComplexFloat(Math.abs(this.imag));
+          return `(${this.toPythonComplexFloat(this.real)}${sign2}${imagMagnitude}j)`;
         }
         toPythonComplexFloat(num2) {
+          if (Number.isNaN(num2)) {
+            return "nan";
+          }
+          if (Object.is(num2, -0)) {
+            return "-0";
+          }
           if (num2 === Infinity) {
             return "inf";
           }
@@ -1261,6 +1256,127 @@ If you see this error, please report it to the administrators.`;
           }
         }
         ExprNS2.Starred = Starred;
+        class Attribute extends Expr {
+          constructor(startToken, endToken, value, name2) {
+            super(startToken, endToken);
+            this.kind = "Attribute";
+            this.value = value;
+            this.name = name2;
+          }
+          accept(visitor) {
+            return visitor.visitAttributeExpr(this);
+          }
+        }
+        ExprNS2.Attribute = Attribute;
+        class CompareChain extends Expr {
+          constructor(startToken, endToken, left, operators, comparators) {
+            super(startToken, endToken);
+            this.kind = "CompareChain";
+            this.left = left;
+            this.operators = operators;
+            this.comparators = comparators;
+          }
+          accept(visitor) {
+            return visitor.visitCompareChainExpr(this);
+          }
+        }
+        ExprNS2.CompareChain = CompareChain;
+        class Tuple extends Expr {
+          constructor(startToken, endToken, elements) {
+            super(startToken, endToken);
+            this.kind = "Tuple";
+            this.elements = elements;
+          }
+          accept(visitor) {
+            return visitor.visitTupleExpr(this);
+          }
+        }
+        ExprNS2.Tuple = Tuple;
+        class Dict extends Expr {
+          constructor(startToken, endToken, keys, values) {
+            super(startToken, endToken);
+            this.kind = "Dict";
+            this.keys = keys;
+            this.values = values;
+          }
+          accept(visitor) {
+            return visitor.visitDictExpr(this);
+          }
+        }
+        ExprNS2.Dict = Dict;
+        class Set2 extends Expr {
+          constructor(startToken, endToken, elements) {
+            super(startToken, endToken);
+            this.kind = "Set";
+            this.elements = elements;
+          }
+          accept(visitor) {
+            return visitor.visitSetExpr(this);
+          }
+        }
+        ExprNS2.Set = Set2;
+        class Comprehension extends Expr {
+          constructor(startToken, endToken, variant, element, value, generators2) {
+            super(startToken, endToken);
+            this.kind = "Comprehension";
+            this.variant = variant;
+            this.element = element;
+            this.value = value;
+            this.generators = generators2;
+          }
+          accept(visitor) {
+            return visitor.visitComprehensionExpr(this);
+          }
+        }
+        ExprNS2.Comprehension = Comprehension;
+        class Yield extends Expr {
+          constructor(startToken, endToken, value, delegate) {
+            super(startToken, endToken);
+            this.kind = "Yield";
+            this.value = value;
+            this.delegate = delegate;
+          }
+          accept(visitor) {
+            return visitor.visitYieldExpr(this);
+          }
+        }
+        ExprNS2.Yield = Yield;
+        class Slice extends Expr {
+          constructor(startToken, endToken, lower, upper, step) {
+            super(startToken, endToken);
+            this.kind = "Slice";
+            this.lower = lower;
+            this.upper = upper;
+            this.step = step;
+          }
+          accept(visitor) {
+            return visitor.visitSliceExpr(this);
+          }
+        }
+        ExprNS2.Slice = Slice;
+        class DoubleStarred extends Expr {
+          constructor(startToken, endToken, value) {
+            super(startToken, endToken);
+            this.kind = "DoubleStarred";
+            this.value = value;
+          }
+          accept(visitor) {
+            return visitor.visitDoubleStarredExpr(this);
+          }
+        }
+        ExprNS2.DoubleStarred = DoubleStarred;
+        class Keyword extends Expr {
+          constructor(startToken, endToken, name2, value) {
+            super(startToken, endToken);
+            this.kind = "Keyword";
+            this.name = name2;
+            this.value = value;
+          }
+          accept(visitor) {
+            return visitor.visitKeywordExpr(this);
+          }
+        }
+        ExprNS2.Keyword = Keyword;
         class None2 extends Expr {
           constructor(startToken, endToken) {
             super(startToken, endToken);
@@ -1314,6 +1430,56 @@ If you see this error, please report it to the administrators.`;
           }
         }
         StmtNS2.Assign = Assign;
+        class AugAssign extends Stmt {
+          constructor(startToken, endToken, target, operator, value) {
+            super(startToken, endToken);
+            this.kind = "AugAssign";
+            this.target = target;
+            this.operator = operator;
+            this.value = value;
+          }
+          accept(visitor) {
+            return visitor.visitAugAssignStmt(this);
+          }
+        }
+        StmtNS2.AugAssign = AugAssign;
+        class AttributeAssign extends Stmt {
+          constructor(startToken, endToken, target, value) {
+            super(startToken, endToken);
+            this.kind = "AttributeAssign";
+            this.target = target;
+            this.value = value;
+          }
+          accept(visitor) {
+            return visitor.visitAttributeAssignStmt(this);
+          }
+        }
+        StmtNS2.AttributeAssign = AttributeAssign;
+        class ForUnpack extends Stmt {
+          constructor(startToken, endToken, target, iter, body) {
+            super(startToken, endToken);
+            this.kind = "ForUnpack";
+            this.target = target;
+            this.iter = iter;
+            this.body = body;
+          }
+          accept(visitor) {
+            return visitor.visitForUnpackStmt(this);
+          }
+        }
+        StmtNS2.ForUnpack = ForUnpack;
+        class TupleAssign extends Stmt {
+          constructor(startToken, endToken, target, value) {
+            super(startToken, endToken);
+            this.kind = "TupleAssign";
+            this.target = target;
+            this.value = value;
+          }
+          accept(visitor) {
+            return visitor.visitTupleAssignStmt(this);
+          }
+        }
+        StmtNS2.TupleAssign = TupleAssign;
         class AnnAssign extends Stmt {
           constructor(startToken, endToken, target, value, ann) {
             super(startToken, endToken);
@@ -1394,16 +1560,102 @@ If you see this error, please report it to the administrators.`;
         }
         StmtNS2.NonLocal = NonLocal;
         class Assert extends Stmt {
-          constructor(startToken, endToken, value) {
+          constructor(startToken, endToken, value, message) {
             super(startToken, endToken);
             this.kind = "Assert";
             this.value = value;
+            this.message = message;
           }
           accept(visitor) {
             return visitor.visitAssertStmt(this);
           }
         }
         StmtNS2.Assert = Assert;
+        class Class extends Stmt {
+          constructor(startToken, endToken, name2, bases, body) {
+            super(startToken, endToken);
+            this.kind = "Class";
+            this.name = name2;
+            this.bases = bases;
+            this.body = body;
+          }
+          accept(visitor) {
+            return visitor.visitClassStmt(this);
+          }
+        }
+        StmtNS2.Class = Class;
+        class Decorated extends Stmt {
+          constructor(startToken, endToken, decorators, definition) {
+            super(startToken, endToken);
+            this.kind = "Decorated";
+            this.decorators = decorators;
+            this.definition = definition;
+          }
+          accept(visitor) {
+            return visitor.visitDecoratedStmt(this);
+          }
+        }
+        StmtNS2.Decorated = Decorated;
+        class Try extends Stmt {
+          constructor(startToken, endToken, body, handlers, orElse, finalBody) {
+            super(startToken, endToken);
+            this.kind = "Try";
+            this.body = body;
+            this.handlers = handlers;
+            this.orElse = orElse;
+            this.finalBody = finalBody;
+          }
+          accept(visitor) {
+            return visitor.visitTryStmt(this);
+          }
+        }
+        StmtNS2.Try = Try;
+        class Raise extends Stmt {
+          constructor(startToken, endToken, value, cause) {
+            super(startToken, endToken);
+            this.kind = "Raise";
+            this.value = value;
+            this.cause = cause;
+          }
+          accept(visitor) {
+            return visitor.visitRaiseStmt(this);
+          }
+        }
+        StmtNS2.Raise = Raise;
+        class With extends Stmt {
+          constructor(startToken, endToken, items, body) {
+            super(startToken, endToken);
+            this.kind = "With";
+            this.items = items;
+            this.body = body;
+          }
+          accept(visitor) {
+            return visitor.visitWithStmt(this);
+          }
+        }
+        StmtNS2.With = With;
+        class Del extends Stmt {
+          constructor(startToken, endToken, targets) {
+            super(startToken, endToken);
+            this.kind = "Del";
+            this.targets = targets;
+          }
+          accept(visitor) {
+            return visitor.visitDelStmt(this);
+          }
+        }
+        StmtNS2.Del = Del;
+        class Import extends Stmt {
+          constructor(startToken, endToken, names) {
+            super(startToken, endToken);
+            this.kind = "Import";
+            this.names = names;
+          }
+          accept(visitor) {
+            return visitor.visitImportStmt(this);
+          }
+        }
+        StmtNS2.Import = Import;
         class If extends Stmt {
           constructor(startToken, endToken, condition, body, elseBlock) {
             super(startToken, endToken);
@@ -1443,19 +1695,34 @@ If you see this error, please report it to the administrators.`;
         }
         StmtNS2.For = For;
         class FunctionDef extends Stmt {
-          constructor(startToken, endToken, name2, parameters, body, varDecls) {
+          constructor(startToken, endToken, name2, parameters, body, varDecls, returns, typeParams) {
             super(startToken, endToken);
             this.kind = "FunctionDef";
             this.name = name2;
             this.parameters = parameters;
             this.body = body;
             this.varDecls = varDecls;
+            this.returns = returns;
+            this.typeParams = typeParams;
           }
           accept(visitor) {
             return visitor.visitFunctionDefStmt(this);
           }
         }
         StmtNS2.FunctionDef = FunctionDef;
+        class TypeAlias extends Stmt {
+          constructor(startToken, endToken, name2, typeParams, value) {
+            super(startToken, endToken);
+            this.kind = "TypeAlias";
+            this.name = name2;
+            this.typeParams = typeParams;
+            this.value = value;
+          }
+          accept(visitor) {
+            return visitor.visitTypeAliasStmt(this);
+          }
+        }
+        StmtNS2.TypeAlias = TypeAlias;
         class SimpleExpr extends Stmt {
           constructor(startToken, endToken, expression) {
             super(startToken, endToken);
@@ -1480,6 +1747,9 @@ If you see this error, please report it to the administrators.`;
         }
         StmtNS2.FileInput = FileInput;
       })(StmtNS || (StmtNS = {}));
+      var isInstr = item => ("instrType" in item);
+      var isNode$1 = item => !isInstr(item);
+      var isStatementSequence = item => isNode$1(item) && item.kind === "StatementSequence";
       var UNASSIGNED = Symbol("unassigned");
       var uniqueId = context => {
         return `${context.runtime.objectCount++}`;
@@ -1552,37 +1822,10 @@ If you see this error, please report it to the administrators.`;
       var pushEnvironment = (context, environment) => {
         context.runtime.environments.unshift(environment);
       };
-      var Closure = class _Closure {
-        constructor(node, environment, context, predefined = false, localVariables = new Set(), globalVariables = new Set(), nonlocalVariables = new Set()) {
-          this.id = uniqueId(context);
-          this.node = node;
-          this.environment = environment;
-          this.context = context;
-          this.predefined = predefined;
-          this.originalNode = node;
-          this.localVariables = localVariables;
-          this.globalVariables = globalVariables;
-          this.nonlocalVariables = nonlocalVariables;
-        }
-        static makeFromFunctionDef(node, environment, context, localVariables, globalVariables = new Set(), nonlocalVariables = new Set()) {
-          const closure = new _Closure(node, environment, context, false, localVariables, globalVariables, nonlocalVariables);
-          return closure;
-        }
-        static makeFromLambda(node, environment, context, localVariables) {
-          const closure = new _Closure(node, environment, context, false, localVariables);
-          return closure;
-        }
-      };
-      var isStatementSequence = node => {
-        return isNode$1(node) && node.kind == "StatementSequence";
-      };
       function getProgramEnvironment(context) {
         var _a;
         return (_a = context.runtime.environments.find(env => env.name === "programEnvironment")) != null ? _a : null;
       }
-      var isNode$1 = command => {
-        return !isInstr(command);
-      };
       var setToTrue = item => {
         item.isEnvDependent = true;
         return item;
@@ -1684,9 +1927,6 @@ If you see this error, please report it to the administrators.`;
         }
         return false;
       }
-      var isInstr = item => {
-        return ("instrType" in item);
-      };
       var envChanging = command => {
         return isEnvDependent(command);
       };
@@ -1705,7 +1945,7 @@ If you see this error, please report it to the administrators.`;
             const value = currentEnv.head[name2];
             if (value === UNASSIGNED) {
               if (currentEnv === env) {
-                handleRuntimeError(context, new UnboundLocalError(code, name2, node));
+                handleRuntimeError(context, new UnassignedLocalError(code, name2, node));
               } else {
                 handleRuntimeError(context, new FreeVariableUnboundError(code, name2, node));
               }
@@ -1718,6 +1958,14 @@ If you see this error, please report it to the administrators.`;
           return context.nativeStorage.builtins.get(name2);
         }
         handleRuntimeError(context, new NameError(code, name2, node));
+      }
+      function resolvesToGlobal(env, name2) {
+        var _a;
+        for (let e7 = env; e7; e7 = e7.tail) {
+          if ((_a = e7.closure) == null ? void 0 : _a.globalVariables.has(name2)) return true;
+          if (Object.prototype.hasOwnProperty.call(e7.head, name2)) return false;
+        }
+        return false;
       }
       function pyGetGlobalVariable(code, context, name2, node) {
         let currentEnv = getProgramEnvironment(context);
@@ -1767,9 +2015,9 @@ If you see this error, please report it to the administrators.`;
           handleRuntimeError(context, new RecursionError(code, instr.srcNode));
         }
       };
-      function pythonMod(a6, b2) {
-        if (typeof a6 === "bigint" || typeof b2 === "bigint") {
-          const big_a = BigInt(a6);
+      function pythonMod(a5, b2) {
+        if (typeof a5 === "bigint" || typeof b2 === "bigint") {
+          const big_a = BigInt(a5);
           const big_b = BigInt(b2);
           const mod3 = big_a % big_b;
           if (mod3 < BigInt("0") && big_b > BigInt("0") || mod3 > BigInt("0") && big_b < BigInt("0")) {
@@ -1778,7 +2026,7 @@ If you see this error, please report it to the administrators.`;
             return mod3;
           }
         }
-        const mod2 = a6 % b2;
+        const mod2 = a5 % b2;
         if (mod2 < 0 && b2 > 0 || mod2 > 0 && b2 < 0) {
           return mod2 + b2;
         } else {
@@ -2094,11 +2342,19 @@ If you see this error, please report it to the administrators.`;
           return newStash;
         }
       };
+      var Timeouts = class {
+        constructor() {
+          this.host = null;
+          this.generation = 0;
+          this.pending = new Set();
+        }
+      };
       var Context = class _Context {
         constructor(program) {
           this.conductor = null;
           this.evaluator = null;
           this.dataVisualizer = null;
+          this.timeouts = new Timeouts();
           this.errors = [];
           this.prelude = null;
           this.variant = 4;
@@ -2112,6 +2368,7 @@ If you see this error, please report it to the administrators.`;
             break: false,
             debuggerOn: true,
             isRunning: false,
+            traced: false,
             environments: [],
             value: void 0,
             nodes: [],
@@ -2135,7 +2392,6 @@ If you see this error, please report it to the administrators.`;
           this.streams = this.createEmptyStreams();
           this.nativeStorage = {
             builtins: new Map(),
-            maxExecTime: 1e3,
             loadedModules: {},
             loadedModuleTypes: {}
           };
@@ -2164,48 +2420,16 @@ If you see this error, please report it to the administrators.`;
           return newEnv;
         }
       };
-      var displayError = (context, error2, type) => __async(null, null, function* () {
-        const name2 = typeof error2 === "object" && error2 !== null && ("name" in error2) && typeof error2.name === "string" ? error2.name : "Error";
-        const message = typeof error2 === "object" && error2 !== null && ("message" in error2) && typeof error2.message === "string" ? error2.message : String(error2);
-        if (context.streams.initialised) {
-          yield context.streams.stderr.writer.write({
-            name: name2,
-            message,
-            errorType: type
-          });
+      function isStackOverflow(e7) {
+        if (typeof DOMException !== "undefined" && e7 instanceof DOMException) {
+          return (/call stack|too much recursion/i).test(e7.message);
         }
-        return {
-          type: "error",
-          message
-        };
-      });
-      var displayOutput = (context, output) => __async(null, null, function* () {
-        if (context.streams.initialised) {
-          yield context.streams.stdout.writer.write(output);
-        }
-      });
-      var receiveInput = (context, prompt) => __async(null, null, function* () {
-        var _a, _b;
-        if (context.streams.initialised) {
-          (_b = (_a = context.streams).flushStdout) == null ? void 0 : _b.call(_a);
-          context.streams.stdin.setNextPrompt(prompt);
-          const reader = context.streams.stdin.reader;
-          const {value} = yield reader.read();
-          return value != null ? value : "";
-        }
-        return "";
-      });
-      var destroyStreams = context => __async(null, null, function* () {
-        if (context.streams.initialised) {
-          context.streams.stdout.writer.releaseLock();
-          context.streams.stderr.writer.releaseLock();
-          context.streams.stdin.reader.releaseLock();
-          yield Promise.allSettled([context.streams.stdout.stream.close(), context.streams.stderr.stream.close(), context.streams.stdin.stream.cancel()]);
-        }
-        context.streams = {
-          initialised: false
-        };
-      });
+        const {name: name2, message} = e7 != null ? e7 : {};
+        if (typeof name2 !== "string" || typeof message !== "string") return false;
+        if (name2 === "RangeError") return (/call stack/i).test(message);
+        if (name2 === "InternalError") return (/too much recursion/i).test(message);
+        return false;
+      }
       function getDefaultExportFromCjs(x2) {
         return x2 && x2.__esModule && Object.prototype.hasOwnProperty.call(x2, "default") ? x2["default"] : x2;
       }
@@ -2213,31 +2437,31 @@ If you see this error, please report it to the administrators.`;
         if (Object.prototype.hasOwnProperty.call(n6, "__esModule")) return n6;
         var f3 = n6.default;
         if (typeof f3 == "function") {
-          var a6 = function a7() {
+          var a5 = function a6() {
             var isInstance = false;
             try {
-              isInstance = this instanceof a7;
+              isInstance = this instanceof a6;
             } catch (e7) {}
             if (isInstance) {
               return Reflect.construct(f3, arguments, this.constructor);
             }
             return f3.apply(this, arguments);
           };
-          a6.prototype = f3.prototype;
-        } else a6 = {};
-        Object.defineProperty(a6, "__esModule", {
+          a5.prototype = f3.prototype;
+        } else a5 = {};
+        Object.defineProperty(a5, "__esModule", {
           value: true
         });
         Object.keys(n6).forEach(function (k2) {
           var d3 = Object.getOwnPropertyDescriptor(n6, k2);
-          Object.defineProperty(a6, k2, d3.get ? d3 : {
+          Object.defineProperty(a5, k2, d3.get ? d3 : {
             enumerable: true,
             get: function () {
               return n6[k2];
             }
           });
         });
-        return a6;
+        return a5;
       }
       var nearley$2 = {
         exports: {}
@@ -2355,9 +2579,9 @@ If you see this error, please report it to the administrators.`;
             Column.prototype.predict = function (exp2) {
               var rules = this.grammar.byName[exp2] || [];
               for (var i5 = 0; i5 < rules.length; i5++) {
-                var r4 = rules[i5];
+                var r5 = rules[i5];
                 var wantedBy = this.wants[exp2];
-                var s8 = new State(r4, 0, this.index, wantedBy);
+                var s8 = new State(r5, 0, this.index, wantedBy);
                 this.states.push(s8);
               }
             };
@@ -2382,8 +2606,8 @@ If you see this error, please report it to the administrators.`;
                 start = rules.ParserStart;
                 rules = rules.ParserRules;
               }
-              var rules = rules.map(function (r4) {
-                return new Rule(r4.name, r4.symbols, r4.postprocess);
+              var rules = rules.map(function (r5) {
+                return new Rule(r5.name, r5.symbols, r5.postprocess);
               });
               var g2 = new Grammar(rules, start);
               g2.lexer = lexer;
@@ -2747,24 +2971,24 @@ If you see this error, please report it to the administrators.`;
               return Array(length - s8.length + 1).join(" ") + s8;
             }
             function lastNLines(string, numLines) {
-              var position = string.length;
+              var position2 = string.length;
               var lineBreaks = 0;
               while (true) {
-                var idx = string.lastIndexOf("\n", position - 1);
+                var idx = string.lastIndexOf("\n", position2 - 1);
                 if (idx === -1) {
                   break;
                 } else {
                   lineBreaks++;
                 }
-                position = idx;
+                position2 = idx;
                 if (lineBreaks === numLines) {
                   break;
                 }
-                if (position === 0) {
+                if (position2 === 0) {
                   break;
                 }
               }
-              var startPosition = lineBreaks < numLines ? 0 : position + 1;
+              var startPosition = lineBreaks < numLines ? 0 : position2 + 1;
               return string.substring(startPosition).split("\n");
             }
             function objectToRules(object) {
@@ -2847,8 +3071,8 @@ If you see this error, please report it to the administrators.`;
               }
               var match = options.match;
               options.match = Array.isArray(match) ? match : match ? [match] : [];
-              options.match.sort(function (a6, b2) {
-                return isRegExp2(a6) && isRegExp2(b2) ? 0 : isRegExp2(b2) ? -1 : isRegExp2(a6) ? 1 : b2.length - a6.length;
+              options.match.sort(function (a5, b2) {
+                return isRegExp2(a5) && isRegExp2(b2) ? 0 : isRegExp2(b2) ? -1 : isRegExp2(a5) ? 1 : b2.length - a5.length;
               });
               return options;
             }
@@ -3125,39 +3349,39 @@ If you see this error, please report it to the administrators.`;
                 return this._token(error2, buffer.slice(index, buffer.length), index);
               }
               var group = this._getGroup(match);
-              var text = match[0];
+              var text2 = match[0];
               if (error2.fallback && match.index !== index) {
                 this.queuedGroup = group;
-                this.queuedText = text;
+                this.queuedText = text2;
                 return this._token(error2, buffer.slice(index, match.index), index);
               }
-              return this._token(group, text, index);
+              return this._token(group, text2, index);
             };
-            Lexer2.prototype._token = function (group, text, offset) {
+            Lexer2.prototype._token = function (group, text2, offset) {
               var lineBreaks = 0;
               if (group.lineBreaks) {
                 var matchNL = /\n/g;
                 var nl = 1;
-                if (text === "\n") {
+                if (text2 === "\n") {
                   lineBreaks = 1;
                 } else {
-                  while (matchNL.exec(text)) {
+                  while (matchNL.exec(text2)) {
                     lineBreaks++;
                     nl = matchNL.lastIndex;
                   }
                 }
               }
               var token = {
-                type: typeof group.type === "function" && group.type(text) || group.defaultType,
-                value: typeof group.value === "function" ? group.value(text) : text,
-                text,
+                type: typeof group.type === "function" && group.type(text2) || group.defaultType,
+                value: typeof group.value === "function" ? group.value(text2) : text2,
+                text: text2,
                 toString: tokenToString,
                 offset,
                 lineBreaks,
                 line: this.line,
                 col: this.col
               };
-              var size2 = text.length;
+              var size2 = text2.length;
               this.index += size2;
               this.line += lineBreaks;
               if (lineBreaks !== 0) {
@@ -3192,11 +3416,11 @@ If you see this error, please report it to the administrators.`;
             }
             Lexer2.prototype.formatError = function (token, message) {
               if (token == null) {
-                var text = this.buffer.slice(this.index);
+                var text2 = this.buffer.slice(this.index);
                 var token = {
-                  text,
+                  text: text2,
                   offset: this.index,
-                  lineBreaks: text.indexOf("\n") === -1 ? 0 : 1,
+                  lineBreaks: text2.indexOf("\n") === -1 ? 0 : 1,
                   line: this.line,
                   col: this.col
                 };
@@ -3281,19 +3505,19 @@ If you see this error, please report it to the administrators.`;
         kw_nonlocal: "nonlocal",
         kw_as: "as",
         kw_assert: "assert",
+        kw_class: "class",
+        kw_try: "try",
+        kw_except: "except",
+        kw_finally: "finally",
+        kw_raise: "raise",
+        kw_with: "with",
+        kw_del: "del",
+        kw_yield: "yield",
         kw_True: "True",
         kw_False: "False",
         kw_None: "None",
         forbidden_async: "async",
-        forbidden_await: "await",
-        forbidden_yield: "yield",
-        forbidden_with: "with",
-        forbidden_del: "del",
-        forbidden_try: "try",
-        forbidden_except: "except",
-        forbidden_finally: "finally",
-        forbidden_raise: "raise",
-        forbidden_class: "class"
+        forbidden_await: "await"
       });
       var mooLexer = moo.compile({
         newline: {
@@ -3306,12 +3530,12 @@ If you see this error, please report it to the administrators.`;
           match: /\\\r?\n/,
           lineBreaks: true
         },
-        number_complex: /(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?[jJ]/,
-        number_float: /(?:\d+\.\d*|\.\d+)(?:[eE][+-]?\d+)?|\d+[eE][+-]?\d+/,
-        number_hex: /0[xX][0-9a-fA-F]+/,
-        number_oct: /0[oO][0-7]+/,
-        number_bin: /0[bB][01]+/,
-        number_int: /\d+/,
+        number_complex: /(?:\d+(?:_\d+)*(?:\.(?:\d+(?:_\d+)*)?)?|\.\d+(?:_\d+)*)(?:[eE][+-]?\d+(?:_\d+)*)?[jJ]/,
+        number_float: /(?:\d+(?:_\d+)*\.(?:\d+(?:_\d+)*)?|\.\d+(?:_\d+)*)(?:[eE][+-]?\d+(?:_\d+)*)?|\d+(?:_\d+)*[eE][+-]?\d+(?:_\d+)*/,
+        number_hex: /0[xX]_?[0-9a-fA-F]+(?:_[0-9a-fA-F]+)*/,
+        number_oct: /0[oO]_?[0-7]+(?:_[0-7]+)*/,
+        number_bin: /0[bB]_?[01]+(?:_[01]+)*/,
+        number_int: /\d+(?:_\d+)*/,
         string_triple_double: {
           match: /"""(?:[^\\]|\\.)*?"""/,
           lineBreaks: true
@@ -3322,6 +3546,21 @@ If you see this error, please report it to the administrators.`;
         },
         string_double: /"(?:[^"\\]|\\.)*"/,
         string_single: /'(?:[^'\\]|\\.)*'/,
+        doublestareq: "**=",
+        doubleslasheq: "//=",
+        leftshifteq: "<<=",
+        rightshifteq: ">>=",
+        pluseq: "+=",
+        minuseq: "-=",
+        stareq: "*=",
+        slasheq: "/=",
+        percenteq: "%=",
+        ampereq: "&=",
+        vbareq: "|=",
+        circumflexeq: "^=",
+        ateq: "@=",
+        leftshift: "<<",
+        rightshift: ">>",
         doublestar: "**",
         doubleslash: "//",
         doubleequal: "==",
@@ -3339,6 +3578,7 @@ If you see this error, please report it to the administrators.`;
         colon: ":",
         comma: ",",
         plus: "+",
+        rarrow: "->",
         minus: "-",
         star: "*",
         slash: "/",
@@ -3348,13 +3588,18 @@ If you see this error, please report it to the administrators.`;
         equal: "=",
         dot: ".",
         semi: ";",
+        at: "@",
+        amper: "&",
+        vbar: "|",
+        circumflex: "^",
+        tilde: "~",
         name: {
           match: /[a-zA-Z_][a-zA-Z0-9_]*/,
           type: kwType
         }
       });
       var OPENERS = new Set(["(", "[", "{"]);
-      var CLOSERS = new Set([")", "]", "}"]);
+      var CLOSERS$1 = new Set([")", "]", "}"]);
       function syntheticToken(type, ref) {
         return {
           type,
@@ -3395,7 +3640,7 @@ If you see this error, please report it to the administrators.`;
             i5++;
             continue;
           }
-          if (CLOSERS.has(tok2.text)) {
+          if (CLOSERS$1.has(tok2.text)) {
             enclosureDepth--;
             out.push(tok2);
             i5++;
@@ -3528,6 +3773,15 @@ If you see this error, please report it to the administrators.`;
         }
       };
       var pythonLexer = new PythonLexer();
+      var ParseError = class extends SyntaxError {
+        constructor(message, line, col, source2) {
+          super(message);
+          this.name = "ParseError";
+          this.line = line;
+          this.col = col;
+          this.source = source2;
+        }
+      };
       var MOO_TO_TOKEN_TYPE = {
         name: TokenType.NAME,
         number_float: TokenType.NUMBER,
@@ -3567,6 +3821,34 @@ If you see this error, please report it to the administrators.`;
         kw_global: TokenType.GLOBAL,
         kw_nonlocal: TokenType.NONLOCAL,
         kw_assert: TokenType.ASSERT,
+        kw_class: TokenType.CLASS,
+        kw_try: TokenType.TRY,
+        kw_except: TokenType.EXCEPT,
+        kw_finally: TokenType.FINALLY,
+        kw_raise: TokenType.RAISE,
+        kw_with: TokenType.WITH,
+        kw_del: TokenType.DEL,
+        kw_yield: TokenType.YIELD,
+        at: TokenType.AT,
+        amper: TokenType.AMPER,
+        vbar: TokenType.VBAR,
+        circumflex: TokenType.CIRCUMFLEX,
+        tilde: TokenType.TILDE,
+        leftshift: TokenType.LEFTSHIFT,
+        rightshift: TokenType.RIGHTSHIFT,
+        doublestareq: TokenType.DOUBLESTAREQUAL,
+        doubleslasheq: TokenType.DOUBLESLASHEQUAL,
+        leftshifteq: TokenType.LEFTSHIFTEQUAL,
+        rightshifteq: TokenType.RIGHTSHIFTEQUAL,
+        pluseq: TokenType.PLUSEQUAL,
+        minuseq: TokenType.MINEQUAL,
+        stareq: TokenType.STAREQUAL,
+        slasheq: TokenType.SLASHEQUAL,
+        percenteq: TokenType.PERCENTEQUAL,
+        ampereq: TokenType.AMPEREQUAL,
+        vbareq: TokenType.VBAREQUAL,
+        circumflexeq: TokenType.CIRCUMFLEXEQUAL,
+        ateq: TokenType.ATEQUAL,
         doublestar: TokenType.DOUBLESTAR,
         doubleslash: TokenType.DOUBLESLASH,
         doubleequal: TokenType.DOUBLEEQUAL,
@@ -3581,6 +3863,7 @@ If you see this error, please report it to the administrators.`;
         colon: TokenType.COLON,
         comma: TokenType.COMMA,
         plus: TokenType.PLUS,
+        rarrow: TokenType.RARROW,
         minus: TokenType.MINUS,
         star: TokenType.STAR,
         slash: TokenType.SLASH,
@@ -3597,10 +3880,15 @@ If you see this error, please report it to the administrators.`;
         const endCol = startCol + value.length;
         return new Token(type, value, (_d = mooToken.line) != null ? _d : 0, endCol, (_e = mooToken.offset) != null ? _e : 0);
       }
-      function toFunctionParam(mooToken, isStarred) {
-        return Object.assign(toAstToken(mooToken), {
-          isStarred
+      function toFunctionParam(mooToken, isStarred, defaultValue, isDoubleStarred = false, annotation) {
+        const param = Object.assign(toAstToken(mooToken), {
+          isStarred,
+          default: defaultValue,
+          isDoubleStarred
         });
+        return annotation ? Object.assign(param, {
+          annotation
+        }) : param;
       }
       function id(x2) {
         return x2[0];
@@ -3649,13 +3937,14 @@ If you see this error, please report it to the administrators.`;
         const k2 = toAstToken(t7);
         return new ExprNS.Variable(k2, k2, k2);
       };
+      var stripUnderscores = text2 => text2.replace(/_/g, "");
       var astBigInt = ([t7]) => {
         const k2 = toAstToken(t7);
-        return new ExprNS.BigIntLiteral(k2, k2, t7.value);
+        return new ExprNS.BigIntLiteral(k2, k2, stripUnderscores(t7.value));
       };
       var astComplex = ([t7]) => {
         const k2 = toAstToken(t7);
-        return new ExprNS.Complex(k2, k2, t7.value);
+        return new ExprNS.Complex(k2, k2, stripUnderscores(t7.value));
       };
       var astNone = ([t7]) => {
         const k2 = toAstToken(t7);
@@ -3673,12 +3962,52 @@ If you see this error, please report it to the administrators.`;
         const k2 = toAstToken(t7);
         return new ExprNS.Literal(k2, k2, false);
       };
-      var astBinary = ([l3, op, r4]) => new ExprNS.Binary(l3.startToken, r4.endToken, l3, op, r4);
-      var astBinaryTok = ([l3, op, r4]) => new ExprNS.Binary(l3.startToken, r4.endToken, l3, toAstToken(op), r4);
-      var astBoolOp = ([l3, op, r4]) => new ExprNS.BoolOp(l3.startToken, r4.endToken, l3, toAstToken(op), r4);
+      var astBinary = ([l3, op, r5]) => new ExprNS.Binary(l3.startToken, r5.endToken, l3, op, r5);
+      var astBinaryTok = ([l3, op, r5]) => new ExprNS.Binary(l3.startToken, r5.endToken, l3, toAstToken(op), r5);
+      var astBoolOp = ([l3, op, r5]) => new ExprNS.BoolOp(l3.startToken, r5.endToken, l3, toAstToken(op), r5);
       var astUnary = ([op, arg]) => new ExprNS.Unary(toAstToken(op), arg.endToken, toAstToken(op), arg);
-      var astCompare = ([l3, op, r4]) => new ExprNS.Compare(l3.startToken, r4.endToken, l3, op, r4);
+      var astCompare = ([l3, op, r5]) => new ExprNS.Compare(l3.startToken, r5.endToken, l3, op, r5);
+      var generators = clauses => clauses.map(({target, iter, conditions}) => ({
+        target,
+        iter,
+        conditions
+      }));
+      var syntaxError = (message, at) => new ParseError(message, at.line, at.col, "");
+      function checkArguments(args) {
+        let keyword = false;
+        let unpacked = false;
+        for (const arg of args) {
+          if (arg instanceof ExprNS.Keyword) keyword = true; else if (arg instanceof ExprNS.DoubleStarred) unpacked = true; else if (arg instanceof ExprNS.Starred) {
+            if (unpacked) throw syntaxError("iterable argument unpacking follows keyword argument unpacking", arg.startToken);
+          } else if (unpacked) {
+            throw syntaxError("positional argument follows keyword argument unpacking", arg.startToken);
+          } else if (keyword) {
+            throw syntaxError("positional argument follows keyword argument", arg.startToken);
+          }
+        }
+        return args;
+      }
+      var withTrailingComma = (params, comma) => {
+        if (!comma) return params;
+        const last = params[params.length - 1];
+        const flagged = Object.assign(Object.create(Object.getPrototypeOf(last)), last, {
+          trailingComma: true
+        });
+        return [...params.slice(0, -1), flagged];
+      };
+      function checkParameters(params) {
+        let defaulted = false;
+        let starred = false;
+        for (const param of params) {
+          if (param.isDoubleStarred) continue;
+          if (param.isStarred) starred = true; else if (param.default) defaulted = true; else if (defaulted && !starred) {
+            throw syntaxError("parameter without a default follows parameter with a default", param);
+          }
+        }
+        return params;
+      }
       var tok = ([t7]) => toAstToken(t7);
+      var tupleOf = elems => new ExprNS.Tuple(elems[0].startToken, elems[elems.length - 1].endToken, elems);
       var flatList = ([first, rest]) => [first, ...rest.map(d3 => d3[1])];
       var tokList = ([first, rest]) => [toAstToken(first), ...rest.map(d3 => toAstToken(d3[1]))];
       var Lexer = pythonLexer;
@@ -3686,22 +4015,16 @@ If you see this error, please report it to the administrators.`;
         name: "program$ebnf$1",
         symbols: []
       }, {
-        name: "program$ebnf$1$subexpression$1$ebnf$1",
-        symbols: []
-      }, {
-        name: "program$ebnf$1$subexpression$1$ebnf$1$subexpression$1",
-        symbols: [{
+        name: "program$ebnf$1$subexpression$1",
+        symbols: ["import_stmt", {
           type: "newline"
         }]
       }, {
-        name: "program$ebnf$1$subexpression$1$ebnf$1",
-        symbols: ["program$ebnf$1$subexpression$1$ebnf$1", "program$ebnf$1$subexpression$1$ebnf$1$subexpression$1"],
-        postprocess: function arrpush(d3) {
-          return d3[0].concat([d3[1]]);
-        }
+        name: "program$ebnf$1$subexpression$1",
+        symbols: ["statement"]
       }, {
         name: "program$ebnf$1$subexpression$1",
-        symbols: ["program$ebnf$1$subexpression$1$ebnf$1", "import_stmt", {
+        symbols: [{
           type: "newline"
         }]
       }, {
@@ -3711,29 +4034,10 @@ If you see this error, please report it to the administrators.`;
           return d3[0].concat([d3[1]]);
         }
       }, {
-        name: "program$ebnf$2",
-        symbols: []
-      }, {
-        name: "program$ebnf$2$subexpression$1",
-        symbols: ["statement"]
-      }, {
-        name: "program$ebnf$2$subexpression$1",
-        symbols: [{
-          type: "newline"
-        }]
-      }, {
-        name: "program$ebnf$2",
-        symbols: ["program$ebnf$2", "program$ebnf$2$subexpression$1"],
-        postprocess: function arrpush(d3) {
-          return d3[0].concat([d3[1]]);
-        }
-      }, {
         name: "program",
-        symbols: ["program$ebnf$1", "program$ebnf$2"],
-        postprocess: ([imports, stmts]) => {
-          const importNodes = imports.map(d3 => d3[1]);
-          const stmtNodes = stmts.map(d3 => d3[0]).filter(s8 => ("startToken" in s8));
-          const filtered = [...importNodes, ...stmtNodes];
+        symbols: ["program$ebnf$1"],
+        postprocess: ([items]) => {
+          const filtered = items.map(d3 => d3[0]).filter(s8 => ("startToken" in s8));
           const start = filtered[0] ? filtered[0].startToken : toAstToken({
             type: "newline",
             value: "",
@@ -3854,9 +4158,9 @@ If you see this error, please report it to the administrators.`;
         }, {
           type: "name"
         }],
-        postprocess: ([t7, , a6]) => ({
+        postprocess: ([t7, , a5]) => ({
           name: toAstToken(t7),
-          alias: toAstToken(a6)
+          alias: toAstToken(a5)
         })
       }, {
         name: "statement",
@@ -3872,7 +4176,49 @@ If you see this error, please report it to the administrators.`;
         postprocess: id
       }, {
         name: "statement",
+        symbols: ["statementTypeAlias", {
+          type: "newline"
+        }],
+        postprocess: id
+      }, {
+        name: "statement",
         symbols: ["statementSubscriptAssign", {
+          type: "newline"
+        }],
+        postprocess: id
+      }, {
+        name: "statement",
+        symbols: ["statementTupleAssign", {
+          type: "newline"
+        }],
+        postprocess: id
+      }, {
+        name: "statement",
+        symbols: ["statementRaise", {
+          type: "newline"
+        }],
+        postprocess: id
+      }, {
+        name: "statement",
+        symbols: ["statementAttributeAssign", {
+          type: "newline"
+        }],
+        postprocess: id
+      }, {
+        name: "statement",
+        symbols: ["statementAugAssign", {
+          type: "newline"
+        }],
+        postprocess: id
+      }, {
+        name: "statement",
+        symbols: ["statementDel", {
+          type: "newline"
+        }],
+        postprocess: id
+      }, {
+        name: "statement",
+        symbols: ["statementImport", {
           type: "newline"
         }],
         postprocess: id
@@ -3941,12 +4287,32 @@ If you see this error, please report it to the administrators.`;
         symbols: ["statementDef"],
         postprocess: id
       }, {
+        name: "statement",
+        symbols: ["statementForUnpack"],
+        postprocess: id
+      }, {
+        name: "statement",
+        symbols: ["statementClass"],
+        postprocess: id
+      }, {
+        name: "statement",
+        symbols: ["statementTry"],
+        postprocess: id
+      }, {
+        name: "statement",
+        symbols: ["statementWith"],
+        postprocess: id
+      }, {
+        name: "statement",
+        symbols: ["statementDecorated"],
+        postprocess: id
+      }, {
         name: "statementAssign",
         symbols: [{
           type: "name"
         }, {
           literal: "="
-        }, "expression"],
+        }, "assign_rhs"],
         postprocess: ([n6, , v2]) => {
           const tok2 = toAstToken(n6);
           return new StmtNS.Assign(tok2, v2.endToken, new ExprNS.Variable(tok2, tok2, tok2), v2);
@@ -3980,11 +4346,11 @@ If you see this error, please report it to the administrators.`;
         name: "statementSubscriptAssign",
         symbols: ["expressionPost", {
           type: "lsqb"
-        }, "expression", {
+        }, "subscript_index", {
           type: "rsqb"
         }, {
           literal: "="
-        }, "expression"],
+        }, "assign_rhs"],
         postprocess: function (d3) {
           const obj = d3[0], idx = d3[2], rsqb = d3[3], val = d3[5];
           const sub2 = new ExprNS.Subscript(obj.startToken, toAstToken(rsqb), obj, idx);
@@ -3994,7 +4360,7 @@ If you see this error, please report it to the administrators.`;
         name: "statementReturn",
         symbols: [{
           literal: "return"
-        }, "expression"],
+        }, "expression_list"],
         postprocess: ([kw, expr]) => new StmtNS.Return(toAstToken(kw), expr.endToken, expr)
       }, {
         name: "statementReturn",
@@ -4045,14 +4411,31 @@ If you see this error, please report it to the administrators.`;
         }, "names"],
         postprocess: ([kw, ns]) => new StmtNS.NonLocal(toAstToken(kw), ns[ns.length - 1], ns)
       }, {
+        name: "statementAssert$ebnf$1$subexpression$1",
+        symbols: [{
+          literal: ","
+        }, "expression"]
+      }, {
+        name: "statementAssert$ebnf$1",
+        symbols: ["statementAssert$ebnf$1$subexpression$1"],
+        postprocess: id
+      }, {
+        name: "statementAssert$ebnf$1",
+        symbols: [],
+        postprocess: () => null
+      }, {
         name: "statementAssert",
         symbols: [{
           literal: "assert"
-        }, "expression"],
-        postprocess: ([kw, e7]) => new StmtNS.Assert(toAstToken(kw), e7.endToken, e7)
+        }, "expression", "statementAssert$ebnf$1"],
+        postprocess: ([kw, e7, msg]) => new StmtNS.Assert(toAstToken(kw), (msg ? msg[1] : e7).endToken, e7, msg ? msg[1] : null)
       }, {
         name: "statementExpr",
         symbols: ["expression"],
+        postprocess: ([e7]) => new StmtNS.SimpleExpr(e7.startToken, e7.endToken, e7)
+      }, {
+        name: "statementExpr",
+        symbols: ["yield_expr"],
         postprocess: ([e7]) => new StmtNS.SimpleExpr(e7.startToken, e7.endToken, e7)
       }, {
         name: "statementWhile",
@@ -4075,15 +4458,369 @@ If you see this error, please report it to the administrators.`;
         }, "block"],
         postprocess: ([kw, target, , iter, , body]) => new StmtNS.For(toAstToken(kw), body[body.length - 1].endToken, toAstToken(target), iter, body)
       }, {
+        name: "statementRaise",
+        symbols: [{
+          literal: "raise"
+        }],
+        postprocess: ([t7]) => {
+          const k2 = toAstToken(t7);
+          return new StmtNS.Raise(k2, k2, null, null);
+        }
+      }, {
+        name: "statementRaise",
+        symbols: [{
+          literal: "raise"
+        }, "expression"],
+        postprocess: ([kw, e7]) => new StmtNS.Raise(toAstToken(kw), e7.endToken, e7, null)
+      }, {
+        name: "statementRaise",
+        symbols: [{
+          literal: "raise"
+        }, "expression", {
+          literal: "from"
+        }, "expression"],
+        postprocess: ([kw, e7, , cause]) => new StmtNS.Raise(toAstToken(kw), cause.endToken, e7, cause)
+      }, {
+        name: "statementDel",
+        symbols: [{
+          literal: "del"
+        }, "del_targets"],
+        postprocess: ([kw, ts]) => new StmtNS.Del(toAstToken(kw), ts[ts.length - 1].endToken, ts)
+      }, {
+        name: "del_targets$ebnf$1",
+        symbols: []
+      }, {
+        name: "del_targets$ebnf$1$subexpression$1",
+        symbols: [{
+          literal: ","
+        }, "target"]
+      }, {
+        name: "del_targets$ebnf$1",
+        symbols: ["del_targets$ebnf$1", "del_targets$ebnf$1$subexpression$1"],
+        postprocess: function arrpush(d3) {
+          return d3[0].concat([d3[1]]);
+        }
+      }, {
+        name: "del_targets$ebnf$2$subexpression$1",
+        symbols: [{
+          type: "comma"
+        }]
+      }, {
+        name: "del_targets$ebnf$2",
+        symbols: ["del_targets$ebnf$2$subexpression$1"],
+        postprocess: id
+      }, {
+        name: "del_targets$ebnf$2",
+        symbols: [],
+        postprocess: () => null
+      }, {
+        name: "del_targets",
+        symbols: ["target", "del_targets$ebnf$1", "del_targets$ebnf$2"],
+        postprocess: flatList
+      }, {
+        name: "statementImport",
+        symbols: [{
+          literal: "import"
+        }, "import_names"],
+        postprocess: ([kw, names]) => {
+          const last = names[names.length - 1];
+          return new StmtNS.Import(toAstToken(kw), last.alias || last.name, names);
+        }
+      }, {
+        name: "import_names$ebnf$1",
+        symbols: []
+      }, {
+        name: "import_names$ebnf$1$subexpression$1",
+        symbols: [{
+          literal: ","
+        }, "import_name"]
+      }, {
+        name: "import_names$ebnf$1",
+        symbols: ["import_names$ebnf$1", "import_names$ebnf$1$subexpression$1"],
+        postprocess: function arrpush(d3) {
+          return d3[0].concat([d3[1]]);
+        }
+      }, {
+        name: "import_names",
+        symbols: ["import_name", "import_names$ebnf$1"],
+        postprocess: flatList
+      }, {
+        name: "import_name",
+        symbols: ["dotted_name"],
+        postprocess: ([t7]) => ({
+          name: t7,
+          alias: null
+        })
+      }, {
+        name: "import_name",
+        symbols: ["dotted_name", {
+          literal: "as"
+        }, {
+          type: "name"
+        }],
+        postprocess: ([t7, , a5]) => ({
+          name: t7,
+          alias: toAstToken(a5)
+        })
+      }, {
+        name: "statementClass",
+        symbols: [{
+          literal: "class"
+        }, {
+          type: "name"
+        }, {
+          literal: ":"
+        }, "block"],
+        postprocess: ([kw, name2, , body]) => new StmtNS.Class(toAstToken(kw), body[body.length - 1].endToken, toAstToken(name2), [], body)
+      }, {
+        name: "statementClass",
+        symbols: [{
+          literal: "class"
+        }, {
+          type: "name"
+        }, {
+          literal: "("
+        }, {
+          literal: ")"
+        }, {
+          literal: ":"
+        }, "block"],
+        postprocess: ([kw, name2, , , , body]) => new StmtNS.Class(toAstToken(kw), body[body.length - 1].endToken, toAstToken(name2), [], body)
+      }, {
+        name: "statementClass",
+        symbols: [{
+          literal: "class"
+        }, {
+          type: "name"
+        }, {
+          literal: "("
+        }, "spread_expressions", {
+          literal: ")"
+        }, {
+          literal: ":"
+        }, "block"],
+        postprocess: ([kw, name2, , bases, , , body]) => new StmtNS.Class(toAstToken(kw), body[body.length - 1].endToken, toAstToken(name2), checkArguments(bases), body)
+      }, {
+        name: "statementTry$ebnf$1$subexpression$1",
+        symbols: [{
+          literal: "else"
+        }, {
+          literal: ":"
+        }, "block"]
+      }, {
+        name: "statementTry$ebnf$1",
+        symbols: ["statementTry$ebnf$1$subexpression$1"],
+        postprocess: id
+      }, {
+        name: "statementTry$ebnf$1",
+        symbols: [],
+        postprocess: () => null
+      }, {
+        name: "statementTry$ebnf$2$subexpression$1",
+        symbols: [{
+          literal: "finally"
+        }, {
+          literal: ":"
+        }, "block"]
+      }, {
+        name: "statementTry$ebnf$2",
+        symbols: ["statementTry$ebnf$2$subexpression$1"],
+        postprocess: id
+      }, {
+        name: "statementTry$ebnf$2",
+        symbols: [],
+        postprocess: () => null
+      }, {
+        name: "statementTry",
+        symbols: [{
+          literal: "try"
+        }, {
+          literal: ":"
+        }, "block", "except_clauses", "statementTry$ebnf$1", "statementTry$ebnf$2"],
+        postprocess: ([kw, , body, handlers, orElse, fin]) => {
+          const last = fin ? fin[2] : orElse ? orElse[2] : handlers[handlers.length - 1].body;
+          return new StmtNS.Try(toAstToken(kw), last[last.length - 1].endToken, body, handlers, orElse ? orElse[2] : null, fin ? fin[2] : null);
+        }
+      }, {
+        name: "statementTry",
+        symbols: [{
+          literal: "try"
+        }, {
+          literal: ":"
+        }, "block", {
+          literal: "finally"
+        }, {
+          literal: ":"
+        }, "block"],
+        postprocess: ([kw, , body, , , fin]) => new StmtNS.Try(toAstToken(kw), fin[fin.length - 1].endToken, body, [], null, fin)
+      }, {
+        name: "except_clauses$ebnf$1",
+        symbols: ["except_clause"]
+      }, {
+        name: "except_clauses$ebnf$1",
+        symbols: ["except_clauses$ebnf$1", "except_clause"],
+        postprocess: function arrpush(d3) {
+          return d3[0].concat([d3[1]]);
+        }
+      }, {
+        name: "except_clauses$ebnf$2",
+        symbols: ["except_bare"],
+        postprocess: id
+      }, {
+        name: "except_clauses$ebnf$2",
+        symbols: [],
+        postprocess: () => null
+      }, {
+        name: "except_clauses",
+        symbols: ["except_clauses$ebnf$1", "except_clauses$ebnf$2"],
+        postprocess: ([typed2, bare]) => bare ? [...typed2, bare] : typed2
+      }, {
+        name: "except_clauses",
+        symbols: ["except_bare"],
+        postprocess: ([bare]) => [bare]
+      }, {
+        name: "except_bare",
+        symbols: [{
+          literal: "except"
+        }, {
+          literal: ":"
+        }, "block"],
+        postprocess: ([, , body]) => ({
+          type: null,
+          name: null,
+          body
+        })
+      }, {
+        name: "except_clause",
+        symbols: [{
+          literal: "except"
+        }, "expression", {
+          literal: ":"
+        }, "block"],
+        postprocess: ([, type, , body]) => ({
+          type,
+          name: null,
+          body
+        })
+      }, {
+        name: "except_clause",
+        symbols: [{
+          literal: "except"
+        }, "expression", {
+          literal: "as"
+        }, {
+          type: "name"
+        }, {
+          literal: ":"
+        }, "block"],
+        postprocess: ([, type, , name2, , body]) => ({
+          type,
+          name: toAstToken(name2),
+          body
+        })
+      }, {
+        name: "statementWith$ebnf$1",
+        symbols: []
+      }, {
+        name: "statementWith$ebnf$1$subexpression$1",
+        symbols: [{
+          literal: ","
+        }, "with_item"]
+      }, {
+        name: "statementWith$ebnf$1",
+        symbols: ["statementWith$ebnf$1", "statementWith$ebnf$1$subexpression$1"],
+        postprocess: function arrpush(d3) {
+          return d3[0].concat([d3[1]]);
+        }
+      }, {
+        name: "statementWith",
+        symbols: [{
+          literal: "with"
+        }, "with_item", "statementWith$ebnf$1", {
+          literal: ":"
+        }, "block"],
+        postprocess: ([kw, first, rest, , body]) => new StmtNS.With(toAstToken(kw), body[body.length - 1].endToken, [first, ...rest.map(r5 => r5[1])], body)
+      }, {
+        name: "with_item",
+        symbols: ["expression"],
+        postprocess: ([e7]) => ({
+          context: e7,
+          target: null
+        })
+      }, {
+        name: "with_item",
+        symbols: ["expression", {
+          literal: "as"
+        }, "target"],
+        postprocess: ([e7, , t7]) => ({
+          context: e7,
+          target: t7
+        })
+      }, {
+        name: "statementDecorated$ebnf$1",
+        symbols: ["decorator"]
+      }, {
+        name: "statementDecorated$ebnf$1",
+        symbols: ["statementDecorated$ebnf$1", "decorator"],
+        postprocess: function arrpush(d3) {
+          return d3[0].concat([d3[1]]);
+        }
+      }, {
+        name: "statementDecorated$subexpression$1",
+        symbols: ["statementDef"]
+      }, {
+        name: "statementDecorated$subexpression$1",
+        symbols: ["statementClass"]
+      }, {
+        name: "statementDecorated",
+        symbols: ["statementDecorated$ebnf$1", "statementDecorated$subexpression$1"],
+        postprocess: ([decorators, [definition]]) => new StmtNS.Decorated(decorators[0].startToken, definition.endToken, decorators, definition)
+      }, {
+        name: "decorator",
+        symbols: [{
+          literal: "@"
+        }, "expression", {
+          type: "newline"
+        }],
+        postprocess: ([, e7]) => e7
+      }, {
+        name: "statementDef$ebnf$1",
+        symbols: ["type_params"],
+        postprocess: id
+      }, {
+        name: "statementDef$ebnf$1",
+        symbols: [],
+        postprocess: () => null
+      }, {
         name: "statementDef",
         symbols: [{
           literal: "def"
         }, {
           type: "name"
-        }, "params", {
+        }, "statementDef$ebnf$1", "def_params", {
           literal: ":"
         }, "block"],
-        postprocess: ([kw, name2, params, , body]) => new StmtNS.FunctionDef(toAstToken(kw), body[body.length - 1].endToken, toAstToken(name2), params, body, [])
+        postprocess: ([kw, name2, tps, params, , body]) => new StmtNS.FunctionDef(toAstToken(kw), body[body.length - 1].endToken, toAstToken(name2), params, body, [], null, tps != null ? tps : [])
+      }, {
+        name: "statementDef$ebnf$2",
+        symbols: ["type_params"],
+        postprocess: id
+      }, {
+        name: "statementDef$ebnf$2",
+        symbols: [],
+        postprocess: () => null
+      }, {
+        name: "statementDef",
+        symbols: [{
+          literal: "def"
+        }, {
+          type: "name"
+        }, "statementDef$ebnf$2", "def_params", {
+          literal: "->"
+        }, "expression", {
+          literal: ":"
+        }, "block"],
+        postprocess: ([kw, name2, tps, params, , returns, , body]) => new StmtNS.FunctionDef(toAstToken(kw), body[body.length - 1].endToken, toAstToken(name2), params, body, [], returns, tps != null ? tps : [])
       }, {
         name: "if_statement$ebnf$1",
         symbols: []
@@ -4132,6 +4869,45 @@ If you see this error, please report it to the administrators.`;
           const endTok = else_ && else_.length > 0 ? else_[else_.length - 1].endToken : body[body.length - 1].endToken;
           return new StmtNS.If(toAstToken(kw), endTok, test, body, else_);
         }
+      }, {
+        name: "statementTypeAlias$ebnf$1",
+        symbols: ["type_params"],
+        postprocess: id
+      }, {
+        name: "statementTypeAlias$ebnf$1",
+        symbols: [],
+        postprocess: () => null
+      }, {
+        name: "statementTypeAlias",
+        symbols: [{
+          type: "name"
+        }, {
+          type: "name"
+        }, "statementTypeAlias$ebnf$1", {
+          literal: "="
+        }, "expression"],
+        postprocess: ([kw, name2, tps, , value], _location, reject) => kw.value === "type" ? new StmtNS.TypeAlias(toAstToken(kw), value.endToken, toAstToken(name2), tps != null ? tps : [], value) : reject
+      }, {
+        name: "type_params$ebnf$1$subexpression$1",
+        symbols: [{
+          type: "comma"
+        }]
+      }, {
+        name: "type_params$ebnf$1",
+        symbols: ["type_params$ebnf$1$subexpression$1"],
+        postprocess: id
+      }, {
+        name: "type_params$ebnf$1",
+        symbols: [],
+        postprocess: () => null
+      }, {
+        name: "type_params",
+        symbols: [{
+          literal: "["
+        }, "names", "type_params$ebnf$1", {
+          literal: "]"
+        }],
+        postprocess: ([, ns]) => ns
       }, {
         name: "names$ebnf$1",
         symbols: []
@@ -4205,7 +4981,35 @@ If you see this error, please report it to the administrators.`;
         postprocess: id
       }, {
         name: "blockInline",
+        symbols: ["statementTypeAlias"],
+        postprocess: id
+      }, {
+        name: "blockInline",
         symbols: ["statementSubscriptAssign"],
+        postprocess: id
+      }, {
+        name: "blockInline",
+        symbols: ["statementTupleAssign"],
+        postprocess: id
+      }, {
+        name: "blockInline",
+        symbols: ["statementRaise"],
+        postprocess: id
+      }, {
+        name: "blockInline",
+        symbols: ["statementAttributeAssign"],
+        postprocess: id
+      }, {
+        name: "blockInline",
+        symbols: ["statementAugAssign"],
+        postprocess: id
+      }, {
+        name: "blockInline",
+        symbols: ["statementDel"],
+        postprocess: id
+      }, {
+        name: "blockInline",
+        symbols: ["statementImport"],
         postprocess: id
       }, {
         name: "blockInline",
@@ -4240,51 +5044,100 @@ If you see this error, please report it to the administrators.`;
         symbols: ["statementExpr"],
         postprocess: id
       }, {
+        name: "rest_names$ebnf$1$subexpression$1",
+        symbols: [{
+          type: "comma"
+        }]
+      }, {
+        name: "rest_names$ebnf$1",
+        symbols: ["rest_names$ebnf$1$subexpression$1"],
+        postprocess: id
+      }, {
+        name: "rest_names$ebnf$1",
+        symbols: [],
+        postprocess: () => null
+      }, {
         name: "rest_names",
+        symbols: ["plain_params", "rest_names$ebnf$1"],
+        postprocess: ([ps, comma]) => withTrailingComma(ps, comma)
+      }, {
+        name: "rest_names$ebnf$2$subexpression$1",
+        symbols: [{
+          type: "comma"
+        }]
+      }, {
+        name: "rest_names$ebnf$2",
+        symbols: ["rest_names$ebnf$2$subexpression$1"],
+        postprocess: id
+      }, {
+        name: "rest_names$ebnf$2",
+        symbols: [],
+        postprocess: () => null
+      }, {
+        name: "rest_names",
+        symbols: ["plain_params", {
+          literal: ","
+        }, "kw_param", "rest_names$ebnf$2"],
+        postprocess: ([ps, , kw, comma]) => withTrailingComma([...ps, kw], comma)
+      }, {
+        name: "rest_names$ebnf$3$subexpression$1",
+        symbols: [{
+          type: "comma"
+        }]
+      }, {
+        name: "rest_names$ebnf$3",
+        symbols: ["rest_names$ebnf$3$subexpression$1"],
+        postprocess: id
+      }, {
+        name: "rest_names$ebnf$3",
+        symbols: [],
+        postprocess: () => null
+      }, {
+        name: "rest_names",
+        symbols: ["kw_param", "rest_names$ebnf$3"],
+        postprocess: ([kw, comma]) => withTrailingComma([kw], comma)
+      }, {
+        name: "plain_params",
+        symbols: ["param"],
+        postprocess: ([p3]) => [p3]
+      }, {
+        name: "plain_params",
+        symbols: ["plain_params", {
+          literal: ","
+        }, "param"],
+        postprocess: ([params, , p3]) => [...params, p3]
+      }, {
+        name: "kw_param",
+        symbols: [{
+          literal: "**"
+        }, {
+          type: "name"
+        }],
+        postprocess: ([, t7]) => toFunctionParam(t7, false, void 0, true)
+      }, {
+        name: "param",
         symbols: [{
           type: "name"
         }],
-        postprocess: ([t7]) => {
-          const tok2 = toFunctionParam(t7, false);
-          return [tok2];
-        }
+        postprocess: ([t7]) => toFunctionParam(t7, false)
       }, {
-        name: "rest_names",
+        name: "param",
+        symbols: [{
+          type: "name"
+        }, {
+          literal: "="
+        }, "expression"],
+        postprocess: ([t7, , d3]) => toFunctionParam(t7, false, d3)
+      }, {
+        name: "param",
         symbols: [{
           literal: "*"
         }, {
           type: "name"
         }],
-        postprocess: ([, t7]) => {
-          const tok2 = toFunctionParam(t7, true);
-          return [tok2];
-        }
+        postprocess: ([, t7]) => toFunctionParam(t7, true)
       }, {
-        name: "rest_names",
-        symbols: ["rest_names", {
-          literal: ","
-        }, {
-          type: "name"
-        }],
-        postprocess: ([params, , t7]) => {
-          const tok2 = toFunctionParam(t7, false);
-          return [...params, tok2];
-        }
-      }, {
-        name: "rest_names",
-        symbols: ["rest_names", {
-          literal: ","
-        }, {
-          literal: "*"
-        }, {
-          type: "name"
-        }],
-        postprocess: ([params, , , t7]) => {
-          const tok2 = toFunctionParam(t7, true);
-          return [...params, tok2];
-        }
-      }, {
-        name: "params",
+        name: "def_params",
         symbols: [{
           literal: "("
         }, {
@@ -4292,13 +5145,126 @@ If you see this error, please report it to the administrators.`;
         }],
         postprocess: drop
       }, {
-        name: "params",
+        name: "def_params",
         symbols: [{
           literal: "("
-        }, "rest_names", {
+        }, "def_rest_names", {
           literal: ")"
         }],
-        postprocess: ([, ps]) => ps
+        postprocess: ([, ps]) => checkParameters(ps)
+      }, {
+        name: "def_rest_names$ebnf$1$subexpression$1",
+        symbols: [{
+          type: "comma"
+        }]
+      }, {
+        name: "def_rest_names$ebnf$1",
+        symbols: ["def_rest_names$ebnf$1$subexpression$1"],
+        postprocess: id
+      }, {
+        name: "def_rest_names$ebnf$1",
+        symbols: [],
+        postprocess: () => null
+      }, {
+        name: "def_rest_names",
+        symbols: ["def_plain_params", "def_rest_names$ebnf$1"],
+        postprocess: ([ps, comma]) => withTrailingComma(ps, comma)
+      }, {
+        name: "def_rest_names$ebnf$2$subexpression$1",
+        symbols: [{
+          type: "comma"
+        }]
+      }, {
+        name: "def_rest_names$ebnf$2",
+        symbols: ["def_rest_names$ebnf$2$subexpression$1"],
+        postprocess: id
+      }, {
+        name: "def_rest_names$ebnf$2",
+        symbols: [],
+        postprocess: () => null
+      }, {
+        name: "def_rest_names",
+        symbols: ["def_plain_params", {
+          literal: ","
+        }, "def_kw_param", "def_rest_names$ebnf$2"],
+        postprocess: ([ps, , kw, comma]) => withTrailingComma([...ps, kw], comma)
+      }, {
+        name: "def_rest_names$ebnf$3$subexpression$1",
+        symbols: [{
+          type: "comma"
+        }]
+      }, {
+        name: "def_rest_names$ebnf$3",
+        symbols: ["def_rest_names$ebnf$3$subexpression$1"],
+        postprocess: id
+      }, {
+        name: "def_rest_names$ebnf$3",
+        symbols: [],
+        postprocess: () => null
+      }, {
+        name: "def_rest_names",
+        symbols: ["def_kw_param", "def_rest_names$ebnf$3"],
+        postprocess: ([kw, comma]) => withTrailingComma([kw], comma)
+      }, {
+        name: "def_plain_params",
+        symbols: ["def_param"],
+        postprocess: ([p3]) => [p3]
+      }, {
+        name: "def_plain_params",
+        symbols: ["def_plain_params", {
+          literal: ","
+        }, "def_param"],
+        postprocess: ([params, , p3]) => [...params, p3]
+      }, {
+        name: "def_kw_param",
+        symbols: [{
+          literal: "**"
+        }, {
+          type: "name"
+        }],
+        postprocess: ([, t7]) => toFunctionParam(t7, false, void 0, true)
+      }, {
+        name: "def_kw_param",
+        symbols: [{
+          literal: "**"
+        }, {
+          type: "name"
+        }, {
+          literal: ":"
+        }, "expression"],
+        postprocess: ([, t7, , ann]) => toFunctionParam(t7, false, void 0, true, ann)
+      }, {
+        name: "def_param",
+        symbols: ["param"],
+        postprocess: id
+      }, {
+        name: "def_param",
+        symbols: [{
+          type: "name"
+        }, {
+          literal: ":"
+        }, "expression"],
+        postprocess: ([t7, , ann]) => toFunctionParam(t7, false, void 0, false, ann)
+      }, {
+        name: "def_param",
+        symbols: [{
+          type: "name"
+        }, {
+          literal: ":"
+        }, "expression", {
+          literal: "="
+        }, "expression"],
+        postprocess: ([t7, , ann, , d3]) => toFunctionParam(t7, false, d3, false, ann)
+      }, {
+        name: "def_param",
+        symbols: [{
+          literal: "*"
+        }, {
+          type: "name"
+        }, {
+          literal: ":"
+        }, "expression"],
+        postprocess: ([, t7, , ann]) => toFunctionParam(t7, true, void 0, false, ann)
       }, {
         name: "expression",
         symbols: ["expressionOr", {
@@ -4347,12 +5313,84 @@ If you see this error, please report it to the administrators.`;
         postprocess: id
       }, {
         name: "expressionCmp",
-        symbols: ["expressionAdd", "expressionCmpOp", "expressionAdd"],
+        symbols: ["expressionBitOr", "expressionCmpOp", "expressionBitOr"],
         postprocess: astCompare
       }, {
+        name: "expressionCmp$ebnf$1$subexpression$1",
+        symbols: ["expressionCmpOp", "expressionBitOr"]
+      }, {
+        name: "expressionCmp$ebnf$1",
+        symbols: ["expressionCmp$ebnf$1$subexpression$1"]
+      }, {
+        name: "expressionCmp$ebnf$1$subexpression$2",
+        symbols: ["expressionCmpOp", "expressionBitOr"]
+      }, {
+        name: "expressionCmp$ebnf$1",
+        symbols: ["expressionCmp$ebnf$1", "expressionCmp$ebnf$1$subexpression$2"],
+        postprocess: function arrpush(d3) {
+          return d3[0].concat([d3[1]]);
+        }
+      }, {
         name: "expressionCmp",
+        symbols: ["expressionBitOr", "expressionCmpOp", "expressionBitOr", "expressionCmp$ebnf$1"],
+        postprocess: ([left, op, right, rest]) => {
+          const comparators = [right, ...rest.map(r5 => r5[1])];
+          return new ExprNS.CompareChain(left.startToken, comparators[comparators.length - 1].endToken, left, [op, ...rest.map(r5 => r5[0])], comparators);
+        }
+      }, {
+        name: "expressionCmp",
+        symbols: ["expressionBitOr"],
+        postprocess: id
+      }, {
+        name: "expressionBitOr",
+        symbols: ["expressionBitOr", {
+          type: "vbar"
+        }, "expressionBitXor"],
+        postprocess: astBinaryTok
+      }, {
+        name: "expressionBitOr",
+        symbols: ["expressionBitXor"],
+        postprocess: id
+      }, {
+        name: "expressionBitXor",
+        symbols: ["expressionBitXor", {
+          type: "circumflex"
+        }, "expressionBitAnd"],
+        postprocess: astBinaryTok
+      }, {
+        name: "expressionBitXor",
+        symbols: ["expressionBitAnd"],
+        postprocess: id
+      }, {
+        name: "expressionBitAnd",
+        symbols: ["expressionBitAnd", {
+          type: "amper"
+        }, "expressionShift"],
+        postprocess: astBinaryTok
+      }, {
+        name: "expressionBitAnd",
+        symbols: ["expressionShift"],
+        postprocess: id
+      }, {
+        name: "expressionShift",
+        symbols: ["expressionShift", "expressionShiftOp", "expressionAdd"],
+        postprocess: astBinary
+      }, {
+        name: "expressionShift",
         symbols: ["expressionAdd"],
         postprocess: id
+      }, {
+        name: "expressionShiftOp",
+        symbols: [{
+          type: "leftshift"
+        }],
+        postprocess: tok
+      }, {
+        name: "expressionShiftOp",
+        symbols: [{
+          type: "rightshift"
+        }],
+        postprocess: tok
       }, {
         name: "expressionCmpOp",
         symbols: [{
@@ -4482,6 +5520,12 @@ If you see this error, please report it to the administrators.`;
       }, {
         name: "expressionUnary",
         symbols: [{
+          type: "tilde"
+        }, "expressionUnary"],
+        postprocess: astUnary
+      }, {
+        name: "expressionUnary",
+        symbols: [{
           type: "plus"
         }, "expressionUnary"],
         postprocess: astUnary
@@ -4509,7 +5553,7 @@ If you see this error, please report it to the administrators.`;
         name: "expressionPost",
         symbols: ["expressionPost", {
           type: "lsqb"
-        }, "expression", {
+        }, "subscript_index", {
           type: "rsqb"
         }],
         postprocess: ([obj, , idx, rsqb]) => new ExprNS.Subscript(obj.startToken, toAstToken(rsqb), obj, idx)
@@ -4520,7 +5564,32 @@ If you see this error, please report it to the administrators.`;
         }, "spread_expressions", {
           literal: ")"
         }],
-        postprocess: ([callee, , args, rparen]) => new ExprNS.Call(callee.startToken, toAstToken(rparen), callee, args)
+        postprocess: ([callee, , args, rparen]) => new ExprNS.Call(callee.startToken, toAstToken(rparen), callee, checkArguments(args))
+      }, {
+        name: "expressionPost$ebnf$1",
+        symbols: ["comp_for"]
+      }, {
+        name: "expressionPost$ebnf$1",
+        symbols: ["expressionPost$ebnf$1", "comp_for"],
+        postprocess: function arrpush(d3) {
+          return d3[0].concat([d3[1]]);
+        }
+      }, {
+        name: "expressionPost",
+        symbols: ["expressionPost", {
+          literal: "("
+        }, "expression", "expressionPost$ebnf$1", {
+          literal: ")"
+        }],
+        postprocess: ([callee, , element, clauses, rparen]) => new ExprNS.Call(callee.startToken, toAstToken(rparen), callee, [new ExprNS.Comprehension(element.startToken, clauses[clauses.length - 1].end, "generator", element, null, generators(clauses))])
+      }, {
+        name: "expressionPost",
+        symbols: ["expressionPost", {
+          literal: "."
+        }, {
+          type: "name"
+        }],
+        postprocess: ([obj, , name2]) => new ExprNS.Attribute(obj.startToken, toAstToken(name2), obj, toAstToken(name2))
       }, {
         name: "expressionPost",
         symbols: ["expressionPost", {
@@ -4540,7 +5609,108 @@ If you see this error, please report it to the administrators.`;
         }, "expression", {
           literal: ")"
         }],
-        postprocess: ([, e7]) => new ExprNS.Grouping(e7.startToken, e7.endToken, e7)
+        postprocess: ([lparen, e7, rparen]) => new ExprNS.Grouping(toAstToken(lparen), toAstToken(rparen), e7)
+      }, {
+        name: "atom",
+        symbols: [{
+          literal: "("
+        }, "yield_expr", {
+          literal: ")"
+        }],
+        postprocess: ([lparen, e7, rparen]) => new ExprNS.Grouping(toAstToken(lparen), toAstToken(rparen), e7)
+      }, {
+        name: "atom$ebnf$1",
+        symbols: ["comp_for"]
+      }, {
+        name: "atom$ebnf$1",
+        symbols: ["atom$ebnf$1", "comp_for"],
+        postprocess: function arrpush(d3) {
+          return d3[0].concat([d3[1]]);
+        }
+      }, {
+        name: "atom",
+        symbols: [{
+          literal: "("
+        }, "expression", "atom$ebnf$1", {
+          literal: ")"
+        }],
+        postprocess: ([l3, element, clauses, r5]) => new ExprNS.Comprehension(toAstToken(l3), toAstToken(r5), "generator", element, null, generators(clauses))
+      }, {
+        name: "atom",
+        symbols: [{
+          literal: "("
+        }, {
+          literal: ")"
+        }],
+        postprocess: ([l3, r5]) => new ExprNS.Tuple(toAstToken(l3), toAstToken(r5), [])
+      }, {
+        name: "atom",
+        symbols: [{
+          literal: "("
+        }, "tuple_elements", {
+          literal: ")"
+        }],
+        postprocess: ([l3, elems, r5]) => new ExprNS.Tuple(toAstToken(l3), toAstToken(r5), elems)
+      }, {
+        name: "atom",
+        symbols: [{
+          type: "lbrace"
+        }, {
+          type: "rbrace"
+        }],
+        postprocess: ([l3, r5]) => new ExprNS.Dict(toAstToken(l3), toAstToken(r5), [], [])
+      }, {
+        name: "atom",
+        symbols: [{
+          type: "lbrace"
+        }, "dict_items", {
+          type: "rbrace"
+        }],
+        postprocess: ([l3, items, r5]) => new ExprNS.Dict(toAstToken(l3), toAstToken(r5), items.map(i5 => i5[0]), items.map(i5 => i5[1]))
+      }, {
+        name: "atom",
+        symbols: [{
+          type: "lbrace"
+        }, "set_items", {
+          type: "rbrace"
+        }],
+        postprocess: ([l3, elems, r5]) => new ExprNS.Set(toAstToken(l3), toAstToken(r5), elems)
+      }, {
+        name: "atom$ebnf$2",
+        symbols: ["comp_for"]
+      }, {
+        name: "atom$ebnf$2",
+        symbols: ["atom$ebnf$2", "comp_for"],
+        postprocess: function arrpush(d3) {
+          return d3[0].concat([d3[1]]);
+        }
+      }, {
+        name: "atom",
+        symbols: [{
+          type: "lbrace"
+        }, "expression", "atom$ebnf$2", {
+          type: "rbrace"
+        }],
+        postprocess: ([l3, element, clauses, r5]) => new ExprNS.Comprehension(toAstToken(l3), toAstToken(r5), "set", element, null, generators(clauses))
+      }, {
+        name: "atom$ebnf$3",
+        symbols: ["comp_for"]
+      }, {
+        name: "atom$ebnf$3",
+        symbols: ["atom$ebnf$3", "comp_for"],
+        postprocess: function arrpush(d3) {
+          return d3[0].concat([d3[1]]);
+        }
+      }, {
+        name: "atom",
+        symbols: [{
+          type: "lbrace"
+        }, "expression", {
+          literal: ":"
+        }, "expression", "atom$ebnf$3", {
+          type: "rbrace"
+        }],
+        postprocess: ([l3, key, , value, clauses, r5]) => new ExprNS.Comprehension(toAstToken(l3), toAstToken(r5), "dict", key, value, generators(clauses))
       }, {
         name: "atom",
         symbols: [{
@@ -4548,7 +5718,7 @@ If you see this error, please report it to the administrators.`;
         }, {
           type: "rsqb"
         }],
-        postprocess: ([l3, r4]) => new ExprNS.List(toAstToken(l3), toAstToken(r4), [])
+        postprocess: ([l3, r5]) => new ExprNS.List(toAstToken(l3), toAstToken(r5), [])
       }, {
         name: "atom",
         symbols: [{
@@ -4556,7 +5726,24 @@ If you see this error, please report it to the administrators.`;
         }, "expressions", {
           type: "rsqb"
         }],
-        postprocess: ([l3, elems, r4]) => new ExprNS.List(toAstToken(l3), toAstToken(r4), elems)
+        postprocess: ([l3, elems, r5]) => new ExprNS.List(toAstToken(l3), toAstToken(r5), elems)
+      }, {
+        name: "atom$ebnf$4",
+        symbols: ["comp_for"]
+      }, {
+        name: "atom$ebnf$4",
+        symbols: ["atom$ebnf$4", "comp_for"],
+        postprocess: function arrpush(d3) {
+          return d3[0].concat([d3[1]]);
+        }
+      }, {
+        name: "atom",
+        symbols: [{
+          type: "lsqb"
+        }, "expression", "atom$ebnf$4", {
+          type: "rsqb"
+        }],
+        postprocess: ([l3, element, clauses, r5]) => new ExprNS.Comprehension(toAstToken(l3), toAstToken(r5), "list", element, null, generators(clauses))
       }, {
         name: "atom",
         symbols: [{
@@ -4570,7 +5757,7 @@ If you see this error, please report it to the administrators.`;
         }],
         postprocess: ([t7]) => {
           const tok2 = toAstToken(t7);
-          return new ExprNS.Literal(tok2, tok2, parseFloat(t7.value));
+          return new ExprNS.Literal(tok2, tok2, parseFloat(stripUnderscores(t7.value)));
         }
       }, {
         name: "atom",
@@ -4631,7 +5818,7 @@ If you see this error, please report it to the administrators.`;
         }, "rest_names", {
           literal: ":"
         }, "expression"],
-        postprocess: ([kw, params, , body]) => new ExprNS.Lambda(toAstToken(kw), body.endToken, params, body)
+        postprocess: ([kw, params, , body]) => new ExprNS.Lambda(toAstToken(kw), body.endToken, checkParameters(params), body)
       }, {
         name: "lambda_expr",
         symbols: [{
@@ -4639,7 +5826,7 @@ If you see this error, please report it to the administrators.`;
         }, "rest_names", {
           type: "doublecolon"
         }, "block"],
-        postprocess: ([kw, params, , body]) => new ExprNS.MultiLambda(toAstToken(kw), body[body.length - 1].endToken, params, body, [])
+        postprocess: ([kw, params, , body]) => new ExprNS.MultiLambda(toAstToken(kw), body[body.length - 1].endToken, checkParameters(params), body, [])
       }, {
         name: "lambda_expr",
         symbols: [{
@@ -4657,13 +5844,418 @@ If you see this error, please report it to the administrators.`;
         }, "block"],
         postprocess: ([kw, , body]) => new ExprNS.MultiLambda(toAstToken(kw), body[body.length - 1].endToken, [], body, [])
       }, {
+        name: "tuple_elements",
+        symbols: ["star_expression", {
+          literal: ","
+        }],
+        postprocess: ([e7]) => [e7]
+      }, {
+        name: "tuple_elements$ebnf$1$subexpression$1",
+        symbols: [{
+          literal: ","
+        }, "star_expression"]
+      }, {
+        name: "tuple_elements$ebnf$1",
+        symbols: ["tuple_elements$ebnf$1$subexpression$1"]
+      }, {
+        name: "tuple_elements$ebnf$1$subexpression$2",
+        symbols: [{
+          literal: ","
+        }, "star_expression"]
+      }, {
+        name: "tuple_elements$ebnf$1",
+        symbols: ["tuple_elements$ebnf$1", "tuple_elements$ebnf$1$subexpression$2"],
+        postprocess: function arrpush(d3) {
+          return d3[0].concat([d3[1]]);
+        }
+      }, {
+        name: "tuple_elements$ebnf$2$subexpression$1",
+        symbols: [{
+          type: "comma"
+        }]
+      }, {
+        name: "tuple_elements$ebnf$2",
+        symbols: ["tuple_elements$ebnf$2$subexpression$1"],
+        postprocess: id
+      }, {
+        name: "tuple_elements$ebnf$2",
+        symbols: [],
+        postprocess: () => null
+      }, {
+        name: "tuple_elements",
+        symbols: ["star_expression", "tuple_elements$ebnf$1", "tuple_elements$ebnf$2"],
+        postprocess: flatList
+      }, {
+        name: "expression_list",
+        symbols: ["expression"],
+        postprocess: id
+      }, {
+        name: "expression_list",
+        symbols: ["tuple_elements"],
+        postprocess: ([elems]) => new ExprNS.Tuple(elems[0].startToken, elems[elems.length - 1].endToken, elems)
+      }, {
+        name: "dict_items$ebnf$1",
+        symbols: []
+      }, {
+        name: "dict_items$ebnf$1$subexpression$1",
+        symbols: [{
+          literal: ","
+        }, "dict_item"]
+      }, {
+        name: "dict_items$ebnf$1",
+        symbols: ["dict_items$ebnf$1", "dict_items$ebnf$1$subexpression$1"],
+        postprocess: function arrpush(d3) {
+          return d3[0].concat([d3[1]]);
+        }
+      }, {
+        name: "dict_items$ebnf$2$subexpression$1",
+        symbols: [{
+          type: "comma"
+        }]
+      }, {
+        name: "dict_items$ebnf$2",
+        symbols: ["dict_items$ebnf$2$subexpression$1"],
+        postprocess: id
+      }, {
+        name: "dict_items$ebnf$2",
+        symbols: [],
+        postprocess: () => null
+      }, {
+        name: "dict_items",
+        symbols: ["dict_item", "dict_items$ebnf$1", "dict_items$ebnf$2"],
+        postprocess: flatList
+      }, {
+        name: "dict_item",
+        symbols: ["expression", {
+          literal: ":"
+        }, "expression"],
+        postprocess: ([k2, , v2]) => [k2, v2]
+      }, {
+        name: "dict_item",
+        symbols: [{
+          type: "doublestar"
+        }, "expressionBitOr"],
+        postprocess: ([, v2]) => [null, v2]
+      }, {
+        name: "statementTupleAssign",
+        symbols: ["tuple_target", {
+          literal: "="
+        }, "assign_rhs"],
+        postprocess: ([t7, , v2]) => new StmtNS.TupleAssign(t7.startToken, v2.endToken, t7, v2)
+      }, {
+        name: "tuple_target",
+        symbols: ["target_list"],
+        postprocess: id
+      }, {
+        name: "tuple_target",
+        symbols: [{
+          literal: "("
+        }, "target_list", {
+          literal: ")"
+        }],
+        postprocess: ([l3, t7, r5]) => new ExprNS.Tuple(toAstToken(l3), toAstToken(r5), t7.elements)
+      }, {
+        name: "target_list",
+        symbols: ["target", {
+          literal: ","
+        }],
+        postprocess: ([t7]) => new ExprNS.Tuple(t7.startToken, t7.endToken, [t7])
+      }, {
+        name: "target_list$ebnf$1$subexpression$1",
+        symbols: [{
+          literal: ","
+        }, "target"]
+      }, {
+        name: "target_list$ebnf$1",
+        symbols: ["target_list$ebnf$1$subexpression$1"]
+      }, {
+        name: "target_list$ebnf$1$subexpression$2",
+        symbols: [{
+          literal: ","
+        }, "target"]
+      }, {
+        name: "target_list$ebnf$1",
+        symbols: ["target_list$ebnf$1", "target_list$ebnf$1$subexpression$2"],
+        postprocess: function arrpush(d3) {
+          return d3[0].concat([d3[1]]);
+        }
+      }, {
+        name: "target_list$ebnf$2$subexpression$1",
+        symbols: [{
+          type: "comma"
+        }]
+      }, {
+        name: "target_list$ebnf$2",
+        symbols: ["target_list$ebnf$2$subexpression$1"],
+        postprocess: id
+      }, {
+        name: "target_list$ebnf$2",
+        symbols: [],
+        postprocess: () => null
+      }, {
+        name: "target_list",
+        symbols: ["target", "target_list$ebnf$1", "target_list$ebnf$2"],
+        postprocess: ([first, rest]) => {
+          const elems = flatList([first, rest]);
+          return new ExprNS.Tuple(elems[0].startToken, elems[elems.length - 1].endToken, elems);
+        }
+      }, {
+        name: "target_list$ebnf$3$subexpression$1",
+        symbols: ["target", {
+          literal: ","
+        }]
+      }, {
+        name: "target_list$ebnf$3",
+        symbols: ["target_list$ebnf$3$subexpression$1"]
+      }, {
+        name: "target_list$ebnf$3$subexpression$2",
+        symbols: ["target", {
+          literal: ","
+        }]
+      }, {
+        name: "target_list$ebnf$3",
+        symbols: ["target_list$ebnf$3", "target_list$ebnf$3$subexpression$2"],
+        postprocess: function arrpush(d3) {
+          return d3[0].concat([d3[1]]);
+        }
+      }, {
+        name: "target_list$ebnf$4",
+        symbols: []
+      }, {
+        name: "target_list$ebnf$4$subexpression$1",
+        symbols: [{
+          literal: ","
+        }, "target"]
+      }, {
+        name: "target_list$ebnf$4",
+        symbols: ["target_list$ebnf$4", "target_list$ebnf$4$subexpression$1"],
+        postprocess: function arrpush(d3) {
+          return d3[0].concat([d3[1]]);
+        }
+      }, {
+        name: "target_list$ebnf$5$subexpression$1",
+        symbols: [{
+          type: "comma"
+        }]
+      }, {
+        name: "target_list$ebnf$5",
+        symbols: ["target_list$ebnf$5$subexpression$1"],
+        postprocess: id
+      }, {
+        name: "target_list$ebnf$5",
+        symbols: [],
+        postprocess: () => null
+      }, {
+        name: "target_list",
+        symbols: ["target_list$ebnf$3", "star_target", "target_list$ebnf$4", "target_list$ebnf$5"],
+        postprocess: ([before, star, after]) => tupleOf([...before.map(b2 => b2[0]), star, ...after.map(a5 => a5[1])])
+      }, {
+        name: "target_list$ebnf$6$subexpression$1",
+        symbols: [{
+          literal: ","
+        }, "target"]
+      }, {
+        name: "target_list$ebnf$6",
+        symbols: ["target_list$ebnf$6$subexpression$1"]
+      }, {
+        name: "target_list$ebnf$6$subexpression$2",
+        symbols: [{
+          literal: ","
+        }, "target"]
+      }, {
+        name: "target_list$ebnf$6",
+        symbols: ["target_list$ebnf$6", "target_list$ebnf$6$subexpression$2"],
+        postprocess: function arrpush(d3) {
+          return d3[0].concat([d3[1]]);
+        }
+      }, {
+        name: "target_list$ebnf$7$subexpression$1",
+        symbols: [{
+          type: "comma"
+        }]
+      }, {
+        name: "target_list$ebnf$7",
+        symbols: ["target_list$ebnf$7$subexpression$1"],
+        postprocess: id
+      }, {
+        name: "target_list$ebnf$7",
+        symbols: [],
+        postprocess: () => null
+      }, {
+        name: "target_list",
+        symbols: ["star_target", "target_list$ebnf$6", "target_list$ebnf$7"],
+        postprocess: ([star, after]) => tupleOf([star, ...after.map(a5 => a5[1])])
+      }, {
+        name: "target_list",
+        symbols: ["star_target", {
+          literal: ","
+        }],
+        postprocess: ([star]) => tupleOf([star])
+      }, {
+        name: "star_target",
+        symbols: [{
+          literal: "*"
+        }, "target"],
+        postprocess: ([star, t7]) => new ExprNS.Starred(toAstToken(star), t7.endToken, t7)
+      }, {
+        name: "simple_target",
+        symbols: [{
+          type: "name"
+        }],
+        postprocess: astVariable
+      }, {
+        name: "simple_target",
+        symbols: ["expressionPost", {
+          type: "lsqb"
+        }, "subscript_index", {
+          type: "rsqb"
+        }],
+        postprocess: ([obj, , idx, rsqb]) => new ExprNS.Subscript(obj.startToken, toAstToken(rsqb), obj, idx)
+      }, {
+        name: "simple_target",
+        symbols: ["expressionPost", {
+          literal: "."
+        }, {
+          type: "name"
+        }],
+        postprocess: ([obj, , name2]) => new ExprNS.Attribute(obj.startToken, toAstToken(name2), obj, toAstToken(name2))
+      }, {
+        name: "target",
+        symbols: ["simple_target"],
+        postprocess: id
+      }, {
+        name: "target",
+        symbols: [{
+          literal: "("
+        }, "target_list", {
+          literal: ")"
+        }],
+        postprocess: ([, t7]) => t7
+      }, {
+        name: "statementAttributeAssign",
+        symbols: ["expressionPost", {
+          literal: "."
+        }, {
+          type: "name"
+        }, {
+          literal: "="
+        }, "assign_rhs"],
+        postprocess: ([obj, , name2, , v2]) => {
+          const attr = new ExprNS.Attribute(obj.startToken, toAstToken(name2), obj, toAstToken(name2));
+          return new StmtNS.AttributeAssign(obj.startToken, v2.endToken, attr, v2);
+        }
+      }, {
+        name: "statementAugAssign",
+        symbols: ["augassign_target", "augassign_op", "assign_rhs"],
+        postprocess: ([t7, op, v2]) => new StmtNS.AugAssign(t7.startToken, v2.endToken, t7, op, v2)
+      }, {
+        name: "augassign_target",
+        symbols: ["simple_target"],
+        postprocess: id
+      }, {
+        name: "augassign_target",
+        symbols: [{
+          literal: "("
+        }, "augassign_target", {
+          literal: ")"
+        }],
+        postprocess: ([, t7]) => t7
+      }, {
+        name: "augassign_op",
+        symbols: [{
+          type: "pluseq"
+        }],
+        postprocess: tok
+      }, {
+        name: "augassign_op",
+        symbols: [{
+          type: "minuseq"
+        }],
+        postprocess: tok
+      }, {
+        name: "augassign_op",
+        symbols: [{
+          type: "stareq"
+        }],
+        postprocess: tok
+      }, {
+        name: "augassign_op",
+        symbols: [{
+          type: "slasheq"
+        }],
+        postprocess: tok
+      }, {
+        name: "augassign_op",
+        symbols: [{
+          type: "doubleslasheq"
+        }],
+        postprocess: tok
+      }, {
+        name: "augassign_op",
+        symbols: [{
+          type: "percenteq"
+        }],
+        postprocess: tok
+      }, {
+        name: "augassign_op",
+        symbols: [{
+          type: "doublestareq"
+        }],
+        postprocess: tok
+      }, {
+        name: "augassign_op",
+        symbols: [{
+          type: "ampereq"
+        }],
+        postprocess: tok
+      }, {
+        name: "augassign_op",
+        symbols: [{
+          type: "vbareq"
+        }],
+        postprocess: tok
+      }, {
+        name: "augassign_op",
+        symbols: [{
+          type: "circumflexeq"
+        }],
+        postprocess: tok
+      }, {
+        name: "augassign_op",
+        symbols: [{
+          type: "leftshifteq"
+        }],
+        postprocess: tok
+      }, {
+        name: "augassign_op",
+        symbols: [{
+          type: "rightshifteq"
+        }],
+        postprocess: tok
+      }, {
+        name: "augassign_op",
+        symbols: [{
+          type: "ateq"
+        }],
+        postprocess: tok
+      }, {
+        name: "statementForUnpack",
+        symbols: [{
+          literal: "for"
+        }, "tuple_target", {
+          literal: "in"
+        }, "expression", {
+          literal: ":"
+        }, "block"],
+        postprocess: ([kw, target, , iter, , body]) => new StmtNS.ForUnpack(toAstToken(kw), body[body.length - 1].endToken, target, iter, body)
+      }, {
         name: "expressions$ebnf$1",
         symbols: []
       }, {
         name: "expressions$ebnf$1$subexpression$1",
         symbols: [{
           literal: ","
-        }, "expression"]
+        }, "star_expression"]
       }, {
         name: "expressions$ebnf$1",
         symbols: ["expressions$ebnf$1", "expressions$ebnf$1$subexpression$1"],
@@ -4685,8 +6277,239 @@ If you see this error, please report it to the administrators.`;
         postprocess: () => null
       }, {
         name: "expressions",
-        symbols: ["expression", "expressions$ebnf$1", "expressions$ebnf$2"],
+        symbols: ["star_expression", "expressions$ebnf$1", "expressions$ebnf$2"],
         postprocess: flatList
+      }, {
+        name: "star_expression",
+        symbols: ["expression"],
+        postprocess: id
+      }, {
+        name: "star_expression",
+        symbols: [{
+          type: "star"
+        }, "expressionBitOr"],
+        postprocess: ([star, e7]) => new ExprNS.Starred(toAstToken(star), e7.endToken, e7)
+      }, {
+        name: "set_items$ebnf$1",
+        symbols: []
+      }, {
+        name: "set_items$ebnf$1$subexpression$1",
+        symbols: [{
+          literal: ","
+        }, "star_expression"]
+      }, {
+        name: "set_items$ebnf$1",
+        symbols: ["set_items$ebnf$1", "set_items$ebnf$1$subexpression$1"],
+        postprocess: function arrpush(d3) {
+          return d3[0].concat([d3[1]]);
+        }
+      }, {
+        name: "set_items$ebnf$2$subexpression$1",
+        symbols: [{
+          type: "comma"
+        }]
+      }, {
+        name: "set_items$ebnf$2",
+        symbols: ["set_items$ebnf$2$subexpression$1"],
+        postprocess: id
+      }, {
+        name: "set_items$ebnf$2",
+        symbols: [],
+        postprocess: () => null
+      }, {
+        name: "set_items",
+        symbols: ["star_expression", "set_items$ebnf$1", "set_items$ebnf$2"],
+        postprocess: flatList
+      }, {
+        name: "comp_for$ebnf$1",
+        symbols: []
+      }, {
+        name: "comp_for$ebnf$1",
+        symbols: ["comp_for$ebnf$1", "comp_if"],
+        postprocess: function arrpush(d3) {
+          return d3[0].concat([d3[1]]);
+        }
+      }, {
+        name: "comp_for",
+        symbols: [{
+          literal: "for"
+        }, "comp_target", {
+          literal: "in"
+        }, "expressionOr", "comp_for$ebnf$1"],
+        postprocess: ([kw, target, , iter, conditions]) => ({
+          target,
+          iter,
+          conditions,
+          end: conditions.length > 0 ? conditions[conditions.length - 1].endToken : iter.endToken
+        })
+      }, {
+        name: "comp_if",
+        symbols: [{
+          literal: "if"
+        }, "expressionOr"],
+        postprocess: ([, c4]) => c4
+      }, {
+        name: "comp_target",
+        symbols: ["target_list"],
+        postprocess: id
+      }, {
+        name: "comp_target",
+        symbols: ["target"],
+        postprocess: id
+      }, {
+        name: "subscript_index",
+        symbols: ["expression"],
+        postprocess: id
+      }, {
+        name: "subscript_index",
+        symbols: ["slice_expr"],
+        postprocess: id
+      }, {
+        name: "subscript_index$ebnf$1$subexpression$1",
+        symbols: [{
+          literal: ","
+        }, "expression"]
+      }, {
+        name: "subscript_index$ebnf$1",
+        symbols: ["subscript_index$ebnf$1$subexpression$1"]
+      }, {
+        name: "subscript_index$ebnf$1$subexpression$2",
+        symbols: [{
+          literal: ","
+        }, "expression"]
+      }, {
+        name: "subscript_index$ebnf$1",
+        symbols: ["subscript_index$ebnf$1", "subscript_index$ebnf$1$subexpression$2"],
+        postprocess: function arrpush(d3) {
+          return d3[0].concat([d3[1]]);
+        }
+      }, {
+        name: "subscript_index$ebnf$2$subexpression$1",
+        symbols: [{
+          type: "comma"
+        }]
+      }, {
+        name: "subscript_index$ebnf$2",
+        symbols: ["subscript_index$ebnf$2$subexpression$1"],
+        postprocess: id
+      }, {
+        name: "subscript_index$ebnf$2",
+        symbols: [],
+        postprocess: () => null
+      }, {
+        name: "subscript_index",
+        symbols: ["expression", "subscript_index$ebnf$1", "subscript_index$ebnf$2"],
+        postprocess: ([first, rest, comma]) => {
+          const elements = [first, ...rest.map(d3 => d3[1])];
+          return new ExprNS.Tuple(first.startToken, comma ? toAstToken(comma) : elements[elements.length - 1].endToken, elements);
+        }
+      }, {
+        name: "subscript_index",
+        symbols: ["expression", {
+          type: "comma"
+        }],
+        postprocess: ([first, comma]) => new ExprNS.Tuple(first.startToken, toAstToken(comma), [first])
+      }, {
+        name: "slice_expr$ebnf$1",
+        symbols: ["expression"],
+        postprocess: id
+      }, {
+        name: "slice_expr$ebnf$1",
+        symbols: [],
+        postprocess: () => null
+      }, {
+        name: "slice_expr$ebnf$2",
+        symbols: ["expression"],
+        postprocess: id
+      }, {
+        name: "slice_expr$ebnf$2",
+        symbols: [],
+        postprocess: () => null
+      }, {
+        name: "slice_expr$ebnf$3$subexpression$1$ebnf$1",
+        symbols: ["expression"],
+        postprocess: id
+      }, {
+        name: "slice_expr$ebnf$3$subexpression$1$ebnf$1",
+        symbols: [],
+        postprocess: () => null
+      }, {
+        name: "slice_expr$ebnf$3$subexpression$1",
+        symbols: [{
+          literal: ":"
+        }, "slice_expr$ebnf$3$subexpression$1$ebnf$1"]
+      }, {
+        name: "slice_expr$ebnf$3",
+        symbols: ["slice_expr$ebnf$3$subexpression$1"],
+        postprocess: id
+      }, {
+        name: "slice_expr$ebnf$3",
+        symbols: [],
+        postprocess: () => null
+      }, {
+        name: "slice_expr",
+        symbols: ["slice_expr$ebnf$1", {
+          literal: ":"
+        }, "slice_expr$ebnf$2", "slice_expr$ebnf$3"],
+        postprocess: ([lower, colon, upper, rest]) => {
+          const step = rest ? rest[1] : null;
+          const first = lower ? lower.startToken : toAstToken(colon);
+          const last = step ? step.endToken : upper ? upper.endToken : toAstToken(rest ? rest[0] : colon);
+          return new ExprNS.Slice(first, last, lower, upper, step);
+        }
+      }, {
+        name: "slice_expr$ebnf$4",
+        symbols: ["expression"],
+        postprocess: id
+      }, {
+        name: "slice_expr$ebnf$4",
+        symbols: [],
+        postprocess: () => null
+      }, {
+        name: "slice_expr$ebnf$5",
+        symbols: ["expression"],
+        postprocess: id
+      }, {
+        name: "slice_expr$ebnf$5",
+        symbols: [],
+        postprocess: () => null
+      }, {
+        name: "slice_expr",
+        symbols: ["slice_expr$ebnf$4", {
+          type: "doublecolon"
+        }, "slice_expr$ebnf$5"],
+        postprocess: ([lower, colon, step]) => new ExprNS.Slice(lower ? lower.startToken : toAstToken(colon), step ? step.endToken : toAstToken(colon), lower, null, step)
+      }, {
+        name: "yield_expr",
+        symbols: [{
+          literal: "yield"
+        }],
+        postprocess: ([t7]) => {
+          const k2 = toAstToken(t7);
+          return new ExprNS.Yield(k2, k2, null, false);
+        }
+      }, {
+        name: "yield_expr",
+        symbols: [{
+          literal: "yield"
+        }, "expression_list"],
+        postprocess: ([kw, v2]) => new ExprNS.Yield(toAstToken(kw), v2.endToken, v2, false)
+      }, {
+        name: "yield_expr",
+        symbols: [{
+          literal: "yield"
+        }, {
+          literal: "from"
+        }, "expression"],
+        postprocess: ([kw, , v2]) => new ExprNS.Yield(toAstToken(kw), v2.endToken, v2, true)
+      }, {
+        name: "assign_rhs",
+        symbols: ["expression_list"],
+        postprocess: id
+      }, {
+        name: "assign_rhs",
+        symbols: ["yield_expr"],
+        postprocess: id
       }, {
         name: "spread_expressions$ebnf$1",
         symbols: []
@@ -4725,9 +6548,26 @@ If you see this error, please report it to the administrators.`;
       }, {
         name: "spread_expression",
         symbols: [{
+          type: "name"
+        }, {
+          literal: "="
+        }, "expression"],
+        postprocess: ([n6, , v2]) => {
+          const k2 = toAstToken(n6);
+          return new ExprNS.Keyword(k2, v2.endToken, k2, v2);
+        }
+      }, {
+        name: "spread_expression",
+        symbols: [{
           type: "star"
         }, "expression"],
         postprocess: ([star, expr]) => new ExprNS.Starred(toAstToken(star), expr.endToken, expr)
+      }, {
+        name: "spread_expression",
+        symbols: [{
+          type: "doublestar"
+        }, "expression"],
+        postprocess: ([star, expr]) => new ExprNS.DoubleStarred(toAstToken(star), expr.endToken, expr)
       }, {
         name: "stringLit",
         symbols: [{
@@ -4759,8 +6599,119 @@ If you see this error, please report it to the administrators.`;
         ParserRules,
         ParserStart
       };
+      var CLOSER_OF = new Map([["(", ")"], ["[", "]"], ["{", "}"]]);
+      var CLOSERS = new Set(CLOSER_OF.values());
+      var BLOCK_HEADERS = new Set(["if", "elif", "else", "for", "while", "try", "except", "finally", "with"]);
+      var LINE_BOUNDARIES = new Set(["newline", "indent", "dedent"]);
+      var text = token => {
+        var _a;
+        return (_a = token.text) != null ? _a : token.value;
+      };
+      function openBrackets(tokens, upTo) {
+        const stack = [];
+        for (let i5 = 0; i5 < upTo; i5++) {
+          const token = tokens[i5];
+          if (CLOSER_OF.has(text(token))) stack.push(token); else if (CLOSERS.has(text(token))) stack.pop();
+        }
+        return stack;
+      }
+      function headerBefore(tokens, index) {
+        var _a;
+        let end = index - 1;
+        while (end >= 0 && tokens[end].type === "newline") end--;
+        if (end < 0) return void 0;
+        let start = end;
+        while (start > 0 && !LINE_BOUNDARIES.has((_a = tokens[start - 1].type) != null ? _a : "")) start--;
+        return tokens[start];
+      }
+      function isBlockHeader(header) {
+        const keyword = header ? text(header) : "";
+        return BLOCK_HEADERS.has(keyword) || keyword === "def" || keyword === "class";
+      }
+      function missingBlock(tokens, index, at, position2 = {
+        line: at.line,
+        col: at.col
+      }) {
+        const header = headerBefore(tokens, index);
+        const keyword = header ? text(header) : "";
+        let what = "a block";
+        if (keyword === "def") what = "function definition"; else if (keyword === "class") what = "class definition"; else if (BLOCK_HEADERS.has(keyword)) what = `'${keyword}' statement`;
+        const line = header ? ` on line ${header.line}` : "";
+        return __spreadValues({
+          kind: "IndentationError",
+          text: `expected an indented block after ${what}${line}`
+        }, position2);
+      }
+      function describeSyntaxProblem(tokens, index, expected) {
+        var _a, _b;
+        const failing = tokens[index];
+        const last = tokens[tokens.length - 1];
+        const at = failing != null ? failing : last;
+        const afterLast = !failing && last && last.type !== "newline" ? text(last).length : 0;
+        const position2 = {
+          line: (_a = at == null ? void 0 : at.line) != null ? _a : 1,
+          col: ((_b = at == null ? void 0 : at.col) != null ? _b : 1) + afterLast
+        };
+        if (failing && CLOSERS.has(text(failing))) {
+          const open = openBrackets(tokens, index).pop();
+          if (!open) return __spreadValues({
+            kind: "SyntaxError",
+            text: `unmatched '${text(failing)}'`
+          }, position2);
+          if (CLOSER_OF.get(text(open)) !== text(failing)) {
+            const where = open.line === failing.line ? "" : ` on line ${open.line}`;
+            return __spreadValues({
+              kind: "SyntaxError",
+              text: `closing parenthesis '${text(failing)}' does not match opening parenthesis '${text(open)}'${where}`
+            }, position2);
+          }
+        }
+        if (!failing || text(failing) === "") {
+          const open = openBrackets(tokens, index).pop();
+          if (open) {
+            return {
+              kind: "SyntaxError",
+              text: `'${text(open)}' was never closed`,
+              line: open.line,
+              col: open.col
+            };
+          }
+        }
+        if (expected.types.has("indent") && (failing == null ? void 0 : failing.type) !== "indent") {
+          return missingBlock(tokens, index, at);
+        }
+        if (!failing && text(last) === ":" && isBlockHeader(headerBefore(tokens, index))) {
+          return missingBlock(tokens, index, at, position2);
+        }
+        if ((!failing || failing.type === "newline") && expected.literals.has(":")) {
+          return __spreadValues({
+            kind: "SyntaxError",
+            text: "expected ':'"
+          }, position2);
+        }
+        return __spreadValues({
+          kind: "SyntaxError",
+          text: "invalid syntax"
+        }, position2);
+      }
+      function expectedAt(parser2, index) {
+        var _a, _b;
+        const expected = {
+          literals: new Set(),
+          types: new Set()
+        };
+        const table = parser2.table;
+        for (const state of (_b = (_a = table[index]) == null ? void 0 : _a.scannable) != null ? _b : []) {
+          const symbol = state.rule.symbols[state.dot];
+          if (typeof symbol.literal === "string") expected.literals.add(symbol.literal);
+          if (typeof symbol.type === "string") expected.types.add(symbol.type);
+        }
+        return expected;
+      }
       var NearleyParser = class {
-        constructor(source2, _tokens) {
+        constructor(source2, _tokens, options = {}) {
+          var _a;
+          this.importsAnywhere = (_a = options.importsAnywhere) != null ? _a : false;
           this.source = source2;
         }
         parse() {
@@ -4770,1140 +6721,66 @@ If you see this error, please report it to the administrators.`;
           try {
             parser2.feed(this.source);
             if (parser2.results.length === 0) {
-              throw new Error("Unexpected end of input - no parse results");
+              throw this.syntaxError(parser2, pythonLexer.tokens.length);
             }
             if (parser2.results.length > 1) {
               throw new Error(`Ambiguous grammar: ${parser2.results.length} possible parses for input`);
             }
-            return parser2.results[0];
+            const program = parser2.results[0];
+            if (!this.importsAnywhere) this.checkImportsFirst(program);
+            return program;
           } catch (error2) {
             const err = error2;
-            if (err.token) {
-              const token = err.token;
-              const line = token.line || 0;
-              const col = token.col || 0;
-              throw new ParseError(`Unexpected token: ${token.value || token.type} at line ${line}, column ${col}`, line, col, this.source);
+            if (error2 instanceof ParseError) {
+              if (!error2.source) error2.source = this.source;
+              throw error2;
             }
+            if (err.token && err.offset !== void 0) throw this.syntaxError(parser2, err.offset);
             throw error2;
           }
         }
-      };
-      var ParseError = class extends SyntaxError {
-        constructor(message, line, col, source2) {
-          super(message);
-          this.name = "ParseError";
-          this.line = line;
-          this.col = col;
-          this.source = source2;
+        checkImportsFirst(program) {
+          let seenStatement = false;
+          for (const statement of program.statements) {
+            if (!(statement instanceof StmtNS.FromImport)) {
+              seenStatement = true;
+            } else if (seenStatement) {
+              const {line, col: after, lexeme} = statement.startToken;
+              const col = after - lexeme.length;
+              throw new ParseError(`SyntaxError at line ${line}, column ${col}: a from-import must come before the other statements`, line, col, this.source);
+            }
+          }
+        }
+        syntaxError(parser2, index) {
+          const problem = describeSyntaxProblem(pythonLexer.tokens, index, expectedAt(parser2, index));
+          return new ParseError(`${problem.kind} at line ${problem.line}, column ${problem.col}: ${problem.text}`, problem.line, problem.col, this.source);
         }
       };
-      function parse$2(source2) {
-        const parser2 = new NearleyParser(source2);
+      function parse$2(source2, options) {
+        const parser2 = new NearleyParser(source2, void 0, options);
         return parser2.parse();
       }
-      var FeatureNotSupportedError = class extends Error {
-        constructor(feature, node) {
-          const tok2 = node.startToken;
-          super(`Feature not supported in this sublanguage: ${feature} (line ${tok2.line}, col ${tok2.col})`);
-          this.name = "FeatureNotSupportedError";
-          this.feature = feature;
+      var Closure = class _Closure {
+        constructor(node, environment, context, predefined = false, localVariables = new Set(), globalVariables = new Set(), nonlocalVariables = new Set()) {
+          this.id = uniqueId(context);
           this.node = node;
+          this.environment = environment;
+          this.context = context;
+          this.predefined = predefined;
+          this.originalNode = node;
+          this.localVariables = localVariables;
+          this.globalVariables = globalVariables;
+          this.nonlocalVariables = nonlocalVariables;
+        }
+        static makeFromFunctionDef(node, environment, context, localVariables, globalVariables = new Set(), nonlocalVariables = new Set()) {
+          const closure = new _Closure(node, environment, context, false, localVariables, globalVariables, nonlocalVariables);
+          return closure;
+        }
+        static makeFromLambda(node, environment, context, localVariables) {
+          const closure = new _Closure(node, environment, context, false, localVariables);
+          return closure;
         }
       };
-      var BreakContinueOutsideLoopError = class extends Error {
-        constructor(node, kind) {
-          const tok2 = node.startToken;
-          const detail = kind === "break" ? "'break' outside loop" : "'continue' not properly in loop";
-          super(`${detail} (line ${tok2.line}, col ${tok2.col})`);
-          this.name = "BreakContinueOutsideLoopError";
-          this.node = node;
-        }
-      };
-      var ForRangeOnlyValidator = {
-        validate(node) {
-          if (!(node instanceof StmtNS.For)) return;
-          const iter = node.iter;
-          if (iter instanceof ExprNS.Call && iter.callee instanceof ExprNS.Variable && iter.callee.name.lexeme === "range" && iter.args.length >= 1 && iter.args.length <= 3) {
-            return;
-          }
-          throw new FeatureNotSupportedError("for loops must use range() \u2014 e.g. for i in range(n)", node);
-        }
-      };
-      function createBreakContinueValidator() {
-        const depthPerScope = new WeakMap();
-        return {
-          validate(node, env) {
-            var _a, _b;
-            if (!env) return;
-            if (node instanceof StmtNS.For || node instanceof StmtNS.While) {
-              if (env.enclosing) {
-                depthPerScope.set(env, ((_a = depthPerScope.get(env.enclosing)) != null ? _a : 0) + 1);
-              } else {
-                depthPerScope.set(env, 1);
-              }
-              return;
-            } else if (node instanceof StmtNS.Break || node instanceof StmtNS.Continue) {
-              if (((_b = depthPerScope.get(env)) != null ? _b : 0) === 0) {
-                const kind = node instanceof StmtNS.Break ? "break" : "continue";
-                throw new BreakContinueOutsideLoopError(node, kind);
-              }
-            }
-          }
-        };
-      }
-      var NoAnnAssignValidator = {
-        validate(node) {
-          if (node instanceof StmtNS.AnnAssign) {
-            throw new FeatureNotSupportedError("annotated assignment statements", node);
-          }
-        }
-      };
-      var NoBreakContinueValidator = {
-        validate(node) {
-          if (node instanceof StmtNS.Break) {
-            throw new FeatureNotSupportedError("break statements", node);
-          }
-          if (node instanceof StmtNS.Continue) {
-            throw new FeatureNotSupportedError("continue statements", node);
-          }
-        }
-      };
-      var NoIsOperatorValidator = {
-        validate(node) {
-          if (node instanceof ExprNS.Compare && (node.operator.type === TokenType.IS || node.operator.type === TokenType.ISNOT)) {
-            throw new FeatureNotSupportedError("is operator", node);
-          }
-        }
-      };
-      var NoListsValidator = {
-        validate(node) {
-          if (node instanceof ExprNS.List) {
-            throw new FeatureNotSupportedError("list literals", node);
-          }
-          if (node instanceof ExprNS.Subscript) {
-            throw new FeatureNotSupportedError("subscript expressions", node);
-          }
-        }
-      };
-      var NoLoopsValidator = {
-        validate(node) {
-          if (node instanceof StmtNS.While) {
-            throw new FeatureNotSupportedError("while loops", node);
-          }
-          if (node instanceof StmtNS.For) {
-            throw new FeatureNotSupportedError("for loops", node);
-          }
-        }
-      };
-      var NoGlobalValidator = {
-        validate(node) {
-          if (node instanceof StmtNS.Global) {
-            throw new FeatureNotSupportedError("global statements", node);
-          }
-        }
-      };
-      var NoNonlocalValidator = {
-        validate(node) {
-          if (node instanceof StmtNS.NonLocal) {
-            throw new FeatureNotSupportedError("nonlocal statements", node);
-          }
-        }
-      };
-      var ResolverErrors;
-      (function (ResolverErrors2) {
-        class BaseResolverError extends SyntaxError {
-          constructor(name2, message, line, col) {
-            super(`${name2} at line ${line}
-                   ${message}`);
-            this.line = line;
-            this.col = col;
-            this.name = "BaseResolverError";
-          }
-        }
-        ResolverErrors2.BaseResolverError = BaseResolverError;
-        class NameNotFoundError extends BaseResolverError {
-          constructor(line, col, source2, start, current, suggestion) {
-            const {lineIndex, fullLine} = getFullLine(source2, start);
-            let hint = ` This name is not found in the current or enclosing environment(s).`;
-            const diff = current - start;
-            hint = hint.padStart(hint.length + diff - MAGIC_OFFSET + 1, "^");
-            hint = hint.padStart(hint.length + col - diff, " ");
-            if (suggestion !== null) {
-              let sugg = ` Perhaps you meant to type '${suggestion}'?`;
-              sugg = sugg.padStart(sugg.length + col - MAGIC_OFFSET + 1, " ");
-              sugg = "\n" + sugg;
-              hint += sugg;
-            }
-            const name2 = "NameNotFoundError";
-            super(name2, "\n" + fullLine + "\n" + hint, lineIndex, col);
-            this.name = "NameNotFoundError";
-          }
-        }
-        ResolverErrors2.NameNotFoundError = NameNotFoundError;
-        class NameReassignmentError extends BaseResolverError {
-          constructor(line, col, source2, start, current) {
-            const {lineIndex, fullLine} = getFullLine(source2, start);
-            let hint = ` A name has been reassigned here.`;
-            const diff = current - start;
-            hint = hint.padStart(hint.length + diff - MAGIC_OFFSET + 1, "^");
-            hint = hint.padStart(hint.length + col - diff, " ");
-            const name2 = "NameReassignmentError";
-            super(name2, "\n" + fullLine + "\n" + hint, lineIndex, col);
-            this.name = "NameReassignmentError";
-          }
-        }
-        ResolverErrors2.NameReassignmentError = NameReassignmentError;
-        class ScopeConflictError extends BaseResolverError {
-          constructor(line, col, source2, start, current, message) {
-            const {lineIndex, fullLine} = getFullLine(source2, start);
-            let hint = ` ${message}`;
-            const diff = current - start;
-            hint = hint.padStart(hint.length + diff - MAGIC_OFFSET + 1, "^");
-            hint = hint.padStart(hint.length + col - diff, " ");
-            const name2 = "SyntaxError";
-            super(name2, "\n" + fullLine + "\n" + hint, lineIndex, col);
-            this.name = name2;
-          }
-        }
-        ResolverErrors2.ScopeConflictError = ScopeConflictError;
-      })(ResolverErrors || (ResolverErrors = {}));
-      function createNoReassignmentValidator() {
-        const declaredPerScope = new WeakMap();
-        function declaredNamesFor(env) {
-          let declared = declaredPerScope.get(env);
-          if (!declared) {
-            declared = new Set(env.parameters);
-            declaredPerScope.set(env, declared);
-          }
-          return declared;
-        }
-        function declareOrThrow(env, target) {
-          const declared = declaredNamesFor(env);
-          const name2 = target.lexeme;
-          if (declared.has(name2)) {
-            throw new ResolverErrors.NameReassignmentError(target.line, target.col, env.source, target.indexInSource, target.indexInSource + name2.length);
-          }
-          declared.add(name2);
-        }
-        return {
-          validate(node, env) {
-            var _a;
-            if (!env) return;
-            if (node instanceof StmtNS.FromImport) {
-              for (const spec of node.names) declareOrThrow(env, (_a = spec.alias) != null ? _a : spec.name);
-              return;
-            }
-            let target = null;
-            if (node instanceof StmtNS.Assign) {
-              if (node.target instanceof ExprNS.Subscript) return;
-              if (node.target instanceof ExprNS.Variable) {
-                target = node.target.name;
-              }
-            } else if (node instanceof StmtNS.AnnAssign) {
-              target = node.target.name;
-            } else if (node instanceof StmtNS.FunctionDef) {
-              target = node.name;
-            } else {
-              return;
-            }
-            if (!target) return;
-            declareOrThrow(env, target);
-          }
-        };
-      }
-      var NoRestParamsValidator = {
-        validate(node) {
-          const hasParameters = node instanceof StmtNS.FunctionDef || node instanceof ExprNS.Lambda || node instanceof ExprNS.MultiLambda;
-          if (hasParameters) {
-            for (const param of node.parameters) {
-              if (param.isStarred) {
-                throw new FeatureNotSupportedError("rest parameters (*name)", node);
-              }
-            }
-          }
-        }
-      };
-      var NoPassValidator = {
-        validate(node) {
-          if (node instanceof StmtNS.Pass) {
-            throw new FeatureNotSupportedError("pass statements", node);
-          }
-        }
-      };
-      var NoSpreadValidator = {
-        validate(node) {
-          if (node instanceof ExprNS.Starred) {
-            throw new FeatureNotSupportedError("spread expressions (*expr)", node);
-          }
-        }
-      };
-      function makeChapter1Validators() {
-        return [NoListsValidator, NoLoopsValidator, createNoReassignmentValidator(), NoBreakContinueValidator, NoGlobalValidator, NoNonlocalValidator, NoPassValidator, NoRestParamsValidator, NoSpreadValidator, NoAnnAssignValidator, NoIsOperatorValidator];
-      }
-      function makeChapter2Validators() {
-        return [NoListsValidator, NoLoopsValidator, createNoReassignmentValidator(), NoBreakContinueValidator, NoGlobalValidator, NoNonlocalValidator, NoPassValidator, NoRestParamsValidator, NoSpreadValidator, NoAnnAssignValidator, NoIsOperatorValidator];
-      }
-      function makeChapter3Validators() {
-        return [ForRangeOnlyValidator, createBreakContinueValidator(), NoAnnAssignValidator];
-      }
-      function makeChapter4Validators() {
-        return [ForRangeOnlyValidator, createBreakContinueValidator(), NoAnnAssignValidator];
-      }
-      function makeValidatorsForChapter(chapter) {
-        switch (chapter) {
-          case 1:
-            return makeChapter1Validators();
-          case 2:
-            return makeChapter2Validators();
-          case 3:
-            return makeChapter3Validators();
-          case 4:
-            return makeChapter4Validators();
-          default:
-            return makeChapter4Validators();
-        }
-      }
-      var levenshtein$1 = {
-        exports: {}
-      };
-      var peq = new Uint32Array(65536);
-      var myers_32 = (a6, b2) => {
-        const n6 = a6.length;
-        const m3 = b2.length;
-        const lst = 1 << n6 - 1;
-        let pv = -1;
-        let mv = 0;
-        let sc = n6;
-        let i5 = n6;
-        while (i5--) {
-          peq[a6.charCodeAt(i5)] |= 1 << i5;
-        }
-        for (i5 = 0; i5 < m3; i5++) {
-          let eq = peq[b2.charCodeAt(i5)];
-          const xv = eq | mv;
-          eq |= (eq & pv) + pv ^ pv;
-          mv |= ~(eq | pv);
-          pv &= eq;
-          if (mv & lst) {
-            sc++;
-          }
-          if (pv & lst) {
-            sc--;
-          }
-          mv = mv << 1 | 1;
-          pv = pv << 1 | ~(xv | mv);
-          mv &= xv;
-        }
-        i5 = n6;
-        while (i5--) {
-          peq[a6.charCodeAt(i5)] = 0;
-        }
-        return sc;
-      };
-      var myers_x = (b2, a6) => {
-        const n6 = a6.length;
-        const m3 = b2.length;
-        const mhc = [];
-        const phc = [];
-        const hsize = Math.ceil(n6 / 32);
-        const vsize = Math.ceil(m3 / 32);
-        for (let i5 = 0; i5 < hsize; i5++) {
-          phc[i5] = -1;
-          mhc[i5] = 0;
-        }
-        let j2 = 0;
-        for (; j2 < vsize - 1; j2++) {
-          let mv2 = 0;
-          let pv2 = -1;
-          const start2 = j2 * 32;
-          const vlen2 = Math.min(32, m3) + start2;
-          for (let k2 = start2; k2 < vlen2; k2++) {
-            peq[b2.charCodeAt(k2)] |= 1 << k2;
-          }
-          for (let i5 = 0; i5 < n6; i5++) {
-            const eq = peq[a6.charCodeAt(i5)];
-            const pb = phc[i5 / 32 | 0] >>> i5 & 1;
-            const mb = mhc[i5 / 32 | 0] >>> i5 & 1;
-            const xv = eq | mv2;
-            const xh = ((eq | mb) & pv2) + pv2 ^ pv2 | eq | mb;
-            let ph = mv2 | ~(xh | pv2);
-            let mh = pv2 & xh;
-            if (ph >>> 31 ^ pb) {
-              phc[i5 / 32 | 0] ^= 1 << i5;
-            }
-            if (mh >>> 31 ^ mb) {
-              mhc[i5 / 32 | 0] ^= 1 << i5;
-            }
-            ph = ph << 1 | pb;
-            mh = mh << 1 | mb;
-            pv2 = mh | ~(xv | ph);
-            mv2 = ph & xv;
-          }
-          for (let k2 = start2; k2 < vlen2; k2++) {
-            peq[b2.charCodeAt(k2)] = 0;
-          }
-        }
-        let mv = 0;
-        let pv = -1;
-        const start = j2 * 32;
-        const vlen = Math.min(32, m3 - start) + start;
-        for (let k2 = start; k2 < vlen; k2++) {
-          peq[b2.charCodeAt(k2)] |= 1 << k2;
-        }
-        let score = m3;
-        for (let i5 = 0; i5 < n6; i5++) {
-          const eq = peq[a6.charCodeAt(i5)];
-          const pb = phc[i5 / 32 | 0] >>> i5 & 1;
-          const mb = mhc[i5 / 32 | 0] >>> i5 & 1;
-          const xv = eq | mv;
-          const xh = ((eq | mb) & pv) + pv ^ pv | eq | mb;
-          let ph = mv | ~(xh | pv);
-          let mh = pv & xh;
-          score += ph >>> m3 - 1 & 1;
-          score -= mh >>> m3 - 1 & 1;
-          if (ph >>> 31 ^ pb) {
-            phc[i5 / 32 | 0] ^= 1 << i5;
-          }
-          if (mh >>> 31 ^ mb) {
-            mhc[i5 / 32 | 0] ^= 1 << i5;
-          }
-          ph = ph << 1 | pb;
-          mh = mh << 1 | mb;
-          pv = mh | ~(xv | ph);
-          mv = ph & xv;
-        }
-        for (let k2 = start; k2 < vlen; k2++) {
-          peq[b2.charCodeAt(k2)] = 0;
-        }
-        return score;
-      };
-      var distance = (a6, b2) => {
-        if (a6.length < b2.length) {
-          const tmp = b2;
-          b2 = a6;
-          a6 = tmp;
-        }
-        if (b2.length === 0) {
-          return a6.length;
-        }
-        if (a6.length <= 32) {
-          return myers_32(a6, b2);
-        }
-        return myers_x(a6, b2);
-      };
-      var closest = (str, arr) => {
-        let min_distance = Infinity;
-        let min_index = 0;
-        for (let i5 = 0; i5 < arr.length; i5++) {
-          const dist = distance(str, arr[i5]);
-          if (dist < min_distance) {
-            min_distance = dist;
-            min_index = i5;
-          }
-        }
-        return arr[min_index];
-      };
-      var mod$1 = Object.freeze({
-        __proto__: null,
-        closest,
-        distance
-      });
-      var require$$0 = getAugmentedNamespace(mod$1);
-      var hasRequiredLevenshtein;
-      function requireLevenshtein() {
-        if (hasRequiredLevenshtein) return levenshtein$1.exports;
-        hasRequiredLevenshtein = 1;
-        (function (module2, exports$1) {
-          (function () {
-            var collator;
-            try {
-              collator = typeof Intl !== "undefined" && typeof Intl.Collator !== "undefined" ? Intl.Collator("generic", {
-                sensitivity: "base"
-              }) : null;
-            } catch (err) {
-              console.log("Collator could not be initialized and wouldn't be used");
-            }
-            var levenshtein2 = require$$0;
-            var prevRow = [], str2Char = [];
-            var Levenshtein = {
-              get: function (str1, str2, options) {
-                var useCollator = options && collator && options.useCollator;
-                if (useCollator) {
-                  var str1Len = str1.length, str2Len = str2.length;
-                  if (str1Len === 0) return str2Len;
-                  if (str2Len === 0) return str1Len;
-                  var curCol, nextCol, i5, j2, tmp;
-                  for (i5 = 0; i5 < str2Len; ++i5) {
-                    prevRow[i5] = i5;
-                    str2Char[i5] = str2.charCodeAt(i5);
-                  }
-                  prevRow[str2Len] = str2Len;
-                  var strCmp;
-                  for (i5 = 0; i5 < str1Len; ++i5) {
-                    nextCol = i5 + 1;
-                    for (j2 = 0; j2 < str2Len; ++j2) {
-                      curCol = nextCol;
-                      strCmp = 0 === collator.compare(str1.charAt(i5), String.fromCharCode(str2Char[j2]));
-                      nextCol = prevRow[j2] + (strCmp ? 0 : 1);
-                      tmp = curCol + 1;
-                      if (nextCol > tmp) {
-                        nextCol = tmp;
-                      }
-                      tmp = prevRow[j2 + 1] + 1;
-                      if (nextCol > tmp) {
-                        nextCol = tmp;
-                      }
-                      prevRow[j2] = curCol;
-                    }
-                    prevRow[j2] = nextCol;
-                  }
-                  return nextCol;
-                }
-                return levenshtein2.distance(str1, str2);
-              }
-            };
-            if (module2 !== null && true && module2.exports === exports$1) {
-              module2.exports = Levenshtein;
-            } else if (typeof self !== "undefined" && typeof self.postMessage === "function" && typeof self.importScripts === "function") {
-              self.Levenshtein = Levenshtein;
-            } else if (typeof window !== "undefined" && window !== null) {
-              window.Levenshtein = Levenshtein;
-            }
-          })();
-        })(levenshtein$1, levenshtein$1.exports);
-        return levenshtein$1.exports;
-      }
-      var levenshteinExports = requireLevenshtein();
-      var levenshtein = getDefaultExportFromCjs(levenshteinExports);
-      var RedefineableTokenSentinel = new Token(TokenType.AT, "", 0, 0, 0);
-      var Environment = class {
-        constructor(source2, enclosing, names, parameters = new Set()) {
-          this.source = source2;
-          this.enclosing = enclosing;
-          this.names = names;
-          this.functions = new Set();
-          this.moduleBindings = new Set();
-          this.definedNames = new Set();
-          this.parameters = parameters;
-          this.globalNames = new Set();
-        }
-        getModuleEnvironment() {
-          let env = this;
-          while (env !== null && env.enclosing !== null && env.enclosing.enclosing !== null) {
-            env = env.enclosing;
-          }
-          return env;
-        }
-        lookupName(identifier) {
-          const name2 = identifier.lexeme;
-          let distance2 = 0;
-          let curr = this;
-          while (curr !== null) {
-            if (curr.globalNames.has(name2)) {
-              let moduleEnv = curr;
-              while (moduleEnv.enclosing !== null && moduleEnv.enclosing.enclosing !== null) {
-                moduleEnv = moduleEnv.enclosing;
-                distance2 += 1;
-              }
-              return distance2;
-            }
-            if (curr.names.has(name2)) {
-              break;
-            }
-            distance2 += 1;
-            curr = curr.enclosing;
-          }
-          return curr === null ? -1 : distance2;
-        }
-        lookupNameEnv(identifier) {
-          for (let curr = this; curr !== null; curr = curr.enclosing) {
-            if (curr.globalNames.has(identifier.lexeme)) {
-              return curr.getModuleEnvironment();
-            }
-            if (curr.names.has(identifier.lexeme)) {
-              return curr;
-            }
-          }
-          return null;
-        }
-        lookupNameCurrentEnv(identifier) {
-          return this.names.get(identifier.lexeme);
-        }
-        lookupNameCurrentEnvWithError(identifier) {
-          if (this.lookupName(identifier) < 0) {
-            throw new ResolverErrors.NameNotFoundError(identifier.line, identifier.col, this.source, identifier.indexInSource, identifier.indexInSource + identifier.lexeme.length, this.suggestName(identifier));
-          }
-        }
-        lookupNameParentEnvWithError(identifier) {
-          const name2 = identifier.lexeme;
-          const parent = this.enclosing;
-          if (parent === null || !parent.names.has(name2)) {
-            throw new ResolverErrors.NameNotFoundError(identifier.line, identifier.col, this.source, identifier.indexInSource, identifier.indexInSource + name2.length, this.suggestName(identifier));
-          }
-        }
-        declareName(identifier) {
-          this.names.set(identifier.lexeme, identifier);
-          this.definedNames.add(identifier.lexeme);
-        }
-        declarePlaceholderName(identifier) {
-          const lookup = this.lookupNameCurrentEnv(identifier);
-          if (lookup !== void 0) {
-            throw new ResolverErrors.NameReassignmentError(identifier.line, identifier.col, this.source, identifier.indexInSource, identifier.indexInSource + identifier.lexeme.length);
-          }
-          this.names.set(identifier.lexeme, RedefineableTokenSentinel);
-        }
-        suggestNameCurrentEnv(identifier) {
-          const name2 = identifier.lexeme;
-          let minDistance = Infinity;
-          let minName = null;
-          for (const declName of this.names.keys()) {
-            const dist = levenshtein.get(name2, declName);
-            if (dist < minDistance) {
-              minDistance = dist;
-              minName = declName;
-            }
-          }
-          return minName;
-        }
-        suggestName(identifier) {
-          const name2 = identifier.lexeme;
-          let minDistance = Infinity;
-          let minName = null;
-          let curr = this;
-          while (curr !== null) {
-            for (const declName of curr.names.keys()) {
-              const dist = levenshtein.get(name2, declName);
-              if (dist < minDistance) {
-                minDistance = dist;
-                minName = declName;
-              }
-            }
-            curr = curr.enclosing;
-          }
-          if (minDistance >= 4) {
-            return null;
-          }
-          return minName;
-        }
-      };
-      var Resolver = class {
-        constructor(source2, ast, validators = [], groups = [], preludeNames = [], moduleNames = []) {
-          this.referencedNames = new Set();
-          this.globalNamesInCurrentFunction = new Set();
-          this.nonlocalNamesInCurrentFunction = new Set();
-          this.functionDefStack = [];
-          this.moduleStatements = [];
-          this.source = source2;
-          this.ast = ast;
-          this.source = source2;
-          this.ast = ast;
-          this.validators = validators;
-          this.errors = [];
-          this.functionEnvironments = new Map();
-          this.moduleNames = moduleNames;
-          this.environment = new Environment(source2, null, new Map([["range", new Token(TokenType.NAME, "range", 0, 0, 0)], ["__program__", new Token(TokenType.NAME, "__program__", 0, 0, 0)], ...groups.flatMap(group => Array.from(group.builtins.entries()).map(([name2]) => [name2, new Token(TokenType.NAME, name2, 0, 0, 0)])), ...preludeNames.map(name2 => [name2, new Token(TokenType.NAME, name2, 0, 0, 0)])]));
-          this.functionScope = null;
-        }
-        resolveEnvironments(program) {
-          this.resolve(program);
-          return this.functionEnvironments;
-        }
-        runValidators(node) {
-          var _a;
-          try {
-            for (const v2 of this.validators) v2.validate(node, (_a = this.environment) != null ? _a : void 0);
-          } catch (e7) {
-            if (e7 instanceof Error) {
-              this.errors.push(e7);
-              return;
-            }
-            throw e7;
-          }
-        }
-        resolve(stmt) {
-          var _a, _b;
-          if (stmt === null) {
-            return this.errors;
-          }
-          if (stmt instanceof Array) {
-            for (const st of stmt) {
-              if (st instanceof StmtNS.FunctionDef) {
-                if (!this.globalNamesInCurrentFunction.has(st.name.lexeme) && !this.nonlocalNamesInCurrentFunction.has(st.name.lexeme)) {
-                  (_a = this.environment) == null ? void 0 : _a.declareName(st.name);
-                }
-              }
-              if (st instanceof StmtNS.Assign && st.target instanceof ExprNS.Variable) {
-                if (!this.globalNamesInCurrentFunction.has(st.target.name.lexeme) && !this.nonlocalNamesInCurrentFunction.has(st.target.name.lexeme)) {
-                  (_b = this.environment) == null ? void 0 : _b.declareName(st.target.name);
-                }
-              }
-            }
-            for (const st of stmt) {
-              this.runValidators(st);
-              st.accept(this);
-            }
-          } else {
-            this.runValidators(stmt);
-            stmt.accept(this);
-          }
-          return this.errors;
-        }
-        varDeclNames(names) {
-          const res = Array.from(names.values()).filter(name2 => {
-            var _a, _b;
-            return !((_a = this.environment) == null ? void 0 : _a.functions.has(name2.lexeme)) && !((_b = this.environment) == null ? void 0 : _b.moduleBindings.has(name2.lexeme));
-          });
-          return res.length === 0 ? null : res;
-        }
-        functionVarConstraint(identifier) {
-          var _a;
-          if (this.functionScope == null) {
-            return;
-          }
-          let curr = this.environment;
-          while (curr !== this.functionScope) {
-            if (curr !== null && curr.names.has(identifier.lexeme)) {
-              this.errors.push(new ResolverErrors.NameReassignmentError(identifier.line, identifier.col, this.source, identifier.indexInSource, identifier.indexInSource + identifier.lexeme.length));
-              return;
-            }
-            curr = (_a = curr == null ? void 0 : curr.enclosing) != null ? _a : null;
-          }
-        }
-        visitFileInputStmt(stmt) {
-          const oldEnv = this.environment;
-          this.environment = new Environment(this.source, this.environment, new Map(this.moduleNames.map(name2 => [name2, new Token(TokenType.NAME, name2, 0, 0, 0)])));
-          this.functionEnvironments.set(stmt, this.environment);
-          this.checkDeclarationOrder(stmt.statements, true);
-          this.moduleStatements = stmt.statements;
-          this.resolve(stmt.statements);
-          this.environment = oldEnv;
-        }
-        visitFunctionDefStmt(stmt) {
-          var _a;
-          (_a = this.environment) == null ? void 0 : _a.functions.add(stmt.name.lexeme);
-          const oldEnv = this.environment;
-          const newEnv = new Map(stmt.parameters.map(param => [param.lexeme, param]));
-          this.environment = new Environment(this.source, this.environment, newEnv, new Set(newEnv.keys()));
-          this.functionEnvironments.set(stmt, this.environment);
-          this.functionScope = this.environment;
-          const oldGlobalNames = this.globalNamesInCurrentFunction;
-          const oldNonlocalNames = this.nonlocalNamesInCurrentFunction;
-          this.globalNamesInCurrentFunction = this.scanGlobalDeclarations(stmt.body);
-          this.nonlocalNamesInCurrentFunction = this.scanNonlocalDeclarations(stmt.body);
-          this.environment.globalNames = this.globalNamesInCurrentFunction;
-          this.checkFunctionScopeConflicts(stmt);
-          if (this.globalNamesInCurrentFunction.size > 0) {
-            const globalEnv = this.environment.getModuleEnvironment();
-            if (globalEnv) {
-              for (const name2 of this.globalNamesInCurrentFunction) {
-                if (!globalEnv.names.has(name2)) {
-                  globalEnv.names.set(name2, new Token(TokenType.NAME, name2, 0, 0, 0));
-                }
-              }
-            }
-          }
-          this.functionDefStack.push(stmt);
-          this.resolve(stmt.body);
-          this.functionDefStack.pop();
-          this.globalNamesInCurrentFunction = oldGlobalNames;
-          this.nonlocalNamesInCurrentFunction = oldNonlocalNames;
-          this.functionScope = null;
-          this.environment = oldEnv;
-        }
-        visitAnnAssignStmt(stmt) {
-          this.resolve(stmt.ann);
-          this.resolve(stmt.value);
-          this.functionVarConstraint(stmt.target.name);
-        }
-        visitAssignStmt(stmt) {
-          const target = stmt.target;
-          if (target instanceof ExprNS.Subscript) {
-            this.resolve(target);
-            this.resolve(stmt.value);
-            return;
-          }
-          this.resolve(stmt.value);
-          this.functionVarConstraint(target.name);
-        }
-        visitAssertStmt(stmt) {
-          this.resolve(stmt.value);
-        }
-        visitForStmt(stmt) {
-          var _a;
-          if (!this.globalNamesInCurrentFunction.has(stmt.target.lexeme) && !this.nonlocalNamesInCurrentFunction.has(stmt.target.lexeme)) {
-            (_a = this.environment) == null ? void 0 : _a.declareName(stmt.target);
-          }
-          this.resolve(stmt.iter);
-          this.resolve(stmt.body);
-        }
-        visitIfStmt(stmt) {
-          this.resolve(stmt.condition);
-          this.resolve(stmt.body);
-          this.resolve(stmt.elseBlock);
-        }
-        visitGlobalStmt(stmt) {
-          const env = this.environment;
-          const isModuleLevel = env !== null && env.enclosing !== null && env.enclosing.enclosing === null;
-          if (isModuleLevel) {
-            for (const name2 of stmt.names) {
-              if (!env.names.has(name2.lexeme)) {
-                env.names.set(name2.lexeme, new Token(TokenType.NAME, name2.lexeme, 0, 0, 0));
-              }
-            }
-          }
-        }
-        scanGlobalDeclarations(stmts) {
-          const globals = new Set();
-          const scan = stmts2 => {
-            for (const stmt of stmts2) {
-              if (stmt instanceof StmtNS.Global) {
-                stmt.names.forEach(n6 => globals.add(n6.lexeme));
-              } else if (stmt instanceof StmtNS.If) {
-                scan(stmt.body);
-                if (Array.isArray(stmt.elseBlock)) {
-                  scan(stmt.elseBlock);
-                } else if (stmt.elseBlock) {
-                  scan([stmt.elseBlock]);
-                }
-              } else if (stmt instanceof StmtNS.While) {
-                scan(stmt.body);
-              } else if (stmt instanceof StmtNS.For) {
-                scan(stmt.body);
-              }
-            }
-          };
-          scan(stmts);
-          return globals;
-        }
-        scanNonlocalDeclarations(stmts) {
-          const nonlocals = new Set();
-          const scan = stmts2 => {
-            for (const stmt of stmts2) {
-              if (stmt instanceof StmtNS.NonLocal) {
-                stmt.names.forEach(n6 => nonlocals.add(n6.lexeme));
-              } else if (stmt instanceof StmtNS.If) {
-                scan(stmt.body);
-                if (Array.isArray(stmt.elseBlock)) {
-                  scan(stmt.elseBlock);
-                } else if (stmt.elseBlock) {
-                  scan([stmt.elseBlock]);
-                }
-              } else if (stmt instanceof StmtNS.While) {
-                scan(stmt.body);
-              } else if (stmt instanceof StmtNS.For) {
-                scan(stmt.body);
-              }
-            }
-          };
-          scan(stmts);
-          return nonlocals;
-        }
-        checkFunctionScopeConflicts(stmt) {
-          const globalTokens = this.scanScopeDeclarationTokens(stmt.body, "Global");
-          const nonlocalTokens = this.scanScopeDeclarationTokens(stmt.body, "NonLocal");
-          const paramNames = new Set(stmt.parameters.map(p3 => p3.lexeme));
-          for (const [name2, token] of nonlocalTokens) {
-            if (globalTokens.has(name2)) {
-              this.errors.push(new ResolverErrors.ScopeConflictError(token.line, token.col, this.source, token.indexInSource, token.indexInSource + name2.length, `name '${name2}' is nonlocal and global`));
-            }
-          }
-          for (const [name2, token] of nonlocalTokens) {
-            if (paramNames.has(name2)) {
-              this.errors.push(new ResolverErrors.ScopeConflictError(token.line, token.col, this.source, token.indexInSource, token.indexInSource + name2.length, `name '${name2}' is parameter and nonlocal`));
-            }
-          }
-          for (const [name2, token] of globalTokens) {
-            if (paramNames.has(name2)) {
-              this.errors.push(new ResolverErrors.ScopeConflictError(token.line, token.col, this.source, token.indexInSource, token.indexInSource + name2.length, `name '${name2}' is parameter and global`));
-            }
-          }
-          this.checkDeclarationOrder(stmt.body);
-        }
-        scanScopeDeclarationTokens(stmts, kind) {
-          const result = new Map();
-          const scan = stmts2 => {
-            for (const stmt of stmts2) {
-              if (kind === "Global" && stmt instanceof StmtNS.Global) {
-                stmt.names.forEach(n6 => result.set(n6.lexeme, n6));
-              } else if (kind === "NonLocal" && stmt instanceof StmtNS.NonLocal) {
-                stmt.names.forEach(n6 => result.set(n6.lexeme, n6));
-              } else if (stmt instanceof StmtNS.If) {
-                scan(stmt.body);
-                if (Array.isArray(stmt.elseBlock)) {
-                  scan(stmt.elseBlock);
-                } else if (stmt.elseBlock) {
-                  scan([stmt.elseBlock]);
-                }
-              } else if (stmt instanceof StmtNS.While) {
-                scan(stmt.body);
-              } else if (stmt instanceof StmtNS.For) {
-                scan(stmt.body);
-              }
-            }
-          };
-          scan(stmts);
-          return result;
-        }
-        checkDeclarationOrder(body, isModuleLevel = false) {
-          const seen = new Map();
-          const recordUse = token => {
-            if (!seen.has(token.lexeme)) {
-              seen.set(token.lexeme, {
-                kind: "used",
-                token
-              });
-            }
-          };
-          const recordAssign = token => {
-            if (!seen.has(token.lexeme)) {
-              seen.set(token.lexeme, {
-                kind: "assigned",
-                token
-              });
-            }
-          };
-          const collectExpr = expr => {
-            if (!expr) return;
-            if (expr instanceof ExprNS.Variable) {
-              recordUse(expr.name);
-            } else if (expr instanceof ExprNS.Binary || expr instanceof ExprNS.Compare) {
-              collectExpr(expr.left);
-              collectExpr(expr.right);
-            } else if (expr instanceof ExprNS.Unary) {
-              collectExpr(expr.right);
-            } else if (expr instanceof ExprNS.BoolOp) {
-              collectExpr(expr.left);
-              collectExpr(expr.right);
-            } else if (expr instanceof ExprNS.Call) {
-              collectExpr(expr.callee);
-              expr.args.forEach(collectExpr);
-            } else if (expr instanceof ExprNS.Grouping) {
-              collectExpr(expr.expression);
-            } else if (expr instanceof ExprNS.Ternary) {
-              collectExpr(expr.predicate);
-              collectExpr(expr.consequent);
-              collectExpr(expr.alternative);
-            } else if (expr instanceof ExprNS.List) {
-              expr.elements.forEach(collectExpr);
-            } else if (expr instanceof ExprNS.Subscript) {
-              collectExpr(expr.value);
-              collectExpr(expr.index);
-            } else if (expr instanceof ExprNS.Starred) {
-              collectExpr(expr.value);
-            }
-          };
-          const scanBody = stmts => {
-            for (const stmt of stmts) {
-              if (stmt instanceof StmtNS.Global || stmt instanceof StmtNS.NonLocal) {
-                for (const nameToken of stmt.names) {
-                  const name2 = nameToken.lexeme;
-                  const prior = seen.get(name2);
-                  if (prior) {
-                    const declKind = stmt instanceof StmtNS.Global ? "global" : "nonlocal";
-                    const msg = prior.kind === "assigned" ? `name '${name2}' is assigned to before ${declKind} declaration` : `name '${name2}' is used prior to ${declKind} declaration`;
-                    this.errors.push(new ResolverErrors.ScopeConflictError(nameToken.line, nameToken.col, this.source, nameToken.indexInSource, nameToken.indexInSource + name2.length, msg));
-                  } else if (isModuleLevel && stmt instanceof StmtNS.NonLocal) {
-                    this.errors.push(new ResolverErrors.ScopeConflictError(nameToken.line, nameToken.col, this.source, nameToken.indexInSource, nameToken.indexInSource + name2.length, "nonlocal declaration not allowed at module level"));
-                  }
-                }
-              } else if (stmt instanceof StmtNS.FunctionDef) {
-                recordAssign(stmt.name);
-              } else if (stmt instanceof StmtNS.Assign) {
-                collectExpr(stmt.value);
-                if (stmt.target instanceof ExprNS.Variable) {
-                  recordAssign(stmt.target.name);
-                } else {
-                  collectExpr(stmt.target);
-                }
-              } else if (stmt instanceof StmtNS.SimpleExpr) {
-                collectExpr(stmt.expression);
-              } else if (stmt instanceof StmtNS.Return) {
-                if (stmt.value) collectExpr(stmt.value);
-              } else if (stmt instanceof StmtNS.If) {
-                collectExpr(stmt.condition);
-                scanBody(stmt.body);
-                if (Array.isArray(stmt.elseBlock)) scanBody(stmt.elseBlock); else if (stmt.elseBlock) scanBody([stmt.elseBlock]);
-              } else if (stmt instanceof StmtNS.While) {
-                collectExpr(stmt.condition);
-                scanBody(stmt.body);
-              } else if (stmt instanceof StmtNS.For) {
-                collectExpr(stmt.iter);
-                recordAssign(stmt.target);
-                scanBody(stmt.body);
-              } else if (stmt instanceof StmtNS.Assert) {
-                collectExpr(stmt.value);
-              }
-            }
-          };
-          scanBody(body);
-        }
-        hasBindingConstruct(stmts, name2) {
-          for (const stmt of stmts) {
-            if (stmt instanceof StmtNS.Assign && stmt.target instanceof ExprNS.Variable && stmt.target.name.lexeme === name2) {
-              return true;
-            } else if (stmt instanceof StmtNS.FunctionDef && stmt.name.lexeme === name2) {
-              return true;
-            } else if (stmt instanceof StmtNS.For) {
-              if (stmt.target.lexeme === name2 || this.hasBindingConstruct(stmt.body, name2)) {
-                return true;
-              }
-            } else if (stmt instanceof StmtNS.If) {
-              if (this.hasBindingConstruct(stmt.body, name2)) return true;
-              if (Array.isArray(stmt.elseBlock)) {
-                if (this.hasBindingConstruct(stmt.elseBlock, name2)) return true;
-              } else if (stmt.elseBlock && this.hasBindingConstruct([stmt.elseBlock], name2)) {
-                return true;
-              }
-            } else if (stmt instanceof StmtNS.While) {
-              if (this.hasBindingConstruct(stmt.body, name2)) return true;
-            }
-          }
-          return false;
-        }
-        hasEnclosingFunctionBinding(name2, startIndex) {
-          for (let i5 = startIndex; i5 >= 0; i5--) {
-            const fn = this.functionDefStack[i5];
-            if (fn.parameters.some(p3 => p3.lexeme === name2)) {
-              return true;
-            }
-            const fnGlobals = this.scanGlobalDeclarations(fn.body);
-            if (fnGlobals.has(name2)) {
-              return false;
-            }
-            const fnNonlocals = this.scanNonlocalDeclarations(fn.body);
-            if (fnNonlocals.has(name2)) {
-              continue;
-            }
-            if (this.hasBindingConstruct(fn.body, name2)) {
-              return true;
-            }
-          }
-          return false;
-        }
-        nameHasStaticBinding(name2) {
-          if (this.hasEnclosingFunctionBinding(name2, this.functionDefStack.length - 1)) {
-            return true;
-          }
-          return this.hasBindingConstruct(this.moduleStatements, name2);
-        }
-        visitNonLocalStmt(stmt) {
-          for (const nameToken of stmt.names) {
-            const name2 = nameToken.lexeme;
-            const found = this.hasEnclosingFunctionBinding(name2, this.functionDefStack.length - 2);
-            if (!found) {
-              this.errors.push(new ResolverErrors.ScopeConflictError(nameToken.line, nameToken.col, this.source, nameToken.indexInSource, nameToken.indexInSource + name2.length, `no binding for nonlocal '${name2}' found`));
-            }
-          }
-        }
-        visitReturnStmt(stmt) {
-          if (stmt.value !== null) {
-            this.resolve(stmt.value);
-          }
-        }
-        visitWhileStmt(stmt) {
-          this.resolve(stmt.condition);
-          this.resolve(stmt.body);
-        }
-        visitSimpleExprStmt(stmt) {
-          this.resolve(stmt.expression);
-        }
-        visitFromImportStmt(stmt) {
-          var _a, _b, _c;
-          for (const entry of stmt.names) {
-            const binding = (_a = entry.alias) != null ? _a : entry.name;
-            (_b = this.environment) == null ? void 0 : _b.declareName(binding);
-            (_c = this.environment) == null ? void 0 : _c.moduleBindings.add(binding.lexeme);
-          }
-        }
-        visitContinueStmt(_stmt) {}
-        visitBreakStmt(_stmt) {}
-        visitPassStmt(_stmt) {}
-        visitVariableExpr(expr) {
-          var _a;
-          this.referencedNames.add(expr.name.lexeme);
-          try {
-            (_a = this.environment) == null ? void 0 : _a.lookupNameCurrentEnvWithError(expr.name);
-          } catch (e7) {
-            if (e7 instanceof Error) {
-              if (this.nameHasStaticBinding(expr.name.lexeme)) {
-                return;
-              }
-              this.errors.push(e7);
-              return;
-            }
-            throw e7;
-          }
-        }
-        visitLambdaExpr(expr) {
-          const oldEnv = this.environment;
-          const newEnv = new Map(expr.parameters.map(param => [param.lexeme, param]));
-          this.environment = new Environment(this.source, this.environment, newEnv, new Set(newEnv.keys()));
-          this.functionEnvironments.set(expr, this.environment);
-          this.resolve(expr.body);
-          this.environment = oldEnv;
-        }
-        visitMultiLambdaExpr(expr) {
-          const oldEnv = this.environment;
-          const newEnv = new Map(expr.parameters.map(param => [param.lexeme, param]));
-          this.environment = new Environment(this.source, this.environment, newEnv, new Set(newEnv.keys()));
-          this.functionEnvironments.set(expr, this.environment);
-          this.resolve(expr.body);
-          expr.varDecls = Array.from(this.environment.names.values());
-          this.environment = oldEnv;
-        }
-        visitUnaryExpr(expr) {
-          this.resolve(expr.right);
-        }
-        visitGroupingExpr(expr) {
-          this.resolve(expr.expression);
-        }
-        visitBinaryExpr(expr) {
-          this.resolve(expr.left);
-          this.resolve(expr.right);
-        }
-        visitBoolOpExpr(expr) {
-          this.resolve(expr.left);
-          this.resolve(expr.right);
-        }
-        visitCompareExpr(expr) {
-          this.resolve(expr.left);
-          this.resolve(expr.right);
-        }
-        visitCallExpr(expr) {
-          this.resolve(expr.callee);
-          this.resolve(expr.args);
-        }
-        visitStarredExpr(expr) {
-          this.resolve(expr.value);
-        }
-        visitTernaryExpr(expr) {
-          this.resolve(expr.predicate);
-          this.resolve(expr.consequent);
-          this.resolve(expr.alternative);
-        }
-        visitNoneExpr(_expr) {}
-        visitLiteralExpr(_expr) {}
-        visitBigIntLiteralExpr(_expr) {}
-        visitComplexExpr(_expr) {}
-        visitListExpr(expr) {
-          this.resolve(expr.elements);
-        }
-        visitSubscriptExpr(expr) {
-          this.resolve(expr.value);
-          this.resolve(expr.index);
-        }
-      };
-      function analyze(ast, source2, chapter = 4, groups = [], preludeNames = [], moduleNames = []) {
-        return new Resolver(source2, ast, makeValidatorsForChapter(chapter), groups, preludeNames, moduleNames).resolve(ast);
-      }
-      function analyzeWithEnvironments(ast, source2, chapter = 4, groups = [], preludeNames = [], moduleNames = []) {
-        const resolver = new Resolver(source2, ast, makeValidatorsForChapter(chapter), groups, preludeNames, moduleNames);
-        const errors = resolver.resolve(ast);
-        return {
-          errors,
-          environments: resolver.functionEnvironments
-        };
-      }
       var popInstr = srcNode => ({
         instrType: InstrType.POP,
         srcNode
@@ -5987,43 +6864,53 @@ If you see this error, please report it to the administrators.`;
         test,
         body
       });
-      var E4;
+      var E$1;
       !(function (E5) {
         (E5[E5.VOID = 0] = "VOID", E5[E5.BOOLEAN = 1] = "BOOLEAN", E5[E5.NUMBER = 2] = "NUMBER", E5[E5.CONST_STRING = 3] = "CONST_STRING", E5[E5.EMPTY_LIST = 4] = "EMPTY_LIST", E5[E5.PAIR = 5] = "PAIR", E5[E5.ARRAY = 6] = "ARRAY", E5[E5.CLOSURE = 7] = "CLOSURE", E5[E5.OPAQUE = 8] = "OPAQUE", E5[E5.LIST = 9] = "LIST", E5[E5.ANY = 10] = "ANY", E5[E5.INTEGER = 11] = "INTEGER");
-      })(E4 || (E4 = {}));
-      var a5;
-      !(function (a6) {
-        (a6[a6.HELLO = 0] = "HELLO", a6[a6.ABORT = 1] = "ABORT", a6[a6.ENTRY = 2] = "ENTRY");
-      })(a5 || (a5 = {}));
+      })(E$1 || (E$1 = {}));
       var O3;
-      !(function (O4) {
-        (O4[O4.PROTOCOL_VERSION = 0] = "PROTOCOL_VERSION", O4[O4.PROTOCOL_MIN_VERSION = 0] = "PROTOCOL_MIN_VERSION", O4[O4.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
-      })(O3 || (O3 = {}));
+      var E4;
+      (!(function (O4) {
+        (O4[O4.PROTOCOL_VERSION = 1] = "PROTOCOL_VERSION", O4[O4.PROTOCOL_MIN_VERSION = 1] = "PROTOCOL_MIN_VERSION", O4[O4.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
+      })(O3 || (O3 = {})), (function (O4) {
+        (O4[O4.HELLO = 0] = "HELLO", O4[O4.ABORT = 1] = "ABORT", O4[O4.ENTRY = 2] = "ENTRY");
+      })(E4 || (E4 = {})));
       var N3;
       !(function (N4) {
         (N4[N4.ONLINE = 0] = "ONLINE", N4[N4.EVAL_READY = 1] = "EVAL_READY", N4[N4.RUNNING = 2] = "RUNNING", N4[N4.WAITING = 3] = "WAITING", N4[N4.BREAKPOINT = 4] = "BREAKPOINT", N4[N4.STOPPED = 5] = "STOPPED", N4[N4.ERROR = 6] = "ERROR");
       })(N3 || (N3 = {}));
+      function readCompoundElements(handler, value) {
+        return __async(this, null, function* () {
+          if (value.type === E$1.PAIR) {
+            return [yield handler.pair_head(value), yield handler.pair_tail(value)];
+          }
+          const length = yield handler.array_length(value);
+          return Promise.all(Array.from({
+            length
+          }, (_5, index) => handler.array_get(value, index)));
+        });
+      }
       function e6(e7, t7, n6, o6) {
-        return new (n6 || (n6 = Promise))(function (_5, u6) {
-          function i5(e8) {
+        return new (n6 || (n6 = Promise))(function (_5, i5) {
+          function u6(e8) {
             try {
               s8(o6.next(e8));
             } catch (e9) {
-              u6(e9);
+              i5(e9);
             }
           }
-          function r4(e8) {
+          function r5(e8) {
             try {
               s8(o6.throw(e8));
             } catch (e9) {
-              u6(e9);
+              i5(e9);
             }
           }
           function s8(e8) {
             var t8;
             e8.done ? _5(e8.value) : (t8 = e8.value, t8 instanceof n6 ? t8 : new n6(function (e9) {
               e9(t8);
-            })).then(i5, r4);
+            })).then(u6, r5);
           }
           s8((o6 = o6.apply(e7, [])).next());
         });
@@ -6032,39 +6919,42 @@ If you see this error, please report it to the administrators.`;
       var n5;
       var o5;
       var _4;
+      var i4;
       var u5;
       ((n5 = t6 || (t6 = {})).REQUEST_MODULE = "request_module", n5.MODULE_RESPONSE = "module_response", n5.MODULE_ERROR = "module_error", (function (e7) {
         (e7[e7.CALL = 0] = "CALL", e7[e7.RETURN = 1] = "RETURN", e7[e7.RETURN_ERR = 2] = "RETURN_ERR");
       })(o5 || (o5 = {})), (function (e7) {
         (e7.UNKNOWN = "__unknown", e7.INTERNAL = "__internal", e7.EVALUATOR = "__evaluator", e7.EVALUATOR_SYNTAX = "__evaluator_syntax", e7.EVALUATOR_TYPE = "__evaluator_type", e7.EVALUATOR_RUNTIME = "__evaluator_runtime");
       })(_4 || (_4 = {})), (function (e7) {
-        (e7[e7.PROTOCOL_VERSION = 0] = "PROTOCOL_VERSION", e7[e7.PROTOCOL_MIN_VERSION = 0] = "PROTOCOL_MIN_VERSION", e7[e7.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
+        (e7[e7.PROTOCOL_VERSION = 1] = "PROTOCOL_VERSION", e7[e7.PROTOCOL_MIN_VERSION = 1] = "PROTOCOL_MIN_VERSION", e7[e7.SETUP_MESSAGES_BUFFER_SIZE = 10] = "SETUP_MESSAGES_BUFFER_SIZE");
+      })(i4 || (i4 = {})), (function (e7) {
+        (e7[e7.HELLO = 0] = "HELLO", e7[e7.ABORT = 1] = "ABORT", e7[e7.ENTRY = 2] = "ENTRY");
       })(u5 || (u5 = {})));
-      var i4 = class _i {
+      var r4 = class _r {
         constructor(e7, [t7], n6, o6) {
-          (this.id = "__runner_module_loader", this.__loadedPlugins = new Map(), this.__moduleRequestChannel = t7, this.__conductor = n6, this.__evaluator = o6, _i.instance = this);
+          (this.id = "__runner_module_loader", this.__loadedPlugins = new Map(), this.__moduleRequestChannel = t7, this.__conductor = n6, this.__evaluator = o6, _r.instance = this);
         }
         requestModule(n6) {
           return e6(this, void 0, void 0, function* () {
             return (this.__loadedPlugins.has(n6) || this.__loadedPlugins.set(n6, new Promise((o6, _5) => {
-              const u6 = i5 => e6(this, void 0, void 0, function* () {
+              const i5 = u6 => e6(this, void 0, void 0, function* () {
                 try {
-                  if (i5.moduleName !== n6) return;
-                  if ((this.__moduleRequestChannel.unsubscribe(u6), i5.type === t6.MODULE_RESPONSE)) {
-                    const e7 = yield import(i5.moduleURL).then(e8 => e8.default(() => {}).default), t7 = this.__conductor.registerPlugin(e7, this.__evaluator, {
-                      tabs: i5.tabs,
-                      loadTab: e8 => {
-                        if (!i5.tabs.includes(e8)) throw new Error(`Tab ${e8} not found in module ${n6}`);
-                        this.__conductor.hostLoadPlugin(e8);
-                      }
+                  if (u6.moduleName !== n6) return;
+                  if ((this.__moduleRequestChannel.unsubscribe(i5), u6.type === t6.MODULE_RESPONSE)) {
+                    const t7 = yield import(u6.moduleURL).then(e7 => e7.default(() => {}).default), _6 = this.__conductor.registerPlugin(t7, this.__evaluator, {
+                      tabs: u6.tabs,
+                      loadTab: t8 => e6(this, void 0, void 0, function* () {
+                        if (!u6.tabs.includes(t8)) throw new Error(`Tab ${t8} not found in module ${n6}`);
+                        yield this.__conductor.hostLoadPlugin(t8);
+                      })
                     });
-                    (yield t7.initialise(), o6(t7));
-                  } else if (i5.type === t6.MODULE_ERROR) throw Error(i5.error);
+                    (yield _6.initialise(), o6(_6));
+                  } else if (u6.type === t6.MODULE_ERROR) throw Error(u6.error);
                 } catch (e7) {
                   (this.__loadedPlugins.delete(n6), _5(e7));
                 }
               });
-              (this.__moduleRequestChannel.subscribe(u6), this.__moduleRequestChannel.send({
+              (this.__moduleRequestChannel.subscribe(i5), this.__moduleRequestChannel.send({
                 type: t6.REQUEST_MODULE,
                 moduleName: n6
               }));
@@ -6072,12 +6962,54 @@ If you see this error, please report it to the administrators.`;
           });
         }
       };
-      (i4.channelAttach = ["module_config"], i4.instance = null);
+      (r4.channelAttach = ["module_config"], r4.instance = null);
       function __decorate(decorators, target, key, desc) {
-        var c4 = arguments.length, r4 = c4 < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d3;
-        if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r4 = Reflect.decorate(decorators, target, key, desc); else for (var i5 = decorators.length - 1; i5 >= 0; i5--) if (d3 = decorators[i5]) r4 = (c4 < 3 ? d3(r4) : c4 > 3 ? d3(target, key, r4) : d3(target, key)) || r4;
-        return (c4 > 3 && r4 && Object.defineProperty(target, key, r4), r4);
+        var c4 = arguments.length, r5 = c4 < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d3;
+        if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r5 = Reflect.decorate(decorators, target, key, desc); else for (var i5 = decorators.length - 1; i5 >= 0; i5--) if (d3 = decorators[i5]) r5 = (c4 < 3 ? d3(r5) : c4 > 3 ? d3(target, key, r5) : d3(target, key)) || r5;
+        return (c4 > 3 && r5 && Object.defineProperty(target, key, r5), r5);
       }
+      var displayError = (context, error2, type) => __async(null, null, function* () {
+        const name2 = typeof error2 === "object" && error2 !== null && ("name" in error2) && typeof error2.name === "string" ? error2.name : "Error";
+        const message = typeof error2 === "object" && error2 !== null && ("message" in error2) && typeof error2.message === "string" ? error2.message : String(error2);
+        if (context.streams.initialised) {
+          yield context.streams.stderr.writer.write({
+            name: name2,
+            message,
+            errorType: type
+          });
+        }
+        return {
+          type: "error",
+          message
+        };
+      });
+      var displayOutput = (context, output) => __async(null, null, function* () {
+        if (context.streams.initialised) {
+          yield context.streams.stdout.writer.write(output);
+        }
+      });
+      var receiveInput = (context, prompt) => __async(null, null, function* () {
+        var _a, _b;
+        if (context.streams.initialised) {
+          (_b = (_a = context.streams).flushStdout) == null ? void 0 : _b.call(_a);
+          context.streams.stdin.setNextPrompt(prompt);
+          const reader = context.streams.stdin.reader;
+          const {value} = yield reader.read();
+          return value != null ? value : "";
+        }
+        return "";
+      });
+      var destroyStreams = context => __async(null, null, function* () {
+        if (context.streams.initialised) {
+          context.streams.stdout.writer.releaseLock();
+          context.streams.stderr.writer.releaseLock();
+          context.streams.stdin.reader.releaseLock();
+          yield Promise.allSettled([context.streams.stdout.stream.close(), context.streams.stderr.stream.close(), context.streams.stdin.stream.cancel()]);
+        }
+        context.streams = {
+          initialised: false
+        };
+      });
       var linkedListPrelude = `
 
 def is_llist(xs):
@@ -6303,6 +7235,93 @@ def _filter(pred, xs, acc):
         else:
             return _filter(pred, tail(xs), acc)
 `;
+      function isProperChain(value, ops) {
+        let slow = value;
+        let fast = value;
+        for (; ; ) {
+          for (let step = 0; step < 2; step++) {
+            const pair2 = ops.parts(fast);
+            if (!pair2) return ops.isNone(fast);
+            fast = pair2[1];
+          }
+          slow = ops.parts(slow)[1];
+          const atFast = ops.parts(fast);
+          if (atFast && atFast === ops.parts(slow)) return false;
+        }
+      }
+      function llistText(value, ops) {
+        const onPath = new Set();
+        function text2(node) {
+          if (isProperChain(node, ops)) {
+            const chain = [];
+            for (let cell = ops.parts(node); cell; cell = ops.parts(cell[1])) chain.push(cell);
+            const elements = chain.map(cell => {
+              onPath.add(cell);
+              return elementText(cell[0]);
+            });
+            chain.forEach(cell => onPath.delete(cell));
+            return `llist(${elements.join(", ")})`;
+          }
+          return bracketText(node);
+        }
+        function elementText(node) {
+          const pair2 = ops.parts(node);
+          return pair2 && onPath.has(pair2) ? "[...]" : text2(node);
+        }
+        function bracketText(node) {
+          const entered = [];
+          const heads = [];
+          let end;
+          for (let current = node; ; ) {
+            const pair2 = ops.parts(current);
+            if (!pair2) {
+              end = ops.leaf(current);
+              break;
+            }
+            if (onPath.has(pair2)) {
+              end = "[...]";
+              break;
+            }
+            onPath.add(pair2);
+            entered.push(pair2);
+            heads.push(elementText(pair2[0]));
+            current = pair2[1];
+          }
+          entered.forEach(pair2 => onPath.delete(pair2));
+          return heads.map(head => `[${head}, `).join("") + end + ("]").repeat(heads.length);
+        }
+        return elementText(value);
+      }
+      function compareCodePoints(a5, b2) {
+        if (a5 === b2) return 0;
+        let i5 = 0;
+        let j2 = 0;
+        while (i5 < a5.length && j2 < b2.length) {
+          const x2 = a5.codePointAt(i5);
+          const y2 = b2.codePointAt(j2);
+          if (x2 !== y2) return x2 < y2 ? -1 : 1;
+          i5 += x2 > 65535 ? 2 : 1;
+          j2 += y2 > 65535 ? 2 : 1;
+        }
+        return i5 < a5.length ? 1 : j2 < b2.length ? -1 : 0;
+      }
+      var NOT_PRINTABLE = /^[\p{Cc}\p{Cf}\p{Cs}\p{Co}\p{Cn}\p{Zl}\p{Zp}\p{Zs}]$/u;
+      function escapeCodePoint(code) {
+        if (code < 256) return `\\x${code.toString(16).padStart(2, "0")}`;
+        if (code < 65536) return `\\u${code.toString(16).padStart(4, "0")}`;
+        return `\\U${code.toString(16).padStart(8, "0")}`;
+      }
+      function pythonStringRepr(s8) {
+        const quote = s8.includes("'") && !s8.includes('"') ? '"' : "'";
+        let out = quote;
+        for (const ch of s8) {
+          const code = ch.codePointAt(0);
+          if (ch === quote || ch === "\\") out += `\\${ch}`; else if (ch === "\n") out += "\\n"; else if (ch === "\r") out += "\\r"; else if (ch === "	") out += "\\t"; else if (code < 32 || code === 127 || ch !== " " && NOT_PRINTABLE.test(ch)) {
+            out += escapeCodePoint(code);
+          } else out += ch;
+        }
+        return out + quote;
+      }
       var MAX_LIST_DISPLAY_LENGTH = 100;
       function toPythonFloat$1(num2) {
         if (Object.is(num2, -0)) {
@@ -6329,11 +7348,7 @@ def _filter(pred, xs, acc):
         return num2.toString();
       }
       function escape$1(str) {
-        let escaped = JSON.stringify(str);
-        if (!(str.includes("'") && !str.includes('"'))) {
-          escaped = `'${escaped.slice(1, -1).replace(/'/g, "\\'").replace(/\\"/g, '"')}'`;
-        }
-        return escaped;
+        return pythonStringRepr(str);
       }
       var stringify$1 = (value, indent = 2, splitlineThreshold = 80) => {
         if (typeof indent === "string") {
@@ -6671,6 +7686,7 @@ def _filter(pred, xs, acc):
         GroupName2["PAIRMUTATORS"] = "pair-mutators";
         GroupName2["MCE"] = "mce";
         GroupName2["DATA_VISUALIZER"] = "data-visualizer";
+        GroupName2["EV3"] = "ev3";
       })(GroupName || (GroupName = {}));
       var minArgMap = new Map();
       function Validate(minArgs, maxArgs, functionName, strict) {
@@ -6713,11 +7729,7 @@ def _filter(pred, xs, acc):
         return num2.toString();
       }
       function escape(str) {
-        let escaped = JSON.stringify(str);
-        if (!(str.includes("'") && !str.includes('"'))) {
-          escaped = `'${escaped.slice(1, -1).replace(/'/g, "\\'").replace(/\\"/g, '"')}'`;
-        }
-        return escaped;
+        return pythonStringRepr(str);
       }
       function toPythonList(obj) {
         return stringify$1(obj);
@@ -6762,12 +7774,12 @@ def _filter(pred, xs, acc):
       var isPair = value => {
         return value.type === "list" && value.value.length === 2;
       };
-      var isProperList = value => {
-        if (value.type === "none") {
-          return true;
-        }
-        return isPair(value) && isProperList(value.value[1]);
+      var VALUE_OPS = {
+        parts: value => isPair(value) ? value.value : void 0,
+        isNone: value => value.type === "none",
+        leaf: value => toPythonString(value, true)
       };
+      var isProperList = value => isProperChain(value, VALUE_OPS);
       var LinkedListBuiltins = class _LinkedListBuiltins {
         static pair(args, _source, _command, _context) {
           return {
@@ -6809,31 +7821,12 @@ def _filter(pred, xs, acc):
         static _is_llist(value) {
           return isProperList(value);
         }
-        static _print_llist(value, source2, command, context) {
-          if (!_LinkedListBuiltins._is_llist(value)) {
-            if (!isPair(value)) {
-              return toPythonString(value, true);
-            }
-            const string1 = _LinkedListBuiltins._print_llist(value.value[0], source2, command, context);
-            const string2 = _LinkedListBuiltins._print_llist(value.value[1], source2, command, context);
-            return "[" + string1 + ", " + string2 + "]";
-          }
-          let string = "llist(";
-          let current = value;
-          while (current.type == "list" && current.value.length === 2) {
-            string += _LinkedListBuiltins._print_llist(current.value[0], source2, command, context);
-            string += ", ";
-            current = _LinkedListBuiltins.tail([current], source2, command, context);
-          }
-          if (string.endsWith(", ")) {
-            string = string.slice(0, -2);
-          }
-          string += ")";
-          return string;
+        static _print_llist(value) {
+          return llistText(value, VALUE_OPS);
         }
         static print_llist(args, source2, command, context) {
           return __async(this, null, function* () {
-            const stringValue = _LinkedListBuiltins._print_llist(args[0], source2, command, context);
+            const stringValue = _LinkedListBuiltins._print_llist(args[0]);
             yield displayOutput(context, stringValue + "\n");
             return {
               type: "none"
@@ -6862,2046 +7855,11 @@ def _filter(pred, xs, acc):
         prelude: linkedListPrelude,
         builtins: linkedListBuiltins
       };
-      var ModuleNotFoundError = class extends RuntimeSourceError {
-        constructor(moduleName) {
-          super();
-          this.moduleName = moduleName;
-          this.message = `Module "${moduleName}" not found.`;
-        }
-      };
-      var RelativeImportNotSupportedError = class extends RuntimeSourceError {
-        constructor(node) {
-          super(node);
-          this.message = RELATIVE_IMPORT_NOT_SUPPORTED_MESSAGE;
-        }
-      };
-      function loadModules(context, moduleNames) {
-        return __async(this, null, function* () {
-          yield Promise.all(moduleNames.map(moduleName => __async(null, null, function* () {
-            try {
-              if (!i4.instance) {
-                throw new Error("ModuleLoaderRunnerPlugin is not initialized");
-              }
-              const pluginObj = yield i4.instance.requestModule(moduleName);
-              context.nativeStorage.loadedModules[moduleName] = Object.fromEntries((pluginObj == null ? void 0 : pluginObj.exports.map(t7 => [t7.symbol, t7])) || []);
-            } catch (e7) {
-              handleRuntimeError(context, new ModuleNotFoundError(moduleName));
-            }
-          })));
-        });
-      }
-      function flattenProperList(value) {
-        const result = [];
-        let current = value;
-        while (current.type === "list") {
-          result.push(current.value[0]);
-          current = current.value[1];
-        }
-        return result;
-      }
-      function pythonToModule(context, code, command, value) {
-        return __async(this, null, function* () {
-          if (!context.evaluator) {
-            throw new Error("Context is not properly initialized with evaluator");
-          }
-          switch (value.type) {
-            case "number":
-              return {
-                type: E4.NUMBER,
-                value: value.value
-              };
-            case "bool":
-              return {
-                type: E4.BOOLEAN,
-                value: value.value
-              };
-            case "string":
-              return {
-                type: E4.CONST_STRING,
-                value: value.value
-              };
-            case "none":
-              return {
-                type: E4.EMPTY_LIST,
-                value: null
-              };
-            case "list":
-              {
-                const flatElements = isProperList(value) ? flattenProperList(value) : value.value;
-                const elements = yield Promise.all(flatElements.map(el => pythonToModule(context, code, command, el)));
-                const array = yield context.evaluator.array_make(E4.ANY, elements.length, {
-                  type: E4.VOID,
-                  value: void 0
-                });
-                for (let i5 = 0; i5 < elements.length; i5++) {
-                  yield context.evaluator.array_set(array, i5, elements[i5]);
-                }
-                return array;
-              }
-            case "opaque":
-              return {
-                type: E4.OPAQUE,
-                value: value.value
-              };
-            case "builtin":
-              if (("id" in value.func) && typeof value.func.id === "number" && value.func.id !== null) {
-                return {
-                  type: E4.CLOSURE,
-                  value: value.func.id
-                };
-              }
-              function builtinFunc(...args) {
-                return __asyncGenerator(this, null, function* () {
-                  const result = yield new __await(value.func(yield new __await(Promise.all(args.map(arg => moduleToPython(context, code, command, arg)))), code, command, context));
-                  if (result === void 0) {
-                    return {
-                      type: E4.VOID,
-                      value: void 0
-                    };
-                  }
-                  if (("next" in result)) {
-                    return yield* __yieldStar(result);
-                  }
-                  return pythonToModule(context, code, command, result);
-                });
-              }
-              return context.evaluator.closure_make({
-                returnType: E4.ANY,
-                args: Array(value.minArgs).fill(E4.ANY)
-              }, builtinFunc, void 0, true);
-            case "bigint":
-              return {
-                type: E4.NUMBER,
-                value: Number(value.value)
-              };
-            case "closure":
-              const value2 = value;
-              function closureFunc(...args) {
-                return __asyncGenerator(this, null, function* () {
-                  context.control.push(appInstr(args.length, command));
-                  context.stash.push(value2);
-                  for (const arg of args) {
-                    context.stash.push(yield new __await(moduleToPython(context, code, command, arg)));
-                  }
-                  yield;
-                  return pythonToModule(context, code, command, context.stash.pop());
-                });
-              }
-              const arity = (value.closure.node.parameters.findIndex(p3 => p3.isStarred) + 1 || value.closure.node.parameters.length + 1) - 1;
-              return context.evaluator.closure_make({
-                returnType: E4.ANY,
-                args: Array(arity).fill(E4.ANY)
-              }, closureFunc, void 0, value.closure.node.parameters.some(p3 => p3.isStarred));
-            case "complex":
-            case "multi_lambda":
-            case "error":
-            case "function":
-              throw new Error("This construct is not supported in module interop");
-          }
-        });
-      }
-      function readCompoundElements(evaluator, value) {
-        return __async(this, null, function* () {
-          if (value.type === E4.PAIR) {
-            return [yield evaluator.pair_head(value), yield evaluator.pair_tail(value)];
-          }
-          const length = yield evaluator.array_length(value);
-          return Promise.all(Array.from({
-            length
-          }, (_5, i5) => evaluator.array_get(value, i5)));
-        });
-      }
-      function moduleToPython(context, code, command, value) {
-        return __async(this, null, function* () {
-          if (!context.evaluator) {
-            throw new Error("Context is not properly initialized with evaluator");
-          }
-          switch (value.type) {
-            case E4.NUMBER:
-              return {
-                type: "number",
-                value: value.value
-              };
-            case E4.INTEGER:
-              return {
-                type: "number",
-                value: Number(value.value)
-              };
-            case E4.BOOLEAN:
-              return {
-                type: "bool",
-                value: value.value
-              };
-            case E4.CONST_STRING:
-              return {
-                type: "string",
-                value: value.value
-              };
-            case E4.VOID:
-            case E4.EMPTY_LIST:
-              return {
-                type: "none"
-              };
-            case E4.OPAQUE:
-              return {
-                type: "opaque",
-                value: value.value
-              };
-            case E4.ARRAY:
-            case E4.PAIR:
-              {
-                const elements = yield readCompoundElements(context.evaluator, value);
-                return {
-                  type: "list",
-                  value: yield Promise.all(elements.map(el => moduleToPython(context, code, command, el)))
-                };
-              }
-            case E4.CLOSURE:
-              function builtinGenerator(args, code2, command2, context2) {
-                return __asyncGenerator(this, null, function* () {
-                  const result = yield* __yieldStar(context2.evaluator.closure_call(value, yield new __await(Promise.all(args.map(arg => pythonToModule(context2, code2, command2, arg)))), E4.ANY));
-                  return result;
-                });
-              }
-              builtinGenerator.id = value.value;
-              return {
-                type: "builtin",
-                minArgs: yield context.evaluator.closure_arity(value),
-                name: "closure",
-                func: builtinGenerator
-              };
-          }
-        });
-      }
-      function evaluateUnaryExpression(code, command, context, operator, value) {
-        switch (operator) {
-          case TokenType.NOT:
-            if (value.type === "bool") {
-              return {
-                type: "bool",
-                value: isFalsy(value)
-              };
-            }
-            handleRuntimeError(context, new UnsupportedOperandTypeError(code, command, context, value.type, "", operatorTranslator(operator)));
-          case TokenType.MINUS:
-            switch (value.type) {
-              case "number":
-                return {
-                  type: "number",
-                  value: -value.value
-                };
-              case "bigint":
-                return {
-                  type: "bigint",
-                  value: -value.value
-                };
-              case "complex":
-                return {
-                  type: "complex",
-                  value: new PyComplexNumber(-value.value.real, -value.value.imag)
-                };
-              default:
-                handleRuntimeError(context, new UnsupportedOperandTypeError(code, command, context, value.type, "", operatorTranslator(operator)));
-            }
-          case TokenType.PLUS:
-            switch (value.type) {
-              case "number":
-              case "bigint":
-              case "complex":
-                return value;
-              default:
-                handleRuntimeError(context, new UnsupportedOperandTypeError(code, command, context, value.type, "", operatorTranslator(operator)));
-            }
-          default:
-            handleRuntimeError(context, new UnsupportedOperandTypeError(code, command, context, value.type, "", operatorTranslator(operator)));
-        }
-      }
-      function isNaNValue(value) {
-        if (value.type === "number") return Number.isNaN(value.value);
-        if (value.type === "complex") return Number.isNaN(value.value.real) || Number.isNaN(value.value.imag);
-        return false;
-      }
-      function asIntIfBool(value) {
-        return value.type === "bool" ? {
-          type: "bigint",
-          value: value.value ? BigInt("1") : BigInt("0")
-        } : value;
-      }
-      function isOrderable(value) {
-        return value.type === "bigint" || value.type === "number" || value.type === "bool";
-      }
-      function structuralEquals(code, command, context, operator, left, right, restrictChapter12) {
-        if (restrictChapter12 && (excludedFromChapter12Equality(left) || excludedFromChapter12Equality(right))) {
-          handleRuntimeError(context, new UnsupportedOperandTypeError(code, command, context, left.type, right.type, operatorTranslator(operator)));
-        }
-        if (left === right) {
-          return true;
-        }
-        left = asIntIfBool(left);
-        right = asIntIfBool(right);
-        if (isNaNValue(left) || isNaNValue(right)) {
-          return false;
-        }
-        if (left.type == "complex" || right.type == "complex") {
-          if (!isCoercedComplex(left) || !isCoercedComplex(right)) {
-            return false;
-          }
-          return PyComplexNumber.fromValue(context, code, command, left.value).equals(PyComplexNumber.fromValue(context, code, command, right.value));
-        }
-        if (isNumeric(left) && isNumeric(right)) {
-          return pyCompare(left, right) === 0;
-        }
-        if (left.type != right.type) {
-          return false;
-        }
-        if (left.type == "none") {
-          return true;
-        }
-        if (left.type == "list" && right.type == "list") {
-          return left.value.length === right.value.length && left.value.every((element, i5) => structuralEquals(code, command, context, operator, element, right.value[i5], restrictChapter12));
-        }
-        if (("value" in left) && ("value" in right)) {
-          return left.value === right.value;
-        }
-        return left == right;
-      }
-      function excludedFromChapter12Equality(value) {
-        return value.type === "bool" || value.type === "closure" || value.type === "builtin";
-      }
-      function handleExpandedEquality(code, command, context, operator, left, right, restrictChapter12 = false) {
-        if (isNaNValue(left) || isNaNValue(right)) {
-          return {
-            type: "bool",
-            value: operator == TokenType.NOTEQUAL
-          };
-        }
-        return {
-          type: "bool",
-          value: operator == TokenType.NOTEQUAL !== structuralEquals(code, command, context, operator, left, right, restrictChapter12)
-        };
-      }
-      function pyIdentical(left, right) {
-        if (left === right) {
-          return true;
-        }
-        if (left.type !== right.type) {
-          return false;
-        }
-        switch (left.type) {
-          case "none":
-            return true;
-          case "list":
-            return left === right;
-          case "complex":
-            return right.type === "complex" && left.value.equals(right.value);
-          default:
-            if (("value" in left) && ("value" in right)) {
-              return left.value === right.value;
-            }
-            if (("closure" in left) && ("closure" in right)) {
-              return left.closure === right.closure;
-            }
-            return left === right;
-        }
-      }
-      function evaluateBinaryExpression(code, command, context, operator, left, right, variant) {
-        if ((operator == TokenType.DOUBLEEQUAL || operator == TokenType.NOTEQUAL) && variant >= 3) {
-          return handleExpandedEquality(code, command, context, operator, left, right);
-        }
-        if ((operator == TokenType.DOUBLEEQUAL || operator == TokenType.NOTEQUAL) && !excludedFromChapter12Equality(left) && !excludedFromChapter12Equality(right)) {
-          return handleExpandedEquality(code, command, context, operator, left, right, true);
-        }
-        if (variant >= 3 && isOrderable(left) && isOrderable(right) && (operator == TokenType.LESS || operator == TokenType.LESSEQUAL || operator == TokenType.GREATER || operator == TokenType.GREATEREQUAL)) {
-          left = asIntIfBool(left);
-          right = asIntIfBool(right);
-        }
-        if ((operator == TokenType.IS || operator == TokenType.ISNOT) && variant >= 3) {
-          return {
-            type: "bool",
-            value: operator == TokenType.ISNOT !== pyIdentical(left, right)
-          };
-        }
-        if (left.type === "complex" || right.type === "complex") {
-          if (!isCoercedComplex(right) || !isCoercedComplex(left)) {
-            handleRuntimeError(context, new UnsupportedOperandTypeError(code, command, context, left.type, right.type, operatorTranslator(operator)));
-          }
-          const leftComplex = PyComplexNumber.fromValue(context, code, command, left.value);
-          const rightComplex = PyComplexNumber.fromValue(context, code, command, right.value);
-          let result;
-          switch (operator) {
-            case TokenType.PLUS:
-              result = leftComplex.add(rightComplex);
-              break;
-            case TokenType.MINUS:
-              result = leftComplex.sub(rightComplex);
-              break;
-            case TokenType.STAR:
-              result = leftComplex.mul(rightComplex);
-              break;
-            case TokenType.SLASH:
-              result = leftComplex.div(code, command, context, rightComplex);
-              break;
-            case TokenType.DOUBLESTAR:
-              result = leftComplex.pow(rightComplex);
-              break;
-            default:
-              handleRuntimeError(context, new UnsupportedOperandTypeError(code, command, context, left.type, right.type, operatorTranslator(operator)));
-          }
-          return {
-            type: "complex",
-            value: result
-          };
-        }
-        if (left.type === "none" || right.type === "none") {
-          handleRuntimeError(context, new UnsupportedOperandTypeError(code, command, context, left.type, right.type, operatorTranslator(operator)));
-        }
-        if (variant >= 3 && operator === TokenType.STAR && (left.type === "list" || right.type === "list")) {
-          const list2 = left.type === "list" ? left : right;
-          const other = left.type === "list" ? right : left;
-          if (other.type !== "bigint") {
-            handleRuntimeError(context, new ListMultiplyTypeError(code, command, context));
-          }
-          const count = Number(other.value);
-          const repeated = [];
-          for (let i5 = 0; i5 < count; i5++) {
-            for (const val of list2.value) {
-              repeated.push(val);
-            }
-          }
-          return {
-            type: "list",
-            value: repeated
-          };
-        }
-        if (left.type == "list" || right.type == "list") {
-          handleRuntimeError(context, new UnsupportedOperandTypeError(code, command, context, left.type, right.type, operatorTranslator(operator)));
-        }
-        if (left.type === "string" || right.type === "string") {
-          if (operator === TokenType.PLUS) {
-            if (left.type === "string" && right.type === "string") {
-              return {
-                type: "string",
-                value: left.value + right.value
-              };
-            } else {
-              handleRuntimeError(context, new UnsupportedOperandTypeError(code, command, context, left.type, right.type, operatorTranslator(operator)));
-            }
-          }
-          if (left.type === "string" && right.type === "string") {
-            switch (operator) {
-              case TokenType.LESS:
-                return {
-                  type: "bool",
-                  value: left.value < right.value
-                };
-              case TokenType.LESSEQUAL:
-                return {
-                  type: "bool",
-                  value: left.value <= right.value
-                };
-              case TokenType.GREATER:
-                return {
-                  type: "bool",
-                  value: left.value > right.value
-                };
-              case TokenType.GREATEREQUAL:
-                return {
-                  type: "bool",
-                  value: left.value >= right.value
-                };
-            }
-          }
-          handleRuntimeError(context, new UnsupportedOperandTypeError(code, command, context, left.type, right.type, operatorTranslator(operator)));
-        }
-        if (!isNumeric(left) || !isNumeric(right)) {
-          handleRuntimeError(context, new UnsupportedOperandTypeError(code, command, context, left.type, right.type, operatorTranslator(operator)));
-        }
-        switch (operator) {
-          case TokenType.PLUS:
-          case TokenType.MINUS:
-          case TokenType.STAR:
-          case TokenType.SLASH:
-          case TokenType.DOUBLESLASH:
-          case TokenType.PERCENT:
-          case TokenType.DOUBLESTAR:
-            if (left.type === "number" || right.type === "number") {
-              const l3 = Number(left.value);
-              const r4 = Number(right.value);
-              switch (operator) {
-                case TokenType.PLUS:
-                  return {
-                    type: "number",
-                    value: l3 + r4
-                  };
-                case TokenType.MINUS:
-                  return {
-                    type: "number",
-                    value: l3 - r4
-                  };
-                case TokenType.STAR:
-                  return {
-                    type: "number",
-                    value: l3 * r4
-                  };
-                case TokenType.SLASH:
-                  if (r4 === 0) {
-                    handleRuntimeError(context, new ZeroDivisionError(code, command));
-                  }
-                  return {
-                    type: "number",
-                    value: l3 / r4
-                  };
-                case TokenType.DOUBLESLASH:
-                  if (r4 === 0) {
-                    handleRuntimeError(context, new ZeroDivisionError(code, command));
-                  }
-                  return {
-                    type: "number",
-                    value: Math.floor(l3 / r4)
-                  };
-                case TokenType.PERCENT:
-                  if (r4 === 0) {
-                    handleRuntimeError(context, new ZeroDivisionError(code, command));
-                  }
-                  const mod2 = pythonMod(l3, r4);
-                  if (typeof mod2 === "bigint") {
-                    return {
-                      type: "bigint",
-                      value: mod2
-                    };
-                  }
-                  return {
-                    type: "number",
-                    value: mod2
-                  };
-                case TokenType.DOUBLESTAR:
-                  if (l3 === 0 && r4 < 0) {
-                    handleRuntimeError(context, new ZeroDivisionError(code, command));
-                  }
-                  return {
-                    type: "number",
-                    value: __pow(l3, r4)
-                  };
-              }
-            }
-            if (left.type === "bigint" && right.type === "bigint") {
-              const l3 = left.value;
-              const r4 = right.value;
-              switch (operator) {
-                case TokenType.PLUS:
-                  return {
-                    type: "bigint",
-                    value: l3 + r4
-                  };
-                case TokenType.MINUS:
-                  return {
-                    type: "bigint",
-                    value: l3 - r4
-                  };
-                case TokenType.STAR:
-                  return {
-                    type: "bigint",
-                    value: l3 * r4
-                  };
-                case TokenType.SLASH:
-                  if (r4 === BigInt("0")) {
-                    handleRuntimeError(context, new ZeroDivisionError(code, command));
-                  }
-                  return {
-                    type: "number",
-                    value: Number(l3) / Number(r4)
-                  };
-                case TokenType.DOUBLESLASH:
-                  if (r4 === BigInt("0")) {
-                    handleRuntimeError(context, new ZeroDivisionError(code, command));
-                  }
-                  return {
-                    type: "bigint",
-                    value: (l3 - pythonMod(l3, r4)) / r4
-                  };
-                case TokenType.PERCENT:
-                  if (r4 === BigInt("0")) {
-                    handleRuntimeError(context, new ZeroDivisionError(code, command));
-                  }
-                  const mod2 = pythonMod(l3, r4);
-                  if (typeof mod2 === "bigint") {
-                    return {
-                      type: "bigint",
-                      value: mod2
-                    };
-                  }
-                  return {
-                    type: "number",
-                    value: mod2
-                  };
-                case TokenType.DOUBLESTAR:
-                  if (l3 === BigInt("0") && r4 < BigInt("0")) {
-                    handleRuntimeError(context, new ZeroDivisionError(code, command));
-                  }
-                  if (r4 < BigInt("0")) return {
-                    type: "number",
-                    value: __pow(Number(l3), Number(r4))
-                  };
-                  return {
-                    type: "bigint",
-                    value: __pow(l3, r4)
-                  };
-              }
-            }
-            break;
-          case TokenType.LESS:
-          case TokenType.LESSEQUAL:
-          case TokenType.GREATER:
-          case TokenType.GREATEREQUAL:
-            {
-              if (isNaNValue(left) || isNaNValue(right)) {
-                return {
-                  type: "bool",
-                  value: false
-                };
-              }
-              const cmp = pyCompare(left, right);
-              let result;
-              switch (operator) {
-                case TokenType.LESS:
-                  result = cmp < 0;
-                  break;
-                case TokenType.LESSEQUAL:
-                  result = cmp <= 0;
-                  break;
-                case TokenType.GREATER:
-                  result = cmp > 0;
-                  break;
-                case TokenType.GREATEREQUAL:
-                  result = cmp >= 0;
-                  break;
-                default:
-                  return {
-                    type: "error",
-                    message: "Unreachable in evaluateBinaryExpression - comparison"
-                  };
-              }
-              return {
-                type: "bool",
-                value: result
-              };
-            }
-        }
-        handleRuntimeError(context, new UnsupportedOperandTypeError(code, command, context, left.type, right.type, operatorTranslator(operator)));
-      }
-      function pyCompare(val1, val2) {
-        return numericCompare(val1.value, val2.value);
-      }
-      function isFalsy(value) {
-        switch (value.type) {
-          case "bigint":
-            return value.value === BigInt("0");
-          case "number":
-            return value.value === 0;
-          case "bool":
-            return !value.value;
-          case "string":
-            return value.value === "";
-          case "complex":
-            return value.value.real === 0 && value.value.imag == 0;
-          case "none":
-            return true;
-          default:
-            return false;
-        }
-      }
-      var source = "";
-      function filterImportDeclarations(program) {
-        const importNodeMap = new Map();
-        for (const stmt of program.statements) {
-          if (stmt instanceof StmtNS.FromImport) {
-            const moduleName = stmt.module.lexeme;
-            if (!importNodeMap.has(moduleName)) {
-              importNodeMap.set(moduleName, []);
-            }
-            importNodeMap.get(moduleName).push(...stmt.names.map(spec => {
-              var _a;
-              return {
-                name: spec.name.lexeme,
-                alias: (_a = spec.alias) == null ? void 0 : _a.lexeme,
-                node: stmt
-              };
-            }));
-          }
-        }
-        return importNodeMap;
-      }
-      function evaluateImports(program, context, code) {
-        return __async(this, null, function* () {
-          var _a;
-          const importNodeMap = filterImportDeclarations(program);
-          if (importNodeMap.size === 0) {
-            return;
-          }
-          if (context.evaluator === null || context.conductor === null) {
-            throw new Error("Context is not properly initialized with evaluator and conductor");
-          }
-          for (const nodes of importNodeMap.values()) {
-            const offending = nodes.find(n6 => n6.node.level > 0);
-            if (offending !== void 0) {
-              handleRuntimeError(context, new RelativeImportNotSupportedError(offending.node));
-            }
-          }
-          yield loadModules(context, [...importNodeMap.keys()]);
-          for (const [moduleName, nodes] of importNodeMap) {
-            for (const node of nodes) {
-              const importedFunc = (_a = context.nativeStorage.loadedModules[moduleName]) == null ? void 0 : _a[node.name];
-              if (!importedFunc) {
-                throw new ModuleFunctionNotFoundError(moduleName, moduleName, node.name, node.node);
-              }
-            }
-            yield Promise.all(nodes.map(node => __async(null, null, function* () {
-              const importedFunc = context.nativeStorage.loadedModules[moduleName][node.name];
-              pyDefineVariable(context, node.alias || node.name, yield moduleToPython(context, code, void 0, importedFunc.value));
-            })));
-          }
-        });
-      }
-      function generateCSEMachineStateStream(code, context, control, stash, stepLimit, recursionLimit, variant, isPrelude = false) {
-        return __asyncGenerator(this, null, function* () {
-          context.variant = variant;
-          yield new __await(evaluateImports(control.peek(), context, code));
-          let steps = 0;
-          let command = control.peek();
-          if (command && isNode$1(command)) {
-            context.runtime.nodes.unshift(command);
-          }
-          const globalEnvironment = getGlobalEnvironment(context);
-          if (globalEnvironment) {
-            pyDefineVariable(context, "__program__", {
-              type: "string",
-              value: code
-            }, globalEnvironment);
-          }
-          while (command) {
-            if (!isPrelude && steps === stepLimit) {
-              const node = isNode$1(command) ? command : command.srcNode;
-              const stmtOrExpr = isStatementSequence(node) ? node.body[0] : node;
-              handleRuntimeError(context, new StepLimitExceededError(source, stmtOrExpr));
-            }
-            if (!isPrelude && envChanging(command)) {
-              context.runtime.changepointSteps.push(steps + 1);
-            }
-            if (!isPrelude && isInstr(command) && command.instrType === InstrType.APPLICATION) {
-              const callee = stash.peekAt(command.numOfArgs);
-              if ((callee == null ? void 0 : callee.type) === "builtin" && callee.name === "breakpoint") {
-                context.runtime.breakpointSteps.push(steps - 1);
-                context.runtime.break = true;
-              }
-            }
-            if (!isPrelude && isNode$1(command) && command.hasBreakpoint) {
-              context.runtime.breakpointSteps.push(steps - 1);
-              context.runtime.break = true;
-            }
-            control.pop();
-            if (isNode$1(command)) {
-              const node = command;
-              context.runtime.nodes.shift();
-              context.runtime.nodes.unshift(command);
-              const nodeKind = node.kind;
-              if (!isDeclaredEvaluator(nodeKind)) {
-                handleRuntimeError(context, new UnknownEvaluatorError(node.kind));
-              }
-              yield new __await(cmdEvaluators[nodeKind](code, node, context, control, stash, isPrelude, variant));
-              if (context.runtime.break && context.runtime.debuggerOn) ;
-            } else {
-              const instrType = command.instrType;
-              if (!isDeclaredEvaluator(instrType)) {
-                handleRuntimeError(context, new UnknownEvaluatorError(command.instrType));
-              }
-              yield new __await(cmdEvaluators[instrType](code, command, context, control, stash, isPrelude, variant));
-              checkStackOverFlow(code, command, context, control, recursionLimit);
-            }
-            command = control.peek();
-            steps += 1;
-            if (!isPrelude) {
-              context.runtime.envStepsTotal = steps;
-            }
-            yield {
-              stash,
-              control,
-              steps
-            };
-          }
-        });
-      }
-      function isDeclaredEvaluator(kind) {
-        return (kind in cmdEvaluators);
-      }
-      var cmdEvaluators = {
-        FileInput: function (_code, fileInput, context, control, _stash, isPrelude) {
-          while (currentEnvironment(context).name !== "global" && currentEnvironment(context).name !== "programEnvironment" && currentEnvironment(context).name !== "prelude") {
-            popEnvironment(context);
-          }
-          if (fileInput.statements.length > 0 && currentEnvironment(context).name !== "programEnvironment") {
-            const programEnv = createProgramEnvironment(context, isPrelude);
-            pushEnvironment(context, programEnv);
-          }
-          const seq = fileInput.statements.slice().reverse();
-          control.push(...seq);
-        },
-        SimpleExpr: function (_code, simpleExpr, _context, control, _stash, _isPrelude) {
-          control.push(popInstr(simpleExpr));
-          control.push(simpleExpr.expression);
-        },
-        Literal: function (_code, literal, _context, _control, stash, _isPrelude) {
-          if (typeof literal.value === "number") {
-            stash.push({
-              type: "number",
-              value: literal.value
-            });
-          } else if (typeof literal.value === "boolean") {
-            stash.push({
-              type: "bool",
-              value: literal.value
-            });
-          } else if (typeof literal.value === "string") {
-            stash.push({
-              type: "string",
-              value: literal.value
-            });
-          } else {
-            stash.push({
-              type: "none"
-            });
-          }
-        },
-        BigIntLiteral: function (_code, bigIntLiteral, _context, _control, stash, _isPrelude) {
-          stash.push({
-            type: "bigint",
-            value: BigInt(bigIntLiteral.value)
-          });
-        },
-        Unary: function (_code, unary, _context, control, _stash, _isPrelude) {
-          const op_instr = unOpInstr(unary.operator.type, unary);
-          control.push(op_instr);
-          control.push(unary.right);
-        },
-        Binary: function (_code, binary, _context, control, _stash, _isPrelude) {
-          const op_instr = binOpInstr(binary.operator.type, binary);
-          control.push(op_instr);
-          control.push(binary.right);
-          control.push(binary.left);
-        },
-        BoolOp: function (_code, boolOp, _context, control, _stash, _isPrelude) {
-          control.push(boolOpInstr(boolOp.operator.type, boolOp));
-          control.push(boolOp.left);
-        },
-        Grouping: function (_code, grouping, _context, control, _stash, _isPrelude) {
-          control.push(grouping.expression);
-        },
-        Complex: function (_code, complex, _context, _control, stash, _isPrelude) {
-          stash.push({
-            type: "complex",
-            value: complex.value
-          });
-        },
-        None: function (_code, _command, _context, _control, stash, _isPrelude) {
-          stash.push({
-            type: "none"
-          });
-        },
-        Global: function () {},
-        NonLocal: function () {},
-        Variable: function (code, variable, context, _control, stash, _isPrelude) {
-          var _a, _b, _c, _d;
-          const name2 = variable.name.lexeme;
-          const currentEnv = currentEnvironment(context);
-          const isGlobal = (_b = (_a = currentEnv.closure) == null ? void 0 : _a.globalVariables.has(name2)) != null ? _b : false;
-          const isNonlocal = (_d = (_c = currentEnv.closure) == null ? void 0 : _c.nonlocalVariables.has(name2)) != null ? _d : false;
-          const value = isGlobal ? pyGetGlobalVariable(code, context, name2, variable) : isNonlocal ? pyGetNonlocalVariable(code, context, name2, variable) : pyGetVariable(code, context, name2, variable);
-          stash.push(value);
-        },
-        Compare: function (_code, compareNode, _context, control, _stash, _isPrelude) {
-          const op_instr = binOpInstr(compareNode.operator.type, compareNode);
-          control.push(op_instr);
-          control.push(compareNode.right);
-          control.push(compareNode.left);
-        },
-        Assign: function (_code, assignNode, _context, control, _stash, _isPrelude) {
-          if (assignNode.target instanceof ExprNS.Subscript) {
-            control.push(listAssmtInstr(assignNode.target));
-            control.push(assignNode.value);
-            control.push(assignNode.target.index);
-            control.push(assignNode.target.value);
-            return;
-          }
-          const assmtInstr$1 = assmtInstr(assignNode.target.name.lexeme, false, true, assignNode);
-          control.push(assmtInstr$1);
-          control.push(assignNode.value);
-        },
-        Call: function (_code, callNode, context, control, _stash, _isPrelude) {
-          const spreadIndices = callNode.args.reduce((acc, arg, i5) => {
-            if (arg instanceof ExprNS.Starred) acc.push(i5);
-            return acc;
-          }, []);
-          control.push(appInstr(callNode.args.length, callNode, spreadIndices));
-          for (let i5 = callNode.args.length - 1; i5 >= 0; i5--) {
-            const arg = callNode.args[i5];
-            control.push(arg instanceof ExprNS.Starred ? arg.value : arg);
-          }
-          control.push(callNode.callee);
-        },
-        FunctionDef: function (_code, functionDefNode, context, _control, _stash, _isPrelude) {
-          const globalVariables = scanForGlobalDeclarations(functionDefNode.body);
-          const nonlocalVariables = scanForNonlocalDeclarations(functionDefNode.body);
-          const localVariables = scanForAssignments(functionDefNode.body, globalVariables, nonlocalVariables);
-          for (const param of functionDefNode.parameters) {
-            localVariables.add(param.lexeme);
-          }
-          const closure = Closure.makeFromFunctionDef(functionDefNode, currentEnvironment(context), context, localVariables, globalVariables, nonlocalVariables);
-          pyDefineVariable(context, functionDefNode.name.lexeme, {
-            type: "closure",
-            closure
-          });
-        },
-        Lambda: function (_code, lambdaNode, context, _control, stash, _isPrelude) {
-          const localVariables = scanForAssignments(lambdaNode.body);
-          for (const param of lambdaNode.parameters) {
-            localVariables.add(param.lexeme);
-          }
-          const closure = Closure.makeFromLambda(lambdaNode, currentEnvironment(context), context, localVariables);
-          stash.push({
-            type: "closure",
-            closure
-          });
-        },
-        Return: function (_code, returnNode, _context, control, stash, _isPrelude) {
-          let head;
-          while (true) {
-            head = control.pop();
-            if (!head || isInstr(head) && head.instrType === InstrType.ENVIRONMENT) {
-              break;
-            }
-          }
-          if (head) {
-            control.push(head);
-          }
-          if (returnNode.value) {
-            control.push(returnNode.value);
-          } else {
-            stash.push({
-              type: "none"
-            });
-          }
-        },
-        For: function (code, command, context, control, _stash, _isPrelude) {
-          const iterator = evaluateForIterator(code, context, command);
-          control.push(forInstr(command, command.body));
-          control.push(iterator.step);
-          control.push(iterator.end);
-          control.push(iterator.start);
-        },
-        While: function (_code, whileNode, _context, control, _stash, _isPrelude) {
-          const instr = whileInstr(whileNode, whileNode.condition, {
-            kind: "StatementSequence",
-            body: whileNode.body
-          });
-          control.push(instr);
-          control.push(whileNode.condition);
-        },
-        Break: function (_code, command, _context, control, _stash, _isPrelude) {
-          control.push(breakInstr(command));
-        },
-        Continue: function (_code, command, _context, control, _stash, _isPrelude) {
-          control.push(continueInstr(command));
-        },
-        If: function (_code, ifNode, _context, control, _stash, _isPrelude) {
-          const branch = branchInstr({
-            kind: "StatementSequence",
-            body: ifNode.body
-          }, ifNode.elseBlock ? Array.isArray(ifNode.elseBlock) ? {
-            kind: "StatementSequence",
-            body: ifNode.elseBlock
-          } : ifNode.elseBlock : null, ifNode);
-          control.push(branch);
-          control.push(ifNode.condition);
-        },
-        List: function (_code, command, _context, control, _stash, _isPrelude) {
-          control.push(listInstr(command.elements.length, command));
-          for (let i5 = command.elements.length - 1; i5 >= 0; i5--) {
-            control.push(command.elements[i5]);
-          }
-        },
-        Subscript: function (_code, subscriptNode, _context, control, _stash, _isPrelude) {
-          control.push(listAccessInstr(subscriptNode));
-          control.push(subscriptNode.index);
-          control.push(subscriptNode.value);
-        },
-        Ternary: function (_code, ternaryNode, _context, control, _stash, _isPrelude) {
-          const branch = branchInstr(ternaryNode.consequent, ternaryNode.alternative, ternaryNode);
-          control.push(branch);
-          control.push(ternaryNode.predicate);
-        },
-        FromImport: function () {},
-        Pass: function () {},
-        [InstrType.ASSIGNMENT]: function (code, instr, context, _control, stash, _isPrelude) {
-          var _a, _b, _c, _d, _e;
-          const value = stash.pop();
-          if (value) {
-            if (context.nativeStorage.builtins.has(instr.symbol)) {
-              handleRuntimeError(context, new BuiltinReassignmentError(code, instr.symbol, instr.srcNode));
-            }
-            const currentEnv = currentEnvironment(context);
-            const isGlobal = (_b = (_a = currentEnv.closure) == null ? void 0 : _a.globalVariables.has(instr.symbol)) != null ? _b : false;
-            const isNonlocal = (_d = (_c = currentEnv.closure) == null ? void 0 : _c.nonlocalVariables.has(instr.symbol)) != null ? _d : false;
-            if (isGlobal) {
-              const progEnv = (_e = getProgramEnvironment(context)) != null ? _e : currentEnv;
-              pyDefineVariable(context, instr.symbol, value, progEnv);
-            } else if (isNonlocal) {
-              pySetNonlocalVariable(code, context, instr.symbol, value, instr.srcNode);
-            } else {
-              pyDefineVariable(context, instr.symbol, value);
-            }
-          }
-        },
-        [InstrType.LIST_ASSIGNMENT]: function (code, instr, context, _control, stash, _isPrelude) {
-          const value = stash.pop();
-          const index = stash.pop();
-          const list2 = stash.pop();
-          evaluateListAssignment(code, instr.srcNode, context, list2, index, value);
-        },
-        [InstrType.BREAK]: function (_code, command, _context, control, _stash, _isPrelude) {
-          const top = control.peek();
-          if (!top) {
-            return;
-          }
-          if (isNode$1(top) || top.instrType !== InstrType.WHILE && top.instrType !== InstrType.FOR) {
-            control.pop();
-            control.push(command);
-            return;
-          }
-          control.pop();
-        },
-        [InstrType.CONTINUE]: function (_code, command, _context, control, _stash, _isPrelude) {
-          const top = control.pop();
-          if (!top) return;
-          if (isNode$1(top) || top.instrType !== InstrType.CONTINUE_MARKER) {
-            control.push(command);
-          }
-        },
-        [InstrType.UNARY_OP]: function (code, instr, context, _control, stash, _isPrelude) {
-          const argument = stash.pop();
-          if (argument) {
-            const result = evaluateUnaryExpression(code, instr.srcNode, context, instr.symbol, argument);
-            stash.push(result);
-          }
-        },
-        [InstrType.BINARY_OP]: function (code, instr, context, _control, stash, _isPrelude, variant) {
-          const right = stash.pop();
-          const left = stash.pop();
-          if (left && right && variant) {
-            const result = evaluateBinaryExpression(code, instr.srcNode, context, instr.symbol, left, right, variant);
-            stash.push(result);
-          }
-        },
-        [InstrType.BOOL_OP]: function (code, instr, context, control, stash, _isPrelude) {
-          const left = stash.pop();
-          const boolOpNode = instr.srcNode;
-          const right = boolOpNode.right;
-          if (left) {
-            if (left.type !== "bool") {
-              handleRuntimeError(context, new UnsupportedOperandTypeError(code, boolOpNode, context, left.type, "", boolOpNode.operator.type));
-            }
-            const falsy = isFalsy(left);
-            const operator = instr.symbol;
-            if (operator == TokenType.AND && falsy) {
-              stash.push(left);
-            } else if (operator == TokenType.AND && !falsy) {
-              control.push(right);
-            } else if (operator == TokenType.OR && falsy) {
-              control.push(right);
-            } else {
-              stash.push(left);
-            }
-          }
-        },
-        [InstrType.POP]: function (_code, _command, _context, _control, stash, _isPrelude) {
-          stash.pop();
-        },
-        [InstrType.LIST]: function (_code, instr, _context, _control, stash, _isPrelude) {
-          const elements = [];
-          for (let i5 = 0; i5 < instr.numOfElements; i5++) {
-            const element = stash.pop();
-            if (element) {
-              elements.unshift(element);
-            }
-          }
-          const listValue = {
-            type: "list",
-            value: elements
-          };
-          stash.push(listValue);
-        },
-        [InstrType.WHILE]: function (code, instr, context, control, stash, _isPrelude) {
-          const condition = stash.pop();
-          if (!condition) return;
-          if (condition.type !== "bool") {
-            handleRuntimeError(context, new TypeError$1(code, instr.srcNode, context, condition.type));
-            return;
-          }
-          if (!isFalsy(condition)) {
-            control.push(instr);
-            control.push(instr.test);
-            control.push(continueMarkerInstr(instr.srcNode));
-            control.push(...instr.body.body.slice().reverse());
-          }
-        },
-        [InstrType.FOR]: function (code, instr, context, control, stash, _isPrelude) {
-          const step = stash.pop();
-          const end = stash.pop();
-          const start = stash.pop();
-          if (start && end && step) {
-            const node = instr.srcNode;
-            if (start.type !== "bigint" || end.type !== "bigint" || step.type !== "bigint") {
-              handleRuntimeError(context, new TypeError$1(code, node.iter, context, [start.type, end.type, step.type].filter(t7 => t7 !== "bigint")[0]));
-            }
-            if (step.value === BigInt("0")) {
-              handleRuntimeError(context, new UserError("ValueError: range() arg 3 must not be zero", node.iter));
-              return;
-            }
-            if (step.value < 0 && end.value >= start.value || step.value > 0 && end.value <= start.value) {
-              return;
-            }
-            control.push(instr);
-            const forLine = node.startToken.line;
-            const generateBigIntLiteral = value => {
-              const token = new Token(TokenType.BIGINT, value.toString(), forLine, 0, -1);
-              token.synthetic = true;
-              return new ExprNS.BigIntLiteral(token, token, value.toString());
-            };
-            const v1Lit = generateBigIntLiteral(start.value);
-            const v3Lit = generateBigIntLiteral(step.value);
-            const plusToken = new Token(TokenType.PLUS, "+", forLine, 0, -1);
-            plusToken.synthetic = true;
-            const nextStartExpr = new ExprNS.Binary(plusToken, plusToken, v1Lit, plusToken, v3Lit);
-            Object.assign(nextStartExpr, {
-              syntheticLabel: `${start.value}+${step.value}`
-            });
-            control.push(generateBigIntLiteral(step.value));
-            control.push(generateBigIntLiteral(end.value));
-            control.push(nextStartExpr);
-            control.push(continueMarkerInstr(node));
-            control.push(...instr.body.slice().reverse());
-            control.push(generateForIncrement(node.target.lexeme, start.value, forLine));
-          }
-        },
-        [InstrType.CONTINUE_MARKER]: function () {},
-        [InstrType.APPLICATION]: function (code, instr, context, control, stash, _isPrelude) {
-          return __async(this, null, function* () {
-            var _a;
-            (_a = context.evaluator) == null ? void 0 : _a.setCurrentCall(instr.srcNode);
-            const topElement = control.peek();
-            let shouldPushEnvInstr = true;
-            if (topElement !== void 0 && isInstr(topElement) && topElement.instrType === InstrType.ENVIRONMENT) {
-              shouldPushEnvInstr = false;
-              while (currentEnvironment(context).id !== topElement.env.id) {
-                popEnvironment(context);
-              }
-            }
-            const numOfArgs = instr.numOfArgs;
-            const rawArgs = [];
-            for (let i5 = 0; i5 < numOfArgs; i5++) {
-              const arg = stash.pop();
-              if (arg) {
-                rawArgs.unshift(arg);
-              }
-            }
-            const spreadSet = new Set(instr.spreadIndices);
-            const args = spreadSet.size === 0 ? rawArgs : rawArgs.flatMap((val, i5) => {
-              if (!spreadSet.has(i5)) return val;
-              if ((val == null ? void 0 : val.type) === "list") {
-                return val.value;
-              }
-              handleRuntimeError(context, new TypeError$1(code, instr.srcNode, context, val ? val.type : "NoneType"));
-            });
-            const callable = stash.pop();
-            if ((callable == null ? void 0 : callable.type) == "closure") {
-              const closure = callable.closure;
-              if (shouldPushEnvInstr) {
-                const callerEnv = currentEnvironment(context);
-                control.push(envInstr(callerEnv, instr.srcNode));
-              }
-              if (closure.node.kind === "FunctionDef") {
-                control.push(endOfFunctionBodyInstr(instr.srcNode));
-              }
-              const newEnv = createEnvironment(code, context, closure, args, instr.srcNode);
-              pushEnvironment(context, newEnv);
-              const closureNode = closure.node;
-              if (closureNode.kind === "FunctionDef") {
-                const bodyStmts = closureNode.body.slice().reverse();
-                control.push(...bodyStmts);
-              } else {
-                const bodyExpr = closureNode.body;
-                control.push(bodyExpr);
-              }
-            } else if ((callable == null ? void 0 : callable.type) === "builtin") {
-              const result = yield callable.func(args, code, instr.srcNode, context);
-              if (result === void 0) {
-                return;
-              }
-              if (("next" in result)) {
-                const funcCallInstr = {
-                  instrType: InstrType.MODULE_FUNCTION_CALL,
-                  generator: result,
-                  srcNode: instr.srcNode
-                };
-                control.push(funcCallInstr);
-              } else {
-                stash.push(result);
-              }
-            } else {
-              handleRuntimeError(context, new TypeError$1(code, instr.srcNode, context, callable ? callable.type : "NoneType"));
-            }
-          });
-        },
-        [InstrType.LIST_ACCESS]: function (code, instr, context, _control, stash, _isPrelude) {
-          const index = stash.pop();
-          const list2 = stash.pop();
-          if (!list2 || list2.type !== "list" && list2.type !== "string") {
-            handleRuntimeError(context, new TypeError$1(code, instr.srcNode, context, list2 ? list2.type : "NoneType"));
-          }
-          if (!index || index.type !== "bigint") {
-            handleRuntimeError(context, new ListIndexTypeError(code, instr.srcNode, context));
-          }
-          const idx = Number(index.value);
-          const codePoints = list2.type === "string" ? [...list2.value] : void 0;
-          const length = codePoints ? codePoints.length : list2.value.length;
-          if (idx < -length || idx >= length) {
-            handleRuntimeError(context, new IndexError$1(code, instr.srcNode, idx, length, false));
-          }
-          const wrappedIdx = idx < 0 ? idx + length : idx;
-          if (list2.type === "string") {
-            stash.push({
-              type: "string",
-              value: codePoints[wrappedIdx]
-            });
-          } else {
-            stash.push(list2.value[wrappedIdx]);
-          }
-        },
-        [InstrType.BRANCH]: function (code, instr, context, control, stash, _isPrelude) {
-          const condition = stash.pop();
-          if (condition && condition.type !== "bool") {
-            const srcNode = instr.srcNode;
-            const [conditionNode, contextLabel] = srcNode instanceof StmtNS.If ? [srcNode.condition, "if condition"] : [srcNode.predicate, "conditional expression condition"];
-            handleRuntimeError(context, new ConditionNotBoolError(code, conditionNode, context, condition.type, contextLabel));
-          }
-          if (condition && !isFalsy(condition)) {
-            const consequent = instr.consequent;
-            if (isStatementSequence(consequent)) {
-              control.push(...consequent.body.slice().reverse());
-            } else if (consequent) {
-              control.push(consequent);
-            }
-          } else if (instr.alternate) {
-            const alternate = instr.alternate;
-            if (isStatementSequence(alternate)) {
-              control.push(...alternate.body.slice().reverse());
-            } else if (alternate) {
-              control.push(alternate);
-            }
-          }
-        },
-        [InstrType.ENVIRONMENT]: function (_code, command, context, _control, _stash, _isPrelude) {
-          while (currentEnvironment(context).id !== command.env.id) {
-            popEnvironment(context);
-          }
-        },
-        [InstrType.END_OF_FUNCTION_BODY]: function (_code, _command, _context, _control, stash, _isPrelude) {
-          stash.push({
-            type: "none"
-          });
-        },
-        [InstrType.MODULE_FUNCTION_CALL]: function (code, instr, context, control, stash, _isPrelude) {
-          return __async(this, null, function* () {
-            control.push(instr);
-            const nextValue = yield instr.generator.next();
-            if (nextValue.done) {
-              control.pop();
-              stash.push(yield moduleToPython(context, code, instr.srcNode, nextValue.value));
-            }
-          });
-        }
-      };
-      var _listIdMap = new WeakMap();
-      var _listSeq = 0;
-      function getListId(v2) {
-        if (!_listIdMap.has(v2)) _listIdMap.set(v2, ++_listSeq);
-        return _listIdMap.get(v2);
-      }
-      function formatValue(v2) {
-        if (v2 === void 0 || v2 === null) return "None";
-        switch (v2.type) {
-          case "bigint":
-            return v2.value.toString();
-          case "number":
-            return toPythonFloat(v2.value);
-          case "bool":
-            return v2.value ? "True" : "False";
-          case "string":
-            return `"${v2.value}"`;
-          case "none":
-            return "None";
-          case "complex":
-            return v2.value.toString();
-          case "closure":
-            {
-              const cl = v2.closure;
-              return cl.node.kind === "FunctionDef" ? cl.node.name.lexeme : "lambda";
-            }
-          case "function":
-            return v2.name || "function";
-          case "multi_lambda":
-            return "lambda";
-          case "error":
-            return v2.message;
-          case "list":
-            {
-              const items = v2.value.slice(0, 4).map(i5 => formatValue(i5));
-              const suffix = v2.value.length > 4 ? ", ..." : "";
-              return `[${items.join(", ")}${suffix}]`;
-            }
-          case "builtin":
-            return `<built-in function ${v2.name}>`;
-          case "opaque":
-            return `<opaque value>`;
-          default:
-            return "?";
-        }
-      }
-      function serializeValue(v2, envId = "") {
-        if (v2 === UNASSIGNED) return {
-          displayValue: "",
-          label: "unassigned"
-        };
-        if (v2 === void 0 || v2 === null) return {
-          displayValue: "None",
-          label: "NoneType"
-        };
-        const base = {
-          displayValue: formatValue(v2),
-          label: typeTranslator(v2.type)
-        };
-        if (v2.type === "closure") {
-          const cl = v2.closure;
-          const funcName = cl.node.kind === "FunctionDef" ? cl.node.name.lexeme : "lambda";
-          const params = cl.node.parameters.map(p3 => p3.lexeme);
-          return __spreadProps(__spreadValues({}, base), {
-            metadata: {
-              closureFrameId: cl.environment.id,
-              params,
-              funcName
-            }
-          });
-        }
-        if (v2.type === "list") {
-          return {
-            displayValue: formatValue(v2),
-            label: "list",
-            metadata: {
-              id: getListId(v2),
-              envId,
-              elements: v2.value.map(el => serializeValue(el, envId))
-            }
-          };
-        }
-        return base;
-      }
-      var KIND_LABELS = {
-        FileInput: "program",
-        FunctionDef: "def",
-        Lambda: "lambda",
-        Assign: "assign",
-        Return: "return",
-        SimpleExpr: "expr",
-        If: "if",
-        While: "while",
-        For: "for",
-        Binary: "bin op",
-        Unary: "unary op",
-        Compare: "cmp",
-        BoolOp: "bool op",
-        Ternary: "ternary",
-        Call: "call",
-        Variable: "var",
-        Literal: "literal",
-        BigIntLiteral: "int",
-        None: "None",
-        List: "list",
-        Subscript: "index",
-        Starred: "starred",
-        StatementSequence: "stmts",
-        Grouping: "group",
-        FromImport: "import",
-        Pass: "pass",
-        Break: "break",
-        Continue: "continue"
-      };
-      var PY_TO_JS_INSTR_TYPE = {
-        [InstrType.APPLICATION]: "Application",
-        [InstrType.ASSIGNMENT]: "Assignment",
-        [InstrType.BINARY_OP]: "BinaryOperation",
-        [InstrType.BOOL_OP]: "BinaryOperation",
-        [InstrType.UNARY_OP]: "UnaryOperation",
-        [InstrType.POP]: "Pop",
-        [InstrType.BRANCH]: "Branch",
-        [InstrType.WHILE]: "While",
-        [InstrType.FOR]: "For",
-        [InstrType.LIST]: "ArrayLiteral",
-        [InstrType.LIST_ACCESS]: "ArrayAccess",
-        [InstrType.LIST_ASSIGNMENT]: "ArrayAssignment",
-        [InstrType.CONTINUE_MARKER]: "ContinueMarker",
-        [InstrType.BREAK]: "Break",
-        [InstrType.CONTINUE]: "Continue",
-        [InstrType.MODULE_FUNCTION_CALL]: "ModuleFunctionCall"
-      };
-      var PY_TO_JS_NODE_TYPE = {
-        FileInput: "StatementSequence",
-        StatementSequence: "StatementSequence",
-        FunctionDef: "FunctionDeclaration",
-        Lambda: "ArrowFunctionExpression",
-        Return: "ReturnStatement",
-        Assign: "VariableDeclaration",
-        If: "IfStatement",
-        While: "WhileStatement",
-        For: "ForStatement",
-        Binary: "BinaryExpression",
-        Compare: "BinaryExpression",
-        BoolOp: "BinaryExpression",
-        Unary: "UnaryExpression",
-        Call: "CallExpression",
-        Variable: "Identifier",
-        Literal: "Literal",
-        BigIntLiteral: "Literal",
-        None: "Literal",
-        List: "ArrayExpression",
-        Subscript: "MemberExpression",
-        Ternary: "ConditionalExpression",
-        SimpleExpr: "ExpressionStatement",
-        Grouping: "ExpressionStatement"
-      };
-      function instrDisplayText(item) {
-        switch (item.instrType) {
-          case InstrType.END_OF_FUNCTION_BODY:
-            return "return None";
-          case InstrType.POP:
-            return "pop";
-          case InstrType.CONTINUE_MARKER:
-            return "mark";
-          case InstrType.CONTINUE:
-            return "continue";
-          case InstrType.BREAK:
-            return "break";
-          case InstrType.BRANCH:
-            return "branch";
-          case InstrType.WHILE:
-            return "while";
-          case InstrType.FOR:
-            return "for";
-          case InstrType.LIST:
-            return `arr lit ${item.numOfElements}`;
-          case InstrType.LIST_ACCESS:
-            return "arr acc";
-          case InstrType.LIST_ASSIGNMENT:
-            return "arr asgn";
-          case InstrType.ASSIGNMENT:
-            return `asgn ${item.symbol}`;
-          case InstrType.APPLICATION:
-            return `call ${item.numOfArgs}`;
-          case InstrType.UNARY_OP:
-          case InstrType.BINARY_OP:
-          case InstrType.BOOL_OP:
-            return operatorTranslator(item.symbol);
-          case InstrType.MODULE_FUNCTION_CALL:
-            return `mod call ${item.numOfArgs}`;
-          default:
-            return String(item.instrType);
-        }
-      }
-      function serializeControlItem(item, code) {
-        var _a, _b, _c, _d, _e, _f, _g, _h;
-        if (item.instrType !== void 0) {
-          if (item.instrType === InstrType.ENVIRONMENT && ((_a = item.env) == null ? void 0 : _a.id) !== void 0) {
-            return {
-              displayText: "ENVIRONMENT",
-              metadata: {
-                envId: item.env.id
-              }
-            };
-          }
-          const jsInstrType = PY_TO_JS_INSTR_TYPE[item.instrType];
-          const meta = {};
-          if (jsInstrType !== void 0) {
-            meta.instrType = jsInstrType;
-          }
-          if (item.instrType === InstrType.APPLICATION && item.numOfArgs !== void 0) {
-            meta.numOfArgs = item.numOfArgs;
-          }
-          if (item.instrType === InstrType.MODULE_FUNCTION_CALL && item.numOfArgs !== void 0) {
-            meta.numOfArgs = item.numOfArgs;
-          }
-          if (item.instrType === InstrType.ASSIGNMENT && item.symbol !== void 0) {
-            meta.symbol = item.symbol;
-          }
-          if ((item.instrType === InstrType.BINARY_OP || item.instrType === InstrType.BOOL_OP || item.instrType === InstrType.UNARY_OP) && item.symbol !== void 0) {
-            meta.symbol = operatorTranslator(item.symbol);
-          }
-          if (item.instrType === InstrType.LIST && item.numOfElements !== void 0) {
-            meta.arity = item.numOfElements;
-          }
-          return Object.keys(meta).length > 0 ? {
-            displayText: instrDisplayText(item),
-            metadata: meta
-          } : {
-            displayText: instrDisplayText(item)
-          };
-        }
-        if (item.kind !== void 0) {
-          const start = (_c = (_b = item.startToken) == null ? void 0 : _b.indexInSource) != null ? _c : -1;
-          const endTok = item.endToken;
-          const end = endTok != null && endTok.indexInSource !== void 0 ? endTok.indexInSource + ((_e = (_d = endTok.lexeme) == null ? void 0 : _d.length) != null ? _e : 0) : -1;
-          const isRealSourceNode = !((_f = item.startToken) == null ? void 0 : _f.synthetic) && !(endTok == null ? void 0 : endTok.synthetic);
-          let displayText;
-          let loc;
-          if (start >= 0 && end > start && end <= code.length && isRealSourceNode) {
-            displayText = code.slice(start, end).trim();
-            const startLine = (_g = item.startToken) == null ? void 0 : _g.line;
-            const endLine = endTok == null ? void 0 : endTok.line;
-            if (startLine !== void 0) {
-              loc = {
-                startLine,
-                endLine: endLine != null ? endLine : startLine
-              };
-            }
-          } else if (item.kind === "BigIntLiteral" && item.value !== void 0) {
-            displayText = String(item.value);
-          } else {
-            displayText = (_h = KIND_LABELS[item.kind]) != null ? _h : `<${item.kind}>`;
-          }
-          if (item.syntheticLabel) {
-            displayText = item.syntheticLabel;
-          }
-          const jsNodeType = PY_TO_JS_NODE_TYPE[item.kind];
-          const nodeMeta = {};
-          if (loc) {
-            nodeMeta.startLine = loc.startLine;
-            nodeMeta.endLine = loc.endLine;
-          }
-          if (jsNodeType !== void 0) {
-            nodeMeta.nodeType = jsNodeType;
-          }
-          if ((jsNodeType === "StatementSequence" || jsNodeType === "FunctionDeclaration" || jsNodeType === "ArrowFunctionExpression") && item.body !== void 0) {
-            const body = item.body !== void 0 && item.body !== null && ("body" in item.body) && jsNodeType === "StatementSequence" ? item.body.body : item.body;
-            const bodyArray = Array.isArray(body) ? body : [body];
-            nodeMeta.bodyLength = bodyArray.length;
-            nodeMeta.bodyNodeTypes = bodyArray.map(n6 => {
-              var _a2;
-              return (_a2 = PY_TO_JS_NODE_TYPE[n6.kind]) != null ? _a2 : "Identifier";
-            });
-          }
-          const tag2 = item.kind === "SimpleExpr" ? "expressionStatement" : void 0;
-          const result = {
-            displayText
-          };
-          if (Object.keys(nodeMeta).length > 0) result.metadata = nodeMeta;
-          if (tag2) result.tag = tag2;
-          return result;
-        }
-        return {
-          displayText: "<unknown>"
-        };
-      }
-      function serializeEnvChain(environments, stashValues, controlItems, activeEnv) {
-        const seen = new Set();
-        const queue = [];
-        const visit = env => {
-          var _a;
-          if (!env || seen.has(env.id)) return;
-          seen.add(env.id);
-          queue.push(env);
-          visit(env.tail);
-          for (const val of Object.values(env.head)) {
-            if (val && val !== UNASSIGNED && val.type === "closure") visit((_a = val.closure) == null ? void 0 : _a.environment);
-          }
-        };
-        for (const env of environments) visit(env);
-        for (const item of stashValues) {
-          if (item && item.type === "closure") visit(item.closure.environment);
-        }
-        for (const item of controlItems) {
-          if (item.instrType === "environment" && item.env) {
-            visit(item.env);
-          }
-        }
-        const callStackIds = new Set(environments.map(e7 => e7.id));
-        const visibleParentId = env => {
-          let cur = env.tail;
-          while (cur) {
-            if (cur.name !== "prelude") return cur.id;
-            cur = cur.tail;
-          }
-          return null;
-        };
-        return queue.filter(env => env.name !== "prelude").map(env => {
-          var _a, _b, _c;
-          return {
-            id: env.id,
-            name: env.name,
-            parentId: visibleParentId(env),
-            closureFrameId: (_b = (_a = env.closure) == null ? void 0 : _a.environment) == null ? void 0 : _b.id,
-            bindings: Object.entries(env.head).filter(([name2]) => name2 !== "__program__").map(([name2, val]) => ({
-              name: name2,
-              value: serializeValue(val, env.id)
-            })),
-            isActive: env.id === activeEnv.id,
-            isOnCallStack: callStackIds.has(env.id),
-            globalNames: ((_c = env.closure) == null ? void 0 : _c.globalVariables.size) ? [...env.closure.globalVariables] : void 0
-          };
-        });
-      }
-      function collectSnapshots(context, control, stash, stepLimit, variant, code, maxSnapshots = 1e3) {
-        return __async(this, null, function* () {
-          var _a;
-          const snapshots = [];
-          let lastKnownLine;
-          const stream2 = generateCSEMachineStateStream(code, context, control, stash, stepLimit, 1024, variant, false);
-          try {
-            for (var iter = __forAwait(stream2), more, temp, error2; more = !(temp = yield iter.next()).done; more = false) {
-              const {stash: s8, control: c4, steps} = temp.value;
-              if (maxSnapshots === 0) continue;
-              if (snapshots.length >= maxSnapshots) break;
-              const activeEnv = context.runtime.environments[0];
-              const rawControlStack = c4.getStack();
-              const controlItems = rawControlStack.slice().reverse().map(item => serializeControlItem(item, code));
-              const stashItems = s8.getStack().slice().reverse().map(sv => serializeValue(sv, activeEnv.id));
-              const environments = serializeEnvChain(context.runtime.environments, s8.getStack(), rawControlStack, activeEnv);
-              const currentNode = context.runtime.nodes[0];
-              const rawLine = (_a = currentNode == null ? void 0 : currentNode.startToken) == null ? void 0 : _a.line;
-              if (rawLine) {
-                lastKnownLine = rawLine;
-              }
-              snapshots.push({
-                stepIndex: steps - 1,
-                control: controlItems,
-                stash: stashItems,
-                environments,
-                currentLine: lastKnownLine
-              });
-            }
-          } catch (temp) {
-            error2 = [temp];
-          } finally {
-            try {
-              more && (temp = iter.return) && (yield temp.call(iter));
-            } finally {
-              if (error2) throw error2[0];
-            }
-          }
-          const breakpointSteps = context.runtime.breakpointSteps.filter(step => step < snapshots.length);
-          return {
-            snapshots,
-            breakpointSteps
-          };
-        });
-      }
-      var miscBuiltins = new Map();
-      var MiscBuiltins = class {
-        static arity(args, source2, command, context) {
-          const func = args[0];
-          if (func.type !== "builtin" && func.type !== "closure") {
-            handleRuntimeError(context, new TypeError$1(source2, command, context, func.type));
-          }
-          if (func.type === "closure") {
-            const variadicInstance = func.closure.node.parameters.findIndex(param => param.isStarred);
-            if (variadicInstance !== -1) {
-              return {
-                type: "bigint",
-                value: BigInt(variadicInstance)
-              };
-            }
-            return {
-              type: "bigint",
-              value: BigInt(func.closure.node.parameters.length)
-            };
-          }
-          return {
-            type: "bigint",
-            value: BigInt(func.minArgs)
-          };
-        }
-        static complex(args, source2, command, context) {
-          if (args.length === 0) {
-            return {
-              type: "complex",
-              value: new PyComplexNumber(0, 0)
-            };
-          }
-          if (args.length == 1) {
-            const val = args[0];
-            if (val.type !== "bigint" && val.type !== "number" && val.type !== "bool" && val.type !== "string" && val.type !== "complex") {
-              handleRuntimeError(context, new TypeError$1(source2, command, context, val.type));
-            }
-            return {
-              type: "complex",
-              value: PyComplexNumber.fromValue(context, source2, command, val.value)
-            };
-          }
-          const invalidType = args.filter(val => val.type !== "bigint" && val.type !== "number" && val.type !== "bool" && val.type !== "complex");
-          if (invalidType.length > 0) {
-            handleRuntimeError(context, new TypeError$1(source2, command, context, invalidType[0].type));
-          }
-          const [real, imag] = args;
-          const realPart = PyComplexNumber.fromValue(context, source2, command, real.value);
-          const imagPart = PyComplexNumber.fromValue(context, source2, command, imag.value);
-          return {
-            type: "complex",
-            value: realPart.add(imagPart.mul(new PyComplexNumber(0, 1)))
-          };
-        }
-        static real(args, source2, command, context) {
-          const val = args[0];
-          if (val.type !== "complex") {
-            handleRuntimeError(context, new TypeError$1(source2, command, context, val.type));
-          }
-          return {
-            type: "number",
-            value: val.value.real
-          };
-        }
-        static imag(args, source2, command, context) {
-          const val = args[0];
-          if (val.type !== "complex") {
-            handleRuntimeError(context, new TypeError$1(source2, command, context, val.type));
-          }
-          return {
-            type: "number",
-            value: val.value.imag
-          };
-        }
-        static abs(args, source2, command, context) {
-          const x2 = args[0];
-          switch (x2.type) {
-            case "bigint":
-              {
-                const intVal = x2.value;
-                const result = intVal < 0 ? -intVal : intVal;
-                return {
-                  type: "bigint",
-                  value: result
-                };
-              }
-            case "number":
-              {
-                return {
-                  type: "number",
-                  value: Math.abs(x2.value)
-                };
-              }
-            case "complex":
-              {
-                const real = x2.value.real;
-                const imag = x2.value.imag;
-                const modulus = Math.hypot(real, imag);
-                return {
-                  type: "number",
-                  value: modulus
-                };
-              }
-            default:
-              handleRuntimeError(context, new TypeError$1(source2, command, context, args[0].type));
-          }
-        }
-        static len(args, source2, command, context) {
-          const val = args[0];
-          if (val.type === "string" || val.type === "list") {
-            return {
-              type: "bigint",
-              value: BigInt([...val.value].length)
-            };
-          }
-          handleRuntimeError(context, new TypeError$1(source2, command, context, val.type));
-        }
-        static error(args, _source, command, context) {
-          const output = "Error: " + args.map(arg => toPythonString(arg)).join(" ") + "\n";
-          handleRuntimeError(context, new UserError(output, command));
-        }
-        static max(args, source2, command, context) {
-          if (args.every(isNumeric) || args.every(arg => arg.type === "string")) {
-            let maxIndex = 0;
-            for (let i5 = 1; i5 < args.length; i5++) {
-              if (args[i5].value > args[maxIndex].value) {
-                maxIndex = i5;
-              }
-            }
-            return args[maxIndex];
-          }
-          if (isNumeric(args[0])) {
-            const invalidType = args.find(arg => !isNumeric(arg));
-            handleRuntimeError(context, new TypeError$1(source2, command, context, invalidType.type));
-          } else if (args[0].type === "string") {
-            const invalidType = args.find(arg => arg.type !== "string");
-            handleRuntimeError(context, new TypeError$1(source2, command, context, invalidType.type));
-          } else {
-            handleRuntimeError(context, new TypeError$1(source2, command, context, args[0].type));
-          }
-        }
-        static min(args, source2, command, context) {
-          if (args.every(isNumeric) || args.every(arg => arg.type === "string")) {
-            let minIndex = 0;
-            for (let i5 = 1; i5 < args.length; i5++) {
-              if (args[i5].value < args[minIndex].value) {
-                minIndex = i5;
-              }
-            }
-            return args[minIndex];
-          }
-          if (isNumeric(args[0])) {
-            const invalidType = args.find(arg => !isNumeric(arg));
-            handleRuntimeError(context, new TypeError$1(source2, command, context, invalidType.type));
-          } else if (args[0].type === "string") {
-            const invalidType = args.find(arg => arg.type !== "string");
-            handleRuntimeError(context, new TypeError$1(source2, command, context, invalidType.type));
-          } else {
-            handleRuntimeError(context, new TypeError$1(source2, command, context, args[0].type));
-          }
-        }
-        static random_random(_args, _source, _command, _context) {
-          const result = Math.random();
-          return {
-            type: "number",
-            value: result
-          };
-        }
-        static round(args, source2, command, context) {
-          const numArg = args[0];
-          if (!isNumeric(numArg)) {
-            handleRuntimeError(context, new TypeError$1(source2, command, context, numArg.type));
-          }
-          let ndigitsArg = {
-            value: BigInt(0)
-          };
-          if (args.length === 2 && args[1].type !== "none") {
-            if (args[1].type !== "bigint") {
-              handleRuntimeError(context, new TypeError$1(source2, command, context, args[1].type));
-            }
-            ndigitsArg = args[1];
-          } else {
-            const shifted = Intl.NumberFormat("en-US", {
-              roundingMode: "halfEven",
-              useGrouping: false,
-              maximumFractionDigits: 0
-            }).format(numArg.value);
-            return {
-              type: "bigint",
-              value: BigInt(shifted)
-            };
-          }
-          if (numArg.type === "number") {
-            const numberValue = numArg.value;
-            if (ndigitsArg.value >= 0) {
-              const shifted = Intl.NumberFormat("en-US", {
-                roundingMode: "halfEven",
-                useGrouping: false,
-                maximumFractionDigits: Number(ndigitsArg.value)
-              }).format(numberValue);
-              return {
-                type: "number",
-                value: Number(shifted)
-              };
-            } else {
-              const shifted = Intl.NumberFormat("en-US", {
-                roundingMode: "halfEven",
-                useGrouping: false,
-                maximumFractionDigits: 0
-              }).format(numArg.value / __pow(10, -Number(ndigitsArg.value)));
-              return {
-                type: "number",
-                value: Number(shifted) * __pow(10, -Number(ndigitsArg.value))
-              };
-            }
-          } else {
-            if (ndigitsArg.value >= 0) {
-              return numArg;
-            } else {
-              const shifted = Intl.NumberFormat("en-US", {
-                roundingMode: "halfEven",
-                useGrouping: false,
-                maximumFractionDigits: 0
-              }).format(Number(numArg.value) / __pow(10, -Number(ndigitsArg.value)));
-              return {
-                type: "bigint",
-                value: BigInt(shifted) * __pow(BigInt("10"), -ndigitsArg.value)
-              };
-            }
-          }
-        }
-        static time_time(_args, _source, _command, _context) {
-          return {
-            type: "number",
-            value: Date.now() / 1e3
-          };
-        }
-        static is_none(args, _source, _command, _context) {
-          const obj = args[0];
-          return {
-            type: "bool",
-            value: obj.type === "none"
-          };
-        }
-        static is_float(args, _source, _command, _context) {
-          const obj = args[0];
-          return {
-            type: "bool",
-            value: obj.type === "number"
-          };
-        }
-        static is_string(args, _source, _command, _context) {
-          const obj = args[0];
-          return {
-            type: "bool",
-            value: obj.type === "string"
-          };
-        }
-        static is_boolean(args, _source, _command, _context) {
-          const obj = args[0];
-          return {
-            type: "bool",
-            value: obj.type === "bool"
-          };
-        }
-        static is_complex(args, _source, _command, _context) {
-          const obj = args[0];
-          return {
-            type: "bool",
-            value: obj.type === "complex"
-          };
-        }
-        static is_number(args, _source, _command, _context) {
-          const obj = args[0];
-          return {
-            type: "bool",
-            value: obj.type === "bigint" || obj.type === "number" || obj.type === "complex"
-          };
-        }
-        static is_integer(args, _source, _command, _context) {
-          const obj = args[0];
-          return {
-            type: "bool",
-            value: obj.type === "bigint"
-          };
-        }
-        static is_function(args, _source, _command, _context) {
-          const obj = args[0];
-          return {
-            type: "bool",
-            value: obj.type === "function" || obj.type === "closure" || obj.type === "builtin"
-          };
-        }
-        static input(args, _source, _command, context) {
-          return __async(this, null, function* () {
-            const prompt = args.length > 0 ? toPythonString(args[0]) : void 0;
-            if (prompt !== void 0) {
-              yield displayOutput(context, prompt);
-            }
-            const userInput = yield receiveInput(context, prompt);
-            return {
-              type: "string",
-              value: userInput
-            };
-          });
-        }
-        static print(args, _source, _command, context) {
-          return __async(this, null, function* () {
-            const output = args.map(arg => toPythonString(arg)).join(" ") + "\n";
-            yield displayOutput(context, output);
-            return {
-              type: "none"
-            };
-          });
-        }
-        static str(args, _source, _command, _context) {
-          if (args.length === 0) {
-            return {
-              type: "string",
-              value: ""
-            };
-          }
-          const obj = args[0];
-          const result = toPythonString(obj);
-          return {
-            type: "string",
-            value: result
-          };
-        }
-        static repr(args, _source, _command, _context) {
-          const obj = args[0];
-          const result = toPythonString(obj, true);
-          return {
-            type: "string",
-            value: result
-          };
-        }
-        static breakpoint(_args, _source, _command, _context) {
-          return {
-            type: "none"
-          };
-        }
-        static set_timeout(_args, _source, command, context) {
-          handleRuntimeError(context, new UserError("set_timeout is not yet supported by the CSE machine", command));
-        }
-        static clear_all_timeout(_args, _source, command, context) {
-          handleRuntimeError(context, new UserError("clear_all_timeout is not yet supported by the CSE machine", command));
-        }
-      };
-      __decorate([Validate(1, 1, "arity", true)], MiscBuiltins, "arity", null);
-      __decorate([Validate(null, 2, "complex", true)], MiscBuiltins, "complex", null);
-      __decorate([Validate(1, 1, "real", true)], MiscBuiltins, "real", null);
-      __decorate([Validate(1, 1, "imag", true)], MiscBuiltins, "imag", null);
-      __decorate([Validate(1, 1, "abs", false)], MiscBuiltins, "abs", null);
-      __decorate([Validate(1, 1, "len", true)], MiscBuiltins, "len", null);
-      __decorate([Validate(2, null, "max", true)], MiscBuiltins, "max", null);
-      __decorate([Validate(2, null, "min", true)], MiscBuiltins, "min", null);
-      __decorate([Validate(null, 0, "random_random", true)], MiscBuiltins, "random_random", null);
-      __decorate([Validate(1, 2, "round", true)], MiscBuiltins, "round", null);
-      __decorate([Validate(null, 0, "time_time", true)], MiscBuiltins, "time_time", null);
-      __decorate([Validate(1, 1, "is_none", true)], MiscBuiltins, "is_none", null);
-      __decorate([Validate(1, 1, "is_float", true)], MiscBuiltins, "is_float", null);
-      __decorate([Validate(1, 1, "is_string", true)], MiscBuiltins, "is_string", null);
-      __decorate([Validate(1, 1, "is_boolean", true)], MiscBuiltins, "is_boolean", null);
-      __decorate([Validate(1, 1, "is_complex", true)], MiscBuiltins, "is_complex", null);
-      __decorate([Validate(1, 1, "is_number", true)], MiscBuiltins, "is_number", null);
-      __decorate([Validate(1, 1, "is_integer", true)], MiscBuiltins, "is_integer", null);
-      __decorate([Validate(1, 1, "is_function", true)], MiscBuiltins, "is_function", null);
-      __decorate([Validate(0, 1, "input", true)], MiscBuiltins, "input", null);
-      __decorate([Validate(1, 1, "repr", true)], MiscBuiltins, "repr", null);
-      __decorate([Validate(2, 2, "set_timeout", true)], MiscBuiltins, "set_timeout", null);
-      __decorate([Validate(0, 0, "clear_all_timeout", true)], MiscBuiltins, "clear_all_timeout", null);
-      for (const builtin2 of Object.getOwnPropertyNames(MiscBuiltins)) {
-        if (typeof MiscBuiltins[builtin2] === "function" && !builtin2.startsWith("_")) {
-          miscBuiltins.set(builtin2, {
-            type: "builtin",
-            func: MiscBuiltins[builtin2],
-            name: builtin2,
-            minArgs: minArgMap.get(builtin2) || 0
-          });
-        }
-      }
-      var misc = {
-        name: GroupName.MISC,
-        prelude: "",
-        builtins: miscBuiltins
-      };
       function _extends() {
         return (_extends = Object.assign ? Object.assign.bind() : function (n6) {
           for (var e7 = 1; e7 < arguments.length; e7++) {
             var t7 = arguments[e7];
-            for (var r4 in t7) ({}).hasOwnProperty.call(t7, r4) && (n6[r4] = t7[r4]);
+            for (var r5 in t7) ({}).hasOwnProperty.call(t7, r5) && (n6[r5] = t7[r5]);
           }
           return n6;
         }, _extends.apply(null, arguments));
@@ -9199,40 +8157,40 @@ def _filter(pred, xs, acc):
         }
         return clone3;
       }
-      function deepStrictEqual(a6, b2) {
+      function deepStrictEqual(a5, b2) {
         var prop, i5, len;
-        if (Array.isArray(a6)) {
+        if (Array.isArray(a5)) {
           if (!Array.isArray(b2)) {
             return false;
           }
-          if (a6.length !== b2.length) {
+          if (a5.length !== b2.length) {
             return false;
           }
-          for ((i5 = 0, len = a6.length); i5 < len; i5++) {
-            if (!deepStrictEqual(a6[i5], b2[i5])) {
+          for ((i5 = 0, len = a5.length); i5 < len; i5++) {
+            if (!deepStrictEqual(a5[i5], b2[i5])) {
               return false;
             }
           }
           return true;
-        } else if (typeof a6 === "function") {
-          return a6 === b2;
-        } else if (a6 instanceof Object) {
+        } else if (typeof a5 === "function") {
+          return a5 === b2;
+        } else if (a5 instanceof Object) {
           if (Array.isArray(b2) || !(b2 instanceof Object)) {
             return false;
           }
-          for (prop in a6) {
-            if (!((prop in b2)) || !deepStrictEqual(a6[prop], b2[prop])) {
+          for (prop in a5) {
+            if (!((prop in b2)) || !deepStrictEqual(a5[prop], b2[prop])) {
               return false;
             }
           }
           for (prop in b2) {
-            if (!((prop in a6))) {
+            if (!((prop in a5))) {
               return false;
             }
           }
           return true;
         } else {
-          return a6 === b2;
+          return a5 === b2;
         }
       }
       function hasOwnProperty(object, property) {
@@ -10770,7 +9728,7 @@ def _filter(pred, xs, acc):
       function digits(value) {
         return value.toExponential().replace(/e.*$/, "").replace(/^0\.?0*|\./, "").length;
       }
-      function nearlyEqual$1(a6, b2) {
+      function nearlyEqual$1(a5, b2) {
         var relTol = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : 1e-8;
         var absTol = arguments.length > 3 && arguments[3] !== void 0 ? arguments[3] : 0;
         if (relTol <= 0) {
@@ -10779,16 +9737,16 @@ def _filter(pred, xs, acc):
         if (absTol < 0) {
           throw new Error("Absolute tolerance must be at least 0");
         }
-        if (isNaN(a6) || isNaN(b2)) {
+        if (isNaN(a5) || isNaN(b2)) {
           return false;
         }
-        if (!Number.isFinite(a6) || !Number.isFinite(b2)) {
-          return a6 === b2;
+        if (!Number.isFinite(a5) || !Number.isFinite(b2)) {
+          return a5 === b2;
         }
-        if (a6 === b2) {
+        if (a5 === b2) {
           return true;
         }
-        return Math.abs(a6 - b2) <= Math.max(relTol * Math.max(Math.abs(a6), Math.abs(b2)), absTol);
+        return Math.abs(a5 - b2) <= Math.max(relTol * Math.max(Math.abs(a5), Math.abs(b2)), absTol);
       }
       function copysign(x2, y2) {
         var signx = true;
@@ -11257,7 +10215,7 @@ def _filter(pred, xs, acc):
         return finalise(quadrant == 2 || quadrant == 3 ? x2.neg() : x2, pr, rm, true);
       };
       P$3.cubeRoot = P$3.cbrt = function () {
-        var e7, m3, n6, r4, rep, s8, sd, t7, t32, t3plusx, x2 = this, Ctor = x2.constructor;
+        var e7, m3, n6, r5, rep, s8, sd, t7, t32, t3plusx, x2 = this, Ctor = x2.constructor;
         if (!x2.isFinite() || x2.isZero()) return new Ctor(x2);
         external = false;
         s8 = x2.s * mathpow(x2.s * x2, 1 / 3);
@@ -11273,24 +10231,24 @@ def _filter(pred, xs, acc):
             n6 = s8.toExponential();
             n6 = n6.slice(0, n6.indexOf("e") + 1) + e7;
           }
-          r4 = new Ctor(n6);
-          r4.s = x2.s;
+          r5 = new Ctor(n6);
+          r5.s = x2.s;
         } else {
-          r4 = new Ctor(s8.toString());
+          r5 = new Ctor(s8.toString());
         }
         sd = (e7 = Ctor.precision) + 3;
         for (; ; ) {
-          t7 = r4;
+          t7 = r5;
           t32 = t7.times(t7).times(t7);
           t3plusx = t32.plus(x2);
-          r4 = divide(t3plusx.plus(x2).times(t7), t3plusx.plus(t32), sd + 2, 1);
-          if (digitsToString(t7.d).slice(0, sd) === (n6 = digitsToString(r4.d)).slice(0, sd)) {
+          r5 = divide(t3plusx.plus(x2).times(t7), t3plusx.plus(t32), sd + 2, 1);
+          if (digitsToString(t7.d).slice(0, sd) === (n6 = digitsToString(r5.d)).slice(0, sd)) {
             n6 = n6.slice(sd - 3, sd + 1);
             if (n6 == "9999" || !rep && n6 == "4999") {
               if (!rep) {
                 finalise(t7, e7 + 1, 0);
                 if (t7.times(t7).times(t7).eq(x2)) {
-                  r4 = t7;
+                  r5 = t7;
                   break;
                 }
               }
@@ -11298,15 +10256,15 @@ def _filter(pred, xs, acc):
               rep = 1;
             } else {
               if (!+n6 || !+n6.slice(1) && n6.charAt(0) == "5") {
-                finalise(r4, e7 + 1, 1);
-                m3 = !r4.times(r4).times(r4).eq(x2);
+                finalise(r5, e7 + 1, 1);
+                m3 = !r5.times(r5).times(r5).eq(x2);
               }
               break;
             }
           }
         }
         external = true;
-        return finalise(r4, e7, Ctor.rounding, m3);
+        return finalise(r5, e7, Ctor.rounding, m3);
       };
       P$3.decimalPlaces = P$3.dp = function () {
         var w2, d3 = this.d, n6 = NaN;
@@ -11479,20 +10437,20 @@ def _filter(pred, xs, acc):
         return x2.times(2);
       };
       P$3.inverseTangent = P$3.atan = function () {
-        var i5, j2, k2, n6, px, t7, r4, wpr, x2, x3 = this, Ctor = x3.constructor, pr = Ctor.precision, rm = Ctor.rounding;
+        var i5, j2, k2, n6, px, t7, r5, wpr, x2, x3 = this, Ctor = x3.constructor, pr = Ctor.precision, rm = Ctor.rounding;
         if (!x3.isFinite()) {
           if (!x3.s) return new Ctor(NaN);
           if (pr + 4 <= PI_PRECISION) {
-            r4 = getPi(Ctor, pr + 4, rm).times(0.5);
-            r4.s = x3.s;
-            return r4;
+            r5 = getPi(Ctor, pr + 4, rm).times(0.5);
+            r5.s = x3.s;
+            return r5;
           }
         } else if (x3.isZero()) {
           return new Ctor(x3);
         } else if (x3.abs().eq(1) && pr + 4 <= PI_PRECISION) {
-          r4 = getPi(Ctor, pr + 4, rm).times(0.25);
-          r4.s = x3.s;
-          return r4;
+          r5 = getPi(Ctor, pr + 4, rm).times(0.25);
+          r5.s = x3.s;
+          return r5;
         }
         Ctor.precision = wpr = pr + 10;
         Ctor.rounding = 1;
@@ -11502,18 +10460,18 @@ def _filter(pred, xs, acc):
         j2 = Math.ceil(wpr / LOG_BASE);
         n6 = 1;
         x2 = x3.times(x3);
-        r4 = new Ctor(x3);
+        r5 = new Ctor(x3);
         px = x3;
         for (; i5 !== -1; ) {
           px = px.times(x2);
-          t7 = r4.minus(px.div(n6 += 2));
+          t7 = r5.minus(px.div(n6 += 2));
           px = px.times(x2);
-          r4 = t7.plus(px.div(n6 += 2));
-          if (r4.d[j2] !== void 0) for (i5 = j2; r4.d[i5] === t7.d[i5] && i5--; ) ;
+          r5 = t7.plus(px.div(n6 += 2));
+          if (r5.d[j2] !== void 0) for (i5 = j2; r5.d[i5] === t7.d[i5] && i5--; ) ;
         }
-        if (k2) r4 = r4.times(2 << k2 - 1);
+        if (k2) r5 = r5.times(2 << k2 - 1);
         external = true;
-        return finalise(r4, Ctor.precision = pr, Ctor.rounding = rm, true);
+        return finalise(r5, Ctor.precision = pr, Ctor.rounding = rm, true);
       };
       P$3.isFinite = function () {
         return !!this.d;
@@ -11540,7 +10498,7 @@ def _filter(pred, xs, acc):
         return this.cmp(y2) < 1;
       };
       P$3.logarithm = P$3.log = function (base) {
-        var isBase10, d3, denominator, k2, inf, num2, sd, r4, arg = this, Ctor = arg.constructor, pr = Ctor.precision, rm = Ctor.rounding, guard = 5;
+        var isBase10, d3, denominator, k2, inf, num2, sd, r5, arg = this, Ctor = arg.constructor, pr = Ctor.precision, rm = Ctor.rounding, guard = 5;
         if (base == null) {
           base = new Ctor(10);
           isBase10 = true;
@@ -11566,23 +10524,23 @@ def _filter(pred, xs, acc):
         sd = pr + guard;
         num2 = naturalLogarithm(arg, sd);
         denominator = isBase10 ? getLn10(Ctor, sd + 10) : naturalLogarithm(base, sd);
-        r4 = divide(num2, denominator, sd, 1);
-        if (checkRoundingDigits(r4.d, k2 = pr, rm)) {
+        r5 = divide(num2, denominator, sd, 1);
+        if (checkRoundingDigits(r5.d, k2 = pr, rm)) {
           do {
             sd += 10;
             num2 = naturalLogarithm(arg, sd);
             denominator = isBase10 ? getLn10(Ctor, sd + 10) : naturalLogarithm(base, sd);
-            r4 = divide(num2, denominator, sd, 1);
+            r5 = divide(num2, denominator, sd, 1);
             if (!inf) {
-              if (+digitsToString(r4.d).slice(k2 + 1, k2 + 15) + 1 == 1e14) {
-                r4 = finalise(r4, pr + 1, 0);
+              if (+digitsToString(r5.d).slice(k2 + 1, k2 + 15) + 1 == 1e14) {
+                r5 = finalise(r5, pr + 1, 0);
               }
               break;
             }
-          } while (checkRoundingDigits(r4.d, k2 += 10, rm));
+          } while (checkRoundingDigits(r5.d, k2 += 10, rm));
         }
         external = true;
-        return finalise(r4, pr, rm);
+        return finalise(r5, pr, rm);
       };
       P$3.minus = P$3.sub = function (y2) {
         var d3, e7, i5, j2, k2, len, pr, rm, xd, xe, xLTy, yd, x2 = this, Ctor = x2.constructor;
@@ -11784,7 +10742,7 @@ def _filter(pred, xs, acc):
         return finalise(quadrant > 2 ? x2.neg() : x2, pr, rm, true);
       };
       P$3.squareRoot = P$3.sqrt = function () {
-        var m3, n6, sd, r4, rep, t7, x2 = this, d3 = x2.d, e7 = x2.e, s8 = x2.s, Ctor = x2.constructor;
+        var m3, n6, sd, r5, rep, t7, x2 = this, d3 = x2.d, e7 = x2.e, s8 = x2.s, Ctor = x2.constructor;
         if (s8 !== 1 || !d3 || !d3[0]) {
           return new Ctor(!s8 || s8 < 0 && (!d3 || d3[0]) ? NaN : d3 ? x2 : 1 / 0);
         }
@@ -11801,21 +10759,21 @@ def _filter(pred, xs, acc):
             n6 = s8.toExponential();
             n6 = n6.slice(0, n6.indexOf("e") + 1) + e7;
           }
-          r4 = new Ctor(n6);
+          r5 = new Ctor(n6);
         } else {
-          r4 = new Ctor(s8.toString());
+          r5 = new Ctor(s8.toString());
         }
         sd = (e7 = Ctor.precision) + 3;
         for (; ; ) {
-          t7 = r4;
-          r4 = t7.plus(divide(x2, t7, sd + 2, 1)).times(0.5);
-          if (digitsToString(t7.d).slice(0, sd) === (n6 = digitsToString(r4.d)).slice(0, sd)) {
+          t7 = r5;
+          r5 = t7.plus(divide(x2, t7, sd + 2, 1)).times(0.5);
+          if (digitsToString(t7.d).slice(0, sd) === (n6 = digitsToString(r5.d)).slice(0, sd)) {
             n6 = n6.slice(sd - 3, sd + 1);
             if (n6 == "9999" || !rep && n6 == "4999") {
               if (!rep) {
                 finalise(t7, e7 + 1, 0);
                 if (t7.times(t7).eq(x2)) {
-                  r4 = t7;
+                  r5 = t7;
                   break;
                 }
               }
@@ -11823,15 +10781,15 @@ def _filter(pred, xs, acc):
               rep = 1;
             } else {
               if (!+n6 || !+n6.slice(1) && n6.charAt(0) == "5") {
-                finalise(r4, e7 + 1, 1);
-                m3 = !r4.times(r4).eq(x2);
+                finalise(r5, e7 + 1, 1);
+                m3 = !r5.times(r5).eq(x2);
               }
               break;
             }
           }
         }
         external = true;
-        return finalise(r4, e7, Ctor.rounding, m3);
+        return finalise(r5, e7, Ctor.rounding, m3);
       };
       P$3.tangent = P$3.tan = function () {
         var pr, rm, x2 = this, Ctor = x2.constructor;
@@ -11849,7 +10807,7 @@ def _filter(pred, xs, acc):
         return finalise(quadrant == 2 || quadrant == 4 ? x2.neg() : x2, pr, rm, true);
       };
       P$3.times = P$3.mul = function (y2) {
-        var carry, e7, i5, k2, r4, rL, t7, xdL, ydL, x2 = this, Ctor = x2.constructor, xd = x2.d, yd = (y2 = new Ctor(y2)).d;
+        var carry, e7, i5, k2, r5, rL, t7, xdL, ydL, x2 = this, Ctor = x2.constructor, xd = x2.d, yd = (y2 = new Ctor(y2)).d;
         y2.s *= x2.s;
         if (!xd || !xd[0] || !yd || !yd[0]) {
           return new Ctor(!y2.s || xd && !xd[0] && !yd || yd && !yd[0] && !xd ? NaN : !xd || !yd ? y2.s / 0 : y2.s * 0);
@@ -11858,29 +10816,29 @@ def _filter(pred, xs, acc):
         xdL = xd.length;
         ydL = yd.length;
         if (xdL < ydL) {
-          r4 = xd;
+          r5 = xd;
           xd = yd;
-          yd = r4;
+          yd = r5;
           rL = xdL;
           xdL = ydL;
           ydL = rL;
         }
-        r4 = [];
+        r5 = [];
         rL = xdL + ydL;
-        for (i5 = rL; i5--; ) r4.push(0);
+        for (i5 = rL; i5--; ) r5.push(0);
         for (i5 = ydL; --i5 >= 0; ) {
           carry = 0;
           for (k2 = xdL + i5; k2 > i5; ) {
-            t7 = r4[k2] + yd[i5] * xd[k2 - i5 - 1] + carry;
-            r4[k2--] = t7 % BASE | 0;
+            t7 = r5[k2] + yd[i5] * xd[k2 - i5 - 1] + carry;
+            r5[k2--] = t7 % BASE | 0;
             carry = t7 / BASE | 0;
           }
-          r4[k2] = (r4[k2] + carry) % BASE | 0;
+          r5[k2] = (r5[k2] + carry) % BASE | 0;
         }
-        for (; !r4[--rL]; ) r4.pop();
-        if (carry) ++e7; else r4.shift();
-        y2.d = r4;
-        y2.e = getBase10Exponent(r4, e7);
+        for (; !r5[--rL]; ) r5.pop();
+        if (carry) ++e7; else r5.shift();
+        y2.d = r5;
+        y2.e = getBase10Exponent(r5, e7);
         return external ? finalise(y2, Ctor.precision, Ctor.rounding) : y2;
       };
       P$3.toBinary = function (sd, rm) {
@@ -11919,7 +10877,7 @@ def _filter(pred, xs, acc):
         return x2.isNeg() && !x2.isZero() ? "-" + str : str;
       };
       P$3.toFraction = function (maxD) {
-        var d3, d0, d1, d22, e7, k2, n6, n0, n12, pr, q2, r4, x2 = this, xd = x2.d, Ctor = x2.constructor;
+        var d3, d0, d1, d22, e7, k2, n6, n0, n12, pr, q2, r5, x2 = this, xd = x2.d, Ctor = x2.constructor;
         if (!xd) return new Ctor(x2);
         n12 = d0 = new Ctor(1);
         d1 = n0 = new Ctor(0);
@@ -11955,10 +10913,10 @@ def _filter(pred, xs, acc):
         n0 = n0.plus(d22.times(n12));
         d0 = d0.plus(d22.times(d1));
         n0.s = n12.s = x2.s;
-        r4 = divide(n12, d1, e7, 1).minus(x2).abs().cmp(divide(n0, d0, e7, 1).minus(x2).abs()) < 1 ? [n12, d1] : [n0, d0];
+        r5 = divide(n12, d1, e7, 1).minus(x2).abs().cmp(divide(n0, d0, e7, 1).minus(x2).abs()) < 1 ? [n12, d1] : [n0, d0];
         Ctor.precision = pr;
         external = true;
-        return r4;
+        return r5;
       };
       P$3.toHexadecimal = P$3.toHex = function (sd, rm) {
         return toStringBinary(this, 16, sd, rm);
@@ -12001,7 +10959,7 @@ def _filter(pred, xs, acc):
         return toStringBinary(this, 8, sd, rm);
       };
       P$3.toPower = P$3.pow = function (y2) {
-        var e7, k2, pr, r4, rm, s8, x2 = this, Ctor = x2.constructor, yn = +(y2 = new Ctor(y2));
+        var e7, k2, pr, r5, rm, s8, x2 = this, Ctor = x2.constructor, yn = +(y2 = new Ctor(y2));
         if (!x2.d || !y2.d || !x2.d[0] || !y2.d[0]) return new Ctor(mathpow(+x2, yn));
         x2 = new Ctor(x2);
         if (x2.eq(1)) return x2;
@@ -12010,8 +10968,8 @@ def _filter(pred, xs, acc):
         if (y2.eq(1)) return finalise(x2, pr, rm);
         e7 = mathfloor(y2.e / LOG_BASE);
         if (e7 >= y2.d.length - 1 && (k2 = yn < 0 ? -yn : yn) <= MAX_SAFE_INTEGER) {
-          r4 = intPow(Ctor, x2, k2, pr);
-          return y2.s < 0 ? new Ctor(1).div(r4) : finalise(r4, pr, rm);
+          r5 = intPow(Ctor, x2, k2, pr);
+          return y2.s < 0 ? new Ctor(1).div(r5) : finalise(r5, pr, rm);
         }
         s8 = x2.s;
         if (s8 < 0) {
@@ -12028,21 +10986,21 @@ def _filter(pred, xs, acc):
         external = false;
         Ctor.rounding = x2.s = 1;
         k2 = Math.min(12, (e7 + "").length);
-        r4 = naturalExponential(y2.times(naturalLogarithm(x2, pr + k2)), pr);
-        if (r4.d) {
-          r4 = finalise(r4, pr + 5, 1);
-          if (checkRoundingDigits(r4.d, pr, rm)) {
+        r5 = naturalExponential(y2.times(naturalLogarithm(x2, pr + k2)), pr);
+        if (r5.d) {
+          r5 = finalise(r5, pr + 5, 1);
+          if (checkRoundingDigits(r5.d, pr, rm)) {
             e7 = pr + 10;
-            r4 = finalise(naturalExponential(y2.times(naturalLogarithm(x2, e7 + k2)), e7), e7 + 5, 1);
-            if (+digitsToString(r4.d).slice(pr + 1, pr + 15) + 1 == 1e14) {
-              r4 = finalise(r4, pr + 1, 0);
+            r5 = finalise(naturalExponential(y2.times(naturalLogarithm(x2, e7 + k2)), e7), e7 + 5, 1);
+            if (+digitsToString(r5.d).slice(pr + 1, pr + 15) + 1 == 1e14) {
+              r5 = finalise(r5, pr + 1, 0);
             }
           }
         }
-        r4.s = s8;
+        r5.s = s8;
         external = true;
         Ctor.rounding = rm;
-        return finalise(r4, pr, rm);
+        return finalise(r5, pr, rm);
       };
       P$3.toPrecision = function (sd, rm) {
         var str, x2 = this, Ctor = x2.constructor;
@@ -12104,7 +11062,7 @@ def _filter(pred, xs, acc):
         }
       }
       function checkRoundingDigits(d3, i5, rm, repeating) {
-        var di, k2, r4, rd;
+        var di, k2, r5, rd;
         for (k2 = d3[0]; k2 >= 10; k2 /= 10) --i5;
         if (--i5 < 0) {
           i5 += LOG_BASE;
@@ -12118,19 +11076,19 @@ def _filter(pred, xs, acc):
         if (repeating == null) {
           if (i5 < 3) {
             if (i5 == 0) rd = rd / 100 | 0; else if (i5 == 1) rd = rd / 10 | 0;
-            r4 = rm < 4 && rd == 99999 || rm > 3 && rd == 49999 || rd == 5e4 || rd == 0;
+            r5 = rm < 4 && rd == 99999 || rm > 3 && rd == 49999 || rd == 5e4 || rd == 0;
           } else {
-            r4 = (rm < 4 && rd + 1 == k2 || rm > 3 && rd + 1 == k2 / 2) && (d3[di + 1] / k2 / 100 | 0) == mathpow(10, i5 - 2) - 1 || (rd == k2 / 2 || rd == 0) && (d3[di + 1] / k2 / 100 | 0) == 0;
+            r5 = (rm < 4 && rd + 1 == k2 || rm > 3 && rd + 1 == k2 / 2) && (d3[di + 1] / k2 / 100 | 0) == mathpow(10, i5 - 2) - 1 || (rd == k2 / 2 || rd == 0) && (d3[di + 1] / k2 / 100 | 0) == 0;
           }
         } else {
           if (i5 < 4) {
             if (i5 == 0) rd = rd / 1e3 | 0; else if (i5 == 1) rd = rd / 100 | 0; else if (i5 == 2) rd = rd / 10 | 0;
-            r4 = (repeating || rm < 4) && rd == 9999 || !repeating && rm > 3 && rd == 4999;
+            r5 = (repeating || rm < 4) && rd == 9999 || !repeating && rm > 3 && rd == 4999;
           } else {
-            r4 = ((repeating || rm < 4) && rd + 1 == k2 || !repeating && rm > 3 && rd + 1 == k2 / 2) && (d3[di + 1] / k2 / 1e3 | 0) == mathpow(10, i5 - 3) - 1;
+            r5 = ((repeating || rm < 4) && rd + 1 == k2 || !repeating && rm > 3 && rd + 1 == k2 / 2) && (d3[di + 1] / k2 / 1e3 | 0) == mathpow(10, i5 - 3) - 1;
           }
         }
-        return r4;
+        return r5;
       }
       function convertBase(str, baseIn, baseOut) {
         var j2, arr = [0], arrL, i5 = 0, strL = str.length;
@@ -12178,28 +11136,28 @@ def _filter(pred, xs, acc):
           if (carry) x2.unshift(carry);
           return x2;
         }
-        function compare(a6, b2, aL, bL) {
-          var i5, r4;
+        function compare(a5, b2, aL, bL) {
+          var i5, r5;
           if (aL != bL) {
-            r4 = aL > bL ? 1 : -1;
+            r5 = aL > bL ? 1 : -1;
           } else {
-            for (i5 = r4 = 0; i5 < aL; i5++) {
-              if (a6[i5] != b2[i5]) {
-                r4 = a6[i5] > b2[i5] ? 1 : -1;
+            for (i5 = r5 = 0; i5 < aL; i5++) {
+              if (a5[i5] != b2[i5]) {
+                r5 = a5[i5] > b2[i5] ? 1 : -1;
                 break;
               }
             }
           }
-          return r4;
+          return r5;
         }
-        function subtract(a6, b2, aL, base) {
+        function subtract(a5, b2, aL, base) {
           var i5 = 0;
           for (; aL--; ) {
-            a6[aL] -= i5;
-            i5 = a6[aL] < b2[aL] ? 1 : 0;
-            a6[aL] = i5 * base + a6[aL] - b2[aL];
+            a5[aL] -= i5;
+            i5 = a5[aL] < b2[aL] ? 1 : 0;
+            a5[aL] = i5 * base + a5[aL] - b2[aL];
           }
-          for (; !a6[0] && a6.length > 1; ) a6.shift();
+          for (; !a5[0] && a5.length > 1; ) a5.shift();
         }
         return function (x2, y2, pr, rm, dp, base) {
           var cmp, e7, i5, k2, logBase, more, prod, prodL, q2, qd, rem, remL, rem0, sd, t7, xi, xL, yd0, yL, yz, Ctor = x2.constructor, sign2 = x2.s == y2.s ? 1 : -1, xd = x2.d, yd = y2.d;
@@ -12464,24 +11422,24 @@ def _filter(pred, xs, acc):
         return zs;
       }
       function intPow(Ctor, x2, n6, pr) {
-        var isTruncated, r4 = new Ctor(1), k2 = Math.ceil(pr / LOG_BASE + 4);
+        var isTruncated, r5 = new Ctor(1), k2 = Math.ceil(pr / LOG_BASE + 4);
         external = false;
         for (; ; ) {
           if (n6 % 2) {
-            r4 = r4.times(x2);
-            if (truncate(r4.d, k2)) isTruncated = true;
+            r5 = r5.times(x2);
+            if (truncate(r5.d, k2)) isTruncated = true;
           }
           n6 = mathfloor(n6 / 2);
           if (n6 === 0) {
-            n6 = r4.d.length - 1;
-            if (isTruncated && r4.d[n6] === 0) ++r4.d[n6];
+            n6 = r5.d.length - 1;
+            if (isTruncated && r5.d[n6] === 0) ++r5.d[n6];
             break;
           }
           x2 = x2.times(x2);
           truncate(x2.d, k2);
         }
         external = true;
-        return r4;
+        return r5;
       }
       function isOdd(n6) {
         return n6.d[n6.d.length - 1] & 1;
@@ -12889,30 +11847,30 @@ def _filter(pred, xs, acc):
       function atan2(y2, x2) {
         y2 = new this(y2);
         x2 = new this(x2);
-        var r4, pr = this.precision, rm = this.rounding, wpr = pr + 4;
+        var r5, pr = this.precision, rm = this.rounding, wpr = pr + 4;
         if (!y2.s || !x2.s) {
-          r4 = new this(NaN);
+          r5 = new this(NaN);
         } else if (!y2.d && !x2.d) {
-          r4 = getPi(this, wpr, 1).times(x2.s > 0 ? 0.25 : 0.75);
-          r4.s = y2.s;
+          r5 = getPi(this, wpr, 1).times(x2.s > 0 ? 0.25 : 0.75);
+          r5.s = y2.s;
         } else if (!x2.d || y2.isZero()) {
-          r4 = x2.s < 0 ? getPi(this, pr, rm) : new this(0);
-          r4.s = y2.s;
+          r5 = x2.s < 0 ? getPi(this, pr, rm) : new this(0);
+          r5.s = y2.s;
         } else if (!y2.d || x2.isZero()) {
-          r4 = getPi(this, wpr, 1).times(0.5);
-          r4.s = y2.s;
+          r5 = getPi(this, wpr, 1).times(0.5);
+          r5.s = y2.s;
         } else if (x2.s < 0) {
           this.precision = wpr;
           this.rounding = 1;
-          r4 = this.atan(divide(y2, x2, wpr, 1));
+          r5 = this.atan(divide(y2, x2, wpr, 1));
           x2 = getPi(this, wpr, 1);
           this.precision = pr;
           this.rounding = rm;
-          r4 = y2.s < 0 ? r4.minus(x2) : r4.plus(x2);
+          r5 = y2.s < 0 ? r5.minus(x2) : r5.plus(x2);
         } else {
-          r4 = this.atan(divide(y2, x2, wpr, 1));
+          r5 = this.atan(divide(y2, x2, wpr, 1));
         }
-        return r4;
+        return r5;
       }
       function cbrt(x2) {
         return new this(x2).cbrt();
@@ -13081,7 +12039,7 @@ def _filter(pred, xs, acc):
         Decimal2.log2 = log22;
         Decimal2.max = max;
         Decimal2.min = min;
-        Decimal2.mod = mod;
+        Decimal2.mod = mod$1;
         Decimal2.mul = mul;
         Decimal2.pow = pow$1;
         Decimal2.random = random;
@@ -13153,7 +12111,7 @@ def _filter(pred, xs, acc):
       function min() {
         return maxOrMin(this, arguments, 1);
       }
-      function mod(x2, y2) {
+      function mod$1(x2, y2) {
         return new this(x2).mod(y2);
       }
       function mul(x2, y2) {
@@ -13163,7 +12121,7 @@ def _filter(pred, xs, acc):
         return new this(x2).pow(y2);
       }
       function random(sd) {
-        var d3, e7, k2, n6, i5 = 0, r4 = new this(1), rd = [];
+        var d3, e7, k2, n6, i5 = 0, r5 = new this(1), rd = [];
         if (sd === void 0) sd = this.precision; else checkInt32(sd, 1, MAX_DIGITS);
         k2 = Math.ceil(sd / LOG_BASE);
         if (!this.crypto) {
@@ -13209,9 +12167,9 @@ def _filter(pred, xs, acc):
           for ((k2 = 1, n6 = rd[0]); n6 >= 10; n6 /= 10) k2++;
           if (k2 < LOG_BASE) e7 -= LOG_BASE - k2;
         }
-        r4.e = e7;
-        r4.d = rd;
-        return r4;
+        r5.e = e7;
+        r5.d = rd;
+        return r5;
       }
       function round(x2) {
         return finalise(x2 = new this(x2), x2.e + 1, this.rounding);
@@ -13307,60 +12265,60 @@ def _filter(pred, xs, acc):
       var parser_exit = function () {
         throw SyntaxError("Invalid Param");
       };
-      function logHypot(a6, b2) {
-        const _a = Math.abs(a6);
+      function logHypot(a5, b2) {
+        const _a = Math.abs(a5);
         const _b = Math.abs(b2);
-        if (a6 === 0) {
+        if (a5 === 0) {
           return Math.log(_b);
         }
         if (b2 === 0) {
           return Math.log(_a);
         }
         if (_a < 3e3 && _b < 3e3) {
-          return Math.log(a6 * a6 + b2 * b2) * 0.5;
+          return Math.log(a5 * a5 + b2 * b2) * 0.5;
         }
-        a6 = a6 * 0.5;
+        a5 = a5 * 0.5;
         b2 = b2 * 0.5;
-        return 0.5 * Math.log(a6 * a6 + b2 * b2) + Math.LN2;
+        return 0.5 * Math.log(a5 * a5 + b2 * b2) + Math.LN2;
       }
       var P$2 = {
         "re": 0,
         "im": 0
       };
-      var parse$1 = function (a6, b2) {
+      var parse$1 = function (a5, b2) {
         const z2 = P$2;
-        if (a6 === void 0 || a6 === null) {
+        if (a5 === void 0 || a5 === null) {
           z2["re"] = z2["im"] = 0;
         } else if (b2 !== void 0) {
-          z2["re"] = a6;
+          z2["re"] = a5;
           z2["im"] = b2;
-        } else switch (typeof a6) {
+        } else switch (typeof a5) {
           case "object":
-            if (("im" in a6) && ("re" in a6)) {
-              z2["re"] = a6["re"];
-              z2["im"] = a6["im"];
-            } else if (("abs" in a6) && ("arg" in a6)) {
-              if (!isFinite(a6["abs"]) && isFinite(a6["arg"])) {
+            if (("im" in a5) && ("re" in a5)) {
+              z2["re"] = a5["re"];
+              z2["im"] = a5["im"];
+            } else if (("abs" in a5) && ("arg" in a5)) {
+              if (!isFinite(a5["abs"]) && isFinite(a5["arg"])) {
                 return Complex$1["INFINITY"];
               }
-              z2["re"] = a6["abs"] * Math.cos(a6["arg"]);
-              z2["im"] = a6["abs"] * Math.sin(a6["arg"]);
-            } else if (("r" in a6) && ("phi" in a6)) {
-              if (!isFinite(a6["r"]) && isFinite(a6["phi"])) {
+              z2["re"] = a5["abs"] * Math.cos(a5["arg"]);
+              z2["im"] = a5["abs"] * Math.sin(a5["arg"]);
+            } else if (("r" in a5) && ("phi" in a5)) {
+              if (!isFinite(a5["r"]) && isFinite(a5["phi"])) {
                 return Complex$1["INFINITY"];
               }
-              z2["re"] = a6["r"] * Math.cos(a6["phi"]);
-              z2["im"] = a6["r"] * Math.sin(a6["phi"]);
-            } else if (a6.length === 2) {
-              z2["re"] = a6[0];
-              z2["im"] = a6[1];
+              z2["re"] = a5["r"] * Math.cos(a5["phi"]);
+              z2["im"] = a5["r"] * Math.sin(a5["phi"]);
+            } else if (a5.length === 2) {
+              z2["re"] = a5[0];
+              z2["im"] = a5[1];
             } else {
               parser_exit();
             }
             break;
           case "string":
             z2["im"] = z2["re"] = 0;
-            const tokens = a6.replace(/_/g, "").match(/\d+\.?\d*e[+-]?\d+|\d+\.?\d*|\.\d+|./g);
+            const tokens = a5.replace(/_/g, "").match(/\d+\.?\d*e[+-]?\d+|\d+\.?\d*|\.\d+|./g);
             let plus = 1;
             let minus = 0;
             if (tokens === null) {
@@ -13402,7 +12360,7 @@ def _filter(pred, xs, acc):
             break;
           case "number":
             z2["im"] = 0;
-            z2["re"] = a6;
+            z2["re"] = a5;
             break;
           default:
             parser_exit();
@@ -13410,11 +12368,11 @@ def _filter(pred, xs, acc):
         if (isNaN(z2["re"]) || isNaN(z2["im"])) ;
         return z2;
       };
-      function Complex$1(a6, b2) {
+      function Complex$1(a5, b2) {
         if (!(this instanceof Complex$1)) {
-          return new Complex$1(a6, b2);
+          return new Complex$1(a5, b2);
         }
-        const z2 = parse$1(a6, b2);
+        const z2 = parse$1(a5, b2);
         this["re"] = z2["re"];
         this["im"] = z2["im"];
       }
@@ -13425,8 +12383,8 @@ def _filter(pred, xs, acc):
           const abs2 = hypot(this["re"], this["im"]);
           return new Complex$1(this["re"] / abs2, this["im"] / abs2);
         },
-        "add": function (a6, b2) {
-          const z2 = parse$1(a6, b2);
+        "add": function (a5, b2) {
+          const z2 = parse$1(a5, b2);
           const tInfin = this["isInfinite"]();
           const zInfin = !(isFinite(z2["re"]) && isFinite(z2["im"]));
           if (tInfin || zInfin) {
@@ -13437,8 +12395,8 @@ def _filter(pred, xs, acc):
           }
           return new Complex$1(this["re"] + z2["re"], this["im"] + z2["im"]);
         },
-        "sub": function (a6, b2) {
-          const z2 = parse$1(a6, b2);
+        "sub": function (a5, b2) {
+          const z2 = parse$1(a5, b2);
           const tInfin = this["isInfinite"]();
           const zInfin = !(isFinite(z2["re"]) && isFinite(z2["im"]));
           if (tInfin || zInfin) {
@@ -13449,8 +12407,8 @@ def _filter(pred, xs, acc):
           }
           return new Complex$1(this["re"] - z2["re"], this["im"] - z2["im"]);
         },
-        "mul": function (a6, b2) {
-          const z2 = parse$1(a6, b2);
+        "mul": function (a5, b2) {
+          const z2 = parse$1(a5, b2);
           const tInfin = this["isInfinite"]();
           const zInfin = !(isFinite(z2["re"]) && isFinite(z2["im"]));
           const tIsZero = this["re"] === 0 && this["im"] === 0;
@@ -13466,8 +12424,8 @@ def _filter(pred, xs, acc):
           }
           return new Complex$1(this["re"] * z2["re"] - this["im"] * z2["im"], this["re"] * z2["im"] + this["im"] * z2["re"]);
         },
-        "div": function (a6, b2) {
-          const z2 = parse$1(a6, b2);
+        "div": function (a5, b2) {
+          const z2 = parse$1(a5, b2);
           const tInfin = this["isInfinite"]();
           const zInfin = !(isFinite(z2["re"]) && isFinite(z2["im"]));
           const tIsZero = this["re"] === 0 && this["im"] === 0;
@@ -13494,8 +12452,8 @@ def _filter(pred, xs, acc):
             return new Complex$1((this["re"] + this["im"] * x2) / t7, (this["im"] - this["re"] * x2) / t7);
           }
         },
-        "pow": function (a6, b2) {
-          const z2 = parse$1(a6, b2);
+        "pow": function (a5, b2) {
+          const z2 = parse$1(a5, b2);
           const tIsZero = this["re"] === 0 && this["im"] === 0;
           const zIsZero = z2["re"] === 0 && z2["im"] === 0;
           if (zIsZero) {
@@ -13527,19 +12485,19 @@ def _filter(pred, xs, acc):
           return new Complex$1(re * Math.cos(im), re * Math.sin(im));
         },
         "sqrt": function () {
-          const a6 = this["re"];
+          const a5 = this["re"];
           const b2 = this["im"];
           if (b2 === 0) {
-            if (a6 >= 0) {
-              return new Complex$1(Math.sqrt(a6), 0);
+            if (a5 >= 0) {
+              return new Complex$1(Math.sqrt(a5), 0);
             } else {
-              return new Complex$1(0, Math.sqrt(-a6));
+              return new Complex$1(0, Math.sqrt(-a5));
             }
           }
-          const r4 = hypot(a6, b2);
-          let re = Math.sqrt(0.5 * (r4 + Math.abs(a6)));
+          const r5 = hypot(a5, b2);
+          let re = Math.sqrt(0.5 * (r5 + Math.abs(a5)));
           let im = Math.abs(b2) / (2 * re);
-          if (a6 >= 0) {
+          if (a5 >= 0) {
             return new Complex$1(re, b2 < 0 ? -im : im);
           } else {
             return new Complex$1(im, b2 < 0 ? -re : re);
@@ -13553,17 +12511,17 @@ def _filter(pred, xs, acc):
           return new Complex$1(er * Math.cos(this["im"]), er * Math.sin(this["im"]));
         },
         "expm1": function () {
-          const a6 = this["re"];
+          const a5 = this["re"];
           const b2 = this["im"];
-          return new Complex$1(Math.expm1(a6) * Math.cos(b2) + cosm1(b2), Math.exp(a6) * Math.sin(b2));
+          return new Complex$1(Math.expm1(a5) * Math.cos(b2) + cosm1(b2), Math.exp(a5) * Math.sin(b2));
         },
         "log": function () {
-          const a6 = this["re"];
+          const a5 = this["re"];
           const b2 = this["im"];
-          if (b2 === 0 && a6 > 0) {
-            return new Complex$1(Math.log(a6), 0);
+          if (b2 === 0 && a5 > 0) {
+            return new Complex$1(Math.log(a5), 0);
           }
-          return new Complex$1(logHypot(a6, b2), Math.atan2(b2, a6));
+          return new Complex$1(logHypot(a5, b2), Math.atan2(b2, a5));
         },
         "abs": function () {
           return hypot(this["re"], this["im"]);
@@ -13572,57 +12530,57 @@ def _filter(pred, xs, acc):
           return Math.atan2(this["im"], this["re"]);
         },
         "sin": function () {
-          const a6 = this["re"];
+          const a5 = this["re"];
           const b2 = this["im"];
-          return new Complex$1(Math.sin(a6) * cosh(b2), Math.cos(a6) * sinh(b2));
+          return new Complex$1(Math.sin(a5) * cosh(b2), Math.cos(a5) * sinh(b2));
         },
         "cos": function () {
-          const a6 = this["re"];
+          const a5 = this["re"];
           const b2 = this["im"];
-          return new Complex$1(Math.cos(a6) * cosh(b2), -Math.sin(a6) * sinh(b2));
+          return new Complex$1(Math.cos(a5) * cosh(b2), -Math.sin(a5) * sinh(b2));
         },
         "tan": function () {
-          const a6 = 2 * this["re"];
+          const a5 = 2 * this["re"];
           const b2 = 2 * this["im"];
-          const d3 = Math.cos(a6) + cosh(b2);
-          return new Complex$1(Math.sin(a6) / d3, sinh(b2) / d3);
+          const d3 = Math.cos(a5) + cosh(b2);
+          return new Complex$1(Math.sin(a5) / d3, sinh(b2) / d3);
         },
         "cot": function () {
-          const a6 = 2 * this["re"];
+          const a5 = 2 * this["re"];
           const b2 = 2 * this["im"];
-          const d3 = Math.cos(a6) - cosh(b2);
-          return new Complex$1(-Math.sin(a6) / d3, sinh(b2) / d3);
+          const d3 = Math.cos(a5) - cosh(b2);
+          return new Complex$1(-Math.sin(a5) / d3, sinh(b2) / d3);
         },
         "sec": function () {
-          const a6 = this["re"];
+          const a5 = this["re"];
           const b2 = this["im"];
-          const d3 = 0.5 * cosh(2 * b2) + 0.5 * Math.cos(2 * a6);
-          return new Complex$1(Math.cos(a6) * cosh(b2) / d3, Math.sin(a6) * sinh(b2) / d3);
+          const d3 = 0.5 * cosh(2 * b2) + 0.5 * Math.cos(2 * a5);
+          return new Complex$1(Math.cos(a5) * cosh(b2) / d3, Math.sin(a5) * sinh(b2) / d3);
         },
         "csc": function () {
-          const a6 = this["re"];
+          const a5 = this["re"];
           const b2 = this["im"];
-          const d3 = 0.5 * cosh(2 * b2) - 0.5 * Math.cos(2 * a6);
-          return new Complex$1(Math.sin(a6) * cosh(b2) / d3, -Math.cos(a6) * sinh(b2) / d3);
+          const d3 = 0.5 * cosh(2 * b2) - 0.5 * Math.cos(2 * a5);
+          return new Complex$1(Math.sin(a5) * cosh(b2) / d3, -Math.cos(a5) * sinh(b2) / d3);
         },
         "asin": function () {
-          const a6 = this["re"];
+          const a5 = this["re"];
           const b2 = this["im"];
-          const t1 = new Complex$1(b2 * b2 - a6 * a6 + 1, -2 * a6 * b2)["sqrt"]();
-          const t22 = new Complex$1(t1["re"] - b2, t1["im"] + a6)["log"]();
+          const t1 = new Complex$1(b2 * b2 - a5 * a5 + 1, -2 * a5 * b2)["sqrt"]();
+          const t22 = new Complex$1(t1["re"] - b2, t1["im"] + a5)["log"]();
           return new Complex$1(t22["im"], -t22["re"]);
         },
         "acos": function () {
-          const a6 = this["re"];
+          const a5 = this["re"];
           const b2 = this["im"];
-          const t1 = new Complex$1(b2 * b2 - a6 * a6 + 1, -2 * a6 * b2)["sqrt"]();
-          const t22 = new Complex$1(t1["re"] - b2, t1["im"] + a6)["log"]();
+          const t1 = new Complex$1(b2 * b2 - a5 * a5 + 1, -2 * a5 * b2)["sqrt"]();
+          const t22 = new Complex$1(t1["re"] - b2, t1["im"] + a5)["log"]();
           return new Complex$1(Math.PI / 2 - t22["im"], t22["re"]);
         },
         "atan": function () {
-          const a6 = this["re"];
+          const a5 = this["re"];
           const b2 = this["im"];
-          if (a6 === 0) {
+          if (a5 === 0) {
             if (b2 === 1) {
               return new Complex$1(0, Infinity);
             }
@@ -13630,176 +12588,176 @@ def _filter(pred, xs, acc):
               return new Complex$1(0, -Infinity);
             }
           }
-          const d3 = a6 * a6 + (1 - b2) * (1 - b2);
-          const t1 = new Complex$1((1 - b2 * b2 - a6 * a6) / d3, -2 * a6 / d3).log();
+          const d3 = a5 * a5 + (1 - b2) * (1 - b2);
+          const t1 = new Complex$1((1 - b2 * b2 - a5 * a5) / d3, -2 * a5 / d3).log();
           return new Complex$1(-0.5 * t1["im"], 0.5 * t1["re"]);
         },
         "acot": function () {
-          const a6 = this["re"];
+          const a5 = this["re"];
           const b2 = this["im"];
           if (b2 === 0) {
-            return new Complex$1(Math.atan2(1, a6), 0);
+            return new Complex$1(Math.atan2(1, a5), 0);
           }
-          const d3 = a6 * a6 + b2 * b2;
-          return d3 !== 0 ? new Complex$1(a6 / d3, -b2 / d3).atan() : new Complex$1(a6 !== 0 ? a6 / 0 : 0, b2 !== 0 ? -b2 / 0 : 0).atan();
+          const d3 = a5 * a5 + b2 * b2;
+          return d3 !== 0 ? new Complex$1(a5 / d3, -b2 / d3).atan() : new Complex$1(a5 !== 0 ? a5 / 0 : 0, b2 !== 0 ? -b2 / 0 : 0).atan();
         },
         "asec": function () {
-          const a6 = this["re"];
+          const a5 = this["re"];
           const b2 = this["im"];
-          if (a6 === 0 && b2 === 0) {
+          if (a5 === 0 && b2 === 0) {
             return new Complex$1(0, Infinity);
           }
-          const d3 = a6 * a6 + b2 * b2;
-          return d3 !== 0 ? new Complex$1(a6 / d3, -b2 / d3).acos() : new Complex$1(a6 !== 0 ? a6 / 0 : 0, b2 !== 0 ? -b2 / 0 : 0).acos();
+          const d3 = a5 * a5 + b2 * b2;
+          return d3 !== 0 ? new Complex$1(a5 / d3, -b2 / d3).acos() : new Complex$1(a5 !== 0 ? a5 / 0 : 0, b2 !== 0 ? -b2 / 0 : 0).acos();
         },
         "acsc": function () {
-          const a6 = this["re"];
+          const a5 = this["re"];
           const b2 = this["im"];
-          if (a6 === 0 && b2 === 0) {
+          if (a5 === 0 && b2 === 0) {
             return new Complex$1(Math.PI / 2, Infinity);
           }
-          const d3 = a6 * a6 + b2 * b2;
-          return d3 !== 0 ? new Complex$1(a6 / d3, -b2 / d3).asin() : new Complex$1(a6 !== 0 ? a6 / 0 : 0, b2 !== 0 ? -b2 / 0 : 0).asin();
+          const d3 = a5 * a5 + b2 * b2;
+          return d3 !== 0 ? new Complex$1(a5 / d3, -b2 / d3).asin() : new Complex$1(a5 !== 0 ? a5 / 0 : 0, b2 !== 0 ? -b2 / 0 : 0).asin();
         },
         "sinh": function () {
-          const a6 = this["re"];
+          const a5 = this["re"];
           const b2 = this["im"];
-          return new Complex$1(sinh(a6) * Math.cos(b2), cosh(a6) * Math.sin(b2));
+          return new Complex$1(sinh(a5) * Math.cos(b2), cosh(a5) * Math.sin(b2));
         },
         "cosh": function () {
-          const a6 = this["re"];
+          const a5 = this["re"];
           const b2 = this["im"];
-          return new Complex$1(cosh(a6) * Math.cos(b2), sinh(a6) * Math.sin(b2));
+          return new Complex$1(cosh(a5) * Math.cos(b2), sinh(a5) * Math.sin(b2));
         },
         "tanh": function () {
-          const a6 = 2 * this["re"];
+          const a5 = 2 * this["re"];
           const b2 = 2 * this["im"];
-          const d3 = cosh(a6) + Math.cos(b2);
-          return new Complex$1(sinh(a6) / d3, Math.sin(b2) / d3);
+          const d3 = cosh(a5) + Math.cos(b2);
+          return new Complex$1(sinh(a5) / d3, Math.sin(b2) / d3);
         },
         "coth": function () {
-          const a6 = 2 * this["re"];
+          const a5 = 2 * this["re"];
           const b2 = 2 * this["im"];
-          const d3 = cosh(a6) - Math.cos(b2);
-          return new Complex$1(sinh(a6) / d3, -Math.sin(b2) / d3);
+          const d3 = cosh(a5) - Math.cos(b2);
+          return new Complex$1(sinh(a5) / d3, -Math.sin(b2) / d3);
         },
         "csch": function () {
-          const a6 = this["re"];
+          const a5 = this["re"];
           const b2 = this["im"];
-          const d3 = Math.cos(2 * b2) - cosh(2 * a6);
-          return new Complex$1(-2 * sinh(a6) * Math.cos(b2) / d3, 2 * cosh(a6) * Math.sin(b2) / d3);
+          const d3 = Math.cos(2 * b2) - cosh(2 * a5);
+          return new Complex$1(-2 * sinh(a5) * Math.cos(b2) / d3, 2 * cosh(a5) * Math.sin(b2) / d3);
         },
         "sech": function () {
-          const a6 = this["re"];
+          const a5 = this["re"];
           const b2 = this["im"];
-          const d3 = Math.cos(2 * b2) + cosh(2 * a6);
-          return new Complex$1(2 * cosh(a6) * Math.cos(b2) / d3, -2 * sinh(a6) * Math.sin(b2) / d3);
+          const d3 = Math.cos(2 * b2) + cosh(2 * a5);
+          return new Complex$1(2 * cosh(a5) * Math.cos(b2) / d3, -2 * sinh(a5) * Math.sin(b2) / d3);
         },
         "asinh": function () {
-          const a6 = this["re"];
+          const a5 = this["re"];
           const b2 = this["im"];
           if (b2 === 0) {
-            if (a6 === 0) {
+            if (a5 === 0) {
               return new Complex$1(0, 0);
             }
-            const x2 = Math.abs(a6);
-            const r4 = Math.log(x2 + Math.sqrt(x2 * x2 + 1));
-            return new Complex$1(a6 < 0 ? -r4 : r4, 0);
+            const x2 = Math.abs(a5);
+            const r5 = Math.log(x2 + Math.sqrt(x2 * x2 + 1));
+            return new Complex$1(a5 < 0 ? -r5 : r5, 0);
           }
-          const re2 = a6 * a6 - b2 * b2 + 1;
-          const im2 = 2 * a6 * b2;
+          const re2 = a5 * a5 - b2 * b2 + 1;
+          const im2 = 2 * a5 * b2;
           const t7 = new Complex$1(re2, im2)["sqrt"]();
-          return new Complex$1(a6 + t7["re"], b2 + t7["im"])["log"]();
+          return new Complex$1(a5 + t7["re"], b2 + t7["im"])["log"]();
         },
         "acosh": function () {
-          const a6 = this["re"];
+          const a5 = this["re"];
           const b2 = this["im"];
           if (b2 === 0) {
-            if (a6 > 1) {
-              return new Complex$1(Math.log(a6 + Math.sqrt(a6 - 1) * Math.sqrt(a6 + 1)), 0);
+            if (a5 > 1) {
+              return new Complex$1(Math.log(a5 + Math.sqrt(a5 - 1) * Math.sqrt(a5 + 1)), 0);
             }
-            if (a6 < -1) {
-              const t7 = Math.sqrt(a6 * a6 - 1);
-              return new Complex$1(Math.log(-a6 + t7), Math.PI);
+            if (a5 < -1) {
+              const t7 = Math.sqrt(a5 * a5 - 1);
+              return new Complex$1(Math.log(-a5 + t7), Math.PI);
             }
-            return new Complex$1(0, Math.acos(a6));
+            return new Complex$1(0, Math.acos(a5));
           }
-          const t1 = new Complex$1(a6 - 1, b2)["sqrt"]();
-          const t22 = new Complex$1(a6 + 1, b2)["sqrt"]();
-          return new Complex$1(a6 + t1["re"] * t22["re"] - t1["im"] * t22["im"], b2 + t1["re"] * t22["im"] + t1["im"] * t22["re"])["log"]();
+          const t1 = new Complex$1(a5 - 1, b2)["sqrt"]();
+          const t22 = new Complex$1(a5 + 1, b2)["sqrt"]();
+          return new Complex$1(a5 + t1["re"] * t22["re"] - t1["im"] * t22["im"], b2 + t1["re"] * t22["im"] + t1["im"] * t22["re"])["log"]();
         },
         "atanh": function () {
-          const a6 = this["re"];
+          const a5 = this["re"];
           const b2 = this["im"];
           if (b2 === 0) {
-            if (a6 === 0) {
+            if (a5 === 0) {
               return new Complex$1(0, 0);
             }
-            if (a6 === 1) {
+            if (a5 === 1) {
               return new Complex$1(Infinity, 0);
             }
-            if (a6 === -1) {
+            if (a5 === -1) {
               return new Complex$1(-Infinity, 0);
             }
-            if (-1 < a6 && a6 < 1) {
-              return new Complex$1(0.5 * Math.log((1 + a6) / (1 - a6)), 0);
+            if (-1 < a5 && a5 < 1) {
+              return new Complex$1(0.5 * Math.log((1 + a5) / (1 - a5)), 0);
             }
-            if (a6 > 1) {
-              const t8 = (a6 + 1) / (a6 - 1);
+            if (a5 > 1) {
+              const t8 = (a5 + 1) / (a5 - 1);
               return new Complex$1(0.5 * Math.log(t8), -Math.PI / 2);
             }
-            const t7 = (1 + a6) / (1 - a6);
+            const t7 = (1 + a5) / (1 - a5);
             return new Complex$1(0.5 * Math.log(-t7), Math.PI / 2);
           }
-          const oneMinus = 1 - a6;
-          const onePlus = 1 + a6;
+          const oneMinus = 1 - a5;
+          const onePlus = 1 + a5;
           const d3 = oneMinus * oneMinus + b2 * b2;
           if (d3 === 0) {
-            return new Complex$1(a6 !== -1 ? a6 / 0 : 0, b2 !== 0 ? b2 / 0 : 0);
+            return new Complex$1(a5 !== -1 ? a5 / 0 : 0, b2 !== 0 ? b2 / 0 : 0);
           }
           const xr = (onePlus * oneMinus - b2 * b2) / d3;
           const xi = (b2 * oneMinus + onePlus * b2) / d3;
           return new Complex$1(logHypot(xr, xi) / 2, Math.atan2(xi, xr) / 2);
         },
         "acoth": function () {
-          const a6 = this["re"];
+          const a5 = this["re"];
           const b2 = this["im"];
-          if (a6 === 0 && b2 === 0) {
+          if (a5 === 0 && b2 === 0) {
             return new Complex$1(0, Math.PI / 2);
           }
-          const d3 = a6 * a6 + b2 * b2;
+          const d3 = a5 * a5 + b2 * b2;
           if (d3 !== 0) {
-            return new Complex$1(a6 / d3, -b2 / d3)["atanh"]();
+            return new Complex$1(a5 / d3, -b2 / d3)["atanh"]();
           }
-          return new Complex$1(a6 !== 0 ? a6 / 0 : 0, b2 !== 0 ? -b2 / 0 : 0)["atanh"]();
+          return new Complex$1(a5 !== 0 ? a5 / 0 : 0, b2 !== 0 ? -b2 / 0 : 0)["atanh"]();
         },
         "acsch": function () {
-          const a6 = this["re"];
+          const a5 = this["re"];
           const b2 = this["im"];
           if (b2 === 0) {
-            if (a6 === 0) {
+            if (a5 === 0) {
               return new Complex$1(Infinity, 0);
             }
-            const inv2 = 1 / a6;
+            const inv2 = 1 / a5;
             return new Complex$1(Math.log(inv2 + Math.sqrt(inv2 * inv2 + 1)), 0);
           }
-          const d3 = a6 * a6 + b2 * b2;
+          const d3 = a5 * a5 + b2 * b2;
           if (d3 !== 0) {
-            return new Complex$1(a6 / d3, -b2 / d3)["asinh"]();
+            return new Complex$1(a5 / d3, -b2 / d3)["asinh"]();
           }
-          return new Complex$1(a6 !== 0 ? a6 / 0 : 0, b2 !== 0 ? -b2 / 0 : 0)["asinh"]();
+          return new Complex$1(a5 !== 0 ? a5 / 0 : 0, b2 !== 0 ? -b2 / 0 : 0)["asinh"]();
         },
         "asech": function () {
-          const a6 = this["re"];
+          const a5 = this["re"];
           const b2 = this["im"];
           if (this["isZero"]()) {
             return Complex$1["INFINITY"];
           }
-          const d3 = a6 * a6 + b2 * b2;
+          const d3 = a5 * a5 + b2 * b2;
           if (d3 !== 0) {
-            return new Complex$1(a6 / d3, -b2 / d3)["acosh"]();
+            return new Complex$1(a5 / d3, -b2 / d3)["acosh"]();
           }
-          return new Complex$1(a6 !== 0 ? a6 / 0 : 0, b2 !== 0 ? -b2 / 0 : 0)["acosh"]();
+          return new Complex$1(a5 !== 0 ? a5 / 0 : 0, b2 !== 0 ? -b2 / 0 : 0)["acosh"]();
         },
         "inverse": function () {
           if (this["isZero"]()) {
@@ -13808,10 +12766,10 @@ def _filter(pred, xs, acc):
           if (this["isInfinite"]()) {
             return Complex$1["ZERO"];
           }
-          const a6 = this["re"];
+          const a5 = this["re"];
           const b2 = this["im"];
-          const d3 = a6 * a6 + b2 * b2;
-          return new Complex$1(a6 / d3, -b2 / d3);
+          const d3 = a5 * a5 + b2 * b2;
+          return new Complex$1(a5 / d3, -b2 / d3);
         },
         "conjugate": function () {
           return new Complex$1(this["re"], -this["im"]);
@@ -13831,15 +12789,15 @@ def _filter(pred, xs, acc):
           places = Math.pow(10, places || 0);
           return new Complex$1(Math.round(this["re"] * places) / places, Math.round(this["im"] * places) / places);
         },
-        "equals": function (a6, b2) {
-          const z2 = parse$1(a6, b2);
+        "equals": function (a5, b2) {
+          const z2 = parse$1(a5, b2);
           return Math.abs(z2["re"] - this["re"]) <= Complex$1["EPSILON"] && Math.abs(z2["im"] - this["im"]) <= Complex$1["EPSILON"];
         },
         "clone": function () {
           return new Complex$1(this["re"], this["im"]);
         },
         "toString": function () {
-          let a6 = this["re"];
+          let a5 = this["re"];
           let b2 = this["im"];
           let ret = "";
           if (this["isNaN"]()) {
@@ -13848,17 +12806,17 @@ def _filter(pred, xs, acc):
           if (this["isInfinite"]()) {
             return "Infinity";
           }
-          if (Math.abs(a6) < Complex$1["EPSILON"]) {
-            a6 = 0;
+          if (Math.abs(a5) < Complex$1["EPSILON"]) {
+            a5 = 0;
           }
           if (Math.abs(b2) < Complex$1["EPSILON"]) {
             b2 = 0;
           }
           if (b2 === 0) {
-            return ret + a6;
+            return ret + a5;
           }
-          if (a6 !== 0) {
-            ret += a6;
+          if (a5 !== 0) {
+            ret += a5;
             ret += " ";
             if (b2 < 0) {
               b2 = -b2;
@@ -13984,15 +12942,15 @@ def _filter(pred, xs, acc):
               }
             case 2:
               {
-                var r4 = arguments[0];
+                var r5 = arguments[0];
                 var phi = arguments[1];
-                if (isNumber(r4)) {
+                if (isNumber(r5)) {
                   if (isUnit(phi) && phi.hasBase("ANGLE")) {
                     phi = phi.toNumber("rad");
                   }
                   if (isNumber(phi)) {
                     return new Complex$1({
-                      r: r4,
+                      r: r5,
                       phi
                     });
                   }
@@ -14009,17 +12967,17 @@ def _filter(pred, xs, acc):
         Complex$1.fromJSON = function (json) {
           return new Complex$1(json);
         };
-        Complex$1.compare = function (a6, b2) {
-          if (a6.re > b2.re) {
+        Complex$1.compare = function (a5, b2) {
+          if (a5.re > b2.re) {
             return 1;
           }
-          if (a6.re < b2.re) {
+          if (a5.re < b2.re) {
             return -1;
           }
-          if (a6.im > b2.im) {
+          if (a5.im > b2.im) {
             return 1;
           }
-          if (a6.im < b2.im) {
+          if (a5.im < b2.im) {
             return -1;
           }
           return 0;
@@ -14063,9 +13021,9 @@ def _filter(pred, xs, acc):
         const f3 = Object.create(Fraction$1.prototype);
         f3["s"] = n6 < C_ZERO ? -C_ONE : C_ONE;
         n6 = n6 < C_ZERO ? -n6 : n6;
-        const a6 = gcd(n6, d3);
-        f3["n"] = n6 / a6;
-        f3["d"] = d3 / a6;
+        const a5 = gcd(n6, d3);
+        f3["n"] = n6 / a5;
+        f3["d"] = d3 / a5;
         return f3;
       }
       var FACTORSTEPS = [C_TWO * C_TWO, C_TWO, C_TWO * C_TWO, C_TWO, C_TWO * C_TWO, C_TWO * C_THREE, C_TWO, C_TWO * C_THREE];
@@ -14249,13 +13207,13 @@ def _filter(pred, xs, acc):
         P$1["d"] = d3 < C_ZERO ? -d3 : d3;
       };
       function modpow(b2, e7, m3) {
-        let r4 = C_ONE;
+        let r5 = C_ONE;
         for (; e7 > C_ZERO; (b2 = b2 * b2 % m3, e7 >>= C_ONE)) {
           if (e7 & C_ONE) {
-            r4 = r4 * b2 % m3;
+            r5 = r5 * b2 % m3;
           }
         }
-        return r4;
+        return r5;
       }
       function cycleLen(n6, d3) {
         for (; d3 % C_TWO === C_ZERO; d3 /= C_TWO) {}
@@ -14279,23 +13237,23 @@ def _filter(pred, xs, acc):
         }
         return 0;
       }
-      function gcd(a6, b2) {
-        if (!a6) return b2;
-        if (!b2) return a6;
+      function gcd(a5, b2) {
+        if (!a5) return b2;
+        if (!b2) return a5;
         while (1) {
-          a6 %= b2;
-          if (!a6) return b2;
-          b2 %= a6;
-          if (!b2) return a6;
+          a5 %= b2;
+          if (!a5) return b2;
+          b2 %= a5;
+          if (!b2) return a5;
         }
       }
-      function Fraction$1(a6, b2) {
-        parse(a6, b2);
+      function Fraction$1(a5, b2) {
+        parse(a5, b2);
         if (this instanceof Fraction$1) {
-          a6 = gcd(P$1["d"], P$1["n"]);
+          a5 = gcd(P$1["d"], P$1["n"]);
           this["s"] = P$1["s"];
-          this["n"] = P$1["n"] / a6;
-          this["d"] = P$1["d"] / a6;
+          this["n"] = P$1["n"] / a5;
+          this["d"] = P$1["d"] / a5;
         } else {
           return newFraction(P$1["s"] * P$1["n"], P$1["d"]);
         }
@@ -14319,41 +13277,41 @@ def _filter(pred, xs, acc):
         "neg": function () {
           return newFraction(-this["s"] * this["n"], this["d"]);
         },
-        "add": function (a6, b2) {
-          parse(a6, b2);
+        "add": function (a5, b2) {
+          parse(a5, b2);
           return newFraction(this["s"] * this["n"] * P$1["d"] + P$1["s"] * this["d"] * P$1["n"], this["d"] * P$1["d"]);
         },
-        "sub": function (a6, b2) {
-          parse(a6, b2);
+        "sub": function (a5, b2) {
+          parse(a5, b2);
           return newFraction(this["s"] * this["n"] * P$1["d"] - P$1["s"] * this["d"] * P$1["n"], this["d"] * P$1["d"]);
         },
-        "mul": function (a6, b2) {
-          parse(a6, b2);
+        "mul": function (a5, b2) {
+          parse(a5, b2);
           return newFraction(this["s"] * P$1["s"] * this["n"] * P$1["n"], this["d"] * P$1["d"]);
         },
-        "div": function (a6, b2) {
-          parse(a6, b2);
+        "div": function (a5, b2) {
+          parse(a5, b2);
           return newFraction(this["s"] * P$1["s"] * this["n"] * P$1["d"], this["d"] * P$1["n"]);
         },
         "clone": function () {
           return newFraction(this["s"] * this["n"], this["d"]);
         },
-        "mod": function (a6, b2) {
-          if (a6 === void 0) {
+        "mod": function (a5, b2) {
+          if (a5 === void 0) {
             return newFraction(this["s"] * this["n"] % this["d"], C_ONE);
           }
-          parse(a6, b2);
+          parse(a5, b2);
           if (C_ZERO === P$1["n"] * this["d"]) {
             throw DivisionByZero();
           }
           return newFraction(this["s"] * (P$1["d"] * this["n"]) % (P$1["n"] * this["d"]), P$1["d"] * this["d"]);
         },
-        "gcd": function (a6, b2) {
-          parse(a6, b2);
+        "gcd": function (a5, b2) {
+          parse(a5, b2);
           return newFraction(gcd(P$1["n"], this["n"]) * gcd(P$1["d"], this["d"]), P$1["d"] * this["d"]);
         },
-        "lcm": function (a6, b2) {
-          parse(a6, b2);
+        "lcm": function (a5, b2) {
+          parse(a5, b2);
           if (P$1["n"] === C_ZERO && this["n"] === C_ZERO) {
             return newFraction(C_ZERO, C_ONE);
           }
@@ -14362,8 +13320,8 @@ def _filter(pred, xs, acc):
         "inverse": function () {
           return newFraction(this["s"] * this["d"], this["n"]);
         },
-        "pow": function (a6, b2) {
-          parse(a6, b2);
+        "pow": function (a5, b2) {
+          parse(a5, b2);
           if (P$1["d"] === C_ONE) {
             if (P$1["s"] < C_ZERO) {
               return newFraction(__pow(this["s"] * this["d"], P$1["n"]), __pow(this["n"], P$1["n"]));
@@ -14401,8 +13359,8 @@ def _filter(pred, xs, acc):
           }
           return newFraction(n6, d3);
         },
-        "log": function (a6, b2) {
-          parse(a6, b2);
+        "log": function (a5, b2) {
+          parse(a5, b2);
           if (this["s"] <= C_ZERO || P$1["s"] <= C_ZERO) return null;
           const allPrimes = Object.create(null);
           const baseFactors = factorize(P$1["n"]);
@@ -14448,28 +13406,28 @@ def _filter(pred, xs, acc):
           }
           return retN !== null && retD !== null ? newFraction(retN, retD) : null;
         },
-        "equals": function (a6, b2) {
-          parse(a6, b2);
+        "equals": function (a5, b2) {
+          parse(a5, b2);
           return this["s"] * this["n"] * P$1["d"] === P$1["s"] * P$1["n"] * this["d"];
         },
-        "lt": function (a6, b2) {
-          parse(a6, b2);
+        "lt": function (a5, b2) {
+          parse(a5, b2);
           return this["s"] * this["n"] * P$1["d"] < P$1["s"] * P$1["n"] * this["d"];
         },
-        "lte": function (a6, b2) {
-          parse(a6, b2);
+        "lte": function (a5, b2) {
+          parse(a5, b2);
           return this["s"] * this["n"] * P$1["d"] <= P$1["s"] * P$1["n"] * this["d"];
         },
-        "gt": function (a6, b2) {
-          parse(a6, b2);
+        "gt": function (a5, b2) {
+          parse(a5, b2);
           return this["s"] * this["n"] * P$1["d"] > P$1["s"] * P$1["n"] * this["d"];
         },
-        "gte": function (a6, b2) {
-          parse(a6, b2);
+        "gte": function (a5, b2) {
+          parse(a5, b2);
           return this["s"] * this["n"] * P$1["d"] >= P$1["s"] * P$1["n"] * this["d"];
         },
-        "compare": function (a6, b2) {
-          parse(a6, b2);
+        "compare": function (a5, b2) {
+          parse(a5, b2);
           let t7 = this["s"] * this["n"] * P$1["d"] - P$1["s"] * P$1["n"] * this["d"];
           return (C_ZERO < t7) - (t7 < C_ZERO);
         },
@@ -14485,19 +13443,19 @@ def _filter(pred, xs, acc):
           places = __pow(C_TEN, BigInt(places || 0));
           return newFraction(ifloor(this["s"] * places * this["n"] / this["d"]) + this["s"] * ((this["s"] >= C_ZERO ? C_ONE : C_ZERO) + C_TWO * (places * this["n"] % this["d"]) > this["d"] ? C_ONE : C_ZERO), places);
         },
-        "roundTo": function (a6, b2) {
-          parse(a6, b2);
+        "roundTo": function (a5, b2) {
+          parse(a5, b2);
           const n6 = this["n"] * P$1["d"];
           const d3 = this["d"] * P$1["n"];
-          const r4 = n6 % d3;
+          const r5 = n6 % d3;
           let k2 = ifloor(n6 / d3);
-          if (r4 + r4 >= d3) {
+          if (r5 + r5 >= d3) {
             k2++;
           }
           return newFraction(this["s"] * k2 * P$1["n"], P$1["d"]);
         },
-        "divisible": function (a6, b2) {
-          parse(a6, b2);
+        "divisible": function (a5, b2) {
+          parse(a5, b2);
           if (P$1["n"] === C_ZERO) return false;
           return this["n"] * P$1["d"] % (P$1["n"] * this["d"]) === C_ZERO;
         },
@@ -14576,13 +13534,13 @@ def _filter(pred, xs, acc):
           return str;
         },
         "toContinued": function () {
-          let a6 = this["n"];
+          let a5 = this["n"];
           let b2 = this["d"];
           const res = [];
           while (b2) {
-            res.push(ifloor(a6 / b2));
-            const t7 = a6 % b2;
-            a6 = b2;
+            res.push(ifloor(a5 / b2));
+            const t7 = a5 % b2;
+            a5 = b2;
             b2 = t7;
           }
           return res;
@@ -14844,11 +13802,11 @@ def _filter(pred, xs, acc):
         return String(value);
       }
       function stringify(value) {
-        var text = String(value);
+        var text2 = String(value);
         var escaped = "";
         var i5 = 0;
-        while (i5 < text.length) {
-          var c4 = text.charAt(i5);
+        while (i5 < text2.length) {
+          var c4 = text2.charAt(i5);
           escaped += (c4 in controlCharacters) ? controlCharacters[c4] : c4;
           i5++;
         }
@@ -15170,18 +14128,18 @@ def _filter(pred, xs, acc):
         }
         return type;
       }
-      function concatRecursive(a6, b2, concatDim, dim) {
+      function concatRecursive(a5, b2, concatDim, dim) {
         if (dim < concatDim) {
-          if (a6.length !== b2.length) {
-            throw new DimensionError(a6.length, b2.length);
+          if (a5.length !== b2.length) {
+            throw new DimensionError(a5.length, b2.length);
           }
           var c4 = [];
-          for (var i5 = 0; i5 < a6.length; i5++) {
-            c4[i5] = concatRecursive(a6[i5], b2[i5], concatDim, dim + 1);
+          for (var i5 = 0; i5 < a5.length; i5++) {
+            c4[i5] = concatRecursive(a5[i5], b2[i5], concatDim, dim + 1);
           }
           return c4;
         } else {
-          return a6.concat(b2);
+          return a5.concat(b2);
         }
       }
       function concat() {
@@ -15825,7 +14783,7 @@ def _filter(pred, xs, acc):
             return;
           }
           var index = Array(maxDepth + 1).fill(0);
-          var totalElements = this._size.reduce((a6, b2) => a6 * b2, 1);
+          var totalElements = this._size.reduce((a5, b2) => a5 * b2, 1);
           for (var count = 0; count < totalElements; count++) {
             var current = this._data;
             for (var d3 = 0; d3 < maxDepth; d3++) {
@@ -16034,20 +14992,20 @@ def _filter(pred, xs, acc):
       }
       var n1 = "number";
       var n22 = "number, number";
-      function absNumber(a6) {
-        return Math.abs(a6);
+      function absNumber(a5) {
+        return Math.abs(a5);
       }
       absNumber.signature = n1;
-      function addNumber(a6, b2) {
-        return a6 + b2;
+      function addNumber(a5, b2) {
+        return a5 + b2;
       }
       addNumber.signature = n22;
-      function subtractNumber(a6, b2) {
-        return a6 - b2;
+      function subtractNumber(a5, b2) {
+        return a5 - b2;
       }
       subtractNumber.signature = n22;
-      function multiplyNumber(a6, b2) {
-        return a6 * b2;
+      function multiplyNumber(a5, b2) {
+        return a5 * b2;
       }
       multiplyNumber.signature = n22;
       function unaryMinusNumber(x2) {
@@ -16126,7 +15084,7 @@ def _filter(pred, xs, acc):
         return lnSqrt2PI + (n6 + 0.5) * Math.log(base) - base + Math.log(sum2);
       }
       lgammaNumber.signature = "number";
-      function nearlyEqual(a6, b2) {
+      function nearlyEqual(a5, b2) {
         var relTol = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : 1e-9;
         var absTol = arguments.length > 3 && arguments[3] !== void 0 ? arguments[3] : 0;
         if (relTol <= 0) {
@@ -16135,16 +15093,16 @@ def _filter(pred, xs, acc):
         if (absTol < 0) {
           throw new Error("Absolute tolerance must be at least 0");
         }
-        if (a6.isNaN() || b2.isNaN()) {
+        if (a5.isNaN() || b2.isNaN()) {
           return false;
         }
-        if (!a6.isFinite() || !b2.isFinite()) {
-          return a6.eq(b2);
+        if (!a5.isFinite() || !b2.isFinite()) {
+          return a5.eq(b2);
         }
-        if (a6.eq(b2)) {
+        if (a5.eq(b2)) {
           return true;
         }
-        return a6.minus(b2).abs().lte(a6.constructor.max(a6.constructor.max(a6.abs(), b2.abs()).mul(relTol), absTol));
+        return a5.minus(b2).abs().lte(a5.constructor.max(a5.constructor.max(a5.abs(), b2.abs()).mul(relTol), absTol));
       }
       var name$q = "isZero";
       var dependencies$q = ["typed", "equalScalar"];
@@ -16364,8 +15322,8 @@ def _filter(pred, xs, acc):
           var columns = idx.dimension(1);
           var w2 = [];
           var pv = [];
-          function rowsCallback(i6, r4) {
-            pv[i6] = r4[0];
+          function rowsCallback(i6, r5) {
+            pv[i6] = r5[0];
             w2[i6] = true;
           }
           if (Number.isInteger(rows)) rowsCallback(rows, [0]); else rows.forEach(rowsCallback);
@@ -16519,9 +15477,9 @@ def _filter(pred, xs, acc):
           if (bottom - top === 0) {
             return bottom;
           }
-          for (var r4 = top; r4 < bottom; r4++) {
-            if (index[r4] === i5) {
-              return r4;
+          for (var r5 = top; r5 < bottom; r5++) {
+            if (index[r5] === i5) {
+              return r5;
             }
           }
           return top;
@@ -16568,14 +15526,14 @@ def _filter(pred, xs, acc):
             value = typed2.convert(value, matrix2._datatype);
           }
           var ins = !eq(value, zero);
-          var r4 = matrix2._size[0];
+          var r5 = matrix2._size[0];
           var c4 = matrix2._size[1];
           var i5, j2, k2;
           if (columns > c4) {
             for (j2 = c4; j2 < columns; j2++) {
               matrix2._ptr[j2] = matrix2._values.length;
               if (ins) {
-                for (i5 = 0; i5 < r4; i5++) {
+                for (i5 = 0; i5 < r5; i5++) {
                   matrix2._values.push(value);
                   matrix2._index.push(i5);
                 }
@@ -16588,14 +15546,14 @@ def _filter(pred, xs, acc):
             matrix2._index.splice(matrix2._ptr[columns], matrix2._index.length);
           }
           c4 = columns;
-          if (rows > r4) {
+          if (rows > r5) {
             if (ins) {
               var n6 = 0;
               for (j2 = 0; j2 < c4; j2++) {
                 matrix2._ptr[j2] = matrix2._ptr[j2] + n6;
                 k2 = matrix2._ptr[j2 + 1] + n6;
                 var p3 = 0;
-                for (i5 = r4; i5 < rows; (i5++, p3++)) {
+                for (i5 = r5; i5 < rows; (i5++, p3++)) {
                   matrix2._values.splice(k2 + p3, 0, value);
                   matrix2._index.splice(k2 + p3, 0, i5);
                   n6++;
@@ -16603,7 +15561,7 @@ def _filter(pred, xs, acc):
               }
               matrix2._ptr[c4] = matrix2._values.length;
             }
-          } else if (rows < r4) {
+          } else if (rows < r5) {
             var d3 = 0;
             for (j2 = 0; j2 < c4; j2++) {
               matrix2._ptr[j2] = matrix2._ptr[j2] - d3;
@@ -16806,12 +15764,12 @@ def _filter(pred, xs, acc):
         function _toArray(values, index, ptr, size2, copy) {
           var rows = size2[0];
           var columns = size2[1];
-          var a6 = [];
+          var a5 = [];
           var i5, j2;
           for (i5 = 0; i5 < rows; i5++) {
-            a6[i5] = [];
+            a5[i5] = [];
             for (j2 = 0; j2 < columns; j2++) {
-              a6[i5][j2] = 0;
+              a5[i5][j2] = 0;
             }
           }
           for (j2 = 0; j2 < columns; j2++) {
@@ -16819,10 +15777,10 @@ def _filter(pred, xs, acc):
             var k1 = ptr[j2 + 1];
             for (var k2 = k0; k2 < k1; k2++) {
               i5 = index[k2];
-              a6[i5][j2] = values ? copy ? clone$2(values[k2]) : values[k2] : 1;
+              a5[i5][j2] = values ? copy ? clone$2(values[k2]) : values[k2] : 1;
             }
           }
-          return a6;
+          return a5;
         }
         SparseMatrix2.prototype.format = function (options) {
           var rows = this._size[0];
@@ -17406,10 +16364,10 @@ def _filter(pred, xs, acc):
       var dependencies$e = ["typed"];
       var createMatAlgo14xDs = factory(name$e, dependencies$e, _ref => {
         var {typed: typed2} = _ref;
-        return function matAlgo14xDs(a6, b2, callback, inverse) {
-          var adata = a6._data;
-          var asize = a6._size;
-          var adt = a6._datatype;
+        return function matAlgo14xDs(a5, b2, callback, inverse) {
+          var adata = a5._data;
+          var asize = a5._size;
+          var adt = a5._datatype;
           var dt;
           var cf = callback;
           if (typeof adt === "string") {
@@ -17418,7 +16376,7 @@ def _filter(pred, xs, acc):
             cf = typed2.find(callback, [dt, dt]);
           }
           var cdata = asize.length > 0 ? _iterate(cf, 0, asize, asize[0], adata, b2, inverse) : [];
-          return a6.createDenseMatrix({
+          return a5.createDenseMatrix({
             data: cdata,
             size: clone$2(asize),
             datatype: dt
@@ -17509,22 +16467,22 @@ def _filter(pred, xs, acc):
               throw new Error("Can only multiply a 1 or 2 dimensional matrix (Matrix A has " + size1.length + " dimensions)");
           }
         }
-        function _multiplyVectorVector(a6, b2, n6) {
+        function _multiplyVectorVector(a5, b2, n6) {
           if (n6 === 0) {
             throw new Error("Cannot multiply two empty vectors");
           }
-          return dot2(a6, b2);
+          return dot2(a5, b2);
         }
-        function _multiplyVectorMatrix(a6, b2) {
+        function _multiplyVectorMatrix(a5, b2) {
           if (b2.storage() !== "dense") {
             throw new Error("Support for SparseMatrix not implemented");
           }
-          return _multiplyVectorDenseMatrix(a6, b2);
+          return _multiplyVectorDenseMatrix(a5, b2);
         }
-        function _multiplyVectorDenseMatrix(a6, b2) {
-          var adata = a6._data;
-          var asize = a6._size;
-          var adt = a6._datatype || a6.getDataType();
+        function _multiplyVectorDenseMatrix(a5, b2) {
+          var adata = a5._data;
+          var asize = a5._size;
+          var adt = a5._datatype || a5.getDataType();
           var bdata = b2._data;
           var bsize = b2._size;
           var bdt = b2._datatype || b2.getDataType();
@@ -17546,10 +16504,10 @@ def _filter(pred, xs, acc):
             }
             c4[j2] = sum2;
           }
-          return a6.createDenseMatrix({
+          return a5.createDenseMatrix({
             data: c4,
             size: [bcolumns],
-            datatype: adt === a6._datatype && bdt === b2._datatype ? dt : void 0
+            datatype: adt === a5._datatype && bdt === b2._datatype ? dt : void 0
           });
         }
         var _multiplyMatrixVector = typed2("_multiplyMatrixVector", {
@@ -17562,10 +16520,10 @@ def _filter(pred, xs, acc):
           "SparseMatrix, DenseMatrix": _multiplySparseMatrixDenseMatrix,
           "SparseMatrix, SparseMatrix": _multiplySparseMatrixSparseMatrix
         });
-        function _multiplyDenseMatrixVector(a6, b2) {
-          var adata = a6._data;
-          var asize = a6._size;
-          var adt = a6._datatype || a6.getDataType();
+        function _multiplyDenseMatrixVector(a5, b2) {
+          var adata = a5._data;
+          var asize = a5._size;
+          var adt = a5._datatype || a5.getDataType();
           var bdata = b2._data;
           var bdt = b2._datatype || b2.getDataType();
           var arows = asize[0];
@@ -17587,16 +16545,16 @@ def _filter(pred, xs, acc):
             }
             c4[i5] = sum2;
           }
-          return a6.createDenseMatrix({
+          return a5.createDenseMatrix({
             data: c4,
             size: [arows],
-            datatype: adt === a6._datatype && bdt === b2._datatype ? dt : void 0
+            datatype: adt === a5._datatype && bdt === b2._datatype ? dt : void 0
           });
         }
-        function _multiplyDenseMatrixDenseMatrix(a6, b2) {
-          var adata = a6._data;
-          var asize = a6._size;
-          var adt = a6._datatype || a6.getDataType();
+        function _multiplyDenseMatrixDenseMatrix(a5, b2) {
+          var adata = a5._data;
+          var asize = a5._size;
+          var adt = a5._datatype || a5.getDataType();
           var bdata = b2._data;
           var bsize = b2._size;
           var bdt = b2._datatype || b2.getDataType();
@@ -17623,16 +16581,16 @@ def _filter(pred, xs, acc):
               c4[i5][j2] = sum2;
             }
           }
-          return a6.createDenseMatrix({
+          return a5.createDenseMatrix({
             data: c4,
             size: [arows, bcolumns],
-            datatype: adt === a6._datatype && bdt === b2._datatype ? dt : void 0
+            datatype: adt === a5._datatype && bdt === b2._datatype ? dt : void 0
           });
         }
-        function _multiplyDenseMatrixSparseMatrix(a6, b2) {
-          var adata = a6._data;
-          var asize = a6._size;
-          var adt = a6._datatype || a6.getDataType();
+        function _multiplyDenseMatrixSparseMatrix(a5, b2) {
+          var adata = a5._data;
+          var asize = a5._size;
+          var adt = a5._datatype || a5.getDataType();
           var bvalues = b2._values;
           var bindex = b2._index;
           var bptr = b2._ptr;
@@ -17663,7 +16621,7 @@ def _filter(pred, xs, acc):
             index: cindex,
             ptr: cptr,
             size: [arows, bcolumns],
-            datatype: adt === a6._datatype && bdt === b2._datatype ? dt : void 0
+            datatype: adt === a5._datatype && bdt === b2._datatype ? dt : void 0
           });
           for (var jb = 0; jb < bcolumns; jb++) {
             cptr[jb] = cindex.length;
@@ -17693,17 +16651,17 @@ def _filter(pred, xs, acc):
           cptr[bcolumns] = cindex.length;
           return c4;
         }
-        function _multiplySparseMatrixVector(a6, b2) {
-          var avalues = a6._values;
-          var aindex = a6._index;
-          var aptr = a6._ptr;
-          var adt = a6._datatype || a6._data === void 0 ? a6._datatype : a6.getDataType();
+        function _multiplySparseMatrixVector(a5, b2) {
+          var avalues = a5._values;
+          var aindex = a5._index;
+          var aptr = a5._ptr;
+          var adt = a5._datatype || a5._data === void 0 ? a5._datatype : a5.getDataType();
           if (!avalues) {
             throw new Error("Cannot multiply Pattern only Matrix times Dense Matrix");
           }
           var bdata = b2._data;
           var bdt = b2._datatype || b2.getDataType();
-          var arows = a6._size[0];
+          var arows = a5._size[0];
           var brows = b2._size[0];
           var cvalues = [];
           var cindex = [];
@@ -17743,25 +16701,25 @@ def _filter(pred, xs, acc):
             cvalues[p3] = x2[ic];
           }
           cptr[1] = cindex.length;
-          return a6.createSparseMatrix({
+          return a5.createSparseMatrix({
             values: cvalues,
             index: cindex,
             ptr: cptr,
             size: [arows, 1],
-            datatype: adt === a6._datatype && bdt === b2._datatype ? dt : void 0
+            datatype: adt === a5._datatype && bdt === b2._datatype ? dt : void 0
           });
         }
-        function _multiplySparseMatrixDenseMatrix(a6, b2) {
-          var avalues = a6._values;
-          var aindex = a6._index;
-          var aptr = a6._ptr;
-          var adt = a6._datatype || a6._data === void 0 ? a6._datatype : a6.getDataType();
+        function _multiplySparseMatrixDenseMatrix(a5, b2) {
+          var avalues = a5._values;
+          var aindex = a5._index;
+          var aptr = a5._ptr;
+          var adt = a5._datatype || a5._data === void 0 ? a5._datatype : a5.getDataType();
           if (!avalues) {
             throw new Error("Cannot multiply Pattern only Matrix times Dense Matrix");
           }
           var bdata = b2._data;
           var bdt = b2._datatype || b2.getDataType();
-          var arows = a6._size[0];
+          var arows = a5._size[0];
           var brows = b2._size[0];
           var bcolumns = b2._size[1];
           var dt;
@@ -17779,12 +16737,12 @@ def _filter(pred, xs, acc):
           var cvalues = [];
           var cindex = [];
           var cptr = [];
-          var c4 = a6.createSparseMatrix({
+          var c4 = a5.createSparseMatrix({
             values: cvalues,
             index: cindex,
             ptr: cptr,
             size: [arows, bcolumns],
-            datatype: adt === a6._datatype && bdt === b2._datatype ? dt : void 0
+            datatype: adt === a5._datatype && bdt === b2._datatype ? dt : void 0
           });
           var x2 = [];
           var w2 = [];
@@ -17814,16 +16772,16 @@ def _filter(pred, xs, acc):
           cptr[bcolumns] = cindex.length;
           return c4;
         }
-        function _multiplySparseMatrixSparseMatrix(a6, b2) {
-          var avalues = a6._values;
-          var aindex = a6._index;
-          var aptr = a6._ptr;
-          var adt = a6._datatype || a6._data === void 0 ? a6._datatype : a6.getDataType();
+        function _multiplySparseMatrixSparseMatrix(a5, b2) {
+          var avalues = a5._values;
+          var aindex = a5._index;
+          var aptr = a5._ptr;
+          var adt = a5._datatype || a5._data === void 0 ? a5._datatype : a5.getDataType();
           var bvalues = b2._values;
           var bindex = b2._index;
           var bptr = b2._ptr;
           var bdt = b2._datatype || b2._data === void 0 ? b2._datatype : b2.getDataType();
-          var arows = a6._size[0];
+          var arows = a5._size[0];
           var bcolumns = b2._size[1];
           var values = avalues && bvalues;
           var dt;
@@ -17837,12 +16795,12 @@ def _filter(pred, xs, acc):
           var cvalues = values ? [] : void 0;
           var cindex = [];
           var cptr = [];
-          var c4 = a6.createSparseMatrix({
+          var c4 = a5.createSparseMatrix({
             values: cvalues,
             index: cindex,
             ptr: cptr,
             size: [arows, bcolumns],
-            datatype: adt === a6._datatype && bdt === b2._datatype ? dt : void 0
+            datatype: adt === a5._datatype && bdt === b2._datatype ? dt : void 0
           });
           var x2 = values ? [] : void 0;
           var w2 = [];
@@ -18297,13 +17255,13 @@ def _filter(pred, xs, acc):
           if (xLen === 0) throw new RangeError("Cannot calculate the dot product of empty vectors");
           return xLen;
         }
-        function _denseDot(a6, b2) {
-          var N4 = _validateDim(a6, b2);
-          var adata = isMatrix(a6) ? a6._data : a6;
-          var adt = isMatrix(a6) ? a6._datatype || a6.getDataType() : void 0;
+        function _denseDot(a5, b2) {
+          var N4 = _validateDim(a5, b2);
+          var adata = isMatrix(a5) ? a5._data : a5;
+          var adt = isMatrix(a5) ? a5._datatype || a5.getDataType() : void 0;
           var bdata = isMatrix(b2) ? b2._data : b2;
           var bdt = isMatrix(b2) ? b2._datatype || b2.getDataType() : void 0;
-          var aIsColumn = size2(a6).length === 2;
+          var aIsColumn = size2(a5).length === 2;
           var bIsColumn = size2(b2).length === 2;
           var add2 = addScalar2;
           var mul2 = multiplyScalar2;
@@ -18498,7 +17456,7 @@ def _filter(pred, xs, acc):
           }
         });
         function _inv(mat, rows, cols) {
-          var r4, s8, f3, value, temp;
+          var r5, s8, f3, value, temp;
           if (rows === 1) {
             value = mat[0][0];
             if (value === 0) {
@@ -18513,39 +17471,39 @@ def _filter(pred, xs, acc):
             return [[divideScalar2(mat[1][1], d3), divideScalar2(unaryMinus2(mat[0][1]), d3)], [divideScalar2(unaryMinus2(mat[1][0]), d3), divideScalar2(mat[0][0], d3)]];
           } else {
             var A2 = mat.concat();
-            for (r4 = 0; r4 < rows; r4++) {
-              A2[r4] = A2[r4].concat();
+            for (r5 = 0; r5 < rows; r5++) {
+              A2[r5] = A2[r5].concat();
             }
             var B2 = identity2(rows).valueOf();
             for (var c4 = 0; c4 < cols; c4++) {
               var ABig = abs2(A2[c4][c4]);
               var rBig = c4;
-              r4 = c4 + 1;
-              while (r4 < rows) {
-                if (abs2(A2[r4][c4]) > ABig) {
-                  ABig = abs2(A2[r4][c4]);
-                  rBig = r4;
+              r5 = c4 + 1;
+              while (r5 < rows) {
+                if (abs2(A2[r5][c4]) > ABig) {
+                  ABig = abs2(A2[r5][c4]);
+                  rBig = r5;
                 }
-                r4++;
+                r5++;
               }
               if (ABig === 0) {
                 throw Error("Cannot calculate inverse, determinant is zero");
               }
-              r4 = rBig;
-              if (r4 !== c4) {
+              r5 = rBig;
+              if (r5 !== c4) {
                 temp = A2[c4];
-                A2[c4] = A2[r4];
-                A2[r4] = temp;
+                A2[c4] = A2[r5];
+                A2[r5] = temp;
                 temp = B2[c4];
-                B2[c4] = B2[r4];
-                B2[r4] = temp;
+                B2[c4] = B2[r5];
+                B2[r5] = temp;
               }
               var Ac = A2[c4];
               var Bc = B2[c4];
-              for (r4 = 0; r4 < rows; r4++) {
-                var Ar = A2[r4];
-                var Br = B2[r4];
-                if (r4 !== c4) {
+              for (r5 = 0; r5 < rows; r5++) {
+                var Ar = A2[r5];
+                var Br = B2[r5];
+                if (r5 !== c4) {
                   if (Ar[c4] !== 0) {
                     f3 = divideScalar2(unaryMinus2(Ar[c4]), Ac[c4]);
                     for (s8 = c4; s8 < cols; s8++) {
@@ -18580,8 +17538,8 @@ def _filter(pred, xs, acc):
           }
           if (n6.re < 0.5) {
             var _t = new Complex2(1 - n6.re, -n6.im);
-            var r4 = new Complex2(Math.PI * n6.re, Math.PI * n6.im);
-            return new Complex2(Math.PI).div(r4.sin()).div(gammaComplex(_t));
+            var r5 = new Complex2(Math.PI * n6.re, Math.PI * n6.im);
+            return new Complex2(Math.PI).div(r5.sin()).div(gammaComplex(_t));
           }
           n6 = new Complex2(n6.re - 1, n6.im);
           var x2 = new Complex2(gammaP[0], 0);
@@ -18656,9 +17614,9 @@ def _filter(pred, xs, acc):
             return lgammaStirling(n6);
           } else if (n6.re <= REFLECTION) {
             var tmp = copysign(TWOPI, n6.im) * Math.floor(0.5 * n6.re + 0.25);
-            var a6 = n6.mul(Math.PI).sin().log();
+            var a5 = n6.mul(Math.PI).sin().log();
             var b2 = lgammaComplex(new Complex2(1 - n6.re, -n6.im));
-            return new Complex2(LOGPI, tmp).sub(a6).sub(b2);
+            return new Complex2(LOGPI, tmp).sub(a5).sub(b2);
           } else if (n6.im >= 0) {
             return lgammaRecurrence(n6);
           } else {
@@ -18669,16 +17627,16 @@ def _filter(pred, xs, acc):
           var leftPart = z2.sub(0.5).mul(z2.log()).sub(z2).add(lnSqrt2PI);
           var rz = new Complex2(1, 0).div(z2);
           var rzz = rz.div(z2);
-          var a6 = coeffs[0];
+          var a5 = coeffs[0];
           var b2 = coeffs[1];
-          var r4 = 2 * rzz.re;
+          var r5 = 2 * rzz.re;
           var s8 = rzz.re * rzz.re + rzz.im * rzz.im;
           for (var i5 = 2; i5 < 8; i5++) {
             var tmp = b2;
-            b2 = -s8 * a6 + coeffs[i5];
-            a6 = r4 * a6 + tmp;
+            b2 = -s8 * a5 + coeffs[i5];
+            a5 = r5 * a5 + tmp;
           }
-          var rightPart = rz.mul(rzz.mul(a6).add(b2));
+          var rightPart = rz.mul(rzz.mul(a5).add(b2));
           return leftPart.add(rightPart);
         }
         function lgammaRecurrence(z2) {
@@ -18841,6 +17799,37 @@ def _filter(pred, xs, acc):
         pow,
         typed
       });
+      var view = new DataView(new ArrayBuffer(8));
+      var SIGN = BigInt("0x8000000000000000");
+      var MAGNITUDE = BigInt("0x7fffffffffffffff");
+      function position(x2) {
+        view.setFloat64(0, x2);
+        const bits = view.getBigUint64(0);
+        return bits & SIGN ? -(bits & MAGNITUDE) : bits;
+      }
+      function fromPosition(position2) {
+        view.setBigUint64(0, position2 >= BigInt("0") ? position2 : -position2 | SIGN);
+        return view.getFloat64(0);
+      }
+      function nextafter(x2, y2, steps) {
+        if (steps === BigInt("0")) return x2;
+        if (Number.isNaN(x2)) return x2;
+        if (Number.isNaN(y2)) return y2;
+        if (x2 === y2) return y2;
+        const from = position(x2);
+        const to = position(y2);
+        const distance2 = to > from ? to - from : from - to;
+        if (steps >= distance2) return y2;
+        const result = to > from ? from + steps : from - steps;
+        return result === BigInt("0") && from < BigInt("0") ? -0 : fromPosition(result);
+      }
+      function ulp(x2) {
+        if (Number.isNaN(x2)) return x2;
+        const magnitude = Math.abs(x2);
+        if (magnitude === Infinity) return magnitude;
+        const next = nextafter(magnitude, Infinity, BigInt("1"));
+        return next === Infinity ? magnitude - nextafter(magnitude, 0, BigInt("1")) : next - magnitude;
+      }
       var mathBuiltins = new Map();
       var constantMap = {
         math_e: {
@@ -19168,8 +18157,8 @@ def _filter(pred, xs, acc):
             value: currentGcd
           };
         }
-        static _gcdOfTwo(a6, b2) {
-          let x2 = a6;
+        static _gcdOfTwo(a5, b2) {
+          let x2 = a5;
           let y2 = b2;
           while (y2 !== BigInt(0)) {
             const temp = x2 % y2;
@@ -19240,9 +18229,9 @@ def _filter(pred, xs, acc):
             value: currentLcm
           };
         }
-        static _lcmOfTwo(a6, b2) {
-          const gcdVal = _MathBuiltins._gcdOfTwo(a6, b2);
-          return BigInt(a6 / gcdVal * b2);
+        static _lcmOfTwo(a5, b2) {
+          const gcdVal = _MathBuiltins._gcdOfTwo(a5, b2);
+          return BigInt(a5 / gcdVal * b2);
         }
         static _absBigInt(x2) {
           return x2 < 0 ? -x2 : x2;
@@ -19338,11 +18327,11 @@ def _filter(pred, xs, acc):
           }
           handleRuntimeError(context, new TypeError$1(source2, command, context, x2.type));
         }
-        static _twoProd(a6, b2) {
-          const prod = a6 * b2;
+        static _twoProd(a5, b2) {
+          const prod = a5 * b2;
           const c4 = 134217729;
-          const a_hi = a6 * c4 - (a6 * c4 - a6);
-          const a_lo = a6 - a_hi;
+          const a_hi = a5 * c4 - (a5 * c4 - a5);
+          const a_lo = a5 - a_hi;
           const b_hi = b2 * c4 - (b2 * c4 - b2);
           const b_lo = b2 - b_hi;
           const err = a_lo * b_lo - (prod - a_hi * b_hi - a_lo * b_hi - a_hi * b_lo);
@@ -19351,10 +18340,10 @@ def _filter(pred, xs, acc):
             err
           };
         }
-        static _twoSum(a6, b2) {
-          const sum2 = a6 + b2;
-          const v2 = sum2 - a6;
-          const err = a6 - (sum2 - v2) + (b2 - v2);
+        static _twoSum(a5, b2) {
+          const sum2 = a5 + b2;
+          const v2 = sum2 - a5;
+          const err = a5 - (sum2 - v2) + (b2 - v2);
           return {
             sum: sum2,
             err
@@ -19548,11 +18537,30 @@ def _filter(pred, xs, acc):
             value: result
           };
         }
-        static math_nextafter(_args, _source, _command, _context) {
-          throw new Error("math_nextafter not implemented");
+        static math_nextafter(args, source2, command, context) {
+          const x2 = _MathBuiltins._toNumber(args[0], source2, command, context);
+          const y2 = _MathBuiltins._toNumber(args[1], source2, command, context);
+          let steps = BigInt("1");
+          if (args.length === 3) {
+            const given = args[2];
+            if (given.type !== "bigint") {
+              handleRuntimeError(context, new TypeError$1(source2, command, context, given.type));
+            } else if (given.value < BigInt("0")) {
+              handleRuntimeError(context, new ValueError(source2, command, context, "math_nextafter"));
+            } else {
+              steps = given.value;
+            }
+          }
+          return {
+            type: "number",
+            value: nextafter(x2, y2, steps)
+          };
         }
-        static math_ulp(_args, _source, _command, _context) {
-          throw new Error("math_ulp not implemented");
+        static math_ulp(args, source2, command, context) {
+          return {
+            type: "number",
+            value: ulp(_MathBuiltins._toNumber(args[0], source2, command, context))
+          };
         }
         static math_cbrt(args, source2, command, context) {
           const xVal = args[0];
@@ -19908,7 +18916,7 @@ def _filter(pred, xs, acc):
       __decorate([Validate(1, 1, "math_isinf", false)], MathBuiltins, "math_isinf", null);
       __decorate([Validate(1, 1, "math_isnan", false)], MathBuiltins, "math_isnan", null);
       __decorate([Validate(2, 2, "math_ldexp", false)], MathBuiltins, "math_ldexp", null);
-      __decorate([Validate(2, 2, "math_nextafter", false)], MathBuiltins, "math_nextafter", null);
+      __decorate([Validate(2, 3, "math_nextafter", true)], MathBuiltins, "math_nextafter", null);
       __decorate([Validate(1, 1, "math_ulp", false)], MathBuiltins, "math_ulp", null);
       __decorate([Validate(1, 1, "math_cbrt", false)], MathBuiltins, "math_cbrt", null);
       __decorate([Validate(1, 1, "math_exp", false)], MathBuiltins, "math_exp", null);
@@ -19945,18 +18953,3226 @@ def _filter(pred, xs, acc):
         prelude: "",
         builtins: mathBuiltins
       };
-      var listBuiltins = new Map();
-      var ListBuiltins = class {
-        static list_length(args, source2, command, context) {
-          const list2 = args[0];
-          if (list2.type !== "list") {
-            handleRuntimeError(context, new TypeError$1(source2, command, context, list2.type));
+      var SYNC_BUILTINS = math.builtins;
+      var scans = new WeakMap();
+      function scanBody(node, callees, seen) {
+        if (!node || typeof node !== "object") return true;
+        if (seen.has(node)) return true;
+        seen.add(node);
+        if (Array.isArray(node)) return node.every(child => scanBody(child, callees, seen));
+        const kind = node.kind;
+        if (kind === "FunctionDef" || kind === "Lambda" || kind === "MultiLambda") return false;
+        if (kind === "Call") {
+          const callee = node.callee;
+          if (callee.kind !== "Variable") return false;
+          callees.add(callee.name.lexeme);
+        }
+        return Object.values(node).every(child => scanBody(child, callees, seen));
+      }
+      function scan(closure) {
+        const node = closure.node;
+        if (scans.has(node)) return scans.get(node);
+        const callees = new Set();
+        const body = node.body;
+        const result = scanBody(body, callees, new Set()) ? {
+          callees
+        } : void 0;
+        scans.set(node, result);
+        return result;
+      }
+      function isSyncBuiltin(value) {
+        return (value == null ? void 0 : value.type) === "builtin" && !(("id" in value.func)) && SYNC_BUILTINS.get(value.name) !== void 0;
+      }
+      function lookup(closure, name2) {
+        const start = resolvesToGlobal(closure.environment, name2) ? getProgramEnvironment(closure.context) : closure.environment;
+        for (let e7 = start; e7; e7 = e7.tail) {
+          if (Object.prototype.hasOwnProperty.call(e7.head, name2)) return e7.head[name2];
+        }
+        return closure.context.nativeStorage.builtins.get(name2);
+      }
+      function runsWithoutModuleCalls(closure) {
+        const scanned = scan(closure);
+        if (scanned === void 0) return false;
+        const params = new Set(closure.node.parameters.map(p3 => p3.lexeme));
+        for (const name2 of scanned.callees) {
+          if (params.has(name2) || closure.localVariables.has(name2) || closure.globalVariables.has(name2) || closure.nonlocalVariables.has(name2)) {
+            return false;
+          }
+          const value = lookup(closure, name2);
+          if (value === UNASSIGNED || !isSyncBuiltin(value)) return false;
+        }
+        return true;
+      }
+      var ModuleNotFoundError = class extends RuntimeSourceError {
+        constructor(moduleName) {
+          super();
+          this.moduleName = moduleName;
+          this.message = `Module "${moduleName}" not found.`;
+        }
+      };
+      var RelativeImportNotSupportedError = class extends RuntimeSourceError {
+        constructor(node) {
+          super(node);
+          this.message = RELATIVE_IMPORT_NOT_SUPPORTED_MESSAGE;
+        }
+      };
+      function loadModules(context, moduleNames) {
+        return __async(this, null, function* () {
+          yield Promise.all(moduleNames.map(moduleName => __async(null, null, function* () {
+            try {
+              if (!r4.instance) {
+                throw new Error("ModuleLoaderRunnerPlugin is not initialized");
+              }
+              const pluginObj = yield r4.instance.requestModule(moduleName);
+              context.nativeStorage.loadedModules[moduleName] = Object.fromEntries((pluginObj == null ? void 0 : pluginObj.exports.map(t7 => [t7.symbol, t7])) || []);
+            } catch (e7) {
+              handleRuntimeError(context, new ModuleNotFoundError(moduleName));
+            }
+          })));
+        });
+      }
+      function flattenProperList(value) {
+        const result = [];
+        let current = value;
+        while (current.type === "list") {
+          result.push(current.value[0]);
+          current = current.value[1];
+        }
+        return result;
+      }
+      function moduleToPythonSync(value) {
+        switch (value.type) {
+          case E$1.NUMBER:
+            return {
+              type: "number",
+              value: value.value
+            };
+          case E$1.BOOLEAN:
+            return {
+              type: "bool",
+              value: value.value
+            };
+          case E$1.CONST_STRING:
+            return {
+              type: "string",
+              value: value.value
+            };
+          case E$1.VOID:
+          case E$1.EMPTY_LIST:
+            return {
+              type: "none"
+            };
+          case E$1.OPAQUE:
+            return {
+              type: "opaque",
+              value: value.value
+            };
+          default:
+            return void 0;
+        }
+      }
+      function pythonToModuleSync(value) {
+        switch (value.type) {
+          case "number":
+            return {
+              type: E$1.NUMBER,
+              value: value.value
+            };
+          case "bigint":
+            return {
+              type: E$1.NUMBER,
+              value: Number(value.value)
+            };
+          case "bool":
+            return {
+              type: E$1.BOOLEAN,
+              value: value.value
+            };
+          case "string":
+            return {
+              type: E$1.CONST_STRING,
+              value: value.value
+            };
+          case "none":
+            return {
+              type: E$1.EMPTY_LIST,
+              value: null
+            };
+          case "opaque":
+            return {
+              type: E$1.OPAQUE,
+              value: value.value
+            };
+          default:
+            return void 0;
+        }
+      }
+      function syncTwin(context, code, callee, eligible) {
+        return (...args) => {
+          if (!context.runtime.isRunning || context.runtime.traced || !eligible()) return void 0;
+          const pythonArgs = [];
+          for (const arg of args) {
+            const converted = moduleToPythonSync(arg);
+            if (converted === void 0) return void 0;
+            pythonArgs.push(converted);
+          }
+          const result = pythonToModuleSync(callClosureSync(context, callee, pythonArgs, code));
+          if (result === void 0) {
+            throw new Error("TypeError: the function returned a value that cannot be produced by a synchronous module callback");
+          }
+          return result;
+        };
+      }
+      function pythonToModule(context, code, command, value) {
+        return __async(this, null, function* () {
+          if (!context.evaluator) {
+            throw new Error("Context is not properly initialized with evaluator");
+          }
+          switch (value.type) {
+            case "number":
+              return {
+                type: E$1.NUMBER,
+                value: value.value
+              };
+            case "bool":
+              return {
+                type: E$1.BOOLEAN,
+                value: value.value
+              };
+            case "string":
+              return {
+                type: E$1.CONST_STRING,
+                value: value.value
+              };
+            case "none":
+              return {
+                type: E$1.EMPTY_LIST,
+                value: null
+              };
+            case "list":
+              {
+                const flatElements = isProperList(value) ? flattenProperList(value) : value.value;
+                const elements = yield Promise.all(flatElements.map(el => pythonToModule(context, code, command, el)));
+                const array = yield context.evaluator.array_make(E$1.ANY, elements.length, {
+                  type: E$1.VOID,
+                  value: void 0
+                });
+                for (let i5 = 0; i5 < elements.length; i5++) {
+                  yield context.evaluator.array_set(array, i5, elements[i5]);
+                }
+                return array;
+              }
+            case "opaque":
+              return {
+                type: E$1.OPAQUE,
+                value: value.value
+              };
+            case "builtin":
+              if (("id" in value.func) && typeof value.func.id === "number" && value.func.id !== null) {
+                return {
+                  type: E$1.CLOSURE,
+                  value: value.func.id
+                };
+              }
+              function builtinFunc(...args) {
+                return __asyncGenerator(this, null, function* () {
+                  const result = yield new __await(value.func(yield new __await(Promise.all(args.map(arg => moduleToPython(context, code, command, arg)))), code, command, context));
+                  if (result === void 0) {
+                    return {
+                      type: E$1.VOID,
+                      value: void 0
+                    };
+                  }
+                  if (("next" in result)) {
+                    return yield* __yieldStar(result);
+                  }
+                  return pythonToModule(context, code, command, result);
+                });
+              }
+              if (isSyncBuiltin(value)) {
+                builtinFunc.sync = syncTwin(context, code, value, () => true);
+              }
+              return context.evaluator.closure_make({
+                returnType: E$1.ANY,
+                args: Array(value.minArgs).fill(E$1.ANY)
+              }, builtinFunc, void 0, true);
+            case "bigint":
+              return {
+                type: E$1.NUMBER,
+                value: Number(value.value)
+              };
+            case "closure":
+              const value2 = value;
+              function closureFunc(...args) {
+                return __asyncGenerator(this, null, function* () {
+                  if (!context.runtime.isRunning) {
+                    const pythonArgs = yield new __await(Promise.all(args.map(arg => moduleToPython(context, code, command, arg))));
+                    let result = {
+                      type: "none"
+                    };
+                    const call = () => __async(null, null, function* () {
+                      result = yield callOnOwnMachine(context, value2, pythonArgs, code);
+                    });
+                    if (context.timeouts.host) yield new __await(context.timeouts.host.runCallback(call)); else yield new __await(call());
+                    return pythonToModule(context, code, command, result);
+                  }
+                  context.control.push(appInstr(args.length, command));
+                  context.stash.push(value2);
+                  for (const arg of args) {
+                    context.stash.push(yield new __await(moduleToPython(context, code, command, arg)));
+                  }
+                  yield;
+                  return pythonToModule(context, code, command, context.stash.pop());
+                });
+              }
+              closureFunc.sync = syncTwin(context, code, value2, () => runsWithoutModuleCalls(value2.closure));
+              const arity = (value.closure.node.parameters.findIndex(p3 => p3.isStarred) + 1 || value.closure.node.parameters.length + 1) - 1;
+              return context.evaluator.closure_make({
+                returnType: E$1.ANY,
+                args: Array(arity).fill(E$1.ANY)
+              }, closureFunc, void 0, value.closure.node.parameters.some(p3 => p3.isStarred));
+            case "complex":
+            case "multi_lambda":
+            case "error":
+            case "function":
+              throw new Error("This construct is not supported in module interop");
+          }
+        });
+      }
+      function moduleToPython(context, code, command, value) {
+        return __async(this, null, function* () {
+          if (!context.evaluator) {
+            throw new Error("Context is not properly initialized with evaluator");
+          }
+          switch (value.type) {
+            case E$1.NUMBER:
+              return {
+                type: "number",
+                value: value.value
+              };
+            case E$1.INTEGER:
+              return {
+                type: "number",
+                value: Number(value.value)
+              };
+            case E$1.BOOLEAN:
+              return {
+                type: "bool",
+                value: value.value
+              };
+            case E$1.CONST_STRING:
+              return {
+                type: "string",
+                value: value.value
+              };
+            case E$1.VOID:
+            case E$1.EMPTY_LIST:
+              return {
+                type: "none"
+              };
+            case E$1.OPAQUE:
+              return {
+                type: "opaque",
+                value: value.value
+              };
+            case E$1.ARRAY:
+            case E$1.PAIR:
+              {
+                const elements = yield readCompoundElements(context.evaluator, value);
+                return {
+                  type: "list",
+                  value: yield Promise.all(elements.map(el => moduleToPython(context, code, command, el)))
+                };
+              }
+            case E$1.CLOSURE:
+              function builtinGenerator(args, code2, command2, context2) {
+                return __asyncGenerator(this, null, function* () {
+                  const result = yield* __yieldStar(context2.evaluator.closure_call(value, yield new __await(Promise.all(args.map(arg => pythonToModule(context2, code2, command2, arg)))), E$1.ANY));
+                  return result;
+                });
+              }
+              builtinGenerator.id = value.value;
+              return {
+                type: "builtin",
+                minArgs: yield context.evaluator.closure_arity(value),
+                name: "closure",
+                func: builtinGenerator
+              };
+          }
+        });
+      }
+      function structurallyEqual(left, right, step) {
+        const assumed = new Map();
+        const pending = [];
+        let next = [left, right];
+        let top = true;
+        while (next) {
+          const outcome = step(next[0], next[1], top);
+          top = false;
+          if (outcome === false) return false;
+          if (outcome !== true) {
+            let seen = assumed.get(outcome.leftKey);
+            if (!seen) {
+              seen = new Set();
+              assumed.set(outcome.leftKey, seen);
+            }
+            if (!seen.has(outcome.rightKey)) {
+              seen.add(outcome.rightKey);
+              for (let i5 = outcome.left.length - 1; i5 >= 0; i5--) {
+                pending.push([outcome.left[i5], outcome.right[i5]]);
+              }
+            }
+          }
+          next = pending.pop();
+        }
+        return true;
+      }
+      var PyArithError = class extends Error {
+        constructor(kind, message) {
+          super(message);
+          this.kind = kind;
+          this.name = kind;
+        }
+      };
+      function toFloat(n6) {
+        if (typeof n6 === "number") return n6;
+        const f3 = Number(n6);
+        if (!Number.isFinite(f3)) {
+          throw new PyArithError("OverflowError", "int too large to convert to float");
+        }
+        return f3;
+      }
+      var bitLength = n6 => n6.toString(2).length;
+      function decompose(x2) {
+        const view2 = new DataView(new ArrayBuffer(8));
+        view2.setFloat64(0, x2);
+        const bits = view2.getBigUint64(0);
+        const exponent = Number(bits >> BigInt("52") & BigInt("0x7ff"));
+        const fraction2 = bits & BigInt("0xfffffffffffff");
+        return exponent === 0 ? {
+          m: fraction2,
+          e: -1074
+        } : {
+          m: fraction2 | BigInt("1") << BigInt("52"),
+          e: exponent - 1075
+        };
+      }
+      function scaledQuotient(num2, den, k2) {
+        const shift = 66 + bitLength(den) - bitLength(num2);
+        const [n6, d3] = shift >= 0 ? [num2 << BigInt(shift), den] : [num2, den << BigInt(-shift)];
+        const quotient = n6 / d3;
+        let result = Number(n6 % d3 === BigInt("0") ? quotient : quotient | BigInt("1"));
+        let e7 = k2 - shift;
+        while (e7 > 1023) {
+          result *= __pow(2, 1023);
+          e7 -= 1023;
+        }
+        while (e7 < -1022) {
+          result *= __pow(2, -1022);
+          e7 += 1022;
+        }
+        return result * __pow(2, e7);
+      }
+      function trueDivideInts(a5, b2) {
+        if (b2 === BigInt("0")) throw new PyArithError("ZeroDivisionError", "division by zero");
+        const limit = BigInt("1") << BigInt("53");
+        if (a5 > -limit && a5 < limit && b2 > -limit && b2 < limit) return Number(a5) / Number(b2);
+        const negative = a5 < BigInt("0") !== b2 < BigInt("0");
+        const x2 = a5 < BigInt("0") ? -a5 : a5;
+        const y2 = b2 < BigInt("0") ? -b2 : b2;
+        const result = scaledQuotient(x2, y2, 0);
+        if (!Number.isFinite(result)) {
+          throw new PyArithError("OverflowError", "integer division result too large for a float");
+        }
+        return negative ? -result : result;
+      }
+      function floorDivideFloats(a5, b2) {
+        if (b2 === 0) throw new PyArithError("ZeroDivisionError", "float floor division by zero");
+        const mod2 = a5 % b2;
+        let div2 = (a5 - mod2) / b2;
+        if (mod2 !== 0) {
+          if (b2 < 0 !== mod2 < 0) div2 -= 1;
+        }
+        if (div2 === 0) {
+          const sign2 = a5 / b2;
+          return sign2 < 0 || Object.is(sign2, -0) ? -0 : 0;
+        }
+        const floored = Math.floor(div2);
+        return div2 - floored > 0.5 ? floored + 1 : floored;
+      }
+      function moduloFloats(a5, b2) {
+        if (b2 === 0) throw new PyArithError("ZeroDivisionError", "float modulo");
+        const r5 = a5 % b2;
+        if (r5 === 0) return b2 < 0 ? -0 : 0;
+        return r5 < 0 !== b2 < 0 ? r5 + b2 : r5;
+      }
+      var MAX_EXACT_EXPONENT = BigInt("5000");
+      function floatPowInt(x2, n6) {
+        const negative = x2 < 0 && n6 % BigInt("2") !== BigInt("0");
+        const {m: m3, e: e7} = decompose(Math.abs(x2));
+        const count = n6 < BigInt("0") ? -n6 : n6;
+        const exact = __pow(m3, count);
+        const result = n6 >= BigInt("0") ? scaledQuotient(exact, BigInt("1"), e7 * Number(count)) : scaledQuotient(BigInt("1"), exact, -e7 * Number(count));
+        return negative ? -result : result;
+      }
+      function checkedPow(result, base, exponent) {
+        if (Math.abs(result) === Infinity && Number.isFinite(base) && Number.isFinite(exponent)) {
+          throw new PyArithError("OverflowError", "(34, 'Numerical result out of range')");
+        }
+        return result;
+      }
+      function powerIntNegative(base, exponent) {
+        if (base === BigInt("0")) {
+          throw new PyArithError("ZeroDivisionError", "0.0 cannot be raised to a negative power");
+        }
+        const x2 = toFloat(base);
+        return exponent < -MAX_EXACT_EXPONENT ? __pow(x2, Number(exponent)) : checkedPow(floatPowInt(x2, exponent), x2, Number(exponent));
+      }
+      function powerFloats(base, exponent) {
+        if (exponent === 0 || base === 1) return 1;
+        if (Number.isNaN(base) || Number.isNaN(exponent)) return NaN;
+        if (!Number.isFinite(exponent)) {
+          const size2 = Math.abs(base);
+          if (size2 === 1) return 1;
+          return exponent > 0 === size2 > 1 ? Infinity : 0;
+        }
+        if (base === 0 && exponent < 0) {
+          throw new PyArithError("ZeroDivisionError", "0.0 cannot be raised to a negative power");
+        }
+        if (base !== 0 && Number.isFinite(base) && Number.isInteger(exponent)) {
+          const n6 = BigInt(exponent);
+          if (n6 >= -MAX_EXACT_EXPONENT && n6 <= MAX_EXACT_EXPONENT) {
+            return checkedPow(floatPowInt(base, n6), base, exponent);
+          }
+        }
+        if (exponent === 0.5 && base > 0) return Math.sqrt(base);
+        return checkedPow(__pow(base, exponent), base, exponent);
+      }
+      function evaluateUnaryExpression(code, command, context, operator, value) {
+        switch (operator) {
+          case TokenType.NOT:
+            if (value.type === "bool") {
+              return {
+                type: "bool",
+                value: isFalsy(value)
+              };
+            }
+            handleRuntimeError(context, new UnsupportedOperandTypeError(code, command, context, value.type, "", operatorTranslator(operator)));
+          case TokenType.MINUS:
+            switch (value.type) {
+              case "number":
+                return {
+                  type: "number",
+                  value: -value.value
+                };
+              case "bigint":
+                return {
+                  type: "bigint",
+                  value: -value.value
+                };
+              case "complex":
+                return {
+                  type: "complex",
+                  value: new PyComplexNumber(-value.value.real, -value.value.imag)
+                };
+              default:
+                handleRuntimeError(context, new UnsupportedOperandTypeError(code, command, context, value.type, "", operatorTranslator(operator)));
+            }
+          case TokenType.PLUS:
+            switch (value.type) {
+              case "number":
+              case "bigint":
+              case "complex":
+                return value;
+              default:
+                handleRuntimeError(context, new UnsupportedOperandTypeError(code, command, context, value.type, "", operatorTranslator(operator)));
+            }
+          default:
+            handleRuntimeError(context, new UnsupportedOperandTypeError(code, command, context, value.type, "", operatorTranslator(operator)));
+        }
+      }
+      function isNaNValue(value) {
+        if (value.type === "number") return Number.isNaN(value.value);
+        if (value.type === "complex") return Number.isNaN(value.value.real) || Number.isNaN(value.value.imag);
+        return false;
+      }
+      function asIntIfBool(value) {
+        return value.type === "bool" ? {
+          type: "bigint",
+          value: value.value ? BigInt("1") : BigInt("0")
+        } : value;
+      }
+      function isOrderable(value) {
+        return value.type === "bigint" || value.type === "number" || value.type === "bool";
+      }
+      function structuralEquals(code, command, context, operator, left, right, restrictChapter12) {
+        return structurallyEqual(left, right, (l3, r5) => structuralEqualsStep(code, command, context, operator, l3, r5, restrictChapter12));
+      }
+      function structuralEqualsStep(code, command, context, operator, left, right, restrictChapter12) {
+        if (restrictChapter12 && (excludedFromChapter12Equality(left) || excludedFromChapter12Equality(right))) {
+          handleRuntimeError(context, new UnsupportedOperandTypeError(code, command, context, left.type, right.type, operatorTranslator(operator)));
+        }
+        if (left === right) {
+          return true;
+        }
+        if (left.type === "number" && right.type === "number" && Object.is(left.value, right.value) || left.type === "complex" && right.type === "complex" && Object.is(left.value.real, right.value.real) && Object.is(left.value.imag, right.value.imag)) {
+          return true;
+        }
+        left = asIntIfBool(left);
+        right = asIntIfBool(right);
+        if (isNaNValue(left) || isNaNValue(right)) {
+          return false;
+        }
+        if (left.type == "complex" || right.type == "complex") {
+          if (!isCoercedComplex(left) || !isCoercedComplex(right)) {
+            return false;
+          }
+          return PyComplexNumber.fromValue(context, code, command, left.value).equals(PyComplexNumber.fromValue(context, code, command, right.value));
+        }
+        if (isNumeric(left) && isNumeric(right)) {
+          return pyCompare(left, right) === 0;
+        }
+        if (left.type != right.type) {
+          return false;
+        }
+        if (left.type == "none") {
+          return true;
+        }
+        if (left.type == "list" && right.type == "list") {
+          if (left.value.length !== right.value.length) {
+            return false;
           }
           return {
-            type: "bigint",
-            value: BigInt(list2.value.length)
+            leftKey: left.value,
+            rightKey: right.value,
+            left: left.value,
+            right: right.value
           };
         }
+        if (("value" in left) && ("value" in right)) {
+          return left.value === right.value;
+        }
+        return left == right;
+      }
+      function excludedFromChapter12Equality(value) {
+        return value.type === "bool" || value.type === "closure" || value.type === "builtin";
+      }
+      function handleExpandedEquality(code, command, context, operator, left, right, restrictChapter12 = false) {
+        if (isNaNValue(left) || isNaNValue(right)) {
+          return {
+            type: "bool",
+            value: operator == TokenType.NOTEQUAL
+          };
+        }
+        return {
+          type: "bool",
+          value: operator == TokenType.NOTEQUAL !== structuralEquals(code, command, context, operator, left, right, restrictChapter12)
+        };
+      }
+      function pyIdentical(left, right) {
+        if (left === right) {
+          return true;
+        }
+        if (left.type !== right.type) {
+          return false;
+        }
+        switch (left.type) {
+          case "none":
+            return true;
+          case "list":
+            return left === right;
+          case "complex":
+            return right.type === "complex" && left.value.equals(right.value);
+          default:
+            if (("value" in left) && ("value" in right)) {
+              return left.value === right.value;
+            }
+            if (("closure" in left) && ("closure" in right)) {
+              return left.closure === right.closure;
+            }
+            return left === right;
+        }
+      }
+      function evaluateBinaryExpression(code, command, context, operator, left, right, variant) {
+        if ((operator == TokenType.DOUBLEEQUAL || operator == TokenType.NOTEQUAL) && variant >= 3) {
+          return handleExpandedEquality(code, command, context, operator, left, right);
+        }
+        if ((operator == TokenType.DOUBLEEQUAL || operator == TokenType.NOTEQUAL) && !excludedFromChapter12Equality(left) && !excludedFromChapter12Equality(right)) {
+          return handleExpandedEquality(code, command, context, operator, left, right, true);
+        }
+        if (variant >= 3 && isOrderable(left) && isOrderable(right) && (operator == TokenType.LESS || operator == TokenType.LESSEQUAL || operator == TokenType.GREATER || operator == TokenType.GREATEREQUAL)) {
+          left = asIntIfBool(left);
+          right = asIntIfBool(right);
+        }
+        if ((operator == TokenType.IS || operator == TokenType.ISNOT) && variant >= 3) {
+          return {
+            type: "bool",
+            value: operator == TokenType.ISNOT !== pyIdentical(left, right)
+          };
+        }
+        if (left.type === "complex" || right.type === "complex") {
+          if (!isCoercedComplex(right) || !isCoercedComplex(left)) {
+            handleRuntimeError(context, new UnsupportedOperandTypeError(code, command, context, left.type, right.type, operatorTranslator(operator)));
+          }
+          const leftComplex = PyComplexNumber.fromValue(context, code, command, left.value);
+          const rightComplex = PyComplexNumber.fromValue(context, code, command, right.value);
+          let result;
+          switch (operator) {
+            case TokenType.PLUS:
+              result = leftComplex.add(rightComplex);
+              break;
+            case TokenType.MINUS:
+              result = leftComplex.sub(rightComplex);
+              break;
+            case TokenType.STAR:
+              result = leftComplex.mul(rightComplex);
+              break;
+            case TokenType.SLASH:
+              result = leftComplex.div(code, command, context, rightComplex);
+              break;
+            case TokenType.DOUBLESTAR:
+              result = leftComplex.pow(rightComplex);
+              break;
+            default:
+              handleRuntimeError(context, new UnsupportedOperandTypeError(code, command, context, left.type, right.type, operatorTranslator(operator)));
+          }
+          return {
+            type: "complex",
+            value: result
+          };
+        }
+        if (left.type === "none" || right.type === "none") {
+          handleRuntimeError(context, new UnsupportedOperandTypeError(code, command, context, left.type, right.type, operatorTranslator(operator)));
+        }
+        if (variant >= 3 && operator === TokenType.STAR && (left.type === "list" || right.type === "list")) {
+          const list2 = left.type === "list" ? left : right;
+          const other = left.type === "list" ? right : left;
+          if (other.type !== "bigint") {
+            handleRuntimeError(context, new ListMultiplyTypeError(code, command, context));
+          }
+          const count = Number(other.value);
+          const repeated = [];
+          for (let i5 = 0; i5 < count; i5++) {
+            for (const val of list2.value) {
+              repeated.push(val);
+            }
+          }
+          return {
+            type: "list",
+            value: repeated
+          };
+        }
+        if (left.type == "list" || right.type == "list") {
+          handleRuntimeError(context, new UnsupportedOperandTypeError(code, command, context, left.type, right.type, operatorTranslator(operator)));
+        }
+        if (left.type === "string" || right.type === "string") {
+          if (operator === TokenType.PLUS) {
+            if (left.type === "string" && right.type === "string") {
+              return {
+                type: "string",
+                value: left.value + right.value
+              };
+            } else {
+              handleRuntimeError(context, new UnsupportedOperandTypeError(code, command, context, left.type, right.type, operatorTranslator(operator)));
+            }
+          }
+          if (left.type === "string" && right.type === "string") {
+            switch (operator) {
+              case TokenType.LESS:
+                return {
+                  type: "bool",
+                  value: compareCodePoints(left.value, right.value) < 0
+                };
+              case TokenType.LESSEQUAL:
+                return {
+                  type: "bool",
+                  value: compareCodePoints(left.value, right.value) <= 0
+                };
+              case TokenType.GREATER:
+                return {
+                  type: "bool",
+                  value: compareCodePoints(left.value, right.value) > 0
+                };
+              case TokenType.GREATEREQUAL:
+                return {
+                  type: "bool",
+                  value: compareCodePoints(left.value, right.value) >= 0
+                };
+            }
+          }
+          handleRuntimeError(context, new UnsupportedOperandTypeError(code, command, context, left.type, right.type, operatorTranslator(operator)));
+        }
+        if (!isNumeric(left) || !isNumeric(right)) {
+          handleRuntimeError(context, new UnsupportedOperandTypeError(code, command, context, left.type, right.type, operatorTranslator(operator)));
+        }
+        switch (operator) {
+          case TokenType.PLUS:
+          case TokenType.MINUS:
+          case TokenType.STAR:
+          case TokenType.SLASH:
+          case TokenType.DOUBLESLASH:
+          case TokenType.PERCENT:
+          case TokenType.DOUBLESTAR:
+            try {
+              if (left.type === "number" || right.type === "number") {
+                const l3 = typeof left.value === "bigint" ? toFloat(left.value) : Number(left.value);
+                const r5 = typeof right.value === "bigint" ? toFloat(right.value) : Number(right.value);
+                switch (operator) {
+                  case TokenType.PLUS:
+                    return {
+                      type: "number",
+                      value: l3 + r5
+                    };
+                  case TokenType.MINUS:
+                    return {
+                      type: "number",
+                      value: l3 - r5
+                    };
+                  case TokenType.STAR:
+                    return {
+                      type: "number",
+                      value: l3 * r5
+                    };
+                  case TokenType.SLASH:
+                    if (r5 === 0) {
+                      handleRuntimeError(context, new ZeroDivisionError(code, command));
+                    }
+                    return {
+                      type: "number",
+                      value: l3 / r5
+                    };
+                  case TokenType.DOUBLESLASH:
+                    if (r5 === 0) {
+                      handleRuntimeError(context, new ZeroDivisionError(code, command));
+                    }
+                    return {
+                      type: "number",
+                      value: floorDivideFloats(l3, r5)
+                    };
+                  case TokenType.PERCENT:
+                    if (r5 === 0) {
+                      handleRuntimeError(context, new ZeroDivisionError(code, command));
+                    }
+                    return {
+                      type: "number",
+                      value: moduloFloats(l3, r5)
+                    };
+                  case TokenType.DOUBLESTAR:
+                    return {
+                      type: "number",
+                      value: powerFloats(l3, r5)
+                    };
+                }
+              }
+              if (left.type === "bigint" && right.type === "bigint") {
+                const l3 = left.value;
+                const r5 = right.value;
+                switch (operator) {
+                  case TokenType.PLUS:
+                    return {
+                      type: "bigint",
+                      value: l3 + r5
+                    };
+                  case TokenType.MINUS:
+                    return {
+                      type: "bigint",
+                      value: l3 - r5
+                    };
+                  case TokenType.STAR:
+                    return {
+                      type: "bigint",
+                      value: l3 * r5
+                    };
+                  case TokenType.SLASH:
+                    if (r5 === BigInt("0")) {
+                      handleRuntimeError(context, new ZeroDivisionError(code, command));
+                    }
+                    return {
+                      type: "number",
+                      value: trueDivideInts(l3, r5)
+                    };
+                  case TokenType.DOUBLESLASH:
+                    if (r5 === BigInt("0")) {
+                      handleRuntimeError(context, new ZeroDivisionError(code, command));
+                    }
+                    return {
+                      type: "bigint",
+                      value: (l3 - pythonMod(l3, r5)) / r5
+                    };
+                  case TokenType.PERCENT:
+                    if (r5 === BigInt("0")) {
+                      handleRuntimeError(context, new ZeroDivisionError(code, command));
+                    }
+                    const mod2 = pythonMod(l3, r5);
+                    if (typeof mod2 === "bigint") {
+                      return {
+                        type: "bigint",
+                        value: mod2
+                      };
+                    }
+                    return {
+                      type: "number",
+                      value: mod2
+                    };
+                  case TokenType.DOUBLESTAR:
+                    if (l3 === BigInt("0") && r5 < BigInt("0")) {
+                      handleRuntimeError(context, new ZeroDivisionError(code, command));
+                    }
+                    if (r5 < BigInt("0")) return {
+                      type: "number",
+                      value: powerIntNegative(l3, r5)
+                    };
+                    return {
+                      type: "bigint",
+                      value: __pow(l3, r5)
+                    };
+                }
+              }
+            } catch (e7) {
+              if (!(e7 instanceof PyArithError)) throw e7;
+              handleRuntimeError(context, e7.kind === "ZeroDivisionError" ? new ZeroDivisionError(code, command) : new OverflowError(code, command, `OverflowError: ${e7.message}`));
+            }
+            break;
+          case TokenType.LESS:
+          case TokenType.LESSEQUAL:
+          case TokenType.GREATER:
+          case TokenType.GREATEREQUAL:
+            {
+              if (isNaNValue(left) || isNaNValue(right)) {
+                return {
+                  type: "bool",
+                  value: false
+                };
+              }
+              const cmp = pyCompare(left, right);
+              let result;
+              switch (operator) {
+                case TokenType.LESS:
+                  result = cmp < 0;
+                  break;
+                case TokenType.LESSEQUAL:
+                  result = cmp <= 0;
+                  break;
+                case TokenType.GREATER:
+                  result = cmp > 0;
+                  break;
+                case TokenType.GREATEREQUAL:
+                  result = cmp >= 0;
+                  break;
+                default:
+                  return {
+                    type: "error",
+                    message: "Unreachable in evaluateBinaryExpression - comparison"
+                  };
+              }
+              return {
+                type: "bool",
+                value: result
+              };
+            }
+        }
+        handleRuntimeError(context, new UnsupportedOperandTypeError(code, command, context, left.type, right.type, operatorTranslator(operator)));
+      }
+      function pyCompare(val1, val2) {
+        return numericCompare(val1.value, val2.value);
+      }
+      function isFalsy(value) {
+        switch (value.type) {
+          case "bigint":
+            return value.value === BigInt("0");
+          case "number":
+            return value.value === 0;
+          case "bool":
+            return !value.value;
+          case "string":
+            return value.value === "";
+          case "complex":
+            return value.value.real === 0 && value.value.imag == 0;
+          case "none":
+            return true;
+          default:
+            return false;
+        }
+      }
+      var source = "";
+      function callOnOwnMachine(context, callee, args, code) {
+        return __async(this, null, function* () {
+          while (!["global", "programEnvironment", "prelude"].includes(currentEnvironment(context).name)) {
+            popEnvironment(context);
+          }
+          const call = callbackCallNode();
+          const {control, stash} = context;
+          context.control = new Control();
+          context.control.push(appInstr(args.length, call));
+          context.stash = new Stash();
+          context.stash.push(callee, ...args);
+          context.runtime.isRunning = true;
+          try {
+            return yield runCSEMachine(code, context, context.control, context.stash, -1, 1024, context.variant, false);
+          } finally {
+            context.runtime.isRunning = false;
+            context.control = control;
+            context.stash = stash;
+          }
+        });
+      }
+      function callFromTimer(context, callee, code) {
+        return __async(this, null, function* () {
+          yield callOnOwnMachine(context, callee, [], code);
+        });
+      }
+      function filterImportDeclarations(program) {
+        const importNodeMap = new Map();
+        for (const stmt of program.statements) {
+          if (stmt instanceof StmtNS.FromImport) {
+            const moduleName = stmt.module.lexeme;
+            if (!importNodeMap.has(moduleName)) {
+              importNodeMap.set(moduleName, []);
+            }
+            importNodeMap.get(moduleName).push(...stmt.names.map(spec => {
+              var _a;
+              return {
+                name: spec.name.lexeme,
+                alias: (_a = spec.alias) == null ? void 0 : _a.lexeme,
+                node: stmt
+              };
+            }));
+          }
+        }
+        return importNodeMap;
+      }
+      function evaluateImports(program, context, code) {
+        return __async(this, null, function* () {
+          var _a;
+          const importNodeMap = filterImportDeclarations(program);
+          if (importNodeMap.size === 0) {
+            return;
+          }
+          if (context.evaluator === null || context.conductor === null) {
+            throw new Error("Importing a module is not available here: it needs a Source Academy host, and a headless run has no module loader");
+          }
+          for (const nodes of importNodeMap.values()) {
+            const offending = nodes.find(n6 => n6.node.level > 0);
+            if (offending !== void 0) {
+              handleRuntimeError(context, new RelativeImportNotSupportedError(offending.node));
+            }
+          }
+          yield loadModules(context, [...importNodeMap.keys()]);
+          for (const [moduleName, nodes] of importNodeMap) {
+            for (const node of nodes) {
+              const importedFunc = (_a = context.nativeStorage.loadedModules[moduleName]) == null ? void 0 : _a[node.name];
+              if (!importedFunc) {
+                throw new ModuleFunctionNotFoundError(moduleName, moduleName, node.name, node.node);
+              }
+            }
+            yield Promise.all(nodes.map(node => __async(null, null, function* () {
+              const importedFunc = context.nativeStorage.loadedModules[moduleName][node.name];
+              pyDefineVariable(context, node.alias || node.name, yield moduleToPython(context, code, void 0, importedFunc.value));
+            })));
+          }
+        });
+      }
+      function runCSEMachine(code, context, control, stash, stepLimit, recursionLimit, variant, isPrelude = false) {
+        return __async(this, null, function* () {
+          const eceState = generateCSEMachineStateStream(code, context, control, stash, stepLimit, recursionLimit, variant, isPrelude);
+          try {
+            for (var iter = __forAwait(eceState), more, temp, error2; more = !(temp = yield iter.next()).done; more = false) {
+              const _value = temp.value;
+            }
+          } catch (temp) {
+            error2 = [temp];
+          } finally {
+            try {
+              more && (temp = iter.return) && (yield temp.call(iter));
+            } finally {
+              if (error2) throw error2[0];
+            }
+          }
+          const result = stash.peek();
+          return result !== void 0 ? result : {
+            type: "none"
+          };
+        });
+      }
+      function withRecursionError(code, context, node, step) {
+        return __async(this, null, function* () {
+          try {
+            yield step();
+          } catch (e7) {
+            if (isStackOverflow(e7)) {
+              const stmtOrExpr = isStatementSequence(node) ? node.body[0] : node;
+              handleRuntimeError(context, new RecursionError(code, stmtOrExpr));
+            }
+            throw e7;
+          }
+        });
+      }
+      function generateCSEMachineStateStream(...args) {
+        return __asyncGenerator(this, null, function* () {
+          const [, context] = args;
+          const wasRunning = context.runtime.isRunning;
+          context.runtime.isRunning = true;
+          try {
+            yield* __yieldStar(stepMachine(...args));
+          } finally {
+            context.runtime.isRunning = wasRunning;
+          }
+        });
+      }
+      function stepMachine(code, context, control, stash, stepLimit, recursionLimit, variant, isPrelude = false) {
+        return __asyncGenerator(this, null, function* () {
+          context.variant = variant;
+          const first = control.peek();
+          if (first && isNode$1(first) && first.kind === "FileInput") {
+            yield new __await(evaluateImports(first, context, code));
+          }
+          let steps = 0;
+          let command = control.peek();
+          if (command && isNode$1(command)) {
+            context.runtime.nodes.unshift(command);
+          }
+          const globalEnvironment = getGlobalEnvironment(context);
+          if (globalEnvironment) {
+            pyDefineVariable(context, "__program__", {
+              type: "string",
+              value: code
+            }, globalEnvironment);
+          }
+          while (command) {
+            if (!isPrelude && steps === stepLimit) {
+              const node = isNode$1(command) ? command : command.srcNode;
+              const stmtOrExpr = isStatementSequence(node) ? node.body[0] : node;
+              handleRuntimeError(context, new StepLimitExceededError(source, stmtOrExpr));
+            }
+            if (!isPrelude && envChanging(command)) {
+              context.runtime.changepointSteps.push(steps + 1);
+            }
+            if (!isPrelude && isInstr(command) && command.instrType === InstrType.APPLICATION) {
+              const callee = stash.peekAt(command.numOfArgs);
+              if ((callee == null ? void 0 : callee.type) === "builtin" && callee.name === "breakpoint") {
+                context.runtime.breakpointSteps.push(steps - 1);
+                context.runtime.break = true;
+              }
+            }
+            if (!isPrelude && isNode$1(command) && command.hasBreakpoint) {
+              context.runtime.breakpointSteps.push(steps - 1);
+              context.runtime.break = true;
+            }
+            control.pop();
+            if (isNode$1(command)) {
+              const node = command;
+              context.runtime.nodes.shift();
+              context.runtime.nodes.unshift(command);
+              const nodeKind = node.kind;
+              if (!isDeclaredEvaluator(nodeKind)) {
+                handleRuntimeError(context, new UnknownEvaluatorError(node.kind));
+              }
+              yield new __await(withRecursionError(code, context, node, () => cmdEvaluators[nodeKind](code, node, context, control, stash, isPrelude, variant)));
+              if (context.runtime.break && context.runtime.debuggerOn) ;
+            } else {
+              const instrType = command.instrType;
+              if (!isDeclaredEvaluator(instrType)) {
+                handleRuntimeError(context, new UnknownEvaluatorError(command.instrType));
+              }
+              const instr = command;
+              yield new __await(withRecursionError(code, context, instr.srcNode, () => cmdEvaluators[instrType](code, instr, context, control, stash, isPrelude, variant)));
+              checkStackOverFlow(code, command, context, control, recursionLimit);
+            }
+            command = control.peek();
+            steps += 1;
+            if (!isPrelude) {
+              context.runtime.envStepsTotal = steps;
+            }
+            yield {
+              stash,
+              control,
+              steps
+            };
+          }
+        });
+      }
+      function applyClosureOrCollect(code, instr, context, control, stash) {
+        var _a;
+        (_a = context.evaluator) == null ? void 0 : _a.setCurrentCall(instr.srcNode);
+        const topElement = control.peek();
+        let shouldPushEnvInstr = true;
+        if (topElement !== void 0 && isInstr(topElement) && topElement.instrType === InstrType.ENVIRONMENT) {
+          shouldPushEnvInstr = false;
+          while (currentEnvironment(context).id !== topElement.env.id) {
+            popEnvironment(context);
+          }
+        }
+        const numOfArgs = instr.numOfArgs;
+        const rawArgs = [];
+        for (let i5 = 0; i5 < numOfArgs; i5++) {
+          const arg = stash.pop();
+          if (arg) {
+            rawArgs.unshift(arg);
+          }
+        }
+        const spreadSet = new Set(instr.spreadIndices);
+        const args = spreadSet.size === 0 ? rawArgs : rawArgs.flatMap((val, i5) => {
+          if (!spreadSet.has(i5)) return val;
+          if ((val == null ? void 0 : val.type) === "list") {
+            return val.value;
+          }
+          handleRuntimeError(context, new TypeError$1(code, instr.srcNode, context, val ? val.type : "NoneType"));
+        });
+        const callable = stash.pop();
+        if ((callable == null ? void 0 : callable.type) == "closure") {
+          const closure = callable.closure;
+          if (shouldPushEnvInstr) {
+            const callerEnv = currentEnvironment(context);
+            control.push(envInstr(callerEnv, instr.srcNode));
+          }
+          if (closure.node.kind === "FunctionDef") {
+            control.push(endOfFunctionBodyInstr(instr.srcNode));
+          }
+          const newEnv = createEnvironment(code, context, closure, args, instr.srcNode);
+          pushEnvironment(context, newEnv);
+          const closureNode = closure.node;
+          if (closureNode.kind === "FunctionDef") {
+            const bodyStmts = closureNode.body.slice().reverse();
+            control.push(...bodyStmts);
+          } else {
+            const bodyExpr = closureNode.body;
+            control.push(bodyExpr);
+          }
+          return void 0;
+        }
+        if ((callable == null ? void 0 : callable.type) === "builtin") {
+          return {
+            callable,
+            args
+          };
+        }
+        handleRuntimeError(context, new TypeError$1(code, instr.srcNode, context, callable ? callable.type : "NoneType", true));
+      }
+      function pushBuiltinResult(instr, control, stash, result) {
+        if (result === void 0) {
+          return;
+        }
+        if (("next" in result)) {
+          const funcCallInstr = {
+            instrType: InstrType.MODULE_FUNCTION_CALL,
+            generator: result,
+            srcNode: instr.srcNode
+          };
+          control.push(funcCallInstr);
+        } else {
+          stash.push(result);
+        }
+      }
+      function isThenable(value) {
+        return typeof (value == null ? void 0 : value.then) === "function";
+      }
+      var SYNC_STEP_LIMIT = 1e6;
+      var callbackCall;
+      function callbackCallNode() {
+        callbackCall != null ? callbackCall : callbackCall = parse$2("callback()\n").statements[0].expression;
+        return callbackCall;
+      }
+      function callClosureSync(context, callee, args, code) {
+        var _a;
+        const call = callbackCallNode();
+        const {control, stash} = context;
+        const entryEnvironment = currentEnvironment(context);
+        const nodes = context.runtime.nodes;
+        const sync = new Control();
+        sync.push(appInstr(args.length, call));
+        const syncStash = new Stash();
+        syncStash.push(callee, ...args);
+        context.control = sync;
+        context.stash = syncStash;
+        nodes.unshift(call);
+        let steps = 0;
+        try {
+          for (let command = sync.peek(); command; command = sync.peek()) {
+            if (++steps > SYNC_STEP_LIMIT) {
+              const node = isNode$1(command) ? command : command.srcNode;
+              const stmtOrExpr = isStatementSequence(node) ? node.body[0] : node;
+              handleRuntimeError(context, new StepLimitExceededError(code, stmtOrExpr));
+            }
+            sync.pop();
+            if (isNode$1(command)) {
+              nodes.shift();
+              nodes.unshift(command);
+              if (!isDeclaredEvaluator(command.kind)) {
+                handleRuntimeError(context, new UnknownEvaluatorError(command.kind));
+              }
+              stepSync(code, context, command, () => cmdEvaluators[command.kind](code, command, context, sync, syncStash, false, context.variant));
+            } else {
+              const instr = command;
+              if (!isDeclaredEvaluator(instr.instrType)) {
+                handleRuntimeError(context, new UnknownEvaluatorError(instr.instrType));
+              }
+              stepSync(code, context, instr.srcNode, () => {
+                if (instr.instrType !== InstrType.APPLICATION) {
+                  return cmdEvaluators[instr.instrType](code, instr, context, sync, syncStash, false, context.variant);
+                }
+                const builtinCall = applyClosureOrCollect(code, instr, context, sync, syncStash);
+                if (builtinCall === void 0) return;
+                const result = builtinCall.callable.func(builtinCall.args, code, instr.srcNode, context);
+                if (isThenable(result) || result !== void 0 && ("next" in result)) {
+                  throw new Error("A function that waits for the host was called by a synchronous run");
+                }
+                pushBuiltinResult(instr, sync, syncStash, result);
+              });
+              checkStackOverFlow(code, instr, context, sync, 1024);
+            }
+          }
+          return (_a = syncStash.peek()) != null ? _a : {
+            type: "none"
+          };
+        } finally {
+          context.control = control;
+          context.stash = stash;
+          nodes.shift();
+          while (currentEnvironment(context).id !== entryEnvironment.id) {
+            popEnvironment(context);
+          }
+        }
+      }
+      function stepSync(code, context, node, step) {
+        try {
+          if (isThenable(step())) {
+            throw new Error("An asynchronous step was run by a synchronous run");
+          }
+        } catch (e7) {
+          if (isStackOverflow(e7)) {
+            const stmtOrExpr = isStatementSequence(node) ? node.body[0] : node;
+            handleRuntimeError(context, new RecursionError(code, stmtOrExpr));
+          }
+          throw e7;
+        }
+      }
+      function isDeclaredEvaluator(kind) {
+        return (kind in cmdEvaluators);
+      }
+      var cmdEvaluators = {
+        FileInput: function (_code, fileInput, context, control, _stash, isPrelude) {
+          while (currentEnvironment(context).name !== "global" && currentEnvironment(context).name !== "programEnvironment" && currentEnvironment(context).name !== "prelude") {
+            popEnvironment(context);
+          }
+          if (fileInput.statements.length > 0 && currentEnvironment(context).name !== "programEnvironment") {
+            const programEnv = createProgramEnvironment(context, isPrelude);
+            pushEnvironment(context, programEnv);
+          }
+          const seq = fileInput.statements.slice().reverse();
+          control.push(...seq);
+        },
+        SimpleExpr: function (_code, simpleExpr, _context, control, _stash, _isPrelude) {
+          control.push(popInstr(simpleExpr));
+          control.push(simpleExpr.expression);
+        },
+        Literal: function (_code, literal, _context, _control, stash, _isPrelude) {
+          if (typeof literal.value === "number") {
+            stash.push({
+              type: "number",
+              value: literal.value
+            });
+          } else if (typeof literal.value === "boolean") {
+            stash.push({
+              type: "bool",
+              value: literal.value
+            });
+          } else if (typeof literal.value === "string") {
+            stash.push({
+              type: "string",
+              value: literal.value
+            });
+          } else {
+            stash.push({
+              type: "none"
+            });
+          }
+        },
+        BigIntLiteral: function (_code, bigIntLiteral, _context, _control, stash, _isPrelude) {
+          stash.push({
+            type: "bigint",
+            value: BigInt(bigIntLiteral.value)
+          });
+        },
+        Unary: function (_code, unary, _context, control, _stash, _isPrelude) {
+          const op_instr = unOpInstr(unary.operator.type, unary);
+          control.push(op_instr);
+          control.push(unary.right);
+        },
+        Binary: function (_code, binary, _context, control, _stash, _isPrelude) {
+          const op_instr = binOpInstr(binary.operator.type, binary);
+          control.push(op_instr);
+          control.push(binary.right);
+          control.push(binary.left);
+        },
+        BoolOp: function (_code, boolOp, _context, control, _stash, _isPrelude) {
+          control.push(boolOpInstr(boolOp.operator.type, boolOp));
+          control.push(boolOp.left);
+        },
+        Grouping: function (_code, grouping, _context, control, _stash, _isPrelude) {
+          control.push(grouping.expression);
+        },
+        Complex: function (_code, complex, _context, _control, stash, _isPrelude) {
+          stash.push({
+            type: "complex",
+            value: complex.value
+          });
+        },
+        None: function (_code, _command, _context, _control, stash, _isPrelude) {
+          stash.push({
+            type: "none"
+          });
+        },
+        Global: function () {},
+        NonLocal: function () {},
+        Variable: function (code, variable, context, _control, stash, _isPrelude) {
+          var _a, _b;
+          const name2 = variable.name.lexeme;
+          const currentEnv = currentEnvironment(context);
+          const isGlobal = resolvesToGlobal(currentEnv, name2);
+          const isNonlocal = (_b = (_a = currentEnv.closure) == null ? void 0 : _a.nonlocalVariables.has(name2)) != null ? _b : false;
+          const value = isGlobal ? pyGetGlobalVariable(code, context, name2, variable) : isNonlocal ? pyGetNonlocalVariable(code, context, name2, variable) : pyGetVariable(code, context, name2, variable);
+          stash.push(value);
+        },
+        Compare: function (_code, compareNode, _context, control, _stash, _isPrelude) {
+          const op_instr = binOpInstr(compareNode.operator.type, compareNode);
+          control.push(op_instr);
+          control.push(compareNode.right);
+          control.push(compareNode.left);
+        },
+        Assign: function (_code, assignNode, _context, control, _stash, _isPrelude) {
+          if (assignNode.target instanceof ExprNS.Subscript) {
+            control.push(listAssmtInstr(assignNode.target));
+            control.push(assignNode.target.index);
+            control.push(assignNode.target.value);
+            control.push(assignNode.value);
+            return;
+          }
+          const assmtInstr$1 = assmtInstr(assignNode.target.name.lexeme, false, true, assignNode);
+          control.push(assmtInstr$1);
+          control.push(assignNode.value);
+        },
+        Call: function (_code, callNode, context, control, _stash, _isPrelude) {
+          const spreadIndices = callNode.args.reduce((acc, arg, i5) => {
+            if (arg instanceof ExprNS.Starred) acc.push(i5);
+            return acc;
+          }, []);
+          control.push(appInstr(callNode.args.length, callNode, spreadIndices));
+          for (let i5 = callNode.args.length - 1; i5 >= 0; i5--) {
+            const arg = callNode.args[i5];
+            control.push(arg instanceof ExprNS.Starred ? arg.value : arg);
+          }
+          control.push(callNode.callee);
+        },
+        FunctionDef: function (_code, functionDefNode, context, _control, _stash, _isPrelude) {
+          const globalVariables = scanForGlobalDeclarations(functionDefNode.body);
+          const nonlocalVariables = scanForNonlocalDeclarations(functionDefNode.body);
+          const localVariables = scanForAssignments(functionDefNode.body, globalVariables, nonlocalVariables);
+          for (const param of functionDefNode.parameters) {
+            localVariables.add(param.lexeme);
+          }
+          const closure = Closure.makeFromFunctionDef(functionDefNode, currentEnvironment(context), context, localVariables, globalVariables, nonlocalVariables);
+          pyDefineVariable(context, functionDefNode.name.lexeme, {
+            type: "closure",
+            closure
+          });
+        },
+        Lambda: function (_code, lambdaNode, context, _control, stash, _isPrelude) {
+          const localVariables = scanForAssignments(lambdaNode.body);
+          for (const param of lambdaNode.parameters) {
+            localVariables.add(param.lexeme);
+          }
+          const closure = Closure.makeFromLambda(lambdaNode, currentEnvironment(context), context, localVariables);
+          stash.push({
+            type: "closure",
+            closure
+          });
+        },
+        Return: function (_code, returnNode, _context, control, stash, _isPrelude) {
+          let head;
+          while (true) {
+            head = control.pop();
+            if (!head || isInstr(head) && head.instrType === InstrType.ENVIRONMENT) {
+              break;
+            }
+          }
+          if (head) {
+            control.push(head);
+          }
+          if (returnNode.value) {
+            control.push(returnNode.value);
+          } else {
+            stash.push({
+              type: "none"
+            });
+          }
+        },
+        For: function (code, command, context, control, _stash, _isPrelude) {
+          const iterator = evaluateForIterator(code, context, command);
+          control.push(forInstr(command, command.body));
+          control.push(iterator.step);
+          control.push(iterator.end);
+          control.push(iterator.start);
+        },
+        While: function (_code, whileNode, _context, control, _stash, _isPrelude) {
+          const instr = whileInstr(whileNode, whileNode.condition, {
+            kind: "StatementSequence",
+            body: whileNode.body
+          });
+          control.push(instr);
+          control.push(whileNode.condition);
+        },
+        Break: function (_code, command, _context, control, _stash, _isPrelude) {
+          control.push(breakInstr(command));
+        },
+        Continue: function (_code, command, _context, control, _stash, _isPrelude) {
+          control.push(continueInstr(command));
+        },
+        If: function (_code, ifNode, _context, control, _stash, _isPrelude) {
+          const branch = branchInstr({
+            kind: "StatementSequence",
+            body: ifNode.body
+          }, ifNode.elseBlock ? Array.isArray(ifNode.elseBlock) ? {
+            kind: "StatementSequence",
+            body: ifNode.elseBlock
+          } : ifNode.elseBlock : null, ifNode);
+          control.push(branch);
+          control.push(ifNode.condition);
+        },
+        List: function (_code, command, _context, control, _stash, _isPrelude) {
+          control.push(listInstr(command.elements.length, command));
+          for (let i5 = command.elements.length - 1; i5 >= 0; i5--) {
+            control.push(command.elements[i5]);
+          }
+        },
+        Subscript: function (_code, subscriptNode, _context, control, _stash, _isPrelude) {
+          control.push(listAccessInstr(subscriptNode));
+          control.push(subscriptNode.index);
+          control.push(subscriptNode.value);
+        },
+        Ternary: function (_code, ternaryNode, _context, control, _stash, _isPrelude) {
+          const branch = branchInstr(ternaryNode.consequent, ternaryNode.alternative, ternaryNode);
+          control.push(branch);
+          control.push(ternaryNode.predicate);
+        },
+        FromImport: function () {},
+        Pass: function () {},
+        [InstrType.ASSIGNMENT]: function (code, instr, context, _control, stash, _isPrelude) {
+          var _a, _b, _c, _d, _e;
+          const value = stash.pop();
+          if (value) {
+            const currentEnv = currentEnvironment(context);
+            const isGlobal = (_b = (_a = currentEnv.closure) == null ? void 0 : _a.globalVariables.has(instr.symbol)) != null ? _b : false;
+            const isNonlocal = (_d = (_c = currentEnv.closure) == null ? void 0 : _c.nonlocalVariables.has(instr.symbol)) != null ? _d : false;
+            if (isGlobal) {
+              const progEnv = (_e = getProgramEnvironment(context)) != null ? _e : currentEnv;
+              pyDefineVariable(context, instr.symbol, value, progEnv);
+            } else if (isNonlocal) {
+              pySetNonlocalVariable(code, context, instr.symbol, value, instr.srcNode);
+            } else {
+              pyDefineVariable(context, instr.symbol, value);
+            }
+          }
+        },
+        [InstrType.LIST_ASSIGNMENT]: function (code, instr, context, _control, stash, _isPrelude) {
+          const index = stash.pop();
+          const list2 = stash.pop();
+          const value = stash.pop();
+          evaluateListAssignment(code, instr.srcNode, context, list2, index, value);
+        },
+        [InstrType.BREAK]: function (_code, command, _context, control, _stash, _isPrelude) {
+          const top = control.peek();
+          if (!top) {
+            return;
+          }
+          if (isNode$1(top) || top.instrType !== InstrType.WHILE && top.instrType !== InstrType.FOR) {
+            control.pop();
+            control.push(command);
+            return;
+          }
+          control.pop();
+        },
+        [InstrType.CONTINUE]: function (_code, command, _context, control, _stash, _isPrelude) {
+          const top = control.pop();
+          if (!top) return;
+          if (isNode$1(top) || top.instrType !== InstrType.CONTINUE_MARKER) {
+            control.push(command);
+          }
+        },
+        [InstrType.UNARY_OP]: function (code, instr, context, _control, stash, _isPrelude) {
+          const argument = stash.pop();
+          if (argument) {
+            const result = evaluateUnaryExpression(code, instr.srcNode, context, instr.symbol, argument);
+            stash.push(result);
+          }
+        },
+        [InstrType.BINARY_OP]: function (code, instr, context, _control, stash, _isPrelude, variant) {
+          const right = stash.pop();
+          const left = stash.pop();
+          if (left && right && variant) {
+            const result = evaluateBinaryExpression(code, instr.srcNode, context, instr.symbol, left, right, variant);
+            stash.push(result);
+          }
+        },
+        [InstrType.BOOL_OP]: function (code, instr, context, control, stash, _isPrelude) {
+          const left = stash.pop();
+          const boolOpNode = instr.srcNode;
+          const right = boolOpNode.right;
+          if (left) {
+            if (left.type !== "bool") {
+              handleRuntimeError(context, new UnsupportedOperandTypeError(code, boolOpNode, context, left.type, "", boolOpNode.operator.type));
+            }
+            const falsy = isFalsy(left);
+            const operator = instr.symbol;
+            if (operator == TokenType.AND && falsy) {
+              stash.push(left);
+            } else if (operator == TokenType.AND && !falsy) {
+              control.push(right);
+            } else if (operator == TokenType.OR && falsy) {
+              control.push(right);
+            } else {
+              stash.push(left);
+            }
+          }
+        },
+        [InstrType.POP]: function (_code, _command, _context, _control, stash, _isPrelude) {
+          stash.pop();
+        },
+        [InstrType.LIST]: function (_code, instr, _context, _control, stash, _isPrelude) {
+          const elements = [];
+          for (let i5 = 0; i5 < instr.numOfElements; i5++) {
+            const element = stash.pop();
+            if (element) {
+              elements.unshift(element);
+            }
+          }
+          const listValue = {
+            type: "list",
+            value: elements
+          };
+          stash.push(listValue);
+        },
+        [InstrType.WHILE]: function (code, instr, context, control, stash, _isPrelude) {
+          const condition = stash.pop();
+          if (!condition) return;
+          if (condition.type !== "bool") {
+            handleRuntimeError(context, new TypeError$1(code, instr.srcNode, context, condition.type));
+            return;
+          }
+          if (!isFalsy(condition)) {
+            control.push(instr);
+            control.push(instr.test);
+            control.push(continueMarkerInstr(instr.srcNode));
+            control.push(...instr.body.body.slice().reverse());
+          }
+        },
+        [InstrType.FOR]: function (code, instr, context, control, stash, _isPrelude) {
+          const step = stash.pop();
+          const end = stash.pop();
+          const start = stash.pop();
+          if (start && end && step) {
+            const node = instr.srcNode;
+            if (start.type !== "bigint" || end.type !== "bigint" || step.type !== "bigint") {
+              handleRuntimeError(context, new TypeError$1(code, node.iter, context, [start.type, end.type, step.type].filter(t7 => t7 !== "bigint")[0]));
+            }
+            if (step.value === BigInt("0")) {
+              handleRuntimeError(context, new UserError("ValueError: range() arg 3 must not be zero", node.iter));
+              return;
+            }
+            if (step.value < 0 && end.value >= start.value || step.value > 0 && end.value <= start.value) {
+              return;
+            }
+            control.push(instr);
+            const forLine = node.startToken.line;
+            const generateBigIntLiteral = value => {
+              const token = new Token(TokenType.BIGINT, value.toString(), forLine, 0, -1);
+              token.synthetic = true;
+              return new ExprNS.BigIntLiteral(token, token, value.toString());
+            };
+            const v1Lit = generateBigIntLiteral(start.value);
+            const v3Lit = generateBigIntLiteral(step.value);
+            const plusToken = new Token(TokenType.PLUS, "+", forLine, 0, -1);
+            plusToken.synthetic = true;
+            const nextStartExpr = new ExprNS.Binary(plusToken, plusToken, v1Lit, plusToken, v3Lit);
+            Object.assign(nextStartExpr, {
+              syntheticLabel: `${start.value}+${step.value}`
+            });
+            control.push(generateBigIntLiteral(step.value));
+            control.push(generateBigIntLiteral(end.value));
+            control.push(nextStartExpr);
+            control.push(continueMarkerInstr(node));
+            control.push(...instr.body.slice().reverse());
+            control.push(generateForIncrement(node.target.lexeme, start.value, forLine));
+          }
+        },
+        [InstrType.CONTINUE_MARKER]: function () {},
+        [InstrType.APPLICATION]: function (code, instr, context, control, stash) {
+          return __async(this, null, function* () {
+            const builtinCall = applyClosureOrCollect(code, instr, context, control, stash);
+            if (builtinCall === void 0) return;
+            const {callable, args} = builtinCall;
+            pushBuiltinResult(instr, control, stash, yield callable.func(args, code, instr.srcNode, context));
+          });
+        },
+        [InstrType.LIST_ACCESS]: function (code, instr, context, _control, stash, _isPrelude) {
+          const index = stash.pop();
+          const list2 = stash.pop();
+          if (!list2 || list2.type !== "list" && list2.type !== "string") {
+            handleRuntimeError(context, new TypeError$1(code, instr.srcNode, context, list2 ? list2.type : "NoneType"));
+          }
+          if (!index || index.type !== "bigint") {
+            handleRuntimeError(context, new ListIndexTypeError(code, instr.srcNode, context));
+          }
+          const idx = Number(index.value);
+          const codePoints = list2.type === "string" ? [...list2.value] : void 0;
+          const length = codePoints ? codePoints.length : list2.value.length;
+          if (idx < -length || idx >= length) {
+            handleRuntimeError(context, new IndexError$1(code, instr.srcNode, idx, length, false));
+          }
+          const wrappedIdx = idx < 0 ? idx + length : idx;
+          if (list2.type === "string") {
+            stash.push({
+              type: "string",
+              value: codePoints[wrappedIdx]
+            });
+          } else {
+            stash.push(list2.value[wrappedIdx]);
+          }
+        },
+        [InstrType.BRANCH]: function (code, instr, context, control, stash, _isPrelude) {
+          const condition = stash.pop();
+          if (condition && condition.type !== "bool") {
+            const srcNode = instr.srcNode;
+            const [conditionNode, contextLabel] = srcNode instanceof StmtNS.If ? [srcNode.condition, "if condition"] : [srcNode.predicate, "conditional expression condition"];
+            handleRuntimeError(context, new ConditionNotBoolError(code, conditionNode, context, condition.type, contextLabel));
+          }
+          if (condition && !isFalsy(condition)) {
+            const consequent = instr.consequent;
+            if (isStatementSequence(consequent)) {
+              control.push(...consequent.body.slice().reverse());
+            } else if (consequent) {
+              control.push(consequent);
+            }
+          } else if (instr.alternate) {
+            const alternate = instr.alternate;
+            if (isStatementSequence(alternate)) {
+              control.push(...alternate.body.slice().reverse());
+            } else if (alternate) {
+              control.push(alternate);
+            }
+          }
+        },
+        [InstrType.ENVIRONMENT]: function (_code, command, context, _control, _stash, _isPrelude) {
+          while (currentEnvironment(context).id !== command.env.id) {
+            popEnvironment(context);
+          }
+        },
+        [InstrType.END_OF_FUNCTION_BODY]: function (_code, _command, _context, _control, stash, _isPrelude) {
+          stash.push({
+            type: "none"
+          });
+        },
+        [InstrType.MODULE_FUNCTION_CALL]: function (code, instr, context, control, stash, _isPrelude) {
+          return __async(this, null, function* () {
+            control.push(instr);
+            const nextValue = yield instr.generator.next();
+            if (nextValue.done) {
+              control.pop();
+              stash.push(yield moduleToPython(context, code, instr.srcNode, nextValue.value));
+            }
+          });
+        }
+      };
+      var FeatureNotSupportedError = class extends Error {
+        constructor(feature, node) {
+          const tok2 = node.startToken;
+          super(`Feature not supported in this sublanguage: ${feature} (line ${tok2.line}, col ${tok2.col})`);
+          this.name = "FeatureNotSupportedError";
+          this.feature = feature;
+          this.node = node;
+        }
+      };
+      var BreakContinueOutsideLoopError = class extends Error {
+        constructor(node, kind) {
+          const tok2 = node.startToken;
+          const detail = kind === "break" ? "'break' outside loop" : "'continue' not properly in loop";
+          super(`${detail} (line ${tok2.line}, col ${tok2.col})`);
+          this.name = "BreakContinueOutsideLoopError";
+          this.node = node;
+        }
+      };
+      var ForRangeOnlyValidator = {
+        validate(node) {
+          if (!(node instanceof StmtNS.For)) return;
+          const iter = node.iter;
+          if (iter instanceof ExprNS.Call && iter.callee instanceof ExprNS.Variable && iter.callee.name.lexeme === "range" && iter.args.length >= 1 && iter.args.length <= 3) {
+            return;
+          }
+          throw new FeatureNotSupportedError("for loops must use range() \u2014 e.g. for i in range(n)", node);
+        }
+      };
+      function createBreakContinueValidator() {
+        const depthPerScope = new WeakMap();
+        return {
+          validate(node, env) {
+            var _a, _b;
+            if (!env) return;
+            if (node instanceof StmtNS.For || node instanceof StmtNS.While) {
+              if (env.enclosing) {
+                depthPerScope.set(env, ((_a = depthPerScope.get(env.enclosing)) != null ? _a : 0) + 1);
+              } else {
+                depthPerScope.set(env, 1);
+              }
+              return;
+            } else if (node instanceof StmtNS.Break || node instanceof StmtNS.Continue) {
+              if (((_b = depthPerScope.get(env)) != null ? _b : 0) === 0) {
+                const kind = node instanceof StmtNS.Break ? "break" : "continue";
+                throw new BreakContinueOutsideLoopError(node, kind);
+              }
+            }
+          }
+        };
+      }
+      var NoAnnAssignValidator = {
+        validate(node) {
+          if (node instanceof StmtNS.AnnAssign) {
+            throw new FeatureNotSupportedError("annotated assignment statements", node);
+          }
+        }
+      };
+      var NoBreakContinueValidator = {
+        validate(node) {
+          if (node instanceof StmtNS.Break) {
+            throw new FeatureNotSupportedError("break statements", node);
+          }
+          if (node instanceof StmtNS.Continue) {
+            throw new FeatureNotSupportedError("continue statements", node);
+          }
+        }
+      };
+      var NoIsOperatorValidator = {
+        validate(node) {
+          if (node instanceof ExprNS.Compare && (node.operator.type === TokenType.IS || node.operator.type === TokenType.ISNOT)) {
+            throw new FeatureNotSupportedError("is operator", node);
+          }
+        }
+      };
+      var NoListsValidator = {
+        validate(node) {
+          if (node instanceof ExprNS.List) {
+            throw new FeatureNotSupportedError("list literals", node);
+          }
+          if (node instanceof ExprNS.Subscript) {
+            throw new FeatureNotSupportedError("subscript expressions", node);
+          }
+        }
+      };
+      var NoLoopsValidator = {
+        validate(node) {
+          if (node instanceof StmtNS.While) {
+            throw new FeatureNotSupportedError("while loops", node);
+          }
+          if (node instanceof StmtNS.For) {
+            throw new FeatureNotSupportedError("for loops", node);
+          }
+        }
+      };
+      var NoGlobalValidator = {
+        validate(node) {
+          if (node instanceof StmtNS.Global) {
+            throw new FeatureNotSupportedError("global statements", node);
+          }
+        }
+      };
+      var NoNonlocalValidator = {
+        validate(node) {
+          if (node instanceof StmtNS.NonLocal) {
+            throw new FeatureNotSupportedError("nonlocal statements", node);
+          }
+        }
+      };
+      function underline(source2, start, current, message) {
+        const {lineIndex, fullLine, lineStart} = getFullLine(source2, start);
+        const indent = start - lineStart;
+        const hint = (" ").repeat(indent) + ("^").repeat(current - start) + ` ${message}`;
+        return {
+          lineIndex,
+          fullLine,
+          indent: indent + (current - start),
+          hint
+        };
+      }
+      var ResolverErrors;
+      (function (ResolverErrors2) {
+        class BaseResolverError extends SyntaxError {
+          constructor(name2, message, line, col) {
+            super(`${name2} at line ${line}
+                   ${message}`);
+            this.line = line;
+            this.col = col;
+            this.name = "BaseResolverError";
+          }
+        }
+        ResolverErrors2.BaseResolverError = BaseResolverError;
+        class NameNotFoundError extends BaseResolverError {
+          constructor(line, col, source2, start, current, suggestion) {
+            const underlined = underline(source2, start, current, "This name is not found in the current or enclosing environment(s).");
+            const {lineIndex, fullLine} = underlined;
+            let hint = underlined.hint;
+            if (suggestion !== null) {
+              hint += "\n" + (" ").repeat(underlined.indent) + ` Perhaps you meant to type '${suggestion}'?`;
+            }
+            const name2 = "NameNotFoundError";
+            super(name2, "\n" + fullLine + "\n" + hint, lineIndex, col);
+            this.name = "NameNotFoundError";
+          }
+        }
+        ResolverErrors2.NameNotFoundError = NameNotFoundError;
+        class NameReassignmentError extends BaseResolverError {
+          constructor(line, col, source2, start, current) {
+            const {lineIndex, fullLine, hint} = underline(source2, start, current, "A name has been reassigned here.");
+            const name2 = "NameReassignmentError";
+            super(name2, "\n" + fullLine + "\n" + hint, lineIndex, col);
+            this.name = "NameReassignmentError";
+          }
+        }
+        ResolverErrors2.NameReassignmentError = NameReassignmentError;
+        class ReservedNameError extends BaseResolverError {
+          constructor(name2, line, col, source2, start, current) {
+            const {lineIndex, fullLine, hint} = underline(source2, start, current, `'${name2}' is reserved and cannot be redefined.`);
+            const errorName = "SyntaxError";
+            super(errorName, "\n" + fullLine + "\n" + hint, lineIndex, col);
+            this.name = errorName;
+          }
+        }
+        ResolverErrors2.ReservedNameError = ReservedNameError;
+        class RangeOutsideForHeaderError extends BaseResolverError {
+          constructor(line, col, source2, start, current) {
+            const {lineIndex, fullLine, hint} = underline(source2, start, current, `'range' can only be used in a for-loop header, as in 'for i in range(n):'.`);
+            const errorName = "SyntaxError";
+            super(errorName, "\n" + fullLine + "\n" + hint, lineIndex, col);
+            this.name = errorName;
+          }
+        }
+        ResolverErrors2.RangeOutsideForHeaderError = RangeOutsideForHeaderError;
+        class ScopeConflictError extends BaseResolverError {
+          constructor(line, col, source2, start, current, message) {
+            const {lineIndex, fullLine, hint} = underline(source2, start, current, message);
+            const name2 = "SyntaxError";
+            super(name2, "\n" + fullLine + "\n" + hint, lineIndex, col);
+            this.name = name2;
+          }
+        }
+        ResolverErrors2.ScopeConflictError = ScopeConflictError;
+      })(ResolverErrors || (ResolverErrors = {}));
+      var RESERVED_NAME = "range";
+      var NoRangeRedeclarationValidator = {
+        validate(node, env) {
+          var _a;
+          if (!env) return;
+          const check = token => {
+            if (token.lexeme !== RESERVED_NAME) return;
+            throw new ResolverErrors.ReservedNameError(RESERVED_NAME, token.line, token.col, env.source, token.indexInSource, token.indexInSource + RESERVED_NAME.length);
+          };
+          if (node instanceof StmtNS.Assign) {
+            if (node.target instanceof ExprNS.Variable) check(node.target.name);
+          } else if (node instanceof StmtNS.AnnAssign) {
+            check(node.target.name);
+          } else if (node instanceof StmtNS.FunctionDef) {
+            check(node.name);
+            node.parameters.forEach(check);
+          } else if (node instanceof ExprNS.Lambda || node instanceof ExprNS.MultiLambda) {
+            node.parameters.forEach(check);
+          } else if (node instanceof StmtNS.For) {
+            check(node.target);
+          } else if (node instanceof StmtNS.FromImport) {
+            for (const spec of node.names) check((_a = spec.alias) != null ? _a : spec.name);
+          }
+        }
+      };
+      var RANGE = "range";
+      function createRangeOnlyInForHeaderValidator(forLoopsExist) {
+        const headerCallees = new WeakSet();
+        return {
+          validate(node, env) {
+            if (node instanceof StmtNS.For) {
+              const iter = node.iter;
+              if (iter instanceof ExprNS.Call && iter.callee instanceof ExprNS.Variable && iter.callee.name.lexeme === RANGE) {
+                headerCallees.add(iter.callee);
+              }
+              return;
+            }
+            if (!(node instanceof ExprNS.Variable)) return;
+            if (node.name.lexeme !== RANGE || headerCallees.has(node)) return;
+            if (!env) return;
+            const token = node.name;
+            const end = token.indexInSource + RANGE.length;
+            throw forLoopsExist ? new ResolverErrors.RangeOutsideForHeaderError(token.line, token.col, env.source, token.indexInSource, end) : new ResolverErrors.NameNotFoundError(token.line, token.col, env.source, token.indexInSource, end, null);
+          }
+        };
+      }
+      function createNoReassignmentValidator() {
+        const declaredPerScope = new WeakMap();
+        function declaredNamesFor(env) {
+          let declared = declaredPerScope.get(env);
+          if (!declared) {
+            declared = new Set(env.parameters);
+            declaredPerScope.set(env, declared);
+          }
+          return declared;
+        }
+        function declareOrThrow(env, target) {
+          const declared = declaredNamesFor(env);
+          const name2 = target.lexeme;
+          if (declared.has(name2)) {
+            throw new ResolverErrors.NameReassignmentError(target.line, target.col, env.source, target.indexInSource, target.indexInSource + name2.length);
+          }
+          declared.add(name2);
+        }
+        return {
+          validate(node, env) {
+            var _a;
+            if (!env) return;
+            if (node instanceof StmtNS.FromImport) {
+              for (const spec of node.names) declareOrThrow(env, (_a = spec.alias) != null ? _a : spec.name);
+              return;
+            }
+            let target = null;
+            if (node instanceof StmtNS.Assign) {
+              if (node.target instanceof ExprNS.Subscript) return;
+              if (node.target instanceof ExprNS.Variable) {
+                target = node.target.name;
+              }
+            } else if (node instanceof StmtNS.AnnAssign) {
+              target = node.target.name;
+            } else if (node instanceof StmtNS.FunctionDef) {
+              target = node.name;
+            } else {
+              return;
+            }
+            if (!target) return;
+            declareOrThrow(env, target);
+          }
+        };
+      }
+      var NoRestParamsValidator = {
+        validate(node) {
+          const hasParameters = node instanceof StmtNS.FunctionDef || node instanceof ExprNS.Lambda || node instanceof ExprNS.MultiLambda;
+          if (hasParameters) {
+            for (const param of node.parameters) {
+              if (param.isStarred) {
+                throw new FeatureNotSupportedError("rest parameters (*name)", node);
+              }
+            }
+          }
+        }
+      };
+      var NoTypeAnnotationsValidator = {
+        validate(node) {
+          if (node instanceof StmtNS.FunctionDef) {
+            for (const param of node.parameters) {
+              if (param.annotation) throw new FeatureNotSupportedError("type annotations", param.annotation);
+            }
+            if (node.returns) throw new FeatureNotSupportedError("type annotations", node.returns);
+            if (node.typeParams.length > 0) throw new FeatureNotSupportedError("type parameters", node);
+          }
+          if (node instanceof StmtNS.TypeAlias) {
+            throw new FeatureNotSupportedError("type statements", node);
+          }
+        }
+      };
+      var NoPassValidator = {
+        validate(node) {
+          if (node instanceof StmtNS.Pass) {
+            throw new FeatureNotSupportedError("pass statements", node);
+          }
+        }
+      };
+      var NoSpreadValidator = {
+        validate(node) {
+          if (node instanceof ExprNS.Starred) {
+            throw new FeatureNotSupportedError("spread expressions (*expr)", node);
+          }
+        }
+      };
+      var NoDefaultValuesValidator = {
+        validate(node) {
+          const hasParameters = node instanceof StmtNS.FunctionDef || node instanceof ExprNS.Lambda || node instanceof ExprNS.MultiLambda;
+          if (hasParameters) {
+            for (const param of node.parameters) {
+              if (param.default) {
+                throw new FeatureNotSupportedError("default values of parameters (name=value)", node);
+              }
+            }
+          }
+        }
+      };
+      var BITWISE_BINARY = new Set([TokenType.AMPER, TokenType.VBAR, TokenType.CIRCUMFLEX, TokenType.LEFTSHIFT, TokenType.RIGHTSHIFT]);
+      var NoFullPythonExpressionsValidator = {
+        validate(node) {
+          const feature = featureOf$1(node);
+          if (feature) throw new FeatureNotSupportedError(feature, node);
+        }
+      };
+      var COMPREHENSIONS = {
+        list: "list comprehensions",
+        set: "set comprehensions",
+        dict: "dictionary comprehensions",
+        generator: "generator expressions"
+      };
+      function featureOf$1(node) {
+        if (node instanceof ExprNS.Set) return "set displays";
+        if (node instanceof ExprNS.Comprehension) return COMPREHENSIONS[node.variant];
+        if (node instanceof ExprNS.Yield) return node.delegate ? "generators (yield from)" : "generators (yield)";
+        if (node instanceof ExprNS.Slice) return "slices (a[i:j])";
+        if (node instanceof ExprNS.DoubleStarred) return "dictionary unpacking (**)";
+        if (node instanceof ExprNS.List && node.elements.some(e7 => e7 instanceof ExprNS.Starred)) {
+          return "unpacking in list displays ([*a, b])";
+        }
+        if (node instanceof StmtNS.FunctionDef || node instanceof ExprNS.Lambda || node instanceof ExprNS.MultiLambda) {
+          if (node.parameters.some(p3 => p3.isDoubleStarred)) return "keyword parameters (**kwargs)";
+          if (node.parameters.some(p3 => p3.trailingComma)) return "a trailing comma after the last parameter";
+        }
+        if (node instanceof ExprNS.Attribute) return "attribute access (a.b)";
+        if (node instanceof ExprNS.CompareChain) return "chained comparisons (a < b < c)";
+        if (node instanceof ExprNS.Binary && BITWISE_BINARY.has(node.operator.type)) {
+          return `bitwise operators (${node.operator.lexeme})`;
+        }
+        if (node instanceof ExprNS.Unary && node.operator.type === TokenType.TILDE) {
+          return "bitwise operators (~)";
+        }
+        if (node instanceof StmtNS.AugAssign) {
+          return `augmented assignment (${node.operator.lexeme})`;
+        }
+        if (node instanceof StmtNS.AttributeAssign) return "assignment to attributes (a.b = ...)";
+        if (node instanceof StmtNS.ForUnpack) return "unpacking in for loops (for a, b in ...)";
+        return void 0;
+      }
+      var NoFullPythonStatementsValidator = {
+        validate(node) {
+          const feature = featureOf(node);
+          if (feature) throw new FeatureNotSupportedError(feature, node);
+        }
+      };
+      function featureOf(node) {
+        if (node instanceof StmtNS.Class) return "classes";
+        if (node instanceof StmtNS.Decorated) return "decorators";
+        if (node instanceof StmtNS.Try) return "exceptions (try/except/finally)";
+        if (node instanceof StmtNS.Raise) return "exceptions (raise)";
+        if (node instanceof StmtNS.With) return "with statements";
+        if (node instanceof StmtNS.Del) return "del statements";
+        if (node instanceof StmtNS.Import) return "import statements (use from ... import ...)";
+        if (node instanceof StmtNS.Assert) return "assert statements";
+        return void 0;
+      }
+      var NoDictsValidator = {
+        validate(node) {
+          if (node instanceof ExprNS.Dict) {
+            const unpacks = node.keys.some(k2 => k2 === null);
+            throw new FeatureNotSupportedError(unpacks ? "dictionary unpacking (**)" : "dictionaries", node);
+          }
+        }
+      };
+      var NoKeywordArgsValidator = {
+        validate(node) {
+          if (node instanceof ExprNS.Keyword) {
+            throw new FeatureNotSupportedError("keyword arguments (name=value)", node);
+          }
+        }
+      };
+      var NoTuplesValidator = {
+        validate(node) {
+          if (node instanceof ExprNS.Tuple) {
+            throw new FeatureNotSupportedError("tuples", node);
+          }
+          if (node instanceof StmtNS.TupleAssign) {
+            throw new FeatureNotSupportedError("assignment to several names (a, b = ...)", node);
+          }
+        }
+      };
+      var beyondPython4Validators = [NoTuplesValidator, NoDictsValidator, NoKeywordArgsValidator, NoDefaultValuesValidator, NoFullPythonStatementsValidator, NoFullPythonExpressionsValidator, NoTypeAnnotationsValidator];
+      function makeChapter1Validators() {
+        return [...beyondPython4Validators, NoListsValidator, NoLoopsValidator, createNoReassignmentValidator(), NoBreakContinueValidator, NoGlobalValidator, NoNonlocalValidator, NoPassValidator, NoRestParamsValidator, NoSpreadValidator, NoAnnAssignValidator, NoIsOperatorValidator, createRangeOnlyInForHeaderValidator(false)];
+      }
+      function makeChapter2Validators() {
+        return makeChapter1Validators();
+      }
+      function makeChapter3Validators() {
+        return [...beyondPython4Validators, ForRangeOnlyValidator, NoRangeRedeclarationValidator, createRangeOnlyInForHeaderValidator(true), createBreakContinueValidator(), NoAnnAssignValidator];
+      }
+      function makeChapter4Validators() {
+        return makeChapter3Validators();
+      }
+      function makeValidatorsForChapter(chapter) {
+        switch (chapter) {
+          case 1:
+            return makeChapter1Validators();
+          case 2:
+            return makeChapter2Validators();
+          case 3:
+            return makeChapter3Validators();
+          case 4:
+            return makeChapter4Validators();
+          default:
+            return makeChapter4Validators();
+        }
+      }
+      var levenshtein$1 = {
+        exports: {}
+      };
+      var peq = new Uint32Array(65536);
+      var myers_32 = (a5, b2) => {
+        const n6 = a5.length;
+        const m3 = b2.length;
+        const lst = 1 << n6 - 1;
+        let pv = -1;
+        let mv = 0;
+        let sc = n6;
+        let i5 = n6;
+        while (i5--) {
+          peq[a5.charCodeAt(i5)] |= 1 << i5;
+        }
+        for (i5 = 0; i5 < m3; i5++) {
+          let eq = peq[b2.charCodeAt(i5)];
+          const xv = eq | mv;
+          eq |= (eq & pv) + pv ^ pv;
+          mv |= ~(eq | pv);
+          pv &= eq;
+          if (mv & lst) {
+            sc++;
+          }
+          if (pv & lst) {
+            sc--;
+          }
+          mv = mv << 1 | 1;
+          pv = pv << 1 | ~(xv | mv);
+          mv &= xv;
+        }
+        i5 = n6;
+        while (i5--) {
+          peq[a5.charCodeAt(i5)] = 0;
+        }
+        return sc;
+      };
+      var myers_x = (b2, a5) => {
+        const n6 = a5.length;
+        const m3 = b2.length;
+        const mhc = [];
+        const phc = [];
+        const hsize = Math.ceil(n6 / 32);
+        const vsize = Math.ceil(m3 / 32);
+        for (let i5 = 0; i5 < hsize; i5++) {
+          phc[i5] = -1;
+          mhc[i5] = 0;
+        }
+        let j2 = 0;
+        for (; j2 < vsize - 1; j2++) {
+          let mv2 = 0;
+          let pv2 = -1;
+          const start2 = j2 * 32;
+          const vlen2 = Math.min(32, m3) + start2;
+          for (let k2 = start2; k2 < vlen2; k2++) {
+            peq[b2.charCodeAt(k2)] |= 1 << k2;
+          }
+          for (let i5 = 0; i5 < n6; i5++) {
+            const eq = peq[a5.charCodeAt(i5)];
+            const pb = phc[i5 / 32 | 0] >>> i5 & 1;
+            const mb = mhc[i5 / 32 | 0] >>> i5 & 1;
+            const xv = eq | mv2;
+            const xh = ((eq | mb) & pv2) + pv2 ^ pv2 | eq | mb;
+            let ph = mv2 | ~(xh | pv2);
+            let mh = pv2 & xh;
+            if (ph >>> 31 ^ pb) {
+              phc[i5 / 32 | 0] ^= 1 << i5;
+            }
+            if (mh >>> 31 ^ mb) {
+              mhc[i5 / 32 | 0] ^= 1 << i5;
+            }
+            ph = ph << 1 | pb;
+            mh = mh << 1 | mb;
+            pv2 = mh | ~(xv | ph);
+            mv2 = ph & xv;
+          }
+          for (let k2 = start2; k2 < vlen2; k2++) {
+            peq[b2.charCodeAt(k2)] = 0;
+          }
+        }
+        let mv = 0;
+        let pv = -1;
+        const start = j2 * 32;
+        const vlen = Math.min(32, m3 - start) + start;
+        for (let k2 = start; k2 < vlen; k2++) {
+          peq[b2.charCodeAt(k2)] |= 1 << k2;
+        }
+        let score = m3;
+        for (let i5 = 0; i5 < n6; i5++) {
+          const eq = peq[a5.charCodeAt(i5)];
+          const pb = phc[i5 / 32 | 0] >>> i5 & 1;
+          const mb = mhc[i5 / 32 | 0] >>> i5 & 1;
+          const xv = eq | mv;
+          const xh = ((eq | mb) & pv) + pv ^ pv | eq | mb;
+          let ph = mv | ~(xh | pv);
+          let mh = pv & xh;
+          score += ph >>> m3 - 1 & 1;
+          score -= mh >>> m3 - 1 & 1;
+          if (ph >>> 31 ^ pb) {
+            phc[i5 / 32 | 0] ^= 1 << i5;
+          }
+          if (mh >>> 31 ^ mb) {
+            mhc[i5 / 32 | 0] ^= 1 << i5;
+          }
+          ph = ph << 1 | pb;
+          mh = mh << 1 | mb;
+          pv = mh | ~(xv | ph);
+          mv = ph & xv;
+        }
+        for (let k2 = start; k2 < vlen; k2++) {
+          peq[b2.charCodeAt(k2)] = 0;
+        }
+        return score;
+      };
+      var distance = (a5, b2) => {
+        if (a5.length < b2.length) {
+          const tmp = b2;
+          b2 = a5;
+          a5 = tmp;
+        }
+        if (b2.length === 0) {
+          return a5.length;
+        }
+        if (a5.length <= 32) {
+          return myers_32(a5, b2);
+        }
+        return myers_x(a5, b2);
+      };
+      var closest = (str, arr) => {
+        let min_distance = Infinity;
+        let min_index = 0;
+        for (let i5 = 0; i5 < arr.length; i5++) {
+          const dist = distance(str, arr[i5]);
+          if (dist < min_distance) {
+            min_distance = dist;
+            min_index = i5;
+          }
+        }
+        return arr[min_index];
+      };
+      var mod = Object.freeze({
+        __proto__: null,
+        closest,
+        distance
+      });
+      var require$$0 = getAugmentedNamespace(mod);
+      var hasRequiredLevenshtein;
+      function requireLevenshtein() {
+        if (hasRequiredLevenshtein) return levenshtein$1.exports;
+        hasRequiredLevenshtein = 1;
+        (function (module2, exports$1) {
+          (function () {
+            var collator;
+            try {
+              collator = typeof Intl !== "undefined" && typeof Intl.Collator !== "undefined" ? Intl.Collator("generic", {
+                sensitivity: "base"
+              }) : null;
+            } catch (err) {
+              console.log("Collator could not be initialized and wouldn't be used");
+            }
+            var levenshtein2 = require$$0;
+            var prevRow = [], str2Char = [];
+            var Levenshtein = {
+              get: function (str1, str2, options) {
+                var useCollator = options && collator && options.useCollator;
+                if (useCollator) {
+                  var str1Len = str1.length, str2Len = str2.length;
+                  if (str1Len === 0) return str2Len;
+                  if (str2Len === 0) return str1Len;
+                  var curCol, nextCol, i5, j2, tmp;
+                  for (i5 = 0; i5 < str2Len; ++i5) {
+                    prevRow[i5] = i5;
+                    str2Char[i5] = str2.charCodeAt(i5);
+                  }
+                  prevRow[str2Len] = str2Len;
+                  var strCmp;
+                  for (i5 = 0; i5 < str1Len; ++i5) {
+                    nextCol = i5 + 1;
+                    for (j2 = 0; j2 < str2Len; ++j2) {
+                      curCol = nextCol;
+                      strCmp = 0 === collator.compare(str1.charAt(i5), String.fromCharCode(str2Char[j2]));
+                      nextCol = prevRow[j2] + (strCmp ? 0 : 1);
+                      tmp = curCol + 1;
+                      if (nextCol > tmp) {
+                        nextCol = tmp;
+                      }
+                      tmp = prevRow[j2 + 1] + 1;
+                      if (nextCol > tmp) {
+                        nextCol = tmp;
+                      }
+                      prevRow[j2] = curCol;
+                    }
+                    prevRow[j2] = nextCol;
+                  }
+                  return nextCol;
+                }
+                return levenshtein2.distance(str1, str2);
+              }
+            };
+            if (module2 !== null && true && module2.exports === exports$1) {
+              module2.exports = Levenshtein;
+            } else if (typeof self !== "undefined" && typeof self.postMessage === "function" && typeof self.importScripts === "function") {
+              self.Levenshtein = Levenshtein;
+            } else if (typeof window !== "undefined" && window !== null) {
+              window.Levenshtein = Levenshtein;
+            }
+          })();
+        })(levenshtein$1, levenshtein$1.exports);
+        return levenshtein$1.exports;
+      }
+      var levenshteinExports = requireLevenshtein();
+      var levenshtein = getDefaultExportFromCjs(levenshteinExports);
+      var RedefineableTokenSentinel = new Token(TokenType.AT, "", 0, 0, 0);
+      var Environment = class {
+        constructor(source2, enclosing, names, parameters = new Set()) {
+          this.source = source2;
+          this.enclosing = enclosing;
+          this.names = names;
+          this.functions = new Set();
+          this.moduleBindings = new Set();
+          this.definedNames = new Set();
+          this.parameters = parameters;
+          this.globalNames = new Set();
+        }
+        getModuleEnvironment() {
+          let env = this;
+          while (env !== null && env.enclosing !== null && env.enclosing.enclosing !== null) {
+            env = env.enclosing;
+          }
+          return env;
+        }
+        lookupName(identifier) {
+          const name2 = identifier.lexeme;
+          let distance2 = 0;
+          let curr = this;
+          while (curr !== null) {
+            if (curr.globalNames.has(name2)) {
+              let moduleEnv = curr;
+              while (moduleEnv.enclosing !== null && moduleEnv.enclosing.enclosing !== null) {
+                moduleEnv = moduleEnv.enclosing;
+                distance2 += 1;
+              }
+              return distance2;
+            }
+            if (curr.names.has(name2)) {
+              break;
+            }
+            distance2 += 1;
+            curr = curr.enclosing;
+          }
+          return curr === null ? -1 : distance2;
+        }
+        lookupNameEnv(identifier) {
+          for (let curr = this; curr !== null; curr = curr.enclosing) {
+            if (curr.globalNames.has(identifier.lexeme)) {
+              return curr.getModuleEnvironment();
+            }
+            if (curr.names.has(identifier.lexeme)) {
+              return curr;
+            }
+          }
+          return null;
+        }
+        lookupNameCurrentEnv(identifier) {
+          return this.names.get(identifier.lexeme);
+        }
+        lookupNameCurrentEnvWithError(identifier) {
+          if (this.lookupName(identifier) < 0) {
+            throw new ResolverErrors.NameNotFoundError(identifier.line, identifier.col, this.source, identifier.indexInSource, identifier.indexInSource + identifier.lexeme.length, this.suggestName(identifier));
+          }
+        }
+        lookupNameParentEnvWithError(identifier) {
+          const name2 = identifier.lexeme;
+          const parent = this.enclosing;
+          if (parent === null || !parent.names.has(name2)) {
+            throw new ResolverErrors.NameNotFoundError(identifier.line, identifier.col, this.source, identifier.indexInSource, identifier.indexInSource + name2.length, this.suggestName(identifier));
+          }
+        }
+        declareName(identifier) {
+          this.names.set(identifier.lexeme, identifier);
+          this.definedNames.add(identifier.lexeme);
+        }
+        declarePlaceholderName(identifier) {
+          const lookup2 = this.lookupNameCurrentEnv(identifier);
+          if (lookup2 !== void 0) {
+            throw new ResolverErrors.NameReassignmentError(identifier.line, identifier.col, this.source, identifier.indexInSource, identifier.indexInSource + identifier.lexeme.length);
+          }
+          this.names.set(identifier.lexeme, RedefineableTokenSentinel);
+        }
+        suggestNameCurrentEnv(identifier) {
+          const name2 = identifier.lexeme;
+          let minDistance = Infinity;
+          let minName = null;
+          for (const declName of this.names.keys()) {
+            const dist = levenshtein.get(name2, declName);
+            if (dist < minDistance) {
+              minDistance = dist;
+              minName = declName;
+            }
+          }
+          return minName;
+        }
+        suggestName(identifier) {
+          const name2 = identifier.lexeme;
+          let minDistance = Infinity;
+          let minName = null;
+          let curr = this;
+          while (curr !== null) {
+            for (const declName of curr.names.keys()) {
+              const dist = levenshtein.get(name2, declName);
+              if (dist < minDistance) {
+                minDistance = dist;
+                minName = declName;
+              }
+            }
+            curr = curr.enclosing;
+          }
+          if (minDistance >= 4) {
+            return null;
+          }
+          return minName;
+        }
+      };
+      var MAX_DECIMAL_DIGITS = 4300;
+      var Resolver = class {
+        compileError(token, message) {
+          this.errors.push(new ResolverErrors.ScopeConflictError(token.line, token.col, this.source, token.indexInSource, token.indexInSource + token.lexeme.length, message));
+        }
+        checkDuplicateParameters(parameters) {
+          const seen = new Set();
+          for (const parameter of parameters) {
+            if (seen.has(parameter.lexeme)) {
+              this.compileError(parameter, `duplicate argument '${parameter.lexeme}' in function definition`);
+            }
+            seen.add(parameter.lexeme);
+          }
+        }
+        constructor(source2, ast, validators = [], groups = [], preludeNames = [], moduleNames = []) {
+          this.referencedNames = new Set();
+          this.globalNamesInCurrentFunction = new Set();
+          this.nonlocalNamesInCurrentFunction = new Set();
+          this.functionDefStack = [];
+          this.functionDepth = 0;
+          this.moduleStatements = [];
+          this.source = source2;
+          this.ast = ast;
+          this.source = source2;
+          this.ast = ast;
+          this.validators = validators;
+          this.errors = [];
+          this.functionEnvironments = new Map();
+          this.moduleNames = moduleNames;
+          this.environment = new Environment(source2, null, new Map([["range", new Token(TokenType.NAME, "range", 0, 0, 0)], ["__program__", new Token(TokenType.NAME, "__program__", 0, 0, 0)], ...groups.flatMap(group => Array.from(group.builtins.entries()).map(([name2]) => [name2, new Token(TokenType.NAME, name2, 0, 0, 0)])), ...preludeNames.map(name2 => [name2, new Token(TokenType.NAME, name2, 0, 0, 0)])]));
+          this.functionScope = null;
+        }
+        resolveEnvironments(program) {
+          this.resolve(program);
+          return this.functionEnvironments;
+        }
+        runValidators(node) {
+          var _a;
+          try {
+            for (const v2 of this.validators) v2.validate(node, (_a = this.environment) != null ? _a : void 0);
+          } catch (e7) {
+            if (e7 instanceof Error) {
+              this.errors.push(e7);
+              return;
+            }
+            throw e7;
+          }
+        }
+        resolve(stmt) {
+          var _a, _b;
+          if (stmt === null) {
+            return this.errors;
+          }
+          if (stmt instanceof Array) {
+            for (const stm of stmt) {
+              const st = stm instanceof StmtNS.Decorated ? stm.definition : stm;
+              if (st instanceof StmtNS.FunctionDef || st instanceof StmtNS.Class) {
+                if (!this.globalNamesInCurrentFunction.has(st.name.lexeme) && !this.nonlocalNamesInCurrentFunction.has(st.name.lexeme)) {
+                  (_a = this.environment) == null ? void 0 : _a.declareName(st.name);
+                }
+              }
+              if (st instanceof StmtNS.Assign && st.target instanceof ExprNS.Variable) {
+                if (!this.globalNamesInCurrentFunction.has(st.target.name.lexeme) && !this.nonlocalNamesInCurrentFunction.has(st.target.name.lexeme)) {
+                  (_b = this.environment) == null ? void 0 : _b.declareName(st.target.name);
+                }
+              }
+            }
+            for (const st of stmt) {
+              this.runValidators(st);
+              st.accept(this);
+            }
+          } else {
+            this.runValidators(stmt);
+            stmt.accept(this);
+          }
+          return this.errors;
+        }
+        varDeclNames(names) {
+          const res = Array.from(names.values()).filter(name2 => {
+            var _a, _b;
+            return !((_a = this.environment) == null ? void 0 : _a.functions.has(name2.lexeme)) && !((_b = this.environment) == null ? void 0 : _b.moduleBindings.has(name2.lexeme));
+          });
+          return res.length === 0 ? null : res;
+        }
+        functionVarConstraint(identifier) {
+          var _a;
+          if (this.functionScope == null) {
+            return;
+          }
+          let curr = this.environment;
+          while (curr !== this.functionScope) {
+            if (curr !== null && curr.names.has(identifier.lexeme)) {
+              this.errors.push(new ResolverErrors.NameReassignmentError(identifier.line, identifier.col, this.source, identifier.indexInSource, identifier.indexInSource + identifier.lexeme.length));
+              return;
+            }
+            curr = (_a = curr == null ? void 0 : curr.enclosing) != null ? _a : null;
+          }
+        }
+        visitFileInputStmt(stmt) {
+          const oldEnv = this.environment;
+          this.environment = new Environment(this.source, this.environment, new Map(this.moduleNames.map(name2 => [name2, new Token(TokenType.NAME, name2, 0, 0, 0)])));
+          this.functionEnvironments.set(stmt, this.environment);
+          this.checkDeclarationOrder(stmt.statements, true);
+          this.moduleStatements = stmt.statements;
+          this.resolve(stmt.statements);
+          this.environment = oldEnv;
+        }
+        visitFunctionDefStmt(stmt) {
+          var _a;
+          (_a = this.environment) == null ? void 0 : _a.functions.add(stmt.name.lexeme);
+          this.checkDuplicateParameters(stmt.parameters);
+          this.resolveDefaults(stmt.parameters);
+          const oldEnv = this.environment;
+          const newEnv = new Map(stmt.parameters.map(param => [param.lexeme, param]));
+          this.environment = new Environment(this.source, this.environment, newEnv, new Set(newEnv.keys()));
+          this.functionEnvironments.set(stmt, this.environment);
+          this.functionScope = this.environment;
+          const oldGlobalNames = this.globalNamesInCurrentFunction;
+          const oldNonlocalNames = this.nonlocalNamesInCurrentFunction;
+          this.globalNamesInCurrentFunction = this.scanGlobalDeclarations(stmt.body);
+          this.nonlocalNamesInCurrentFunction = this.scanNonlocalDeclarations(stmt.body);
+          this.environment.globalNames = this.globalNamesInCurrentFunction;
+          this.checkFunctionScopeConflicts(stmt);
+          if (this.globalNamesInCurrentFunction.size > 0) {
+            const globalEnv = this.environment.getModuleEnvironment();
+            if (globalEnv) {
+              for (const name2 of this.globalNamesInCurrentFunction) {
+                if (!globalEnv.names.has(name2)) {
+                  globalEnv.names.set(name2, new Token(TokenType.NAME, name2, 0, 0, 0));
+                }
+              }
+            }
+          }
+          this.functionDefStack.push(stmt);
+          this.functionDepth++;
+          this.resolve(stmt.body);
+          this.functionDepth--;
+          this.functionDefStack.pop();
+          this.globalNamesInCurrentFunction = oldGlobalNames;
+          this.nonlocalNamesInCurrentFunction = oldNonlocalNames;
+          this.functionScope = null;
+          this.environment = oldEnv;
+        }
+        visitAnnAssignStmt(stmt) {
+          this.resolve(stmt.ann);
+          this.resolve(stmt.value);
+          this.functionVarConstraint(stmt.target.name);
+        }
+        visitAssignStmt(stmt) {
+          const target = stmt.target;
+          if (target instanceof ExprNS.Subscript) {
+            this.resolve(target);
+            this.resolve(stmt.value);
+            return;
+          }
+          this.resolve(stmt.value);
+          this.functionVarConstraint(target.name);
+        }
+        visitTupleAssignStmt(stmt) {
+          this.resolve(stmt.value);
+          stmt.target.elements.forEach(t7 => this.resolveTarget(t7));
+        }
+        visitAssertStmt(stmt) {
+          this.resolve(stmt.value);
+          if (stmt.message) this.resolve(stmt.message);
+        }
+        declareBound(name2) {
+          var _a;
+          if (!this.globalNamesInCurrentFunction.has(name2.lexeme) && !this.nonlocalNamesInCurrentFunction.has(name2.lexeme)) {
+            (_a = this.environment) == null ? void 0 : _a.declareName(name2);
+          }
+        }
+        visitClassStmt(stmt) {
+          this.resolve(stmt.bases);
+          this.declareBound(stmt.name);
+          this.resolve(stmt.body);
+        }
+        visitDecoratedStmt(stmt) {
+          this.resolve(stmt.decorators);
+          this.resolve(stmt.definition);
+        }
+        visitTryStmt(stmt) {
+          this.resolve(stmt.body);
+          for (const handler of stmt.handlers) {
+            if (handler.type) this.resolve(handler.type);
+            if (handler.name) this.declareBound(handler.name);
+            this.resolve(handler.body);
+          }
+          if (stmt.orElse) this.resolve(stmt.orElse);
+          if (stmt.finalBody) this.resolve(stmt.finalBody);
+        }
+        visitRaiseStmt(stmt) {
+          if (stmt.value) this.resolve(stmt.value);
+          if (stmt.cause) this.resolve(stmt.cause);
+        }
+        visitWithStmt(stmt) {
+          for (const item of stmt.items) {
+            this.resolve(item.context);
+            if (item.target) this.resolveTarget(item.target);
+          }
+          this.resolve(stmt.body);
+        }
+        visitDelStmt(stmt) {
+          this.resolve(stmt.targets);
+        }
+        visitTypeAliasStmt(_stmt) {}
+        visitImportStmt(stmt) {
+          for (const {name: name2, alias} of stmt.names) {
+            this.declareBound(alias != null ? alias : new Token(name2.type, name2.lexeme.split(".")[0], name2.line, name2.col, name2.indexInSource));
+          }
+        }
+        visitAugAssignStmt(stmt) {
+          this.resolve(stmt.value);
+          this.resolveTarget(stmt.target);
+        }
+        visitAttributeAssignStmt(stmt) {
+          this.resolve(stmt.value);
+          this.resolve(stmt.target);
+        }
+        visitForUnpackStmt(stmt) {
+          this.resolve(stmt.iter);
+          this.resolveTarget(stmt.target);
+          this.resolve(stmt.body);
+        }
+        resolveTarget(target) {
+          if (target instanceof ExprNS.Starred) {
+            this.resolveTarget(target.value);
+            return;
+          }
+          if (target instanceof ExprNS.Variable) {
+            this.declareBound(target.name);
+            this.functionVarConstraint(target.name);
+          } else if (target instanceof ExprNS.Tuple) target.elements.forEach(t7 => this.resolveTarget(t7)); else this.resolve(target);
+        }
+        visitForStmt(stmt) {
+          var _a;
+          if (!this.globalNamesInCurrentFunction.has(stmt.target.lexeme) && !this.nonlocalNamesInCurrentFunction.has(stmt.target.lexeme)) {
+            (_a = this.environment) == null ? void 0 : _a.declareName(stmt.target);
+          }
+          this.resolve(stmt.iter);
+          this.resolve(stmt.body);
+        }
+        visitIfStmt(stmt) {
+          this.resolve(stmt.condition);
+          this.resolve(stmt.body);
+          this.resolve(stmt.elseBlock);
+        }
+        visitGlobalStmt(stmt) {
+          const env = this.environment;
+          const isModuleLevel = env !== null && env.enclosing !== null && env.enclosing.enclosing === null;
+          if (isModuleLevel) {
+            for (const name2 of stmt.names) {
+              if (!env.names.has(name2.lexeme)) {
+                env.names.set(name2.lexeme, new Token(TokenType.NAME, name2.lexeme, 0, 0, 0));
+              }
+            }
+          }
+        }
+        scanGlobalDeclarations(stmts) {
+          const globals = new Set();
+          const scan2 = stmts2 => {
+            for (const stmt of stmts2) {
+              if (stmt instanceof StmtNS.Global) {
+                stmt.names.forEach(n6 => globals.add(n6.lexeme));
+              } else if (stmt instanceof StmtNS.If) {
+                scan2(stmt.body);
+                if (Array.isArray(stmt.elseBlock)) {
+                  scan2(stmt.elseBlock);
+                } else if (stmt.elseBlock) {
+                  scan2([stmt.elseBlock]);
+                }
+              } else if (stmt instanceof StmtNS.While) {
+                scan2(stmt.body);
+              } else if (stmt instanceof StmtNS.For) {
+                scan2(stmt.body);
+              }
+            }
+          };
+          scan2(stmts);
+          return globals;
+        }
+        scanNonlocalDeclarations(stmts) {
+          const nonlocals = new Set();
+          const scan2 = stmts2 => {
+            for (const stmt of stmts2) {
+              if (stmt instanceof StmtNS.NonLocal) {
+                stmt.names.forEach(n6 => nonlocals.add(n6.lexeme));
+              } else if (stmt instanceof StmtNS.If) {
+                scan2(stmt.body);
+                if (Array.isArray(stmt.elseBlock)) {
+                  scan2(stmt.elseBlock);
+                } else if (stmt.elseBlock) {
+                  scan2([stmt.elseBlock]);
+                }
+              } else if (stmt instanceof StmtNS.While) {
+                scan2(stmt.body);
+              } else if (stmt instanceof StmtNS.For) {
+                scan2(stmt.body);
+              }
+            }
+          };
+          scan2(stmts);
+          return nonlocals;
+        }
+        checkFunctionScopeConflicts(stmt) {
+          const globalTokens = this.scanScopeDeclarationTokens(stmt.body, "Global");
+          const nonlocalTokens = this.scanScopeDeclarationTokens(stmt.body, "NonLocal");
+          const paramNames = new Set(stmt.parameters.map(p3 => p3.lexeme));
+          for (const [name2, token] of nonlocalTokens) {
+            if (globalTokens.has(name2)) {
+              this.errors.push(new ResolverErrors.ScopeConflictError(token.line, token.col, this.source, token.indexInSource, token.indexInSource + name2.length, `name '${name2}' is nonlocal and global`));
+            }
+          }
+          for (const [name2, token] of nonlocalTokens) {
+            if (paramNames.has(name2)) {
+              this.errors.push(new ResolverErrors.ScopeConflictError(token.line, token.col, this.source, token.indexInSource, token.indexInSource + name2.length, `name '${name2}' is parameter and nonlocal`));
+            }
+          }
+          for (const [name2, token] of globalTokens) {
+            if (paramNames.has(name2)) {
+              this.errors.push(new ResolverErrors.ScopeConflictError(token.line, token.col, this.source, token.indexInSource, token.indexInSource + name2.length, `name '${name2}' is parameter and global`));
+            }
+          }
+          this.checkDeclarationOrder(stmt.body);
+        }
+        scanScopeDeclarationTokens(stmts, kind) {
+          const result = new Map();
+          const scan2 = stmts2 => {
+            for (const stmt of stmts2) {
+              if (kind === "Global" && stmt instanceof StmtNS.Global) {
+                stmt.names.forEach(n6 => result.set(n6.lexeme, n6));
+              } else if (kind === "NonLocal" && stmt instanceof StmtNS.NonLocal) {
+                stmt.names.forEach(n6 => result.set(n6.lexeme, n6));
+              } else if (stmt instanceof StmtNS.If) {
+                scan2(stmt.body);
+                if (Array.isArray(stmt.elseBlock)) {
+                  scan2(stmt.elseBlock);
+                } else if (stmt.elseBlock) {
+                  scan2([stmt.elseBlock]);
+                }
+              } else if (stmt instanceof StmtNS.While) {
+                scan2(stmt.body);
+              } else if (stmt instanceof StmtNS.For) {
+                scan2(stmt.body);
+              }
+            }
+          };
+          scan2(stmts);
+          return result;
+        }
+        checkDeclarationOrder(body, isModuleLevel = false) {
+          const seen = new Map();
+          const recordUse = token => {
+            if (!seen.has(token.lexeme)) {
+              seen.set(token.lexeme, {
+                kind: "used",
+                token
+              });
+            }
+          };
+          const recordAssign = token => {
+            if (!seen.has(token.lexeme)) {
+              seen.set(token.lexeme, {
+                kind: "assigned",
+                token
+              });
+            }
+          };
+          const collectExpr = expr => {
+            if (!expr) return;
+            if (expr instanceof ExprNS.Variable) {
+              recordUse(expr.name);
+            } else if (expr instanceof ExprNS.Binary || expr instanceof ExprNS.Compare) {
+              collectExpr(expr.left);
+              collectExpr(expr.right);
+            } else if (expr instanceof ExprNS.Unary) {
+              collectExpr(expr.right);
+            } else if (expr instanceof ExprNS.BoolOp) {
+              collectExpr(expr.left);
+              collectExpr(expr.right);
+            } else if (expr instanceof ExprNS.Call) {
+              collectExpr(expr.callee);
+              expr.args.forEach(collectExpr);
+            } else if (expr instanceof ExprNS.Grouping) {
+              collectExpr(expr.expression);
+            } else if (expr instanceof ExprNS.Ternary) {
+              collectExpr(expr.predicate);
+              collectExpr(expr.consequent);
+              collectExpr(expr.alternative);
+            } else if (expr instanceof ExprNS.List) {
+              expr.elements.forEach(collectExpr);
+            } else if (expr instanceof ExprNS.Subscript) {
+              collectExpr(expr.value);
+              collectExpr(expr.index);
+            } else if (expr instanceof ExprNS.Starred) {
+              collectExpr(expr.value);
+            }
+          };
+          const scanBody2 = stmts => {
+            for (const stmt of stmts) {
+              if (stmt instanceof StmtNS.Global || stmt instanceof StmtNS.NonLocal) {
+                for (const nameToken of stmt.names) {
+                  const name2 = nameToken.lexeme;
+                  const prior = seen.get(name2);
+                  if (prior) {
+                    const declKind = stmt instanceof StmtNS.Global ? "global" : "nonlocal";
+                    const msg = prior.kind === "assigned" ? `name '${name2}' is assigned to before ${declKind} declaration` : `name '${name2}' is used prior to ${declKind} declaration`;
+                    this.errors.push(new ResolverErrors.ScopeConflictError(nameToken.line, nameToken.col, this.source, nameToken.indexInSource, nameToken.indexInSource + name2.length, msg));
+                  } else if (isModuleLevel && stmt instanceof StmtNS.NonLocal) {
+                    this.errors.push(new ResolverErrors.ScopeConflictError(nameToken.line, nameToken.col, this.source, nameToken.indexInSource, nameToken.indexInSource + name2.length, "nonlocal declaration not allowed at module level"));
+                  }
+                }
+              } else if (stmt instanceof StmtNS.FunctionDef) {
+                recordAssign(stmt.name);
+              } else if (stmt instanceof StmtNS.Assign) {
+                collectExpr(stmt.value);
+                if (stmt.target instanceof ExprNS.Variable) {
+                  recordAssign(stmt.target.name);
+                } else {
+                  collectExpr(stmt.target);
+                }
+              } else if (stmt instanceof StmtNS.SimpleExpr) {
+                collectExpr(stmt.expression);
+              } else if (stmt instanceof StmtNS.Return) {
+                if (stmt.value) collectExpr(stmt.value);
+              } else if (stmt instanceof StmtNS.If) {
+                collectExpr(stmt.condition);
+                scanBody2(stmt.body);
+                if (Array.isArray(stmt.elseBlock)) scanBody2(stmt.elseBlock); else if (stmt.elseBlock) scanBody2([stmt.elseBlock]);
+              } else if (stmt instanceof StmtNS.While) {
+                collectExpr(stmt.condition);
+                scanBody2(stmt.body);
+              } else if (stmt instanceof StmtNS.For) {
+                collectExpr(stmt.iter);
+                recordAssign(stmt.target);
+                scanBody2(stmt.body);
+              } else if (stmt instanceof StmtNS.Assert) {
+                collectExpr(stmt.value);
+              }
+            }
+          };
+          scanBody2(body);
+        }
+        hasBindingConstruct(stmts, name2) {
+          for (const original of stmts) {
+            const stmt = original instanceof StmtNS.Decorated ? original.definition : original;
+            if (stmt instanceof StmtNS.Assign && stmt.target instanceof ExprNS.Variable && stmt.target.name.lexeme === name2) {
+              return true;
+            } else if ((stmt instanceof StmtNS.FunctionDef || stmt instanceof StmtNS.Class) && stmt.name.lexeme === name2) {
+              return true;
+            } else if (stmt instanceof StmtNS.For) {
+              if (stmt.target.lexeme === name2 || this.hasBindingConstruct(stmt.body, name2)) {
+                return true;
+              }
+            } else if (stmt instanceof StmtNS.If) {
+              if (this.hasBindingConstruct(stmt.body, name2)) return true;
+              if (Array.isArray(stmt.elseBlock)) {
+                if (this.hasBindingConstruct(stmt.elseBlock, name2)) return true;
+              } else if (stmt.elseBlock && this.hasBindingConstruct([stmt.elseBlock], name2)) {
+                return true;
+              }
+            } else if (stmt instanceof StmtNS.While) {
+              if (this.hasBindingConstruct(stmt.body, name2)) return true;
+            }
+          }
+          return false;
+        }
+        hasEnclosingFunctionBinding(name2, startIndex) {
+          for (let i5 = startIndex; i5 >= 0; i5--) {
+            const fn = this.functionDefStack[i5];
+            if (fn.parameters.some(p3 => p3.lexeme === name2)) {
+              return true;
+            }
+            const fnGlobals = this.scanGlobalDeclarations(fn.body);
+            if (fnGlobals.has(name2)) {
+              return false;
+            }
+            const fnNonlocals = this.scanNonlocalDeclarations(fn.body);
+            if (fnNonlocals.has(name2)) {
+              continue;
+            }
+            if (this.hasBindingConstruct(fn.body, name2)) {
+              return true;
+            }
+          }
+          return false;
+        }
+        nameHasStaticBinding(name2) {
+          if (this.hasEnclosingFunctionBinding(name2, this.functionDefStack.length - 1)) {
+            return true;
+          }
+          return this.hasBindingConstruct(this.moduleStatements, name2) || this.isDeclaredGlobalInAnyFunction(this.moduleStatements, name2);
+        }
+        isDeclaredGlobalInAnyFunction(stmts, name2) {
+          for (const original of stmts) {
+            const stmt = original instanceof StmtNS.Decorated ? original.definition : original;
+            if (stmt instanceof StmtNS.Global) {
+              if (stmt.names.some(n6 => n6.lexeme === name2)) return true;
+            } else if (stmt instanceof StmtNS.FunctionDef) {
+              if (this.scanGlobalDeclarations(stmt.body).has(name2)) return true;
+              if (this.isDeclaredGlobalInAnyFunction(stmt.body, name2)) return true;
+            } else if (stmt instanceof StmtNS.If) {
+              if (this.isDeclaredGlobalInAnyFunction(stmt.body, name2)) return true;
+              const elseBlock = stmt.elseBlock;
+              if (Array.isArray(elseBlock)) {
+                if (this.isDeclaredGlobalInAnyFunction(elseBlock, name2)) return true;
+              } else if (elseBlock && this.isDeclaredGlobalInAnyFunction([elseBlock], name2)) {
+                return true;
+              }
+            } else if (stmt instanceof StmtNS.While || stmt instanceof StmtNS.For) {
+              if (this.isDeclaredGlobalInAnyFunction(stmt.body, name2)) return true;
+            }
+          }
+          return false;
+        }
+        visitNonLocalStmt(stmt) {
+          for (const nameToken of stmt.names) {
+            const name2 = nameToken.lexeme;
+            const found = this.hasEnclosingFunctionBinding(name2, this.functionDefStack.length - 2);
+            if (!found) {
+              this.errors.push(new ResolverErrors.ScopeConflictError(nameToken.line, nameToken.col, this.source, nameToken.indexInSource, nameToken.indexInSource + name2.length, `no binding for nonlocal '${name2}' found`));
+            }
+          }
+        }
+        visitReturnStmt(stmt) {
+          if (this.functionDepth === 0) {
+            this.compileError(stmt.startToken, "'return' outside function");
+          }
+          if (stmt.value !== null) {
+            this.resolve(stmt.value);
+          }
+        }
+        visitWhileStmt(stmt) {
+          this.resolve(stmt.condition);
+          this.resolve(stmt.body);
+        }
+        visitSimpleExprStmt(stmt) {
+          this.resolve(stmt.expression);
+        }
+        visitFromImportStmt(stmt) {
+          var _a, _b, _c;
+          for (const entry of stmt.names) {
+            const binding = (_a = entry.alias) != null ? _a : entry.name;
+            (_b = this.environment) == null ? void 0 : _b.declareName(binding);
+            (_c = this.environment) == null ? void 0 : _c.moduleBindings.add(binding.lexeme);
+          }
+        }
+        visitContinueStmt(_stmt) {}
+        visitBreakStmt(_stmt) {}
+        visitPassStmt(_stmt) {}
+        visitVariableExpr(expr) {
+          var _a;
+          this.referencedNames.add(expr.name.lexeme);
+          try {
+            (_a = this.environment) == null ? void 0 : _a.lookupNameCurrentEnvWithError(expr.name);
+          } catch (e7) {
+            if (e7 instanceof Error) {
+              if (this.nameHasStaticBinding(expr.name.lexeme)) {
+                return;
+              }
+              this.errors.push(e7);
+              return;
+            }
+            throw e7;
+          }
+        }
+        visitLambdaExpr(expr) {
+          this.checkDuplicateParameters(expr.parameters);
+          this.resolveDefaults(expr.parameters);
+          const oldEnv = this.environment;
+          const newEnv = new Map(expr.parameters.map(param => [param.lexeme, param]));
+          this.environment = new Environment(this.source, this.environment, newEnv, new Set(newEnv.keys()));
+          this.functionEnvironments.set(expr, this.environment);
+          this.resolve(expr.body);
+          this.environment = oldEnv;
+        }
+        visitMultiLambdaExpr(expr) {
+          this.checkDuplicateParameters(expr.parameters);
+          this.resolveDefaults(expr.parameters);
+          const oldEnv = this.environment;
+          const newEnv = new Map(expr.parameters.map(param => [param.lexeme, param]));
+          this.environment = new Environment(this.source, this.environment, newEnv, new Set(newEnv.keys()));
+          this.functionEnvironments.set(expr, this.environment);
+          this.functionDepth++;
+          this.resolve(expr.body);
+          this.functionDepth--;
+          expr.varDecls = Array.from(this.environment.names.values());
+          this.environment = oldEnv;
+        }
+        visitUnaryExpr(expr) {
+          this.resolve(expr.right);
+        }
+        visitGroupingExpr(expr) {
+          this.resolve(expr.expression);
+        }
+        visitBinaryExpr(expr) {
+          this.resolve(expr.left);
+          this.resolve(expr.right);
+        }
+        visitBoolOpExpr(expr) {
+          this.resolve(expr.left);
+          this.resolve(expr.right);
+        }
+        visitCompareExpr(expr) {
+          this.resolve(expr.left);
+          this.resolve(expr.right);
+        }
+        visitCallExpr(expr) {
+          this.resolve(expr.callee);
+          this.resolve(expr.args);
+        }
+        visitStarredExpr(expr) {
+          this.resolve(expr.value);
+        }
+        visitTupleExpr(expr) {
+          this.resolve(expr.elements);
+        }
+        visitSetExpr(expr) {
+          this.resolve(expr.elements);
+        }
+        visitYieldExpr(expr) {
+          if (expr.value) this.resolve(expr.value);
+        }
+        visitSliceExpr(expr) {
+          for (const part of [expr.lower, expr.upper, expr.step]) if (part) this.resolve(part);
+        }
+        visitDoubleStarredExpr(expr) {
+          this.resolve(expr.value);
+        }
+        visitComprehensionExpr(expr) {
+          const oldEnv = this.environment;
+          if (expr.generators.length > 0) this.resolve(expr.generators[0].iter);
+          const names = new Map();
+          const collect = target => {
+            if (target instanceof ExprNS.Variable) names.set(target.name.lexeme, target.name); else if (target instanceof ExprNS.Tuple) target.elements.forEach(collect); else if (target instanceof ExprNS.Starred) collect(target.value);
+          };
+          expr.generators.forEach(g2 => collect(g2.target));
+          this.environment = new Environment(this.source, oldEnv, names, new Set(names.keys()));
+          expr.generators.forEach((g2, i5) => {
+            if (i5 > 0) this.resolve(g2.iter);
+            if (!(g2.target instanceof ExprNS.Variable || g2.target instanceof ExprNS.Tuple)) {
+              this.resolve(g2.target);
+            }
+            this.resolve(g2.conditions);
+          });
+          this.resolve(expr.element);
+          if (expr.value) this.resolve(expr.value);
+          this.environment = oldEnv;
+        }
+        visitAttributeExpr(expr) {
+          this.resolve(expr.value);
+        }
+        visitCompareChainExpr(expr) {
+          this.resolve(expr.left);
+          this.resolve(expr.comparators);
+        }
+        visitDictExpr(expr) {
+          this.resolve(expr.keys.filter(k2 => k2 !== null));
+          this.resolve(expr.values);
+        }
+        visitKeywordExpr(expr) {
+          this.resolve(expr.value);
+        }
+        resolveDefaults(parameters) {
+          for (const param of parameters) if (param.default) this.resolve(param.default);
+        }
+        visitTernaryExpr(expr) {
+          this.resolve(expr.predicate);
+          this.resolve(expr.consequent);
+          this.resolve(expr.alternative);
+        }
+        visitNoneExpr(_expr) {}
+        visitLiteralExpr(_expr) {}
+        visitBigIntLiteralExpr(expr) {
+          if ((/^[0-9]+$/).test(expr.value) && expr.value.length > MAX_DECIMAL_DIGITS && !(/^0+$/).test(expr.value)) {
+            this.compileError(expr.startToken, `Exceeds the limit (${MAX_DECIMAL_DIGITS} digits) for integer literal`);
+          }
+        }
+        visitComplexExpr(_expr) {}
+        visitListExpr(expr) {
+          this.resolve(expr.elements);
+        }
+        visitSubscriptExpr(expr) {
+          this.resolve(expr.value);
+          this.resolve(expr.index);
+        }
+      };
+      function analyze(ast, source2, chapter = 4, groups = [], preludeNames = [], moduleNames = []) {
+        return new Resolver(source2, ast, makeValidatorsForChapter(chapter), groups, preludeNames, moduleNames).resolve(ast);
+      }
+      function analyzeWithEnvironments(ast, source2, chapter = 4, groups = [], preludeNames = [], moduleNames = []) {
+        const resolver = new Resolver(source2, ast, makeValidatorsForChapter(chapter), groups, preludeNames, moduleNames);
+        const errors = resolver.resolve(ast);
+        return {
+          errors,
+          environments: resolver.functionEnvironments
+        };
+      }
+      var RunError = class extends Error {
+        constructor(kind, message, output = "") {
+          super(message);
+          this.kind = kind;
+          this.output = output;
+          this.name = "RunError";
+        }
+      };
+      var dataVisualizerBuiltins = new Map();
+      var DataVisualizerBuiltins = class {
+        static draw_data(args, _source, _command, context) {
+          return __async(this, null, function* () {
+            var _a;
+            yield (_a = context.dataVisualizer) == null ? void 0 : _a.sendDrawing(args);
+            return args[0];
+          });
+        }
+      };
+      __decorate([Validate(1, null, "draw_data", true)], DataVisualizerBuiltins, "draw_data", null);
+      for (const builtin2 of Object.getOwnPropertyNames(DataVisualizerBuiltins)) {
+        if (typeof DataVisualizerBuiltins[builtin2] === "function" && !builtin2.startsWith("_")) {
+          dataVisualizerBuiltins.set(builtin2, {
+            type: "builtin",
+            func: DataVisualizerBuiltins[builtin2],
+            name: builtin2,
+            minArgs: minArgMap.get(builtin2) || 0
+          });
+        }
+      }
+      var dataVisualizer = {
+        name: GroupName.DATA_VISUALIZER,
+        prelude: "",
+        builtins: dataVisualizerBuiltins
+      };
+      var listBuiltins = new Map();
+      var ListBuiltins = class {
         static is_list(args, _source, _command, _context) {
           const list2 = args[0];
           return {
@@ -19965,7 +22181,6 @@ def _filter(pred, xs, acc):
           };
         }
       };
-      __decorate([Validate(1, 1, "list_length", true)], ListBuiltins, "list_length", null);
       __decorate([Validate(1, 1, "is_list", true)], ListBuiltins, "is_list", null);
       for (const builtin2 of Object.getOwnPropertyNames(ListBuiltins)) {
         if (typeof ListBuiltins[builtin2] === "function") {
@@ -19981,6 +22196,427 @@ def _filter(pred, xs, acc):
         name: GroupName.LIST,
         prelude: "",
         builtins: listBuiltins
+      };
+      var miscBuiltins = new Map();
+      var MiscBuiltins = class {
+        static arity(args, source2, command, context) {
+          const func = args[0];
+          if (func.type !== "builtin" && func.type !== "closure") {
+            handleRuntimeError(context, new TypeError$1(source2, command, context, func.type));
+          }
+          if (func.type === "closure") {
+            const variadicInstance = func.closure.node.parameters.findIndex(param => param.isStarred);
+            if (variadicInstance !== -1) {
+              return {
+                type: "bigint",
+                value: BigInt(variadicInstance)
+              };
+            }
+            return {
+              type: "bigint",
+              value: BigInt(func.closure.node.parameters.length)
+            };
+          }
+          return {
+            type: "bigint",
+            value: BigInt(func.minArgs)
+          };
+        }
+        static complex(args, source2, command, context) {
+          if (args.length === 0) {
+            return {
+              type: "complex",
+              value: new PyComplexNumber(0, 0)
+            };
+          }
+          if (args.length == 1) {
+            const val = args[0];
+            if (val.type !== "bigint" && val.type !== "number" && val.type !== "bool" && val.type !== "string" && val.type !== "complex") {
+              handleRuntimeError(context, new TypeError$1(source2, command, context, val.type));
+            }
+            return {
+              type: "complex",
+              value: PyComplexNumber.fromValue(context, source2, command, val.value)
+            };
+          }
+          const invalidType = args.filter(val => val.type !== "bigint" && val.type !== "number" && val.type !== "bool" && val.type !== "complex");
+          if (invalidType.length > 0) {
+            handleRuntimeError(context, new TypeError$1(source2, command, context, invalidType[0].type));
+          }
+          const [real, imag] = args;
+          const realPart = PyComplexNumber.fromValue(context, source2, command, real.value);
+          const imagPart = PyComplexNumber.fromValue(context, source2, command, imag.value);
+          return {
+            type: "complex",
+            value: realPart.add(imagPart.mul(new PyComplexNumber(0, 1)))
+          };
+        }
+        static real(args, source2, command, context) {
+          const val = args[0];
+          if (val.type !== "complex") {
+            handleRuntimeError(context, new TypeError$1(source2, command, context, val.type));
+          }
+          return {
+            type: "number",
+            value: val.value.real
+          };
+        }
+        static imag(args, source2, command, context) {
+          const val = args[0];
+          if (val.type !== "complex") {
+            handleRuntimeError(context, new TypeError$1(source2, command, context, val.type));
+          }
+          return {
+            type: "number",
+            value: val.value.imag
+          };
+        }
+        static abs(args, source2, command, context) {
+          const x2 = args[0];
+          switch (x2.type) {
+            case "bigint":
+              {
+                const intVal = x2.value;
+                const result = intVal < 0 ? -intVal : intVal;
+                return {
+                  type: "bigint",
+                  value: result
+                };
+              }
+            case "number":
+              {
+                return {
+                  type: "number",
+                  value: Math.abs(x2.value)
+                };
+              }
+            case "complex":
+              {
+                const real = x2.value.real;
+                const imag = x2.value.imag;
+                const modulus = Math.hypot(real, imag);
+                return {
+                  type: "number",
+                  value: modulus
+                };
+              }
+            default:
+              handleRuntimeError(context, new TypeError$1(source2, command, context, args[0].type));
+          }
+        }
+        static len(args, source2, command, context) {
+          const val = args[0];
+          if (val.type === "string" || val.type === "list") {
+            return {
+              type: "bigint",
+              value: BigInt([...val.value].length)
+            };
+          }
+          handleRuntimeError(context, new TypeError$1(source2, command, context, val.type));
+        }
+        static error(args, _source, command, context) {
+          const output = "Error: " + args.map(arg => toPythonString(arg)).join(" ") + "\n";
+          handleRuntimeError(context, new UserError(output, command));
+        }
+        static max(args, source2, command, context) {
+          if (args.every(isNumeric) || args.every(arg => arg.type === "string")) {
+            let maxIndex = 0;
+            for (let i5 = 1; i5 < args.length; i5++) {
+              if (args[i5].value > args[maxIndex].value) {
+                maxIndex = i5;
+              }
+            }
+            return args[maxIndex];
+          }
+          if (isNumeric(args[0])) {
+            const invalidType = args.find(arg => !isNumeric(arg));
+            handleRuntimeError(context, new TypeError$1(source2, command, context, invalidType.type));
+          } else if (args[0].type === "string") {
+            const invalidType = args.find(arg => arg.type !== "string");
+            handleRuntimeError(context, new TypeError$1(source2, command, context, invalidType.type));
+          } else {
+            handleRuntimeError(context, new TypeError$1(source2, command, context, args[0].type));
+          }
+        }
+        static min(args, source2, command, context) {
+          if (args.every(isNumeric) || args.every(arg => arg.type === "string")) {
+            let minIndex = 0;
+            for (let i5 = 1; i5 < args.length; i5++) {
+              if (args[i5].value < args[minIndex].value) {
+                minIndex = i5;
+              }
+            }
+            return args[minIndex];
+          }
+          if (isNumeric(args[0])) {
+            const invalidType = args.find(arg => !isNumeric(arg));
+            handleRuntimeError(context, new TypeError$1(source2, command, context, invalidType.type));
+          } else if (args[0].type === "string") {
+            const invalidType = args.find(arg => arg.type !== "string");
+            handleRuntimeError(context, new TypeError$1(source2, command, context, invalidType.type));
+          } else {
+            handleRuntimeError(context, new TypeError$1(source2, command, context, args[0].type));
+          }
+        }
+        static random_random(_args, _source, _command, _context) {
+          const result = Math.random();
+          return {
+            type: "number",
+            value: result
+          };
+        }
+        static round(args, source2, command, context) {
+          const numArg = args[0];
+          if (!isNumeric(numArg)) {
+            handleRuntimeError(context, new TypeError$1(source2, command, context, numArg.type));
+          }
+          let ndigitsArg = {
+            value: BigInt(0)
+          };
+          if (args.length === 2 && args[1].type !== "none") {
+            if (args[1].type !== "bigint") {
+              handleRuntimeError(context, new TypeError$1(source2, command, context, args[1].type));
+            }
+            ndigitsArg = args[1];
+          } else {
+            const shifted = Intl.NumberFormat("en-US", {
+              roundingMode: "halfEven",
+              useGrouping: false,
+              maximumFractionDigits: 0
+            }).format(numArg.value);
+            return {
+              type: "bigint",
+              value: BigInt(shifted)
+            };
+          }
+          if (numArg.type === "number") {
+            const numberValue = numArg.value;
+            if (ndigitsArg.value >= 0) {
+              const shifted = Intl.NumberFormat("en-US", {
+                roundingMode: "halfEven",
+                useGrouping: false,
+                maximumFractionDigits: Number(ndigitsArg.value)
+              }).format(numberValue);
+              return {
+                type: "number",
+                value: Number(shifted)
+              };
+            } else {
+              const shifted = Intl.NumberFormat("en-US", {
+                roundingMode: "halfEven",
+                useGrouping: false,
+                maximumFractionDigits: 0
+              }).format(numArg.value / __pow(10, -Number(ndigitsArg.value)));
+              return {
+                type: "number",
+                value: Number(shifted) * __pow(10, -Number(ndigitsArg.value))
+              };
+            }
+          } else {
+            if (ndigitsArg.value >= 0) {
+              return numArg;
+            } else {
+              const shifted = Intl.NumberFormat("en-US", {
+                roundingMode: "halfEven",
+                useGrouping: false,
+                maximumFractionDigits: 0
+              }).format(Number(numArg.value) / __pow(10, -Number(ndigitsArg.value)));
+              return {
+                type: "bigint",
+                value: BigInt(shifted) * __pow(BigInt("10"), -ndigitsArg.value)
+              };
+            }
+          }
+        }
+        static time_time(_args, _source, _command, _context) {
+          return {
+            type: "number",
+            value: Date.now() / 1e3
+          };
+        }
+        static is_none(args, _source, _command, _context) {
+          const obj = args[0];
+          return {
+            type: "bool",
+            value: obj.type === "none"
+          };
+        }
+        static is_float(args, _source, _command, _context) {
+          const obj = args[0];
+          return {
+            type: "bool",
+            value: obj.type === "number"
+          };
+        }
+        static is_string(args, _source, _command, _context) {
+          const obj = args[0];
+          return {
+            type: "bool",
+            value: obj.type === "string"
+          };
+        }
+        static is_boolean(args, _source, _command, _context) {
+          const obj = args[0];
+          return {
+            type: "bool",
+            value: obj.type === "bool"
+          };
+        }
+        static is_complex(args, _source, _command, _context) {
+          const obj = args[0];
+          return {
+            type: "bool",
+            value: obj.type === "complex"
+          };
+        }
+        static is_number(args, _source, _command, _context) {
+          const obj = args[0];
+          return {
+            type: "bool",
+            value: obj.type === "bigint" || obj.type === "number" || obj.type === "complex"
+          };
+        }
+        static is_integer(args, _source, _command, _context) {
+          const obj = args[0];
+          return {
+            type: "bool",
+            value: obj.type === "bigint"
+          };
+        }
+        static is_function(args, _source, _command, _context) {
+          const obj = args[0];
+          return {
+            type: "bool",
+            value: obj.type === "function" || obj.type === "closure" || obj.type === "builtin"
+          };
+        }
+        static input(args, _source, _command, context) {
+          return __async(this, null, function* () {
+            const prompt = args.length > 0 ? toPythonString(args[0]) : void 0;
+            if (prompt !== void 0) {
+              yield displayOutput(context, prompt);
+            }
+            const userInput = yield receiveInput(context, prompt);
+            return {
+              type: "string",
+              value: userInput
+            };
+          });
+        }
+        static print(args, _source, _command, context) {
+          return __async(this, null, function* () {
+            const output = args.map(arg => toPythonString(arg)).join(" ") + "\n";
+            yield displayOutput(context, output);
+            return {
+              type: "none"
+            };
+          });
+        }
+        static str(args, _source, _command, _context) {
+          if (args.length === 0) {
+            return {
+              type: "string",
+              value: ""
+            };
+          }
+          const obj = args[0];
+          const result = toPythonString(obj);
+          return {
+            type: "string",
+            value: result
+          };
+        }
+        static repr(args, _source, _command, _context) {
+          const obj = args[0];
+          const result = toPythonString(obj, true);
+          return {
+            type: "string",
+            value: result
+          };
+        }
+        static breakpoint(_args, _source, _command, _context) {
+          return {
+            type: "none"
+          };
+        }
+        static set_timeout(args, source2, command, context) {
+          const [callee, delay] = args;
+          const host = context.timeouts.host;
+          if (host === null) {
+            handleRuntimeError(context, new UserError("set_timeout is not available in this environment", command));
+          }
+          if (callee.type !== "closure" && callee.type !== "builtin") {
+            handleRuntimeError(context, new TypeError$1(source2, command, context, callee.type));
+          }
+          if (delay.type !== "bigint" && delay.type !== "number") {
+            handleRuntimeError(context, new TypeError$1(source2, command, context, delay.type));
+          }
+          const milliseconds = Number(delay.value);
+          const {pending, generation} = context.timeouts;
+          const id2 = setTimeout(() => {
+            pending.delete(id2);
+            host.runCallback(() => __async(null, null, function* () {
+              if (context.timeouts.generation === generation) {
+                yield callFromTimer(context, callee, source2);
+              }
+            })).finally(() => host.pendingWorkChanged(-1));
+          }, milliseconds);
+          pending.add(id2);
+          host.pendingWorkChanged(1);
+          return {
+            type: "none"
+          };
+        }
+        static clear_all_timeout(_args, _source, _command, context) {
+          const {host, pending} = context.timeouts;
+          for (const id2 of pending) {
+            clearTimeout(id2);
+            host == null ? void 0 : host.pendingWorkChanged(-1);
+          }
+          pending.clear();
+          context.timeouts.generation += 1;
+          return {
+            type: "none"
+          };
+        }
+      };
+      __decorate([Validate(1, 1, "arity", true)], MiscBuiltins, "arity", null);
+      __decorate([Validate(null, 2, "complex", true)], MiscBuiltins, "complex", null);
+      __decorate([Validate(1, 1, "real", true)], MiscBuiltins, "real", null);
+      __decorate([Validate(1, 1, "imag", true)], MiscBuiltins, "imag", null);
+      __decorate([Validate(1, 1, "abs", false)], MiscBuiltins, "abs", null);
+      __decorate([Validate(1, 1, "len", true)], MiscBuiltins, "len", null);
+      __decorate([Validate(2, null, "max", true)], MiscBuiltins, "max", null);
+      __decorate([Validate(2, null, "min", true)], MiscBuiltins, "min", null);
+      __decorate([Validate(null, 0, "random_random", true)], MiscBuiltins, "random_random", null);
+      __decorate([Validate(1, 2, "round", true)], MiscBuiltins, "round", null);
+      __decorate([Validate(null, 0, "time_time", true)], MiscBuiltins, "time_time", null);
+      __decorate([Validate(1, 1, "is_none", true)], MiscBuiltins, "is_none", null);
+      __decorate([Validate(1, 1, "is_float", true)], MiscBuiltins, "is_float", null);
+      __decorate([Validate(1, 1, "is_string", true)], MiscBuiltins, "is_string", null);
+      __decorate([Validate(1, 1, "is_boolean", true)], MiscBuiltins, "is_boolean", null);
+      __decorate([Validate(1, 1, "is_complex", true)], MiscBuiltins, "is_complex", null);
+      __decorate([Validate(1, 1, "is_number", true)], MiscBuiltins, "is_number", null);
+      __decorate([Validate(1, 1, "is_integer", true)], MiscBuiltins, "is_integer", null);
+      __decorate([Validate(1, 1, "is_function", true)], MiscBuiltins, "is_function", null);
+      __decorate([Validate(0, 1, "input", true)], MiscBuiltins, "input", null);
+      __decorate([Validate(1, 1, "repr", true)], MiscBuiltins, "repr", null);
+      __decorate([Validate(2, 2, "set_timeout", true)], MiscBuiltins, "set_timeout", null);
+      __decorate([Validate(0, 0, "clear_all_timeout", true)], MiscBuiltins, "clear_all_timeout", null);
+      for (const builtin2 of Object.getOwnPropertyNames(MiscBuiltins)) {
+        if (typeof MiscBuiltins[builtin2] === "function" && !builtin2.startsWith("_")) {
+          miscBuiltins.set(builtin2, {
+            type: "builtin",
+            func: MiscBuiltins[builtin2],
+            name: builtin2,
+            minArgs: minArgMap.get(builtin2) || 0
+          });
+        }
+      }
+      var misc = {
+        name: GroupName.MISC,
+        prelude: "",
+        builtins: miscBuiltins
       };
       var pairmutatorBuiltins = new Map();
       var PairmutatorBuiltins = class {
@@ -20023,6 +22659,417 @@ def _filter(pred, xs, acc):
         name: GroupName.PAIRMUTATORS,
         prelude: ``,
         builtins: pairmutatorBuiltins
+      };
+      var None = {
+        type: "none"
+      };
+      var BITWISE_OPERATORS = new Set([TokenType.AMPER, TokenType.VBAR, TokenType.CIRCUMFLEX, TokenType.LEFTSHIFT, TokenType.RIGHTSHIFT]);
+      function pair(h2, t7) {
+        return {
+          type: "list",
+          value: [h2, t7]
+        };
+      }
+      function vector_to_llist(arr) {
+        let res = None;
+        for (let i5 = arr.length - 1; i5 >= 0; i5--) {
+          res = pair(arr[i5], res);
+        }
+        return res;
+      }
+      function makeSequenceIfNeeded(statements) {
+        if (!statements) return None;
+        if (!Array.isArray(statements)) return transform(statements);
+        if (statements.length === 1) {
+          return transform(statements[0]);
+        }
+        return vector_to_llist([{
+          type: "string",
+          value: "sequence"
+        }, vector_to_llist(statements.map(stmt => transform(stmt)))]);
+      }
+      function unaryOperatorName(type) {
+        if (type === TokenType.MINUS) return "-unary";
+        if (type === TokenType.PLUS) return "+unary";
+        return operatorTranslator(type);
+      }
+      function elseOrPass(elseBlock) {
+        if (!elseBlock || Array.isArray(elseBlock) && elseBlock.length === 0) {
+          return vector_to_llist([{
+            type: "string",
+            value: "pass_statement"
+          }]);
+        }
+        return makeSequenceIfNeeded(elseBlock);
+      }
+      function transformParam(p3) {
+        if (p3.isDoubleStarred) {
+          throw new Error("Keyword parameters are not supported in parse tree generation");
+        }
+        if (p3.default) {
+          throw new Error("Default values of parameters are not supported in parse tree generation");
+        }
+        if (p3.annotation) {
+          throw new Error("Type annotations are not supported in parse tree generation");
+        }
+        const nameNode = vector_to_llist([{
+          type: "string",
+          value: "name"
+        }, {
+          type: "string",
+          value: p3.lexeme
+        }]);
+        if (p3.isStarred) {
+          return vector_to_llist([{
+            type: "string",
+            value: "rest_element"
+          }, nameNode]);
+        }
+        return nameNode;
+      }
+      function transform(node) {
+        if (!node) return None;
+        const type = node.kind;
+        switch (type) {
+          case "FileInput":
+            return makeSequenceIfNeeded(node.statements);
+          case "SimpleExpr":
+            return transform(node.expression);
+          case "Literal":
+            {
+              const lit = node;
+              let val;
+              if (typeof lit.value === "number") val = {
+                type: "number",
+                value: lit.value
+              }; else if (typeof lit.value === "boolean") val = {
+                type: "bool",
+                value: lit.value
+              }; else if (typeof lit.value === "string") val = {
+                type: "string",
+                value: lit.value
+              }; else val = None;
+              return vector_to_llist([{
+                type: "string",
+                value: "literal"
+              }, val]);
+            }
+          case "BigIntLiteral":
+            return vector_to_llist([{
+              type: "string",
+              value: "literal"
+            }, {
+              type: "bigint",
+              value: BigInt(node.value)
+            }]);
+          case "Complex":
+            return vector_to_llist([{
+              type: "string",
+              value: "literal"
+            }, {
+              type: "complex",
+              value: node.value
+            }]);
+          case "None":
+            return vector_to_llist([{
+              type: "string",
+              value: "literal"
+            }, None]);
+          case "Variable":
+            return vector_to_llist([{
+              type: "string",
+              value: "name"
+            }, {
+              type: "string",
+              value: node.name.lexeme
+            }]);
+          case "Binary":
+            if (BITWISE_OPERATORS.has(node.operator.type)) {
+              throw new Error("Bitwise operators are not supported in parse tree generation");
+            }
+            return vector_to_llist([{
+              type: "string",
+              value: "binary_operator_combination"
+            }, {
+              type: "string",
+              value: operatorTranslator(node.operator.type)
+            }, transform(node.left), transform(node.right)]);
+          case "BoolOp":
+            return vector_to_llist([{
+              type: "string",
+              value: "logical_composition"
+            }, {
+              type: "string",
+              value: operatorTranslator(node.operator.type)
+            }, transform(node.left), transform(node.right)]);
+          case "Compare":
+            if (node.operator.type === TokenType.IN || node.operator.type === TokenType.NOTIN) {
+              throw new Error("Membership operators are not supported in parse tree generation");
+            }
+            return vector_to_llist([{
+              type: "string",
+              value: "binary_operator_combination"
+            }, {
+              type: "string",
+              value: operatorTranslator(node.operator.type)
+            }, transform(node.left), transform(node.right)]);
+          case "Unary":
+            if (node.operator.type === TokenType.TILDE) {
+              throw new Error("Bitwise operators are not supported in parse tree generation");
+            }
+            return vector_to_llist([{
+              type: "string",
+              value: "unary_operator_combination"
+            }, {
+              type: "string",
+              value: unaryOperatorName(node.operator.type)
+            }, transform(node.right)]);
+          case "Assign":
+            {
+              const assign2 = node;
+              if (assign2.target.kind === "Subscript") {
+                const target = assign2.target;
+                return vector_to_llist([{
+                  type: "string",
+                  value: "list_assignment"
+                }, transform(target.value), transform(target.index), transform(assign2.value)]);
+              }
+              return vector_to_llist([{
+                type: "string",
+                value: "assignment"
+              }, transform(assign2.target), transform(assign2.value)]);
+            }
+          case "AnnAssign":
+            return vector_to_llist([{
+              type: "string",
+              value: "annotated_assignment"
+            }, transform(node.target), transform(node.ann), transform(node.value)]);
+          case "Grouping":
+            return transform(node.expression);
+          case "If":
+            return vector_to_llist([{
+              type: "string",
+              value: "conditional_statement"
+            }, transform(node.condition), makeSequenceIfNeeded(node.body), elseOrPass(node.elseBlock)]);
+          case "Ternary":
+            return vector_to_llist([{
+              type: "string",
+              value: "conditional_expression"
+            }, transform(node.predicate), transform(node.consequent), transform(node.alternative)]);
+          case "While":
+            return vector_to_llist([{
+              type: "string",
+              value: "while_loop"
+            }, transform(node.condition), makeSequenceIfNeeded(node.body)]);
+          case "For":
+            {
+              const forNode = node;
+              const iter = forNode.iter;
+              if (iter.kind !== "Call" || iter.callee.kind !== "Variable" || iter.callee.name.lexeme !== "range") {
+                throw new Error("Only range() is supported in for loops");
+              }
+              const rangeArgs = iter.args;
+              if (rangeArgs.length === 0) {
+                throw new Error("range() requires at least one argument");
+              } else if (rangeArgs.length > 3) {
+                throw new Error("range() accepts at most 3 arguments");
+              }
+              return vector_to_llist([{
+                type: "string",
+                value: "for_loop"
+              }, vector_to_llist([{
+                type: "string",
+                value: "name"
+              }, {
+                type: "string",
+                value: forNode.target.lexeme
+              }]), vector_to_llist([{
+                type: "string",
+                value: "range_args"
+              }, ...rangeArgs.map(arg => transform(arg))]), makeSequenceIfNeeded(forNode.body)]);
+            }
+          case "FunctionDef":
+            {
+              const fn = node;
+              if (fn.returns || fn.typeParams.length > 0) {
+                throw new Error("Type annotations are not supported in parse tree generation");
+              }
+              return vector_to_llist([{
+                type: "string",
+                value: "function_definition"
+              }, vector_to_llist([{
+                type: "string",
+                value: "name"
+              }, {
+                type: "string",
+                value: fn.name.lexeme
+              }]), vector_to_llist(fn.parameters.map(transformParam)), makeSequenceIfNeeded(fn.body)]);
+            }
+          case "Lambda":
+            {
+              const lam = node;
+              return vector_to_llist([{
+                type: "string",
+                value: "lambda_expression"
+              }, vector_to_llist(lam.parameters.map(transformParam)), transform(lam.body)]);
+            }
+          case "MultiLambda":
+            {
+              const lam = node;
+              return vector_to_llist([{
+                type: "string",
+                value: "lambda_expression"
+              }, vector_to_llist(lam.parameters.map(transformParam)), makeSequenceIfNeeded(lam.body)]);
+            }
+          case "Return":
+            if (node.value == null) {
+              throw new Error("return without a value is not supported in parse tree generation");
+            }
+            return vector_to_llist([{
+              type: "string",
+              value: "return_statement"
+            }, transform(node.value)]);
+          case "Call":
+            return vector_to_llist([{
+              type: "string",
+              value: "application"
+            }, transform(node.callee), vector_to_llist(node.args.map(arg => transform(arg)))]);
+          case "List":
+            return vector_to_llist([{
+              type: "string",
+              value: "list_expression"
+            }, vector_to_llist(node.elements.map(el => transform(el)))]);
+          case "Subscript":
+            return vector_to_llist([{
+              type: "string",
+              value: "list_access"
+            }, transform(node.value), transform(node.index)]);
+          case "Starred":
+            return vector_to_llist([{
+              type: "string",
+              value: "starred_expression"
+            }, transform(node.value)]);
+          case "FromImport":
+            return vector_to_llist([{
+              type: "string",
+              value: "import_from"
+            }, {
+              type: "string",
+              value: node.module.lexeme
+            }, vector_to_llist(node.names.map(n6 => ({
+              type: "string",
+              value: n6.name.lexeme
+            })))]);
+          case "Global":
+            return vector_to_llist([{
+              type: "string",
+              value: "global_statement"
+            }, vector_to_llist(node.names.map(n6 => vector_to_llist([{
+              type: "string",
+              value: "name"
+            }, {
+              type: "string",
+              value: n6.lexeme
+            }])))]);
+          case "NonLocal":
+            return vector_to_llist([{
+              type: "string",
+              value: "nonlocal_statement"
+            }, vector_to_llist(node.names.map(n6 => vector_to_llist([{
+              type: "string",
+              value: "name"
+            }, {
+              type: "string",
+              value: n6.lexeme
+            }])))]);
+          case "Assert":
+            if (node.message) {
+              throw new Error("Assertion messages are not supported in parse tree generation");
+            }
+            return vector_to_llist([{
+              type: "string",
+              value: "assert_statement"
+            }, transform(node.value)]);
+          case "TypeAlias":
+            throw new Error("Type statements are not supported in parse tree generation");
+          case "Pass":
+            return vector_to_llist([{
+              type: "string",
+              value: "pass_statement"
+            }]);
+          case "Break":
+            return vector_to_llist([{
+              type: "string",
+              value: "break_statement"
+            }]);
+          case "Continue":
+            return vector_to_llist([{
+              type: "string",
+              value: "continue_statement"
+            }]);
+          default:
+            throw new Error("Cannot transform unknown type: " + type);
+        }
+      }
+      var ParserBuiltins = class {
+        static parse(args, source2, command, context) {
+          if (args[0].type !== "string") {
+            handleRuntimeError(context, new TypeError$1(source2, command, context, args[0].type));
+          }
+          const x2 = args[0].value;
+          const program = parse$2(x2 + "\n");
+          return transform(program);
+        }
+        static apply_in_underlying_python(args, _source, command, context) {
+          const func = args[0];
+          const argList = args[1];
+          const argArray = [];
+          let current = argList;
+          while (current && current.type === "list" && current.value.length === 2) {
+            argArray.push(current.value[0]);
+            current = current.value[1];
+          }
+          context.stash.push(func);
+          argArray.forEach(arg => context.stash.push(arg));
+          context.control.push(appInstr(argArray.length, command));
+        }
+        static tokenize(args, source2, command, context) {
+          if (args[0].type !== "string") {
+            handleRuntimeError(context, new TypeError$1(source2, command, context, args[0].type));
+          }
+          const x2 = args[0].value;
+          pythonLexer.reset(x2);
+          const tokens = [];
+          let tok2;
+          while (tok2 = pythonLexer.next()) {
+            tokens.push({
+              type: "string",
+              value: tok2.value
+            });
+          }
+          return vector_to_llist(tokens);
+        }
+      };
+      __decorate([Validate(1, 1, "parse", false)], ParserBuiltins, "parse", null);
+      __decorate([Validate(2, 2, "apply_in_underlying_python", false)], ParserBuiltins, "apply_in_underlying_python", null);
+      __decorate([Validate(1, 1, "tokenize", false)], ParserBuiltins, "tokenize", null);
+      var parserBuiltins = new Map();
+      for (const builtin2 of Object.getOwnPropertyNames(ParserBuiltins)) {
+        const member = ParserBuiltins[builtin2];
+        if (typeof member === "function" && !builtin2.startsWith("_")) {
+          const fn = member;
+          parserBuiltins.set(builtin2, {
+            type: "builtin",
+            func: fn,
+            name: builtin2,
+            minArgs: minArgMap.get(builtin2) || 0
+          });
+        }
+      }
+      var parser = {
+        name: GroupName.MCE,
+        prelude: "",
+        builtins: parserBuiltins
       };
       var streamPrelude = `
 
@@ -20340,391 +23387,13 @@ def stream_ref(s, n):
         prelude: streamPrelude,
         builtins: streamBuiltins
       };
-      var None = {
-        type: "none"
-      };
-      function pair(h2, t7) {
-        return {
-          type: "list",
-          value: [h2, t7]
-        };
-      }
-      function vector_to_llist(arr) {
-        let res = None;
-        for (let i5 = arr.length - 1; i5 >= 0; i5--) {
-          res = pair(arr[i5], res);
-        }
-        return res;
-      }
-      function isDeclaration(node) {
-        if (!node) return false;
-        const type = node.kind;
-        return type === "FunctionDef" || type === "Assign" || type === "AnnAssign";
-      }
-      function hasDeclaration(statements) {
-        return statements.some(isDeclaration);
-      }
-      function makeSequenceIfNeeded(statements, declaredNames) {
-        if (!statements) return None;
-        if (!Array.isArray(statements)) return transform(statements, declaredNames);
-        if (statements.length === 0) {
-          return None;
-        }
-        if (statements.length === 1) {
-          return transform(statements[0], declaredNames);
-        }
-        return vector_to_llist([{
-          type: "string",
-          value: "sequence"
-        }, vector_to_llist(statements.map(stmt => transform(stmt, declaredNames)))]);
-      }
-      function makeBlockIfNeeded(statements, declaredNames) {
-        return hasDeclaration(statements) ? vector_to_llist([{
-          type: "string",
-          value: "block"
-        }, makeSequenceIfNeeded(statements, declaredNames)]) : makeSequenceIfNeeded(statements, declaredNames);
-      }
-      function transformParam(p3) {
-        const nameNode = vector_to_llist([{
-          type: "string",
-          value: "name"
-        }, {
-          type: "string",
-          value: p3.lexeme
-        }]);
-        if (p3.isStarred) {
-          return vector_to_llist([{
-            type: "string",
-            value: "rest_element"
-          }, nameNode]);
-        }
-        return nameNode;
-      }
-      function transform(node, declaredNames) {
-        if (!node) return None;
-        const type = node.kind;
-        switch (type) {
-          case "FileInput":
-            return makeSequenceIfNeeded(node.statements, declaredNames);
-          case "SimpleExpr":
-            return transform(node.expression, declaredNames);
-          case "Literal":
-            {
-              const lit = node;
-              let val;
-              if (typeof lit.value === "number") val = {
-                type: "number",
-                value: lit.value
-              }; else if (typeof lit.value === "boolean") val = {
-                type: "bool",
-                value: lit.value
-              }; else if (typeof lit.value === "string") val = {
-                type: "string",
-                value: lit.value
-              }; else val = None;
-              return vector_to_llist([{
-                type: "string",
-                value: "literal"
-              }, val]);
-            }
-          case "BigIntLiteral":
-            return vector_to_llist([{
-              type: "string",
-              value: "literal"
-            }, {
-              type: "bigint",
-              value: BigInt(node.value)
-            }]);
-          case "Complex":
-            return vector_to_llist([{
-              type: "string",
-              value: "literal"
-            }, {
-              type: "complex",
-              value: node.value
-            }]);
-          case "None":
-            return vector_to_llist([{
-              type: "string",
-              value: "literal"
-            }, None]);
-          case "Variable":
-            return vector_to_llist([{
-              type: "string",
-              value: "name"
-            }, {
-              type: "string",
-              value: node.name.lexeme
-            }]);
-          case "Binary":
-            return vector_to_llist([{
-              type: "string",
-              value: "binary_operator_combination"
-            }, {
-              type: "string",
-              value: operatorTranslator(node.operator.type)
-            }, transform(node.left, declaredNames), transform(node.right, declaredNames)]);
-          case "BoolOp":
-            return vector_to_llist([{
-              type: "string",
-              value: "logical_composition"
-            }, {
-              type: "string",
-              value: operatorTranslator(node.operator.type)
-            }, transform(node.left, declaredNames), transform(node.right, declaredNames)]);
-          case "Compare":
-            return vector_to_llist([{
-              type: "string",
-              value: "comparison"
-            }, {
-              type: "string",
-              value: operatorTranslator(node.operator.type)
-            }, transform(node.left, declaredNames), transform(node.right, declaredNames)]);
-          case "Unary":
-            return vector_to_llist([{
-              type: "string",
-              value: "unary_operator_combination"
-            }, {
-              type: "string",
-              value: operatorTranslator(node.operator.type)
-            }, transform(node.right, declaredNames)]);
-          case "Assign":
-            {
-              const assign2 = node;
-              const isDecl = assign2.target instanceof ExprNS.Variable && !declaredNames.has(assign2.target.name.lexeme);
-              if (isDecl && assign2.target instanceof ExprNS.Variable) {
-                declaredNames.add(assign2.target.name.lexeme);
-              }
-              return vector_to_llist([{
-                type: "string",
-                value: isDecl ? "declaration" : "assignment"
-              }, transform(assign2.target, declaredNames), transform(assign2.value, declaredNames)]);
-            }
-          case "AnnAssign":
-            return vector_to_llist([{
-              type: "string",
-              value: "annotated_assignment"
-            }, transform(node.target, declaredNames), transform(node.ann, declaredNames), transform(node.value, declaredNames)]);
-          case "Grouping":
-            return transform(node.expression, declaredNames);
-          case "If":
-            return vector_to_llist([{
-              type: "string",
-              value: "conditional_statement"
-            }, transform(node.condition, declaredNames), makeSequenceIfNeeded(node.body, declaredNames), makeSequenceIfNeeded(node.elseBlock, declaredNames)]);
-          case "Ternary":
-            return vector_to_llist([{
-              type: "string",
-              value: "conditional_expression"
-            }, transform(node.predicate, declaredNames), transform(node.consequent, declaredNames), transform(node.alternative, declaredNames)]);
-          case "While":
-            return vector_to_llist([{
-              type: "string",
-              value: "while_loop"
-            }, transform(node.condition, declaredNames), makeSequenceIfNeeded(node.body, declaredNames)]);
-          case "For":
-            {
-              const forNode = node;
-              return vector_to_llist([{
-                type: "string",
-                value: "for_loop"
-              }, vector_to_llist([{
-                type: "string",
-                value: "name"
-              }, {
-                type: "string",
-                value: forNode.target.lexeme
-              }]), transform(forNode.iter, declaredNames), makeSequenceIfNeeded(forNode.body, declaredNames)]);
-            }
-          case "FunctionDef":
-            {
-              const fn = node;
-              return vector_to_llist([{
-                type: "string",
-                value: "function_declaration"
-              }, vector_to_llist([{
-                type: "string",
-                value: "name"
-              }, {
-                type: "string",
-                value: fn.name.lexeme
-              }]), vector_to_llist(fn.parameters.map(transformParam)), makeBlockIfNeeded(fn.body, declaredNames)]);
-            }
-          case "Lambda":
-            {
-              const lam = node;
-              return vector_to_llist([{
-                type: "string",
-                value: "lambda_expression"
-              }, vector_to_llist(lam.parameters.map(transformParam)), vector_to_llist([{
-                type: "string",
-                value: "return_statement"
-              }, transform(lam.body, declaredNames)])]);
-            }
-          case "MultiLambda":
-            {
-              const lam = node;
-              return vector_to_llist([{
-                type: "string",
-                value: "lambda_expression"
-              }, vector_to_llist(lam.parameters.map(transformParam)), makeBlockIfNeeded(lam.body, declaredNames)]);
-            }
-          case "Return":
-            return vector_to_llist([{
-              type: "string",
-              value: "return_statement"
-            }, transform(node.value, declaredNames)]);
-          case "Call":
-            return vector_to_llist([{
-              type: "string",
-              value: "application"
-            }, transform(node.callee, declaredNames), vector_to_llist(node.args.map(arg => transform(arg, declaredNames)))]);
-          case "List":
-            return vector_to_llist([{
-              type: "string",
-              value: "array_expression"
-            }, vector_to_llist(node.elements.map(el => transform(el, declaredNames)))]);
-          case "Subscript":
-            return vector_to_llist([{
-              type: "string",
-              value: "object_access"
-            }, transform(node.value, declaredNames), transform(node.index, declaredNames)]);
-          case "Starred":
-            return vector_to_llist([{
-              type: "string",
-              value: "starred_expression"
-            }, transform(node.value, declaredNames)]);
-          case "FromImport":
-            return vector_to_llist([{
-              type: "string",
-              value: "import_from"
-            }, {
-              type: "string",
-              value: node.module.lexeme
-            }, vector_to_llist(node.names.map(n6 => ({
-              type: "string",
-              value: n6.name.lexeme
-            })))]);
-          case "Global":
-            return vector_to_llist([{
-              type: "string",
-              value: "global_statement"
-            }, vector_to_llist(node.names.map(n6 => vector_to_llist([{
-              type: "string",
-              value: "name"
-            }, {
-              type: "string",
-              value: n6.lexeme
-            }])))]);
-          case "NonLocal":
-            return vector_to_llist([{
-              type: "string",
-              value: "nonlocal_statement"
-            }, vector_to_llist(node.names.map(n6 => vector_to_llist([{
-              type: "string",
-              value: "name"
-            }, {
-              type: "string",
-              value: n6.lexeme
-            }])))]);
-          case "Assert":
-            return vector_to_llist([{
-              type: "string",
-              value: "assert_statement"
-            }, transform(node.value, declaredNames)]);
-          case "Pass":
-            return vector_to_llist([{
-              type: "string",
-              value: "pass_statement"
-            }]);
-          case "Break":
-            return vector_to_llist([{
-              type: "string",
-              value: "break_statement"
-            }]);
-          case "Continue":
-            return vector_to_llist([{
-              type: "string",
-              value: "continue_statement"
-            }]);
-          default:
-            throw new Error("Cannot transform unknown type: " + type);
-        }
-      }
-      var ParserBuiltins = class {
-        static parse(args, source2, command, context) {
-          if (args[0].type !== "string") {
-            handleRuntimeError(context, new TypeError$1(source2, command, context, args[0].type));
-          }
-          const x2 = args[0].value;
-          const program = parse$2(x2 + "\n");
-          const declaredNames = new Set();
-          return transform(program, declaredNames);
-        }
-        static apply_in_underlying_python(args, _source, command, context) {
-          const func = args[0];
-          const argList = args[1];
-          const argArray = [];
-          let current = argList;
-          while (current && current.type === "list" && current.value.length === 2) {
-            argArray.push(current.value[0]);
-            current = current.value[1];
-          }
-          context.stash.push(func);
-          argArray.forEach(arg => context.stash.push(arg));
-          context.control.push(appInstr(argArray.length, command));
-        }
-        static tokenize(args, source2, command, context) {
-          if (args[0].type !== "string") {
-            handleRuntimeError(context, new TypeError$1(source2, command, context, args[0].type));
-          }
-          const x2 = args[0].value;
-          pythonLexer.reset(x2);
-          const tokens = [];
-          let tok2;
-          while (tok2 = pythonLexer.next()) {
-            tokens.push({
-              type: "string",
-              value: tok2.value
-            });
-          }
-          return vector_to_llist(tokens);
-        }
-      };
-      __decorate([Validate(1, 1, "parse", false)], ParserBuiltins, "parse", null);
-      __decorate([Validate(2, 2, "apply_in_underlying_python", false)], ParserBuiltins, "apply_in_underlying_python", null);
-      __decorate([Validate(1, 1, "tokenize", false)], ParserBuiltins, "tokenize", null);
-      var parserBuiltins = new Map();
-      for (const builtin2 of Object.getOwnPropertyNames(ParserBuiltins)) {
-        const member = ParserBuiltins[builtin2];
-        if (typeof member === "function" && !builtin2.startsWith("_")) {
-          const fn = member;
-          parserBuiltins.set(builtin2, {
-            type: "builtin",
-            func: fn,
-            name: builtin2,
-            minArgs: minArgMap.get(builtin2) || 0
-          });
-        }
-      }
-      var parser = {
-        name: GroupName.MCE,
-        prelude: "",
-        builtins: parserBuiltins
-      };
-      var VARIANT_GROUPS2 = {
+      var CHAPTER_GROUPS = {
         1: [misc, math],
         2: [misc, math, linkedList],
         3: [misc, math, linkedList, list, pairmutator, stream],
         4: [misc, math, linkedList, list, pairmutator, stream, parser]
       };
-      var RunError = class extends Error {
-        constructor(kind, message) {
-          super(message);
-          this.kind = kind;
-          this.name = "RunError";
-        }
-      };
+      var VARIANT_GROUPS2 = Object.fromEntries(Object.entries(CHAPTER_GROUPS).map(([chapter, groups]) => [chapter, Number(chapter) >= 2 ? [...groups, dataVisualizer] : [...groups]]));
       function makeMemoryStreams(onOutput, onError) {
         const stdoutStream = new WritableStream({
           write: onOutput
@@ -20759,68 +23428,105 @@ def stream_ref(s, n):
       }
       function runCode(_0, _1) {
         return __async(this, arguments, function* (code, variant, options = {}) {
-          var _a, _b;
-          const {stepLimit = -1} = options;
-          const groups = VARIANT_GROUPS2[variant];
-          if (!groups) throw new RunError("parse", `Invalid variant: ${variant}. Expected 1\u20134.`);
-          const script = code.endsWith("\n") ? code : code + "\n";
-          const context = new Context();
-          for (const group of groups) {
-            for (const [name2, value] of group.builtins) {
-              context.nativeStorage.builtins.set(name2, value);
-            }
+          var _a;
+          const session = createSession(variant, (_a = options.stepLimit) != null ? _a : -1);
+          yield loadPrelude(session);
+          yield runProgram(session, code.endsWith("\n") ? code : code + "\n");
+          return session.output.join("");
+        });
+      }
+      function createSession(variant, stepLimit) {
+        const groups = VARIANT_GROUPS2[variant];
+        if (!groups) throw new RunError("parse", `Invalid variant: ${variant}. Expected 1\u20134.`);
+        const context = new Context();
+        for (const group of groups) {
+          for (const [name2, value] of group.builtins) {
+            context.nativeStorage.builtins.set(name2, value);
           }
+        }
+        return {
+          context,
+          groups,
+          variant,
+          stepLimit,
+          output: [],
+          errors: []
+        };
+      }
+      function loadPrelude(_0) {
+        return __async(this, arguments, function* ({context, groups, variant, stepLimit}) {
           const preludeText = groups.map(g2 => {
-            var _a2;
-            return (_a2 = g2.prelude) != null ? _a2 : "";
+            var _a;
+            return (_a = g2.prelude) != null ? _a : "";
           }).join("\n");
-          if (preludeText.trim()) {
-            const preludeErrors = [];
-            context.streams = makeMemoryStreams(() => {}, e7 => preludeErrors.push(e7));
-            try {
-              const preludeAst = parse$2(preludeText + "\n");
-              yield collectSnapshots(context, new Control(preludeAst), new Stash(), stepLimit, variant, preludeText + "\n", 0);
-            } finally {
-              yield destroyStreams(context);
-            }
-            if (context.errors.length > 0 || preludeErrors.length > 0) {
-              throw new RunError("runtime", preludeErrors.join("\n") || context.errors.map(e7 => e7.message).join("\n") || "Prelude failed");
+          if (!preludeText.trim()) return;
+          const errors = [];
+          const script = preludeText + "\n";
+          yield withStreams(context, () => {}, error2 => errors.push(error2), () => __async(null, null, function* () {
+            yield runCSEMachine(script, context, new Control(parse$2(script)), new Stash(), stepLimit, 1024, variant);
+          }));
+          if (context.errors.length > 0 || errors.length > 0) {
+            throw new RunError("runtime", runtimeMessage(context, errors, "Prelude failed"));
+          }
+        });
+      }
+      function runProgram(session, script) {
+        return __async(this, null, function* () {
+          yield withStreams(session.context, output => session.output.push(output), error2 => session.errors.push(error2), () => __async(null, null, function* () {
+            const ast = yield parseAndValidate(session, script);
+            yield executeProgram(session, script, ast);
+          }));
+        });
+      }
+      function parseAndValidate(session, script) {
+        return __async(this, null, function* () {
+          const {context, groups, variant, errors} = session;
+          let ast;
+          try {
+            ast = parse$2(script);
+          } catch (error2) {
+            throw new RunError("parse", messageOf(error2));
+          }
+          const analysisErrors = analyze(ast, script, variant, groups, Object.keys(context.runtime.environments[0].head));
+          if (analysisErrors.length > 0) {
+            yield Promise.all(analysisErrors.map(error2 => displayError(context, error2, _$1.EVALUATOR_SYNTAX)));
+            throw new RunError("analysis", errors.join("\n"));
+          }
+          return ast;
+        });
+      }
+      function executeProgram(_0, _1, _22) {
+        return __async(this, arguments, function* ({context, variant, stepLimit, errors, output}, script, ast) {
+          context.control = new Control(ast);
+          context.stash = new Stash();
+          try {
+            yield runCSEMachine(script, context, context.control, context.stash, stepLimit, 1024, variant);
+          } catch (error2) {
+            if (context.errors.length === 0) {
+              throw new RunError("runtime", messageOf(error2), output.join(""));
             }
           }
-          const output = [];
-          const errors = [];
+          if (context.errors.length > 0 || errors.length > 0) {
+            throw new RunError("runtime", runtimeMessage(context, errors, "Unknown runtime error"), output.join(""));
+          }
+        });
+      }
+      function withStreams(context, onOutput, onError, run) {
+        return __async(this, null, function* () {
+          context.streams = makeMemoryStreams(onOutput, onError);
           try {
-            context.streams = makeMemoryStreams(s8 => output.push(s8), e7 => errors.push(e7));
-            let ast;
-            try {
-              ast = parse$2(script);
-            } catch (e7) {
-              throw new RunError("parse", String((_a = e7 == null ? void 0 : e7.message) != null ? _a : e7));
-            }
-            const analysisErrors = analyze(ast, script, variant, groups, Object.keys(context.runtime.environments[0].head));
-            if (analysisErrors.length > 0) {
-              yield Promise.all(analysisErrors.map(e7 => displayError(context, e7, _$1.EVALUATOR_SYNTAX)));
-              throw new RunError("analysis", errors.join("\n"));
-            }
-            const control = new Control(ast);
-            const stash = new Stash();
-            context.control = control;
-            context.stash = stash;
-            try {
-              yield collectSnapshots(context, control, stash, stepLimit, variant, script, 0);
-            } catch (e7) {
-              if (context.errors.length === 0) {
-                throw new RunError("runtime", String((_b = e7 == null ? void 0 : e7.message) != null ? _b : e7));
-              }
-            }
-            if (context.errors.length > 0 || errors.length > 0) {
-              throw new RunError("runtime", errors.join("\n") || context.errors.map(e7 => e7.message).join("\n") || "Unknown runtime error");
-            }
+            yield run();
           } finally {
             yield destroyStreams(context);
           }
-          return output.join("");
         });
+      }
+      function runtimeMessage(context, errors, fallback) {
+        return errors.join("\n") || context.errors.map(error2 => error2.message).join("\n") || fallback;
+      }
+      function messageOf(error2) {
+        var _a;
+        return String((_a = error2 == null ? void 0 : error2.message) != null ? _a : error2);
       }
       exports.Context = Context;
       exports.Control = Control;
