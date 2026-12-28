@@ -54,6 +54,7 @@ export async function* runPythonECEvaluator(
     ]
   );
   if (errors.length > 0) {
+    // eslint-disable-next-line @typescript-eslint/only-throw-error
     throw errors;
   }
 

@@ -159,7 +159,7 @@ describe(RobotSimulationModulePlugin, () => {
       // A fresh Program per call...
       expect(secondProgram).not.toBe(firstProgram);
       // ...but the first one is stopped so it can't keep pumping the shared pyContext.
-      expect((firstProgram as any).isStopped).toBe(true);
+      expect(firstProgram.isStopped).toBe(true);
       // ...and both runs share the same pyContext, so `y = x + 1` could resolve `x` at all
       // (analyzePython would have thrown a NameError otherwise - see evaluate.ts).
       expect((plugin as any).__state.replPyContext).toBeDefined();

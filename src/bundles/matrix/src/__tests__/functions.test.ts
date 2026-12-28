@@ -16,11 +16,11 @@ class TestDataHandler {
   }
 
   pair_head(p: TypedValue<DataType.PAIR>): Promise<TypedValue<DataType>> {
-    return Promise.resolve(this.pairs.get(p.value as never)!.head);
+    return Promise.resolve(this.pairs.get(p.value)!.head);
   }
 
   pair_tail(p: TypedValue<DataType.PAIR>): Promise<TypedValue<DataType>> {
-    return Promise.resolve(this.pairs.get(p.value as never)!.tail);
+    return Promise.resolve(this.pairs.get(p.value)!.tail);
   }
 }
 

@@ -36,6 +36,7 @@ class MockTabService implements ITabService {
 
   showTab(_id: string) {}
   hideTab(_id: string) {}
+  revealTab(_id: string) {}
 }
 
 describe(MatrixTabPlugin, () => {
