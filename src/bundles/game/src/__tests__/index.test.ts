@@ -265,7 +265,7 @@ describe(GameModulePlugin, () => {
         await pair(handler, 'volume', numberValue(0.5)),
         await handler.pair_make(await pair(handler, 'onDone', callback), { type: DataType.EMPTY_LIST, value: null })
       );
-      const config = await runAsyncGenerator(plugin.create_config(list as TypedValue<DataType.LIST>));
+      const config = await runAsyncGenerator(plugin.create_config(list));
       await runAsyncGenerator(plugin.load_sound(stringValue('s'), stringValue('s.mp3')));
       await runAsyncGenerator(plugin.play_sound(stringValue('s'), config));
 

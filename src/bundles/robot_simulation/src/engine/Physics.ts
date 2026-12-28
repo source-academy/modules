@@ -141,7 +141,7 @@ export class Physics extends TypedEventTarget<PhysicsEventMap> {
     }
 
     return {
-      distance: result.toi,
+      distance: result.timeOfImpact,
       normal: result.normal,
       collider: result.collider,
     };

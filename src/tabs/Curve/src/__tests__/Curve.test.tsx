@@ -38,7 +38,8 @@ function makeTabService(): ITabService {
     registerTab: vi.fn(),
     unregisterTab: vi.fn(),
     showTab: vi.fn(),
-    hideTab: vi.fn()
+    hideTab: vi.fn(),
+    revealTab: vi.fn()
   };
 }
 

@@ -48,6 +48,8 @@ class MockTabService implements ITabService {
   hideTab(id: string) {
     this.shown.delete(id);
   }
+
+  revealTab(_id: string) {}
 }
 
 function createMockLocalStorage() {

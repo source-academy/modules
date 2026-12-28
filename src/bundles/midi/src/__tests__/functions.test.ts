@@ -40,7 +40,7 @@ describe(funcs.midi_note_to_letter_name, () => {
     expect(() => funcs.midi_note_to_letter_name(13, Accidental.NATURAL)).toThrow(
       'midi_note_to_letter_name: Expected sharp or flat for accidental, got "♮".',
     );
-    expect(() => funcs.midi_note_to_letter_name(13, 'banana' as any)).toThrow(
+    expect(() => funcs.midi_note_to_letter_name(13, 'banana')).toThrow(
       'midi_note_to_letter_name: Expected sharp or flat for accidental, got "banana".',
     );
   });
@@ -63,7 +63,7 @@ describe(noteToValues, () => {
   });
 
   test('Invalid note should throw an error', () => {
-    expect(() => noteToValues('Fb9' as any, 'noteToValues')).toThrow('noteToValues: Invalid Note with Octave: Fb9');
+    expect(() => noteToValues('Fb9', 'noteToValues')).toThrow('noteToValues: Invalid Note with Octave: Fb9');
   });
 });
 
@@ -118,7 +118,7 @@ describe(funcs.get_octave, () => {
   });
 
   test('Invalid note should throw an error', () => {
-    expect(() => funcs.get_octave('Fb9' as any)).toThrow('get_octave: Invalid Note with Octave: Fb9');
+    expect(() => funcs.get_octave('Fb9')).toThrow('get_octave: Invalid Note with Octave: Fb9');
   });
 });
 
@@ -136,7 +136,7 @@ describe(funcs.key_signature_to_key, () => {
   });
 
   test('Invalid accidental should throw an error', () => {
-    expect(() => funcs.key_signature_to_key('invalid' as any, 2)).toThrow('key_signature_to_key: Expected sharp or flat for accidental, got "invalid".');
+    expect(() => funcs.key_signature_to_key('invalid', 2)).toThrow('key_signature_to_key: Expected sharp or flat for accidental, got "invalid".');
   });
 });
 
