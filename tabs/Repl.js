@@ -3801,83 +3801,59 @@ export default require => {
   init_define_process();
   init_define_process();
   init_define_process();
-  function debounce(func, debounceMs, {signal, edges} = {}) {
+  function throttle(func, throttleMs, {signal, edges = ["leading", "trailing"]} = {}) {
+    const leading = edges.includes("leading");
+    const trailing = edges.includes("trailing");
     let pendingThis = void 0;
     let pendingArgs = null;
-    const leading = edges != null && edges.includes("leading");
-    const trailing = edges == null || edges.includes("trailing");
-    const invoke = () => {
-      if (pendingArgs !== null) {
-        func.apply(pendingThis, pendingArgs);
-        pendingThis = void 0;
-        pendingArgs = null;
-      }
-    };
-    const onTimerEnd = () => {
-      if (trailing) invoke();
-      cancel();
-    };
     let timeoutId = null;
-    const schedule = () => {
-      if (timeoutId != null) clearTimeout(timeoutId);
-      timeoutId = setTimeout(() => {
-        timeoutId = null;
-        onTimerEnd();
-      }, debounceMs);
+    const openWindow = () => {
+      if (timeoutId !== null) clearTimeout(timeoutId);
+      timeoutId = setTimeout(onWindowEnd, throttleMs);
     };
-    const cancelTimer = () => {
+    const invoke = (thisArg, args) => {
+      openWindow();
+      func.apply(thisArg, args);
+    };
+    const flush = () => {
+      if (pendingArgs === null) return;
+      const thisArg = pendingThis;
+      const args = pendingArgs;
+      pendingThis = void 0;
+      pendingArgs = null;
+      invoke(thisArg, args);
+    };
+    const onWindowEnd = () => {
+      timeoutId = null;
+      flush();
+    };
+    const cancel = () => {
       if (timeoutId !== null) {
         clearTimeout(timeoutId);
         timeoutId = null;
       }
-    };
-    const cancel = () => {
-      cancelTimer();
       pendingThis = void 0;
       pendingArgs = null;
     };
-    const flush = () => {
-      invoke();
-    };
-    const debounced = function (...args) {
+    const throttled = function (...args) {
       if (signal == null ? void 0 : signal.aborted) return;
-      pendingThis = this;
-      pendingArgs = args;
-      const isFirstCall = timeoutId == null;
-      schedule();
-      if (leading && isFirstCall) invoke();
+      if (timeoutId === null) {
+        if (leading) {
+          invoke(this, args);
+          return;
+        }
+        openWindow();
+      }
+      if (trailing) {
+        pendingThis = this;
+        pendingArgs = args;
+      }
     };
-    debounced.schedule = schedule;
-    debounced.cancel = cancel;
-    debounced.flush = flush;
+    throttled.cancel = cancel;
+    throttled.flush = flush;
     signal == null ? void 0 : signal.addEventListener("abort", cancel, {
       once: true
     });
-    return debounced;
-  }
-  init_define_process();
-  function throttle(func, throttleMs, {signal, edges = ["leading", "trailing"]} = {}) {
-    let pendingAt = null;
-    const debounced = debounce(function (...args) {
-      pendingAt = Date.now();
-      func.apply(this, args);
-    }, throttleMs, {
-      signal,
-      edges
-    });
-    const throttled = function (...args) {
-      if (pendingAt == null) pendingAt = Date.now();
-      if (Date.now() - pendingAt >= throttleMs) {
-        pendingAt = Date.now();
-        func.apply(this, args);
-        debounced.cancel();
-        debounced.schedule();
-        return;
-      }
-      debounced.apply(this, args);
-    };
-    throttled.cancel = debounced.cancel;
-    throttled.flush = debounced.flush;
     return throttled;
   }
   var import_react = __require("react");
