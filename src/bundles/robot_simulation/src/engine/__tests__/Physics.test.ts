@@ -70,13 +70,13 @@ describe(Physics, () => {
     const maxDistance = 100;
 
     // Mock the return value of castRayAndGetNormal
-    const expectedResult: any = { toi: 10, normal: { x: 0, y: 1, z: 0 } };
+    const expectedResult: any = { timeOfImpact: 10, normal: { x: 0, y: 1, z: 0 } };
     assert(physics.internals.initialized);
     vi.mocked(physics.internals.world.castRayAndGetNormal).mockReturnValue(expectedResult);
 
     const result = physics.castRay(globalPosition, globalDirection, maxDistance);
     expect(result).toEqual({
-      distance: expectedResult.toi,
+      distance: expectedResult.timeOfImpact,
       normal: expectedResult.normal,
     });
     expect(physics.internals.world.castRayAndGetNormal).toHaveBeenCalledWith(expect.anything(), maxDistance, true, undefined, undefined, undefined);
