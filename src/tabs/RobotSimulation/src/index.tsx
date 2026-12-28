@@ -38,10 +38,9 @@ interface ViewState {
 const MAX_LOGS = 200;
 
 /**
- * Where the viewer's last camera position/orbit target is remembered across a reload or a
- * re-run of the program - see `__saveCameraView`/`__loadCameraView`. Keyed in `localStorage`,
- * which is per-browser, not per-program-run - exactly "did the person looking at this tab move
- * the camera" state, same category as "which tab is open", not simulation state.
+ * Where the viewer's last camera position/orbit target is remembered across a reload or a re-run of the program (see
+ * `__saveCameraView`/`__loadCameraView`). `localStorage` is per-browser, not per-program-run: it is "did the person
+ * looking at this tab move the camera" state, not simulation state.
  */
 const CAMERA_VIEW_STORAGE_KEY = 'robot_simulation:camera-view';
 
@@ -66,18 +65,14 @@ function isStoredCameraView(value: unknown): value is StoredCameraView {
 }
 
 /**
- * Host-side (browser main thread) counterpart of `RobotSimulationModulePlugin` (in the
- * robot_simulation bundle) - owns everything DOM/WebGL-touching: `THREE.WebGLRenderer`,
- * `OrbitControls`, the canvas, and the render loop, none of which the module itself can touch any
- * more (see protocol.ts and SceneRegistry's doc comment in the bundle). Mirrors
- * `PixNFlixTabPlugin`'s shape: implements the module's RPC interface directly, and separately
- * subscribes to a dedicated state channel for the high-frequency (per physics tick) entity
- * transform stream, which is sent as a transferable rather than routed through RPC.
+ * Host-side (browser main thread) counterpart of `RobotSimulationModulePlugin` (in the robot_simulation bundle). Owns
+ * everything DOM/WebGL-touching: `THREE.WebGLRenderer`, `OrbitControls`, the canvas and the render loop, none of which
+ * the module can touch (see protocol.ts and SceneRegistry's doc comment in the bundle). Like `PixNFlixTabPlugin`, it
+ * implements the module's RPC interface directly, and subscribes to a dedicated state channel for the high-frequency
+ * (per physics tick) entity transform stream, sent as a transferable instead of through RPC.
  *
- * Builds real THREE geometry from each `EntityDescriptor` the module streams over the state
- * channel the first time an entity is seen, then just keeps repositioning/reorienting that
- * geometry every tick from the transform snapshot - the module never sends geometry more than
- * once per entity.
+ * Real THREE geometry is built from each `EntityDescriptor` the first time an entity is seen; after that every tick only
+ * repositions and reorients it from the transform snapshot, so the module sends geometry once per entity.
  */
 // eslint-disable-next-line @sourceacademy/tab-type
 export default class RobotSimulationTabPlugin implements IPlugin, RobotSimulationTabRpc {
@@ -105,11 +100,9 @@ export default class RobotSimulationTabPlugin implements IPlugin, RobotSimulatio
     the actual loaded model is added as its child once `loadGLTF` resolves. */
   private readonly __entities = new Map<number, THREE.Object3D>();
 
-  /** ids of every 'gltf'-kind entity seen so far - the EV3's chassis mesh (Mesh.ts) and its wheels
-   * (Motor.ts/Wheel.ts) are the *only* things this bundle ever spawns as 'gltf' (everything else -
-   * `createCuboid`/`createWall`/`createFloor`, `createPaper` - is 'cuboid'/'paper'), so this set is
-   * exactly "the EV3, as a set of parts" with no extra bookkeeping needed to tell it apart from
-   * other scene content. Used by {@link __focusOnEv3} ("F to focus", Unity/Blender-style).
+  /**
+   * Ids of every 'gltf'-kind entity seen so far. The EV3's chassis mesh (Mesh.ts) and wheels (Motor.ts/Wheel.ts) are the
+   * only things the bundle spawns as 'gltf', so this set is "the EV3, as a set of parts". Used by {@link __focusOnEv3}.
    */
   private readonly __ev3EntityIds = new Set<number>();
 
@@ -120,15 +113,11 @@ export default class RobotSimulationTabPlugin implements IPlugin, RobotSimulatio
   private __keydownListener: ((e: KeyboardEvent) => void) | undefined;
   private __controlsEndListener: (() => void) | undefined;
   /**
-   * Whether the default auto-focus (see `__applySnapshot`) should stay suppressed for the
-   * *current* World - true once it has already fired for this run, or once a saved view exists
-   * (re-checked fresh from `localStorage` on every `$worldStateChanged('loading')`, i.e. every Run
-   * - not just cached from the tab's initial attach - so a manual drag/F-focus made *during* an
-   * earlier run still suppresses auto-focus on a later re-run of the program, matching
-   * `__loadCameraView`/`__saveCameraView`'s existing "the viewer's view survives a re-run" intent).
-   * Reset to that same "does a saved view exist" check (not unconditionally to `false`) so a fresh
-   * run still frames whatever the new World actually spawned, unless the viewer already has a view
-    they set up themselves.
+   * Whether the default auto-focus (see `__applySnapshot`) stays suppressed for the current World: true once it has
+   * fired in this run, or when a saved view exists. The saved view is re-checked in `localStorage` on every
+   * `$worldStateChanged('loading')`, i.e. every Run, so a drag or F-focus made during an earlier run also suppresses
+   * auto-focus on a re-run. It resets to that check, not to `false`, so a fresh run frames the new World unless the
+   * viewer already set up a view.
    */
   private __suppressAutoFocus = false;
 
@@ -272,12 +261,9 @@ export default class RobotSimulationTabPlugin implements IPlugin, RobotSimulatio
       node.quaternion.set(view[offset + 4], view[offset + 5], view[offset + 6], view[offset + 7]);
     }
 
-    // The EV3's spawn position isn't known until its first transform snapshot lands (it's created
-    // at the origin - see __spawnEntity's placeholder), so "default to the F-focused view" can only
-    // happen here, on the first snapshot that actually contains it - not at canvas-attach time,
-    // when __focusOnEv3 would find an empty/zero-size bounding box and no-op. Skipped once already
-    // suppressed for this run (a saved view, or this having already fired) - see
-    // `__suppressAutoFocus`'s doc comment.
+    // The EV3 is created at the origin, so its spawn position is known only from its first transform snapshot. The
+    // default "F-focused" view therefore happens here, not at canvas-attach time, when __focusOnEv3 would find an empty
+    // bounding box and do nothing. Skipped once suppressed for this run (see `__suppressAutoFocus`).
     if (!this.__suppressAutoFocus && this.__ev3EntityIds.size > 0 && this.__controls) {
       this.__suppressAutoFocus = true;
       this.__focusOnEv3();
@@ -290,26 +276,23 @@ export default class RobotSimulationTabPlugin implements IPlugin, RobotSimulatio
     this.__renderer.setSize(sceneConfig.width, sceneConfig.height);
     this.__renderer.setPixelRatio(window.devicePixelRatio * 1.5);
     this.__controls = new OrbitControls(this.__camera, this.__renderer.domElement);
-    // Orbiting needs a target, not just a camera position - without this the controls' own
-    // `update()` (called every render frame in __tick) would silently re-point the camera back at
-    // the world origin (their default target) on the very first frame, undoing getCamera()'s own
-    // "look at the EV3's spawn point" default.
+    // Orbiting needs a target: without this, the controls' `update()` (called every frame in __tick) would re-point the
+    // camera at the world origin (their default target) on the first frame, undoing getCamera()'s "look at the EV3's
+    // spawn point" default.
     this.__controls.target.copy(DEFAULT_LOOK_AT);
     this.__controls.enableDamping = true;
     this.__controls.dampingFactor = 0.1;
     this.__controls.zoomSpeed = 0.6;
 
-    // A view the viewer already set up (by dragging/zooming, or F-focusing) survives a reload or
-    // a re-run of the program instead of snapping back to getCamera()'s default every time - see
-    // `__loadCameraView`/`__saveCameraView`. Only overrides the (camera, controls.target) pair
-    // just set above if something was actually saved.
+    // A view the viewer set up (by dragging, zooming or F-focusing) survives a reload or re-run instead of snapping back
+    // to getCamera()'s default (see `__loadCameraView`/`__saveCameraView`). It overrides the camera/target just set
+    // above only if something was saved.
     this.__suppressAutoFocus = this.__loadCameraView();
     this.__controls.update();
 
-    // "F to focus" (Unity/Blender-style): only wired to this canvas, not the page, and only fires
-    // while the canvas itself has focus - a plain keydown on `window` would steal every "f"
-    // keystroke typed anywhere else in the app (e.g. the code editor). `tabIndex` on the canvas
-    // (set in RobotSimulationView_) is what makes it focusable/receive keyboard events at all.
+    // "F to focus" (Unity/Blender-style) is wired to this canvas only, and fires only while it has focus: a `window`
+    // keydown would steal every "f" typed elsewhere (e.g. the code editor). `tabIndex` on the canvas (set in
+    // RobotSimulationView_) is what lets it receive keyboard events.
     this.__keydownListener = (e: KeyboardEvent) => {
       if (e.key === 'f' || e.key === 'F') {
         e.preventDefault();
@@ -319,9 +302,8 @@ export default class RobotSimulationTabPlugin implements IPlugin, RobotSimulatio
     };
     canvas.addEventListener('keydown', this.__keydownListener);
 
-    // Persist on 'end' (fired once per drag/zoom/pan gesture), not 'change' (fired continuously
-    // mid-gesture, dozens of times a second) - plenty responsive for "remember where I left the
-    // camera" without hammering localStorage on every frame of a drag.
+    // Persist on 'end' (once per gesture), not 'change' (dozens of times a second mid-gesture), to avoid hammering
+    // localStorage during a drag.
     this.__controlsEndListener = () => this.__saveCameraView();
     this.__controls.addEventListener('end', this.__controlsEndListener);
 
@@ -347,10 +329,8 @@ export default class RobotSimulationTabPlugin implements IPlugin, RobotSimulatio
   }
 
   /**
-   * Persists the current camera position + orbit target to `localStorage`, keyed per-browser (not
-   * per-program-run) - see {@link CAMERA_VIEW_STORAGE_KEY}. Best-effort: a private-browsing tab or
-   * a full storage quota throws on `setItem`, which just means the view doesn't stick - not worth
-   * failing the render loop over.
+   * Persists the current camera position and orbit target to `localStorage` (see {@link CAMERA_VIEW_STORAGE_KEY}).
+   * Best-effort: private browsing or a full quota makes `setItem` throw, which only means the view does not stick.
    */
   private __saveCameraView(): void {
     if (!this.__controls) return;
@@ -366,10 +346,8 @@ export default class RobotSimulationTabPlugin implements IPlugin, RobotSimulatio
   }
 
   /**
-   * Counterpart to {@link __saveCameraView} - applies a previously-saved view, if any, to the
-   * current camera/controls. Leaves both at whatever `getCamera()`'s default already put them at
-   * if nothing was saved yet, or if what's stored doesn't parse as a valid view (e.g. an older
-   * format from a previous version of this tab).
+   * Counterpart to {@link __saveCameraView}: applies a saved view, if any, to the current camera/controls. Leaves them
+   * as getCamera()'s default put them if nothing was saved or the stored value does not parse as a valid view.
    */
   private __loadCameraView(): boolean {
     if (!this.__controls) return false;
@@ -387,9 +365,7 @@ export default class RobotSimulationTabPlugin implements IPlugin, RobotSimulatio
     }
   }
 
-  /** Existence check only (no camera mutation) - unlike `__loadCameraView`, safe to call any time,
-   * including before `__controls` exists. See `__suppressAutoFocus`'s doc comment for why this is
-    re-checked fresh on every Run rather than cached once. */
+  /** Existence check only, no camera mutation: unlike `__loadCameraView`, safe before `__controls` exists. */
   private __hasSavedCameraView(): boolean {
     try {
       const raw = window.localStorage.getItem(CAMERA_VIEW_STORAGE_KEY);
@@ -399,13 +375,10 @@ export default class RobotSimulationTabPlugin implements IPlugin, RobotSimulatio
     }
   }
 
-  /** Unity/Blender-style "F to focus selected", hardcoded to "selected" = the EV3 (the only thing
-   * a robot_simulation scene ever really has to look at - see `__ev3EntityIds`'s doc comment for
-   * why picking it out from arbitrary other scene content, e.g. walls/paper, needs no extra
-   * bookkeeping). Recenters `OrbitControls.target` on the EV3's current (live, physics-driven)
-   * position and pulls the camera to a distance based on its actual on-screen bounding box,
-   * preserving whatever orbit angle/direction the viewer had already set up rather than resetting
-   * it to some fixed "front" view.
+  /**
+   * "F to focus selected" (Unity/Blender-style), hardcoded to the EV3 (see `__ev3EntityIds`). Recenters
+   * `OrbitControls.target` on the EV3's live position and pulls the camera to a distance from its on-screen bounding
+   * box, keeping the orbit angle the viewer already set up.
    */
   private __focusOnEv3(): void {
     if (this.__ev3EntityIds.size === 0 || !this.__controls) return;
@@ -422,8 +395,7 @@ export default class RobotSimulationTabPlugin implements IPlugin, RobotSimulatio
 
     const center = box.getCenter(new THREE.Vector3());
     const radius = Math.max(box.getSize(new THREE.Vector3()).length() / 2, 0.05);
-    // ~2.2x the bounding radius keeps the whole robot comfortably inside the frame with a little
-    // margin, rather than filling it edge-to-edge.
+    // ~2.2x the bounding radius keeps the whole robot in the frame with a little margin.
     const distance = radius * 2.2;
 
     const direction = this.__camera.position.clone().sub(this.__controls.target);
@@ -450,12 +422,9 @@ export default class RobotSimulationTabPlugin implements IPlugin, RobotSimulatio
 
   $worldStateChanged(state: WorldStateName): void {
     this.__setState({ worldState: state });
-    // 'loading' fires exactly once per Run (World.init(), right at the start of a fresh World's
-    // lifecycle - see World.ts), before any entity-spawned/state-snapshot message for it can
-    // arrive - the right moment to decide whether *this* run gets a default auto-focus, without
-    // racing the snapshots that would otherwise immediately re-suppress it. See
-    // `__suppressAutoFocus`'s doc comment for why this re-checks localStorage instead of just
-    // resetting to `false`.
+    // 'loading' fires once per Run (World.init(), at the start of a fresh World), before any entity or snapshot message for
+    // it: the moment to decide whether this run gets a default auto-focus without racing the snapshots that would
+    // re-suppress it (see `__suppressAutoFocus` for why this re-checks localStorage).
     if (state === 'loading') {
       this.__suppressAutoFocus = this.__hasSavedCameraView();
     }
@@ -466,11 +435,10 @@ export default class RobotSimulationTabPlugin implements IPlugin, RobotSimulatio
   }
 
   /**
-   * Called by the embedded mini-editor's Run button (see `RobotSimulationView_`) - sends the
-   * student's typed code to the module's `$runReplCode` (see protocol.ts's doc comment on
-   * `RobotSimulationModuleRpc` for why the editor lives right next to the 3D view). Fire-and-forget: there's no return value to wait on, and any problem running
-   * the code shows up in this same tab's own Robot Console (routed via `$consoleLog`) rather than
-    coming back through this call.
+   * Called by the embedded mini-editor's Run button (see `RobotSimulationView_`): sends the student's code to the module's
+   * `$runReplCode` (see protocol.ts's `RobotSimulationModuleRpc` for why the editor sits next to the 3D view).
+   * Fire-and-forget: a problem running the code shows up in this tab's Robot Console (via `$consoleLog`), not as a return
+   * value.
    */
   __runReplCode(code: string): void {
     this.__moduleRpc.$runReplCode(code);
@@ -544,15 +512,12 @@ function RobotSimulationView_({
 }
 
 /**
- * A minimal code editor + Run button living right next to the 3D view, in the same tab - see
- * protocol.ts's doc comment on `RobotSimulationModuleRpc` for why this exists instead of just
- * telling students to use the separate `repl` module/tab: the frontend's side-content host only
- * ever shows one tab at a time and won't switch focus away from wherever the student already is
- * (`SideContentManager.showTab`'s guard), so two *tabs* can never actually sit side by side - this
- * puts both halves (3D view, robot code) in one tab's own body instead, where there's no tab
- * switching involved at all. Deliberately not a full copy of the `repl` tab's own editor (rich
- * output history, background image, custom font size, `set_program_text` support, ...) - just
- * enough to type and run code, since output already has a home in this same tab's Robot Console.
+ * A minimal code editor and Run button next to the 3D view, in the same tab (see protocol.ts's
+ * `RobotSimulationModuleRpc` for why this exists instead of the separate `repl` tab): the frontend's side-content host
+ * shows one tab at a time and does not switch away from the student's current one (`SideContentManager.showTab`'s
+ * guard), so two tabs can never sit side by side. Not a copy of the `repl` tab's editor (output history, background
+ * image, font size, `set_program_text`, ...): just enough to type and run code, since output has a home in this tab's
+ * Robot Console.
  */
 function EmbeddedReplEditor({ onRunCode, preset, height }: {
   onRunCode: (code: string) => void;
@@ -576,8 +541,7 @@ function EmbeddedReplEditor({ onRunCode, preset, height }: {
     try {
       window.localStorage.setItem(EMBEDDED_EDITOR_CODE_STORAGE_KEY, value);
     } catch {
-      // Private-browsing tab or a full storage quota - the code just won't survive a reload, not
-      // worth failing the editor over (mirrors __saveCameraView's same best-effort tradeoff).
+      // Best-effort, as in __saveCameraView: private browsing or a full quota only means the code does not survive a reload.
     }
   };
 

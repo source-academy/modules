@@ -68,7 +68,8 @@ describe(RuneTabPlugin, () => {
       registerTab: vi.fn(),
       unregisterTab: vi.fn(),
       showTab: vi.fn(),
-      hideTab: vi.fn()
+      hideTab: vi.fn(),
+      revealTab: vi.fn()
     } satisfies ITabService;
 
     new RuneTabPlugin({} as IConduit, [channel], tabService);
@@ -83,7 +84,8 @@ describe(RuneTabPlugin, () => {
       registerTab: vi.fn(),
       unregisterTab: vi.fn(),
       showTab: vi.fn(),
-      hideTab: vi.fn()
+      hideTab: vi.fn(),
+      revealTab: vi.fn()
     } satisfies ITabService;
     const plugin = new RuneTabPlugin({} as IConduit, [channel], tabService);
     const message = {

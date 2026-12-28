@@ -120,10 +120,7 @@ export interface AnimationHookResult {
   errored: Error | null;
 }
 
-/**
- * Hook that returns a function that causes React to rerender
- * when called.
- */
+/** Returns a function that causes React to rerender when called. */
 function useRerender() {
   const [, setRenderer] = useState(true);
   return () => setRenderer(prev => !prev);
@@ -143,32 +140,20 @@ export function useAnimation({
   startTimestamp = 0
 }: AnimationOptions): AnimationHookResult {
   /*
-   * Because we always pass the same instance of animCallback to requestAnimationFrame,
-   * values that are returned by useState end up always being stale. So instead, we need
-   * to use this weird workaround with passing refs instead.
-   *
-   * If the value we change needs to trigger a rerender, then we call the rerender function
-   * to trick React into doing the rerender.
+   * The same animCallback instance is always passed to requestAnimationFrame, so values from useState would be stale
+   * in it. State is therefore kept in refs, and `rerender` is called when a change must trigger a rerender.
    */
   const rerender = useRerender();
 
-  /**
-   * Keeps track of the requestAnimationFrame request id so
-   * that we can cancel it if need be
-   */
+  // The requestAnimationFrame request id, for cancelling.
   const requestIdRef = useRef<number | null>(null);
   const elapsedRef = useRef(startTimestamp);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  /**
-   * Keeps track of the time when the last frame was drawn
-   */
+  // The time when the last frame was drawn.
   const lastFrameTimestamp = useRef<number | null>(null);
   const isPlayingRef = useRef<boolean>(false);
   const [errored, setErrored] = useState<Error | null>(null);
 
-  /**
-   * Set the current timestamp that the animation is at
-   */
   function setElapsed(newVal: number) {
     elapsedRef.current = newVal;
     rerender();
@@ -179,22 +164,13 @@ export function useAnimation({
     rerender();
   }
 
-  /**
-   * Submit a request to call `animCallback` using `requestAnimationFrame`. Checks
-   * that there isn't already a callback scheduled.
-   */
+  // Requests a call of `animCallback`, unless one is already scheduled.
   function requestFrame() {
     if (requestIdRef.current === null) {
       requestIdRef.current = requestAnimationFrame(animCallback);
     }
   }
 
-  /**
-   * Stops the animation by:
-   * - Setting `isPlaying` to false
-   * - Cancelling the current animation request
-   * - Sets the lastFrameTimestamp to null
-   */
   function stop() {
     if (!isPlayingRef.current) return;
 
@@ -206,13 +182,7 @@ export function useAnimation({
     lastFrameTimestamp.current = null;
   }
 
-  /**
-   * Resets the animation to the start but doesn't change `isPlaying`
-   * - Sets elapsed to 0 and draws the 0 frame to the canvas
-   * - Sets lastFrameTimestamp to null
-   * - Cancels the current animation request
-   * - If there was an animation callback scheduled, call `requestFrame` again
-   */
+  // Goes back to the start without changing `isPlaying`: draws frame 0, and reschedules the frame if playing.
   function reset() {
     setElapsed(0);
     callbackWrapper(0);
@@ -227,9 +197,6 @@ export function useAnimation({
     }
   }
 
-  /**
-   * Sets `isPlaying` to true and requests an animation frame.
-   */
   function start() {
     if (isPlayingRef.current) return;
 
@@ -237,10 +204,7 @@ export function useAnimation({
     if (canvasRef.current) requestFrame();
   }
 
-  /**
-   * Calls the provided callback with the given timestamp only
-   * if the canvas is not null
-   */
+  // Calls the callback with `time` only if there is a canvas.
   function callbackWrapper(time: number) {
     if (canvasRef.current) {
       try {
@@ -263,26 +227,22 @@ export function useAnimation({
     requestIdRef.current = null;
 
     if (lastFrameTimestamp.current === null) {
-      // This is the first time the animation is being drawn
       lastFrameTimestamp.current = timeInMs;
       requestFrame();
     } else {
-      // Compare with the time since the last frame was drawn
       const diff = timeInMs - lastFrameTimestamp.current;
       const newElapsed = elapsedRef.current + diff;
 
       if (animationDuration === undefined || newElapsed < animationDuration) {
         requestFrame();
-        // If enough time has elapsed since the last frame
-        // we can draw the next one
+        // Draw only if enough time has elapsed since the last frame.
         if (frameDuration === undefined || diff >= frameDuration) {
           setElapsed(newElapsed);
           callbackWrapper(newElapsed);
           lastFrameTimestamp.current = timeInMs;
         };
       } else {
-        // If we have exceeded the animation duration, round the elapsed value
-        // to the animation duration and call the finish callback
+        // Past the animation duration: clamp to it and finish.
         setElapsed(animationDuration);
         callbackWrapper(animationDuration);
         finishCallbackRef.current!();
@@ -291,10 +251,7 @@ export function useAnimation({
     }
   }
 
-  // Again, if we just use useCallback, the animCallback would
-  // always have the same instance of the finish callback which would always have
-  // the same value of autoLoop
-  // So we need to create a new version every time the value of autoLoop changes
+  // As with animCallback, the finish callback must be renewed whenever autoLoop changes, or it would keep the old value.
   const finishCallbackRef = useRef<null | (() => void)>(null);
   useEffect(() => {
     finishCallbackRef.current = () => {
@@ -326,15 +283,13 @@ export function useAnimation({
     isPlaying: isPlayingRef.current,
     timestamp: elapsedRef.current,
     setCanvas: canvas => {
-      // No need to do anything with the canvas if the current canvas
-      // we're receiving is the same one that we have stored
+      // The same canvas as the stored one needs nothing.
       if (canvasRef.current !== null && Object.is(canvasRef.current, canvas)) {
         return;
       }
 
       canvasRef.current = canvas;
-      // Draw the current frame of the animation so that the canvas isn't blank
-      // after setting the canvas
+      // Draw the current frame, so the new canvas is not blank.
       callbackWrapper(elapsedRef.current);
       if (isPlayingRef.current) {
         requestFrame();

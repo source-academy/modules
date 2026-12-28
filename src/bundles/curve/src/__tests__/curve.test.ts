@@ -62,7 +62,7 @@ describe('Ensure that invalid curves and animations error gracefully', () => {
       }
     );
 
-    await expect(runAsyncGenerator(drawers.draw_connected(handler, 200)(fakeCurve as Curve)))
+    await expect(runAsyncGenerator(drawers.draw_connected(handler, 200)(fakeCurve)))
       .rejects.toThrow(invalidCurveMessage);
   });
 

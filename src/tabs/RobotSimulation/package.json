@@ -4,18 +4,18 @@
   "private": true,
   "dependencies": {
     "@sourceacademy/bundle-robot_simulation": "workspace:^",
-    "@sourceacademy/common-tabs": "^0.0.1",
+    "@sourceacademy/common-tabs": "^0.2.0",
     "@sourceacademy/conductor": "catalog:",
     "ace-builds": "^1.25.1",
     "react": "catalog:",
     "react-ace": "^14.0.0",
     "react-dom": "catalog:",
-    "three": "^0.186.0"
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@sourceacademy/modules-buildtools": "workspace:^",
     "@types/react": "catalog:",
-    "@types/three": "^0.186.0",
+    "@types/three": "^0.188.0",
     "typescript": "catalog:"
   },
   "scripts": {

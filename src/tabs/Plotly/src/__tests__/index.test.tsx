@@ -37,7 +37,8 @@ test('registers the Plotly tab and requests retained plots', () => {
     registerTab: vi.fn(),
     unregisterTab: vi.fn(),
     showTab: vi.fn(),
-    hideTab: vi.fn()
+    hideTab: vi.fn(),
+    revealTab: vi.fn()
   } satisfies ITabService;
 
   new PlotlyTabPlugin({} as IConduit, [channel], tabService);
