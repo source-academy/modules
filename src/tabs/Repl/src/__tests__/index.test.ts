@@ -181,7 +181,10 @@ describe(ReplTabPlugin, () => {
     expect(plugin.getOutputs()).toStrictEqual([]);
   });
 
-  test('a set_program_text message from the bundle overwrites the program text and the cache', () => {
+  test('a set_program_text message from the bundle overwrites the program text and the cache', async () => {
+    // The save throttle is shared by all tests, and fake timers cannot end a window that an
+    // earlier test opened with a real one.
+    await new Promise(resolve => setTimeout(resolve, 150));
     vi.useFakeTimers();
     try {
       channel.emit({ type: 'set_program_text', text: 'function f() { return 1; }' });
