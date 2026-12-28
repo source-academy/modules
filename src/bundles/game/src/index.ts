@@ -20,7 +20,7 @@
  *     add(image)
  *
  * def update():
- *     pass
+ *     return None
  * ```
  *
  * The same room script in other languages differs only in syntax. For example,
