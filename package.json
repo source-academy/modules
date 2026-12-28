@@ -89,7 +89,9 @@
   },
   "resolutions": {
     "vitest/vite": "^8.1.0",
-    "@typescript-eslint/utils": "^8.65.0"
+    "@typescript-eslint/utils": "^8.65.0",
+    "vitepress/vite": "^6.4.6",
+    "plotly.js/maplibre-gl": "^5.24.1"
   },
   "devEngines": {
     "packageManager": {
