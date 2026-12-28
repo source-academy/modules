@@ -35,6 +35,7 @@ export default class PlotlyModulePlugin extends BaseModulePlugin {
   private __tabLoader: TabLoader;
   private __displayed: PlotlyRenderMessage[] = [];
   private __tabLoaded = false;
+  private __tabRequested = false;
 
   constructor(
     conduit: IConduit,
@@ -52,6 +53,7 @@ export default class PlotlyModulePlugin extends BaseModulePlugin {
     this.__tabLoader = tabLoader;
     this.__plotlyChannel.subscribe(message => {
       if (message.type === 'request') {
+        this.__tabRequested = true;
         this.__displayed.forEach(displayedMessage => this.__plotlyChannel.send(displayedMessage));
         this.__displayed = [];
       }
@@ -67,25 +69,32 @@ export default class PlotlyModulePlugin extends BaseModulePlugin {
   }
   /**
    * Loads the host-side tab
-   * @returns Whether the tab was already loaded
+   * @returns Whether there is a tab to send messages to
    */
   private async __loadPlotlyTab(): Promise<boolean> {
-    if (this.__tabLoaded || this.__tabLoader === undefined) return true;
+    if (this.__tabLoader === undefined) return false;
 
     const tabName = this.__tabLoader.tabs[0];
-    if (tabName === undefined) return true;
+    if (tabName === undefined) return false;
 
-    await this.__tabLoader.loadTab(tabName);
-    this.__tabLoaded = true;
-    return false;
+    if (!this.__tabLoaded) {
+      await this.__tabLoader.loadTab(tabName);
+      this.__tabLoaded = true;
+    }
+    return true;
   }
 
   private async __display(message: Omit<PlotlyRenderMessage, 'type'>): Promise<void> {
     const renderMessage = { type: 'render', ...message } satisfies PlotlyRenderMessage;
-    if (await this.__loadPlotlyTab()) {
-      this.__plotlyChannel.send(renderMessage);
-    } else {
+    const hasTab = await this.__loadPlotlyTab();
+
+    // The tab asks for what has been displayed so far when it is created, which can be before
+    // loadTab resolves here: the two travel on different channels, so their order is not
+    // guaranteed. Only a tab that has not asked yet gets its messages from that request.
+    if (hasTab && !this.__tabRequested) {
       this.__displayed.push(renderMessage);
+    } else {
+      this.__plotlyChannel.send(renderMessage);
     }
   }
 

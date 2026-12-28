@@ -97,6 +97,7 @@ export default class CurveModulePlugin extends BaseModulePlugin {
   private __tabLoader: TabLoader;
   private __displayed: CurveDisplayMessage[] = [];
   private __tabLoaded = false;
+  private __tabRequested = false;
   private __renderFunctions = new Map<TypedValue<DataType.CLOSURE>['value'], RenderFunction>();
 
   constructor(
@@ -114,6 +115,7 @@ export default class CurveModulePlugin extends BaseModulePlugin {
     this.__tabLoader = tabLoader;
     this.__curveChannel.subscribe(message => {
       if (message.type === 'request') {
+        this.__tabRequested = true;
         this.__displayed.forEach(displayedMessage => this.__curveChannel.send(displayedMessage));
         this.__displayed = [];
       }
@@ -121,24 +123,31 @@ export default class CurveModulePlugin extends BaseModulePlugin {
   }
   /**
    * Loads the host-side tab
-   * @returns Whether the tab was already loaded
+   * @returns Whether there is a tab to send messages to
    */
   private async __loadCurveTab(): Promise<boolean> {
-    if (this.__tabLoaded || this.__tabLoader === undefined) return true;
+    if (this.__tabLoader === undefined) return false;
 
     const tabName = this.__tabLoader.tabs[0];
-    if (tabName === undefined) return true;
+    if (tabName === undefined) return false;
 
-    await this.__tabLoader.loadTab(tabName);
-    this.__tabLoaded = true;
-    return false;
+    if (!this.__tabLoaded) {
+      await this.__tabLoader.loadTab(tabName);
+      this.__tabLoaded = true;
+    }
+    return true;
   }
 
   private async __display(message: CurveDisplayMessage): Promise<void> {
-    if (await this.__loadCurveTab()) {
-      this.__curveChannel.send(message);
-    } else {
+    const hasTab = await this.__loadCurveTab();
+
+    // The tab asks for what has been displayed so far when it is created, which can be before
+    // loadTab resolves here: the two travel on different channels, so their order is not
+    // guaranteed. Only a tab that has not asked yet gets its messages from that request.
+    if (hasTab && !this.__tabRequested) {
       this.__displayed.push(message);
+    } else {
+      this.__curveChannel.send(message);
     }
   }
 
