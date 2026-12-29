@@ -15,31 +15,7 @@ title: FAQ
 > 1. `bundle/**/*.ts` is where we store all logical functions
 > 2. `tabs/**/*.tsx` is where we use all the react and jsx which will be shown in the frontend
 
-A brief overview of the current infrastructure is explained [here](../5-advanced/flow/flow). However, I would like to explain in more detail how the `bundle` and `tab` interacts with `js-slang` and `cadet-frontend` respectively.
-
-Firstly, a `bundle` is defined as the suite of functions that are provided by the module. More specifically, what we mean by this is that the bundle will provide all the functions and constants that are intended to be available for use by the cadet when programming in the Source language.
-
-```ts
-import { init, install_filter, video_height, video_width } from 'pix_n_flix';
-
-install_filter((src, dest) => { /* implementation */ });
-init();
-```
-
-An example of the code that makes use of a module written in the Source language is given above. The main objective of the `bundle` is to provide the behind the scenes implementation of the `install_filter`, `video_height`, `video_width` and `init` functions so that the cadet programming in Source language can use it as a black box. In the above example, you can find the implementations of the said functions [here](https://github.com/source-academy/modules/blob/main/src/bundles/pix_n_flix/index.ts). The `bundle` however, does not store all logical functions that is required by your module like those needed only by the tab that are not provided to the cadets.
-
-A `tab` on the other hand is more formally defined as an _optional_ user interface used by the module. A module can exist without a tab. The tab exists for developers of modules to make use of Source Academy's side content tabs to display user interfaces that are used with the module's bundle. The tab can optionally choose to make use of the result returned from the evaluation of the Source code. The tab can also even be entirely not dependent on the result from the evaluation of the Source code. So how then does the `tab` make use of information from the `bundle`? The tab does this through the use of an object from `cadet-frontend` called the `debuggerContext`. When constructing the side content tabs, we would occasionally want to make use of front-end data like the code that was evaluated, the result of the code evaluated and Source version used. On `cadet-frontend`, all these information is stored within the `debuggerContext` object which is defined [here](https://github.com/source-academy/frontend/blob/main/src/commons/workspace/WorkspaceTypes.ts). Hence, all tabs will receive the object `debuggerContext` as a component prop.
-
-An example of an implementation of this is from the `pix_n_flix` module. The implementation can be found [here](https://github.com/source-academy/modules/blob/main/src/bundles/pix_n_flix/index.ts). In the module, a function `init()` is provided to the Source programmer. The specifications of the `pix_n_flix` module requires this `init()` function to be applied as the last statement of the Source program. As a result, the `js-slang` evaluator will return the return value of the `init()` function which is a JavaScript object with the type signature shown below.
-
-```ts
-interface InitReturnValue {
-  toReplString: () => string;
-  init: (video: HTMLVideoElement, canvas: HTMLCanvasElement, _errorLogger: () => void) => {};
-}
-```
-
-As described in the paragraphs above, this return value of the `init()` function will be stored within the `debuggerContext` in `debuggerContext.result.value`. The `tab` associated with the rendering of the video and canvas element will then render the HTMLVideoElement and HTMLCanvasElement, before creating references to the respective elements and applying the `init()` function in `debuggerContext.result.value` in the component's `componentDidMount()` method.
+A module has a `bundle`, the functions and constants that programs can import, and optionally [tabs](../3-tabs/1-overview), which show a user interface in the side content of the frontend. The bundle runs as a module plugin and the tab as a web plugin, and they communicate over [Conductor](https://github.com/source-academy/conductor) channels. See [Flow of the Module System](../5-advanced/flow/flow).
 
 ## Set Up and Configuration
 
@@ -47,7 +23,7 @@ As described in the paragraphs above, this return value of the `init()` function
 
 > I want to use my own modules served from `http://localhost:8022` and the official modules from `https://source-academy.github.io/modules` at the same time. Is it going to be possible?
 
-It is not possible to be retrieving the modules' JavaScript files from more than one place simultaneously. The endpoint to retrieve the modules' JavaScript files from is the one in `cadet-frontend` environment variable `REACT_APP_MODULE_BACKEND_URL` in the `.env` file. If you are using the `js-slang` library without `cadet-frontend`, the default source will be `https://source-academy.github.io/modules`.
+No. The frontend reads one module directory (`modules.json`), by default `https://source-academy.github.io/modules/modules.json`. To use another one, change the feature flag `directory.modules.url` on the `/features` page of the frontend.
 
 ## Language Specifications
 
@@ -72,7 +48,7 @@ Yes this is possible.
 > Why is my tab not spawning on Source Academy? It is importing the functions but not spawning the tab.
 
 * Check that your Conductor tab plugin registers its tab with the tab service and calls `showTab` when content is ready.
-* Check that the environment variable `REACT_APP_MODULE_BACKEND_URL` of the running `cadet-frontend` web server is set to the correct url.
+* Check that the feature flag `directory.modules.url` of the frontend (on its `/features` page) points to the module directory that you mean.
 * Check that `modules.json` in the root folder of the modules repository contains your module and your tab and that it is spelled correctly (eg. `{ module: { tabs: [ "Tab" ] } }`).
 * Refresh your browser with empty cache and hard reload.
 * Build and restart your modules static server again with `yarn build` and `yarn serve`.
