@@ -177,6 +177,12 @@ export default require => {
       value: void 0
     };
   }
+  function lineOfError(error) {
+    var _a;
+    const {line, location} = error != null ? error : {};
+    const found = line != null ? line : (_a = location == null ? void 0 : location.start) == null ? void 0 : _a.line;
+    return found !== void 0 && found > 0 ? found : void 0;
+  }
   var GameModulePlugin = class extends i {
     constructor(conduit, [channel], evaluator) {
       if (!channel) {
@@ -244,7 +250,8 @@ export default require => {
         } catch (error) {
           this.__channel.send({
             type: "error",
-            message: error instanceof Error ? error.message : String(error)
+            message: error instanceof Error ? error.message : String(error),
+            line: lineOfError(error)
           });
         } finally {
           this.__flush();
