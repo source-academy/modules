@@ -19,8 +19,11 @@ const vitepressOptions: UserConfig = {
   lastUpdated: true,
   markdown: {
     config(md) {
-      md.use(groupIconMdPlugin);
-      md.use(directoryTreePlugin);
+      // VitePress bundles its own copy of the markdown-it types, which lags behind the
+      // @types/markdown-it that these plugins are declared against.
+      type Plugin = Parameters<typeof md.use>[0];
+      md.use(groupIconMdPlugin as unknown as Plugin);
+      md.use(directoryTreePlugin as unknown as Plugin);
     },
     codeTransformers: [
       transformerTwoslash({
