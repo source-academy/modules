@@ -65,7 +65,12 @@ export type RoomScriptName = 'preload' | 'create' | 'update';
 export type GameCallMessage = { type: 'call', name: RoomScriptName };
 
 /** Sent by the module, before the batch of commands, when the student's code failed. */
-export type GameErrorMessage = { type: 'error', message: string };
+export type GameErrorMessage = {
+  type: 'error';
+  message: string;
+  /** The line of the student's code, counted in the program that the evaluator ran. */
+  line?: number;
+};
 
 export type GameHostMessage = GameInitMessage | GameFlushMessage | GameEventMessage | GameCallMessage;
 

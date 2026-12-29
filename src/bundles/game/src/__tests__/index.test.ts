@@ -215,6 +215,26 @@ describe(GameModulePlugin, () => {
     expect(sent[1]).toEqual({ type: 'commands', commands: [] });
   });
 
+  it.each([
+    ['a Python error', { line: 3 }],
+    ['a JavaScript error', { location: { start: { line: 3 } } }]
+  ])('sends the line of %s', async (_name, position) => {
+    const { handler, plugin, sent, send } = setup();
+    const update = await closureFromFunction(
+      handler,
+      { args: [] as const, returnType: DataType.VOID },
+      () => {
+        throw Object.assign(new Error('boom'), position);
+      }
+    );
+    await runAsyncGenerator(plugin.register_room_script(stringValue('update'), update));
+
+    send({ type: 'call', name: 'update' });
+    await vi.waitFor(() => expect(sent).toHaveLength(2));
+
+    expect(sent[0]).toEqual({ type: 'error', message: 'boom', line: 3 });
+  });
+
   it('stops running a listener once it is removed', async () => {
     const { handler, plugin, sent, send, flush } = setup();
     const calls = vi.fn();
