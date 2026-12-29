@@ -3,7 +3,6 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches:
-      - master
       - main
 
 # The deploy step pushes to the gh-pages branch of this repository with the built-in token.
