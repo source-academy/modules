@@ -64,6 +64,13 @@ function voidValue(): TypedValue<DataType.VOID> {
   return { type: DataType.VOID, value: undefined };
 }
 
+// Python errors have `line`; JavaScript errors have `location`. A line of -1 means unknown.
+function lineOfError(error: unknown) {
+  const { line, location } = (error ?? {}) as { line?: number, location?: { start?: { line?: number } } };
+  const found = line ?? location?.start?.line;
+  return found !== undefined && found > 0 ? found : undefined;
+}
+
 export default class GameModulePlugin extends BaseModulePlugin {
   id = 'game';
   static override channelAttach = [GAME_CHANNEL_ID];
@@ -182,7 +189,11 @@ export default class GameModulePlugin extends BaseModulePlugin {
       // Driven to completion by hand: nothing here steps through the student's code.
       while (!(await call.next()).done) { /* empty */ }
     } catch (error) {
-      this.__channel.send({ type: 'error', message: error instanceof Error ? error.message : String(error) });
+      this.__channel.send({
+        type: 'error',
+        message: error instanceof Error ? error.message : String(error),
+        line: lineOfError(error)
+      });
     } finally {
       this.__flush();
     }
