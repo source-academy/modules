@@ -12,4 +12,4 @@ Below is a list of other tools:
 - [Docs Server](./6-docserver/1-overview)
 - [Github Workflows](./7-workflows/index)
 
-You may also want to refer to the Source Academy wide developer conventions which can be found [here](https://github.com/source-academy/general/wiki/Conventions-and-practices).
+You may also want to refer to the Source Academy wide developer conventions which can be found [here](https://github.com/source-academy/about/wiki/Conventions-and-practices).
