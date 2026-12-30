@@ -45,7 +45,7 @@
  * );
  * render_grid_axes(snowglobe);
  * ```
- * More samples can be found at: https://github.com/source-academy/modules/tree/main/src/bundles/csg/samples
+ * More samples can be found at: https://github.com/source-academy/modules/tree/main/src/bundles/csg/src/samples
  *
  *
  * @module csg

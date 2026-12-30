@@ -83,25 +83,10 @@ The project was suggested by Professor Martin Henz who first proposed to include
 2. To simplify the Source Academy user interface. There will no longer be a need for a “library” menu.
 3. To simplify Source implementation tools. Imported names will all be explicitly mentioned in the Source program.
 
-> I'm proposing to allow the following syntax in Source:
->
-> ```txt
-> program         ::= importdirective... statement...
-> importdirective ::= import { importnames } from string;
-> importnames     ::= importname (, importname)...
-> importname      ::= name | name as name
-> ```
->
-> This means that we will explicitly import modules (libraries) from now on, in order to use them:
->
-> ```ts
-> import { heart as lung, sail, show as view, stack } from 'lib/runes';
-> 
-> view(stack(lung, sail));
-> ```
->
-> For Source 2021, the path will be resolved to: <https://github.com/source-academy/modules/tree/main/> This means that `from 'lib/runes'` refers to <https://github.com/source-academy/modules/tree/main/lib/runes.js> (the default file extension will be `.js`)
->
-> The Source Academy frontend will fetch the module from the backend, which of course will cache it. Our modules can still be written in JavaScript and loaded in the frontend in whatever way works (e.g. `eval`).
->
-> In the future, we can allow for a more flexible scheme where users can import Source programs using the same syntax.
+A program imports the names that it uses from a module:
+
+```ts
+import { heart, sail, show, stack } from 'rune';
+
+show(stack(heart, sail));
+```
