@@ -84,7 +84,7 @@ import { createDrawFunction } from 'curve'; // Will throw an error
 
 ::: details An aside about exports
 Though Javascript supports three types of exports, only regular exports are currently in use. Cadets currently cannot use default imports (`import something from 'somewhere'`) or namespace imports (`import * as something from 'somewhere'`).
-More information about how `js-slang` handles imports and exports can be found [here](https://github.com/source-academy/js-slang/wiki/Local-Module-Import-&-Export).
+More information about how `js-slang` handles imports and exports can be found [here](https://github.com/source-academy/js-slang/blob/master/docs/development.md#a-program-of-several-files).
 
 It is not recommended that you use default exports in your code as default exports are a Javascript feature, which other languages (like Python) may not be able to take advantage of.
 :::
