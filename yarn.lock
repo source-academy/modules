@@ -840,8 +840,8 @@ __metadata:
   linkType: hard
 
 "@blueprintjs/core@npm:^6.0.0":
-  version: 6.23.2
-  resolution: "@blueprintjs/core@npm:6.23.2"
+  version: 6.25.1
+  resolution: "@blueprintjs/core@npm:6.25.1"
   dependencies:
     "@blueprintjs/colors": "npm:^5.1.16"
     "@blueprintjs/icons": "npm:^6.17.0"
@@ -862,7 +862,7 @@ __metadata:
   bin:
     upgrade-blueprint-2.0.0-rename: scripts/upgrade-blueprint-2.0.0-rename.sh
     upgrade-blueprint-3.0.0-rename: scripts/upgrade-blueprint-3.0.0-rename.sh
-  checksum: 10c0/475ae07f2684c8905a0c9feb5cb57ddd723113818ae1bef2af82bceb1d52dee35ce075087599e0d939e05187e17675e69bf7e46c790d44ffb5e0cec8ae6a1e12
+  checksum: 10c0/4b6ea56ed17dc4c57435e2112574a4f656daa9ceff09826574e3b8d44c7cd3bcc36a40b553cd17962d05fbe0f90a258195d407a347d5a6f2816a324434a268bf
   languageName: node
   linkType: hard
 
