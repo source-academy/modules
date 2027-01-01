@@ -3749,6 +3749,20 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@sourceacademy/bundle-painter@workspace:^, @sourceacademy/bundle-painter@workspace:src/bundles/painter":
+  version: 0.0.0-use.local
+  resolution: "@sourceacademy/bundle-painter@workspace:src/bundles/painter"
+  dependencies:
+    "@sourceacademy/conductor": "catalog:"
+    "@sourceacademy/modules-buildtools": "workspace:^"
+    "@sourceacademy/modules-lib": "workspace:^"
+    "@sourceacademy/modules-testplugin": "workspace:^"
+    "@types/plotly.js": "npm:^3.0.0"
+    plotly.js-dist: "npm:^3.0.0"
+    typescript: "catalog:"
+  languageName: unknown
+  linkType: soft
+
 "@sourceacademy/bundle-pix_n_flix@workspace:^, @sourceacademy/bundle-pix_n_flix@workspace:src/bundles/pix_n_flix":
   version: 0.0.0-use.local
   resolution: "@sourceacademy/bundle-pix_n_flix@workspace:src/bundles/pix_n_flix"
@@ -3898,6 +3912,16 @@ __metadata:
   version: 0.1.1
   resolution: "@sourceacademy/common-stepper@npm:0.1.1"
   checksum: 10c0/a88273b8b57a22df0180351c70c1b01b575bac5b55e9f0e9c917e1346b3acc0e67b9d5a93d8e332de887763db3960488e909a1831e10ef172538686191558f72
+  languageName: node
+  linkType: hard
+
+"@sourceacademy/common-tabs@npm:^0.0.1":
+  version: 0.0.1
+  resolution: "@sourceacademy/common-tabs@npm:0.0.1"
+  peerDependencies:
+    "@blueprintjs/icons": ^6.0.0
+    react: ^18 || ^19
+  checksum: 10c0/ca9d9b626b9fcf1eeed40703438cc3c5af8bcdc04475cd5071794a5a5effbe7ae064ad72da315491f6065b9cdb895cb86ea00176f20b5ff318cda831dd33f780
   languageName: node
   linkType: hard
 
@@ -4346,6 +4370,25 @@ __metadata:
     react-dom: "catalog:"
     typescript: "catalog:"
     vitest: "catalog:"
+  languageName: unknown
+  linkType: soft
+
+"@sourceacademy/tab-Painter@workspace:src/tabs/Painter":
+  version: 0.0.0-use.local
+  resolution: "@sourceacademy/tab-Painter@workspace:src/tabs/Painter"
+  dependencies:
+    "@blueprintjs/icons": "npm:^6.0.0"
+    "@sourceacademy/bundle-painter": "workspace:^"
+    "@sourceacademy/common-tabs": "npm:^0.0.1"
+    "@sourceacademy/conductor": "catalog:"
+    "@sourceacademy/modules-buildtools": "workspace:^"
+    "@sourceacademy/modules-lib": "workspace:^"
+    "@types/react": "catalog:"
+    plotly.js: "npm:^3.7.0"
+    react: "catalog:"
+    react-dom: "catalog:"
+    react-plotly.js: "npm:^4.0.0"
+    typescript: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -13683,6 +13726,13 @@ __metadata:
   bin:
     playwright: cli.js
   checksum: 10c0/e1083bd9909303333a81b134ed51b11d0f8c8784cc3a5625103b0f7c0eb182bdd67802367c8270680de857e63dc52b809016d4a998f480c1ca8f1334bf112456
+  languageName: node
+  linkType: hard
+
+"plotly.js-dist@npm:^3.0.0":
+  version: 3.7.0
+  resolution: "plotly.js-dist@npm:3.7.0"
+  checksum: 10c0/5470db6b96bb47f45e546d5ba336edad323e8e00c40bd27b4b864db50821c5cbc6ec6a0632c2ebdb87345868f89c632ec1536fbe0852f6e9fc1379718713f285
   languageName: node
   linkType: hard
 
