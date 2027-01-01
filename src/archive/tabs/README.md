@@ -33,10 +33,6 @@
       <td>24/11/2026</td>
     </tr>
     <tr>
-      <td><code>Painter</code></td>
-      <td>24/11/2026</td>
-    </tr>
-    <tr>
       <td><code>Physics2D</code></td>
       <td>24/11/2026</td>
     </tr>
