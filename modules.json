@@ -29,6 +29,12 @@
     "tabs": [],
     "version": "1.0.0"
   },
+  "painter": {
+    "tabs": [
+      "Painter"
+    ],
+    "version": "1.1.0"
+  },
   "pix_n_flix": {
     "tabs": [
       "Pixnflix"

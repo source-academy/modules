@@ -1,0 +1,33 @@
+{
+  "draw_line": {
+    "kind": "function",
+    "name": "draw_line",
+    "description": "<p>Draws a line from one point to another. It shows once the painter that draws it is displayed\nwith display_painter.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "v_start"
+      },
+      {
+        "paramType": "regular",
+        "type": "unknown",
+        "name": "v_end"
+      }
+    ],
+    "retType": "void"
+  },
+  "display_painter": {
+    "kind": "function",
+    "name": "display_painter",
+    "description": "<p>Makes a painter displayable.</p>",
+    "params": [
+      {
+        "paramType": "regular",
+        "type": "Function",
+        "name": "painter"
+      }
+    ],
+    "retType": "Function"
+  }
+}
